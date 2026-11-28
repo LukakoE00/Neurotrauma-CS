@@ -1770,7 +1770,14 @@ namespace Neurotrauma
         public static void ArteryCutLimb(Character Character, LimbType GivenLimbType, float Strength = 1)
         {
             GivenLimbType = NormalizeLimbType(GivenLimbType);
-            AddAfflictionLimb(Character, "arterialcut", GivenLimbType, Strength, Character);
+            if (GivenLimbType == LimbType.Torso)
+            {
+                AddAffliction(Character, "aorticrupture", Strength);
+            }
+            else
+            {
+                AddAfflictionLimb(Character, "arterialcut", GivenLimbType, Strength, Character);
+            }
         }
 
         /// <summary>
