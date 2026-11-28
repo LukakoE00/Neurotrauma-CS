@@ -973,7 +973,7 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <entitydescription.organscalpel_heart>A specialized scalpel for the removal of the heart.</entitydescription.organscalpel_heart>
   
 <!-- Organ procurement scalpel: Brain -->
-<entityname.organscalpel_brain>OOrgan Procurement Scalpel: Brain</entityname.organscalpel_brain>
+<entityname.organscalpel_brain>Organ Procurement Scalpel: Brain</entityname.organscalpel_brain>
 <entitydescription.organscalpel_brain>A specialized scalpel for the removal of the brain.</entitydescription.organscalpel_brain>
 
 <!-- ================================================= Vanilla Overrides ================================================= -->
