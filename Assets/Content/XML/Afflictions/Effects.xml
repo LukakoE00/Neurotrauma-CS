@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Override>
+  <Afflictions>
+    <!-- Gibbed Left (A dude stopped being biology and instead became physics). -->
+    <Affliction
+      name=""
+      description=""
+      identifier="gibbed_left"
+
+      healableinmedicalclinic="false"
+      targets="human"
+      limbspecific="false"
+      type="effect"
+      isbuff="false"
+      hideiconafterdelay="true"
+	  indicatorlimb="Head"
+
+      showinhealthscannerthreshold="999"
+      showiconthreshold="999"
+	  AfflictionOverlayAlphaIsLinear="true"
+      maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect_Left.png" />
+	    <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+    </Affliction>
+
+	<!-- Gibbed Right (A dude stopped being biology and instead became physics). -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_right"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect_right.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Gibbed Top (A dude stopped being biology and instead became physics). -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_top"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect_Top.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Gibbed Bottom (A dude stopped being biology and instead became physics). -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_bottom"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect_Bottom.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+  </Afflictions>
+</Override>
