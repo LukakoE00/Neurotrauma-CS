@@ -1241,6 +1241,9 @@ Può dare sangue a: AB+</entitydescription.ab_positivecard>
 <npcdialogsym.palpitations_3>Il mio cuore batte forte!</npcdialogsym.palpitations_3>
 
 <!-- ================================================= HUI Button Translations ================================================= -->
+<!-- Surgery Tools Button -->
+<nt_huibutton_surgerytools>Strumenti per Chirurgie</nt_huibutton_surgerytools>
+	
 <!-- Scalpel Button -->
 <nt_huibutton_enabled_scalpel>Usa un Bisturi sull'arto selezionato. \nMedical Skill Richiesta: ‖color:gui.green‖30‖end‖</nt_huibutton_enabled_scalpel>
 
