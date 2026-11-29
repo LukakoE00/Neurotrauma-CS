@@ -1325,7 +1325,7 @@ namespace Neurotrauma
             if (limb == null) return false;
 
             Affliction aff = Target.CharacterHealth.GetAffliction(AfflictionID.ToIdentifier(), limb);
-            return aff != null && aff.Strength > MinAmount;
+            return aff != null && aff.Strength >= MinAmount;
         }
 
         private static readonly List<List<LimbType>> LocalLimbsToCheck = [[LimbType.LeftArm, LimbType.LeftForearm, LimbType.LeftHand],[LimbType.RightArm, LimbType.RightForearm, LimbType.RightHand],
