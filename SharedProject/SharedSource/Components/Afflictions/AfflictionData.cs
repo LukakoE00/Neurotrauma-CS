@@ -2432,7 +2432,7 @@ public class NTAfflictionsToAdd
                // Legs: adrenaline causes Bleeding if no cast and not ragdolled
                if (Limb == LimbType.LeftLeg || Limb == LimbType.RightLeg)
                {
-                   if (!HasCast && HF.HasAffliction(C.Human, "afadrenaline", 1) && !C.Human.IsRagdolled)
+                   if (!HasCast && HF.HasAffliction(C.Human, "afadrenaline", 1) && !(C.Human.IsRagdolled || C.GetAfflictionStrength("unconsciousness") > 0))
                    {
                        C.AddAfflictionLimb("bleeding", Limb, 15);
                    }

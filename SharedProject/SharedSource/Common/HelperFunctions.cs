@@ -2,6 +2,7 @@
 using MoonSharp.Interpreter;
 using System.Xml.Linq;
 using static Barotrauma.CharacterHealth;
+using static System.Math;
 
 namespace Neurotrauma
 {
@@ -1770,7 +1771,14 @@ namespace Neurotrauma
         public static void ArteryCutLimb(Character Character, LimbType GivenLimbType, float Strength = 1)
         {
             GivenLimbType = NormalizeLimbType(GivenLimbType);
-            AddAfflictionLimb(Character, "arterialcut", GivenLimbType, Strength, Character);
+            if (GivenLimbType == LimbType.Torso)
+            {
+                AddAffliction(Character, "aorticrupture", Strength);
+            }
+            else
+            {
+                AddAfflictionLimb(Character, "arterialcut", GivenLimbType, Strength, Character);
+            }
         }
 
         /// <summary>
@@ -2207,6 +2215,29 @@ namespace Neurotrauma
         public static void RegenerateLimb(Character Character, LimbType GivenLimbType, Character UsingCharacter)
         {
             Amputations.RegenerateLimb(Character, GivenLimbType);
+        }
+
+        /// <summary>
+        /// Returns the people to a given person in the form Dictionary<NTHuman,Double (Float)>
+        /// </summary>
+        public static Dictionary<NTHuman,Double> GetNTHumansTo(Character Person, Double MaxDistance = 100)
+        {
+            Dictionary<NTHuman, Double> People = new() { };
+
+            foreach (KeyValuePair<Character,NTHuman> kvp in NTHuman.NTHumans)
+            {
+                NTHuman Human = kvp.Value;
+                Character HumanCharacter = kvp.Key;
+
+                Double Distance = Abs(Person.WorldPosition.Length() - HumanCharacter.WorldPosition.Length());
+
+                if (Distance < MaxDistance)
+                {
+                    People[Human] = Distance;
+                }
+            }
+
+            return People;
         }
     }
 }

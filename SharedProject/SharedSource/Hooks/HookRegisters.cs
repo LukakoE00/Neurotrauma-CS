@@ -137,6 +137,7 @@ public static class Hooks
     public static object? OnRoundStart(params object[] args)
     {
         NTItemsData.RefreshCondition();
+        LuaCsSetup.Instance.Timer.Wait((object[] _) => LootCrates.FillMedcabinetItems(), 1000);
         return null;
     }
 

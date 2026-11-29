@@ -169,38 +169,6 @@
 <afflictionname.gangrene>Gangrene</afflictionname.gangrene>
 <afflictiondescription.gangrene>The extremity has shrunk and turned black. Above 15% this limb cannot be saved anymore and ‖color:gui.red‖must‖end‖ be ‖color:gui.orange‖Amputated‖end‖.</afflictiondescription.gangrene>
 
-<!-- Traumatic Amputations -->
-<afflictionname.tra_amputation>Traumatic Amputation</afflictionname.tra_amputation>
-<afflictiondescription.tra_amputation>Most of the tissue of the right arm was torn off. This limb can be replaced after ‖color:gui.orange‖Sawing Bones‖end‖.</afflictiondescription.tra_amputation>
-
-<afflictionname.tla_amputation>Traumatic Amputation</afflictionname.tla_amputation>
-<afflictiondescription.tla_amputation>Most of the tissue of the left arm was torn off. This limb can be replaced after ‖color:gui.orange‖Sawing Bones‖end‖.</afflictiondescription.tla_amputation>
-
-<afflictionname.trl_amputation>Traumatic Amputation</afflictionname.trl_amputation>
-<afflictiondescription.trl_amputation>Most of the tissue of the right leg was torn off. This limb can be replaced after ‖color:gui.orange‖Sawing Bones‖end‖.</afflictiondescription.trl_amputation>
-
-<afflictionname.tll_amputation>Traumatic Amputation</afflictionname.tll_amputation>
-<afflictiondescription.tll_amputation>Most of the tissue of the left leg was torn off. This limb can be replaced after ‖color:gui.orange‖Sawing Bones‖end‖.</afflictiondescription.tll_amputation>
-
-<afflictionname.th_amputation>Traumatic Amputation</afflictionname.th_amputation>
-<afflictiondescription.th_amputation>The head has been violently removed from the body, causing ‖color:gui.red‖instant death‖end‖.</afflictiondescription.th_amputation>
-
-<!-- Surgical Amputations -->
-<afflictionname.sra_amputation>Amputation</afflictionname.sra_amputation>
-<afflictiondescription.sra_amputation>The right arm was surgically amputated.</afflictiondescription.sra_amputation>
-
-<afflictionname.sla_amputation>Amputation</afflictionname.sla_amputation>
-<afflictiondescription.sla_amputation>The left arm was surgically amputated.</afflictiondescription.sla_amputation>
-
-<afflictionname.srl_amputation>Amputation</afflictionname.srl_amputation>
-<afflictiondescription.srl_amputation>The right leg was surgically amputated.</afflictiondescription.srl_amputation>
-
-<afflictionname.sll_amputation>Amputation</afflictionname.sll_amputation>
-<afflictiondescription.sll_amputation>The left leg was surgically amputated.</afflictiondescription.sll_amputation>
-
-<afflictionname.sh_amputation>Amputation</afflictionname.sh_amputation>
-<afflictiondescription.sh_amputation>The head was surgically amputated.</afflictiondescription.sh_amputation>
-
 <!-- ================================================= Functionality ================================================= -->
 
 <!-- Luabotomy -->
@@ -973,7 +941,7 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <entitydescription.organscalpel_heart>A specialized scalpel for the removal of the heart.</entitydescription.organscalpel_heart>
   
 <!-- Organ procurement scalpel: Brain -->
-<entityname.organscalpel_brain>OOrgan Procurement Scalpel: Brain</entityname.organscalpel_brain>
+<entityname.organscalpel_brain>Organ Procurement Scalpel: Brain</entityname.organscalpel_brain>
 <entitydescription.organscalpel_brain>A specialized scalpel for the removal of the brain.</entitydescription.organscalpel_brain>
 
 <!-- ================================================= Vanilla Overrides ================================================= -->
