@@ -5,6 +5,7 @@ namespace Neurotrauma;
 public static class CharacterEvents
 {
 
+    // Todo: Refactor this shit and make it good
     private static void GibbNearbyPeople(Dictionary<NTHuman,Double> People, NTHuman ?Person)
     {
         if (Person == null) return;
@@ -18,43 +19,43 @@ public static class CharacterEvents
                 Vector2 GibbingDirection = Person.Human.WorldPosition - GibbingPerson.WorldPosition;
                 if (GibbingDirection.X < 0)
                 {
-                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_left1", (float)GibbAmount);
+                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_left1", (float)(100 - GibbAmount));
                     LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
-                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_left2", (float)GibbAmount);
+                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_left2", (float)(100 - GibbAmount));
                     }, 50);
                     LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
-                        HF.AddAffliction(GibbingPerson, "gibbed_left", (float)GibbAmount/2);
+                        HF.AddAffliction(GibbingPerson, "gibbed_left", (float)(100 - GibbAmount) /2);
                     }, 100);
                 }
                 else
                 {
-                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_right1", (float)GibbAmount);
+                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_right1", (float)(100 - GibbAmount));
                     LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
-                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_right2", (float)GibbAmount);
+                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_right2", (float)(100 - GibbAmount));
                     }, 50);
                     LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
-                        HF.AddAffliction(GibbingPerson, "gibbed_right", (float)GibbAmount / 2);
+                        HF.AddAffliction(GibbingPerson, "gibbed_right", (float)(100 - GibbAmount) / 2);
                     }, 100);
                 }
 
                 if (GibbingDirection.Y > 0)
                 {
-                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_top1", (float)GibbAmount);
+                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_top1", (float)(100 - GibbAmount));
                     LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
-                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_top2", (float)GibbAmount);
+                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_top2", (float)(100 - GibbAmount));
                     }, 50);
                     LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
-                        HF.AddAffliction(GibbingPerson, "gibbed_top", (float)GibbAmount / 2);
+                        HF.AddAffliction(GibbingPerson, "gibbed_top", (float)(100 - GibbAmount) / 2);
                     }, 100);
                 }
                 else
                 {
-                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_bottom1", (float)GibbAmount);
+                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_bottom1", (float)(100 - GibbAmount));
                     LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
-                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_bottom2", (float)GibbAmount);
+                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_bottom2", (float)(100 - GibbAmount));
                     }, 50);
                     LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
-                        HF.AddAffliction(GibbingPerson, "gibbed_bottom", (float)GibbAmount / 2);
+                        HF.AddAffliction(GibbingPerson, "gibbed_bottom", (float)(100 - GibbAmount) / 2);
                     }, 100);
                 }
             }
