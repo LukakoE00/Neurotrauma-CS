@@ -1084,7 +1084,7 @@ public class NTAfflictionsToAdd
 
                 // Effects:
                 // Reduce Cardiac Arrest
-                C.AddAffliction("cardiacarrest", -1.5f * dT);
+                C.AddAffliction("cardiacarrest", -15f * dT);
                 //C.SetAffliction("cardiacarrest", Math.Max(0, C.GetAfflictionStrength("cardiacarrest") - 1.5f * dT));
 
                 // Reduce Fibrillation
@@ -2852,6 +2852,7 @@ public class NTAfflictionsToAdd
                     * C.GetFloatStat("healingrate") * dT));
                 }
 
+                /*
                 float burn = str;
 
                 // Conversion:
@@ -2863,6 +2864,7 @@ public class NTAfflictionsToAdd
 
                 // Third-degree Burns
                 C.SetAfflictionLimb("thirddegreeburn", Limb, (float)(burn <= 50 ? 0 : Math.Clamp((burn - 50) / 50 * 100, 5, 100)));
+                */
 
                 // Effects:
                 // Infected Wounds
@@ -2887,6 +2889,30 @@ public class NTAfflictionsToAdd
             })
             .Build()
             );
+
+        // Burn manager
+        AfflictionsToAdd.Add(
+            builder.New("burnmanager")
+            .IsReal(false)
+            .IsConst(true)
+            .IsLimbSpecific(true)
+            .SetUpdateAction((C, ID, Limb, dT) =>
+            {
+                float burn = C.GetAfflictionStrengthLimb("burn", Limb);
+
+                // Conversion:
+                // First-degree Burns
+                C.SetAfflictionLimb("firstdegreeburn", Limb, (float)((burn < 1 || burn > 20) ? 0 : burn * 5));
+
+                // Second-degree Burns
+                C.SetAfflictionLimb("seconddegreeburn", Limb, (float)((burn <= 20 || burn > 50) ? 0 : Math.Max(5, (burn - 20) / 30 * 100)));
+
+                // Third-degree Burns
+                C.SetAfflictionLimb("thirddegreeburn", Limb, (float)(burn <= 50 ? 0 : Math.Clamp((burn - 50) / 50 * 100, 5, 100)));
+            })
+            .Build()
+            );
+
 
         // First-degree Burns
         AfflictionsToAdd.Add(
