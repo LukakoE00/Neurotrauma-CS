@@ -1241,6 +1241,9 @@
 <npcdialogsym.palpitations_3>Моё сердце стучит!</npcdialogsym.palpitations_3>
 
 <!-- ================================================= HUI Button Translations ================================================= -->
+<!-- Surgery Tools Button -->
+<nt_huibutton_surgerytools>Хирургические инструменты</nt_huibutton_surgerytools>
+	
 <!-- Scalpel Button -->
 <nt_huibutton_enabled_scalpel>Использовать скальпель на выбранной конечности. \nТребуемый медицинский навык: ‖color:gui.green‖30‖end‖</nt_huibutton_enabled_scalpel>
 
