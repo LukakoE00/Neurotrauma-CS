@@ -1,5 +1,5 @@
 <p align="center">
-<img width="512" height="512" alt="NTCS" src="https://github.com/user-attachments/assets/2a5ad40e-df70-42fd-9f27-e17ef4b86fc2" />
+<img width="512" height="512" alt="NTCSCover" src="https://github.com/user-attachments/assets/4779fdb7-a335-4151-9312-83225f461232" />
 </p>
 
 <h1>Neurotrauma C#</h1>

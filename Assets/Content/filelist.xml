@@ -28,6 +28,7 @@
     <Afflictions file="%ModDir%/XML/Afflictions/Surgical.xml" />
     <Afflictions file="%ModDir%/XML/Afflictions/Symptoms.xml" />
     <Afflictions file="%ModDir%/XML/Afflictions/Torso.xml" />
+	<Afflictions file="%ModDir%/XML/Afflictions/Effects.xml" />
     <!-- Items -->
     <Item file="%ModDir%/XML/Items/Blood.xml" />
     <Item file="%ModDir%/XML/Items/BodyParts.xml" />

@@ -1339,9 +1339,6 @@ public class NTItemsData
                 float healedAmount = Math.Min(affAmount, 200f);
 
                 HF.AddAfflictionLimb(infos.target.Human, "burn", infos.targetLimb.type, -healedAmount, infos.user.Human);
-                HF.SetAfflictionLimb(infos.target.Human, "firstdegreeburn", infos.targetLimb.type, 0, infos.user.Human);
-                HF.SetAfflictionLimb(infos.target.Human, "seconddegreeburn", infos.targetLimb.type, 0, infos.user.Human);
-                HF.SetAfflictionLimb(infos.target.Human, "thirddegreeburn", infos.targetLimb.type, 0, infos.user.Human);
 
                 if (HF.IsNTSPEnabled() && NTConfig.Get("NTCS_SurgeryPlus_enableSurgerySkill", true))
                 {
@@ -1353,7 +1350,7 @@ public class NTItemsData
                 }
 
             }
-            else if (HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "burn", 0) < 50f)
+            else if (HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "burn", 0) <= 50f)
             {
                 HF.AddAfflictionLimb(infos.target.Human, "burn", infos.targetLimb.type, -12 - successNum * 12, infos.user.Human);
             }
@@ -1663,7 +1660,10 @@ public class NTItemsData
                 consumeItem = true;
             }
 
-            if (consumeItem) HF.RemoveItem(infos.item); // Actually use the item.
+            if (consumeItem && (HF.Chance(NTC.GetMultiplier(infos.user.Human, "drainageconsumechance"))))
+            {
+                HF.RemoveItem(infos.item); // Actually use the item.. or not use it.
+            }
         });
 
         // Needle
@@ -1694,8 +1694,10 @@ public class NTItemsData
                         HF.AddAffliction(infos.target.Human, "pneumothorax", 1f, infos.user.Human);
                     }
 
-                    // Originally, this had a check for NTSP NTCompat code; I'll do that later. - Lukako
-                    HF.RemoveItem(infos.item);
+                    if (HF.Chance(NTC.GetMultiplier(infos.user.Human, "needleconsumechance")))
+                    {
+                        HF.RemoveItem(infos.item);
+                    }
                 }
                 else
                 {
@@ -2546,7 +2548,11 @@ public class NTItemsData
                 }
 
                 HF.GiveItem(infos.target.Human, "ntsfx_syringe");
-                HF.RemoveItem(infos.item);
+
+                if (HF.Chance(NTC.GetMultiplier(infos.user.Human, "balloonconsumechance")))
+                {
+                    HF.RemoveItem(infos.item);
+                }
             }
         });
 

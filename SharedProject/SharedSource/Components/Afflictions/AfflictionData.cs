@@ -1084,7 +1084,7 @@ public class NTAfflictionsToAdd
 
                 // Effects:
                 // Reduce Cardiac Arrest
-                C.AddAffliction("cardiacarrest", -1.5f * dT);
+                C.AddAffliction("cardiacarrest", -15f * dT);
                 //C.SetAffliction("cardiacarrest", Math.Max(0, C.GetAfflictionStrength("cardiacarrest") - 1.5f * dT));
 
                 // Reduce Fibrillation
@@ -2558,6 +2558,11 @@ public class NTAfflictionsToAdd
                     return;
                 }
 
+                if (HF.Chance(str < 15 ? 0 : str / 1000))
+                {
+                    C.AddAffliction("sepsis", dT * NTConfig.Get("NT_SepsisRate", 1f));
+                }
+
                 // Passive Regeneration below 15
                 if (str < 15)
                 {
@@ -2747,6 +2752,10 @@ public class NTAfflictionsToAdd
 
                 C.AddAfflictionLimb(ID, Limb, InfectIndex);
 
+                if (HF.Chance(str + InfectIndex < 50 ? 0 : (str + InfectIndex) / 1000)) {
+                    C.AddAffliction("sepsis", dT * NTConfig.Get("NT_SepsisRate", 1f));
+                }
+
                 // Effects:
                 // Inflammation
                 if (str > 10)
@@ -2788,14 +2797,8 @@ public class NTAfflictionsToAdd
 
                 // Effects:
                 // Sepsis
-                float GangreneAbove15 = C.GetAfflictionStrengthLimb("gangrene", Limb) >= 15 ? C.GetAfflictionStrengthLimb("gangrene", Limb) : 0;
-                float InfectedAbove50 = C.GetAfflictionStrengthLimb("infectedwound", Limb) >= 50 ? C.GetAfflictionStrengthLimb("infectedwound", Limb) : 0;
 
-                float SepsisChance = GangreneAbove15 / 400
-                    + InfectedAbove50 / 1000
-                    + ForeignBodyCutChance;
-
-                if (HF.Chance((float)SepsisChance))
+                if (HF.Chance(ForeignBodyCutChance))
                 {
                     C.AddAffliction("sepsis", dT * NTConfig.Get("NT_SepsisRate", 1f));
                 }
@@ -2852,6 +2855,7 @@ public class NTAfflictionsToAdd
                     * C.GetFloatStat("healingrate") * dT));
                 }
 
+                /*
                 float burn = str;
 
                 // Conversion:
@@ -2863,6 +2867,7 @@ public class NTAfflictionsToAdd
 
                 // Third-degree Burns
                 C.SetAfflictionLimb("thirddegreeburn", Limb, (float)(burn <= 50 ? 0 : Math.Clamp((burn - 50) / 50 * 100, 5, 100)));
+                */
 
                 // Effects:
                 // Infected Wounds
@@ -2887,6 +2892,30 @@ public class NTAfflictionsToAdd
             })
             .Build()
             );
+
+        // Burn manager
+        AfflictionsToAdd.Add(
+            builder.New("burnmanager")
+            .IsReal(false)
+            .IsConst(true)
+            .IsLimbSpecific(true)
+            .SetUpdateAction((C, ID, Limb, dT) =>
+            {
+                float burn = C.GetAfflictionStrengthLimb("burn", Limb);
+
+                // Conversion:
+                // First-degree Burns
+                C.SetAfflictionLimb("firstdegreeburn", Limb, (float)((burn < 1 || burn > 20) ? 0 : burn * 5));
+
+                // Second-degree Burns
+                C.SetAfflictionLimb("seconddegreeburn", Limb, (float)((burn <= 20 || burn > 50) ? 0 : Math.Max(5, (burn - 20) / 30 * 100)));
+
+                // Third-degree Burns
+                C.SetAfflictionLimb("thirddegreeburn", Limb, (float)(burn <= 50 ? 0 : Math.Clamp((burn - 50) / 50 * 100, 5, 100)));
+            })
+            .Build()
+            );
+
 
         // First-degree Burns
         AfflictionsToAdd.Add(

@@ -262,6 +262,14 @@ namespace Neurotrauma
                             Description = TextManager.Get("ntconfig.entrydescription.fracturesremovecasts"),
                         },
 
+                        ["NT_fancyGibbing"] = new ConfigEntry
+                        {
+                            Name = TextManager.Get("ntconfig.entryname.fancygibbing"),
+                            Default = true,
+                            Type = ConfigEntryType.Bool,
+                            Description = TextManager.Get("ntconfig.entrydescription.fancygibbing"),
+                        },
+
                         ["NTCRE_ConsentRequiredExtra"] = new ConfigEntry
                         {
                             Name = TextManager.Get("ntconfig.entryname.consentrequiredextra"),
