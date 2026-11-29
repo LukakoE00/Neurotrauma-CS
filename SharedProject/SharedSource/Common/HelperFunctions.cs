@@ -31,6 +31,10 @@ namespace Neurotrauma
         // Temporary Amputation debug print
         private static readonly HashSet<LimbType> AmputatableLimbTypes = new() { LimbType.LeftArm, LimbType.RightArm, LimbType.LeftLeg, LimbType.RightLeg, LimbType.Head};
 
+        // Add a check for pending traumatic amptutation so we don't dublicate limbs
+        // And add a lock in case 2 events will try to override at the same time
+        private static readonly HashSet<(Character character, LimbType Limb)> PendingTraumaticAmputations = new();
+        private static readonly object PendingTraumaticAmputationsLock = new();
         // Limb Dictionaries
         public static readonly Dictionary<LimbType, string> StringLimbsToCheck = new Dictionary<LimbType, string>()
         {
@@ -2127,7 +2131,57 @@ namespace Neurotrauma
             LimbType Extremity = NormalizeLimbType(GivenLimbType);
             return Limbs.Any(SubLimb => SubLimb != null && SubLimb.IsSevered && NormalizeLimbType(SubLimb.type) == Extremity);
         }
+        /// <summary>
+        /// Tries to mark character's limb as having amputation in progress.
+        /// </summary>
+        /// <param name="Limb">The Limb to check</param>
+        /// <param name="Character">The Character to check</param>
+        /// <returns> True if the limb is not amputated and not in the entry, eslse False. </return>
+        private static bool TrySetTraumaticAmputationPending(Character Character, LimbType Limb)
+        {
+            // try to add Limb to amputate and it's repspective character into the queue otherwise do nothing
+            lock (PendingTraumaticAmputationsLock)
+            {
+                HF.Print($"TrySetTraumaticAmputationPending: {Character.Name} - {Limb} - {LimbIsAmputated(Character, Limb)} - {PendingTraumaticAmputations.Contains((Character, Limb))}");
+                return !LimbIsAmputated(Character, Limb) && PendingTraumaticAmputations.Add((Character, Limb));
+            }
+        }
+        /// <summary>
+        /// Removes the character and limb from set 
+        /// </summary>
+        /// <param name="Limb">The Limb to remove</param>
+        /// <param name="Character">The Character to remove</param>
+        private static void ClearTraumaticAmputationPending(Character Character, LimbType Limb)
+        {
+            //clear the set
+            lock (PendingTraumaticAmputationsLock)
+            {
+                HF.Print($"ClearTraumaticAmputationPending: {Character.Name} - {Limb} - {LimbIsAmputated(Character, Limb)} - {PendingTraumaticAmputations.Contains((Character, Limb))}");
+                PendingTraumaticAmputations.Remove((Character, Limb));
+            }
+        }
 
+        /// <summary>
+        /// Checks the set and removes the entry if the limb got amputated/character died/character got removed by the server for any reason.
+        /// </summary>
+        /// <param name="Limb">The Limb to check</param>
+        /// <param name="Character">The Character to check</param>
+        /// <param name="Attempts"> Number of checks made</param>
+        private static void CheckPendingTraumaticAmputation(Character Character, LimbType Limb, int Attempts = 0)
+        {
+            LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
+            {
+                HF.Print($"CheckPendingTraumaticAmputation: {Character.Name} - {Limb} - {LimbIsAmputated(Character, Limb)} - {PendingTraumaticAmputations.Contains((Character, Limb))} - Attempts: {Attempts}");
+                // try to clear the set if the limb got amputated or something happened to the character. Check 10 times before giving up   
+                if (Character == null || Character.Removed || LimbIsAmputated(Character, Limb) || Attempts >= 10)
+                {
+                    ClearTraumaticAmputationPending(Character, Limb);
+                    return;
+                }
+                // No luck? try again 
+                CheckPendingTraumaticAmputation(Character, Limb, Attempts + 1);
+            }, 35);
+        }
         /// <summary>
         /// Amputates an extremity by applying the amputation_nt affliction; its XML BreakLimb effect does the actual severing.
         /// </summary>
@@ -2173,6 +2227,10 @@ namespace Neurotrauma
                 HF.PrintError($"Tried to amputate {GivenLimbType}, which is not a valid limb. Please report this!");
                 return;
             }
+            // return if the limb is already in the set or amputated.
+            // otherwise add them to the set and periodically check until the limb is amputated to clear the set
+            if (!TrySetTraumaticAmputationPending(TargetCharacter, GivenLimbType)) return;
+            CheckPendingTraumaticAmputation(TargetCharacter, GivenLimbType);
 
             if (GivenLimbType == LimbType.Head)
             {
