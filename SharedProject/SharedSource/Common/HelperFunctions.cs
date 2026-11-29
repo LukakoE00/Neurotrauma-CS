@@ -2142,7 +2142,6 @@ namespace Neurotrauma
             // try to add Limb to amputate and it's repspective character into the queue otherwise do nothing
             lock (PendingTraumaticAmputationsLock)
             {
-                HF.Print($"TrySetTraumaticAmputationPending: {Character.Name} - {Limb} - {LimbIsAmputated(Character, Limb)} - {PendingTraumaticAmputations.Contains((Character, Limb))}");
                 return !LimbIsAmputated(Character, Limb) && PendingTraumaticAmputations.Add((Character, Limb));
             }
         }
@@ -2156,7 +2155,6 @@ namespace Neurotrauma
             //clear the set
             lock (PendingTraumaticAmputationsLock)
             {
-                HF.Print($"ClearTraumaticAmputationPending: {Character.Name} - {Limb} - {LimbIsAmputated(Character, Limb)} - {PendingTraumaticAmputations.Contains((Character, Limb))}");
                 PendingTraumaticAmputations.Remove((Character, Limb));
             }
         }
@@ -2171,7 +2169,6 @@ namespace Neurotrauma
         {
             LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
             {
-                HF.Print($"CheckPendingTraumaticAmputation: {Character.Name} - {Limb} - {LimbIsAmputated(Character, Limb)} - {PendingTraumaticAmputations.Contains((Character, Limb))} - Attempts: {Attempts}");
                 // try to clear the set if the limb got amputated or something happened to the character. Check 10 times before giving up   
                 if (Character == null || Character.Removed || LimbIsAmputated(Character, Limb) || Attempts >= 10)
                 {
