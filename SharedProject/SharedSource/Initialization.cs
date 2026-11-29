@@ -25,6 +25,7 @@ public partial class Initialization : IAssemblyPlugin
 
     private Harmony? harmony;
 
+    [MoonSharpHidden]
     public void Initialize()
     {
         LuaCompat.RegisterTypes();
@@ -49,6 +50,7 @@ public partial class Initialization : IAssemblyPlugin
     }
 
     // Initialize Shared functions.
+    [MoonSharpHidden]
     public void InitializeShared()
     {
         NTAfflictionsToAdd.AddAfflictions();
@@ -65,6 +67,7 @@ public partial class Initialization : IAssemblyPlugin
     }
 
     // Unload certain parts of the mod.
+    [MoonSharpHidden]
     public void Dispose()
     {
         harmony?.UnpatchSelf();
@@ -74,6 +77,7 @@ public partial class Initialization : IAssemblyPlugin
     partial void DisposeClient();
     partial void DisposeServer();
 
+    [MoonSharpHidden]
     public void OnLoadCompleted()
     {
         // Shared Scripts
@@ -99,6 +103,7 @@ public partial class Initialization : IAssemblyPlugin
 
     public partial void InitProjectSpecific();
 
+    [MoonSharpHidden]
     public void OnLoadCompletedShared()
     {
         // Initialize all Neurotrauma hooks.

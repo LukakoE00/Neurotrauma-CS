@@ -66,6 +66,7 @@ public static class NTInfo
         return RegisteredAddons.ContainsKey(addonName) || LuaRegisteredAddons.ContainsKey(addonName);
     }
 
+    [MoonSharpHidden]
     public static void PrintNTInitInfo()
     {
         LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
