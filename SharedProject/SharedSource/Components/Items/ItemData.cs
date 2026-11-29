@@ -1660,7 +1660,10 @@ public class NTItemsData
                 consumeItem = true;
             }
 
-            if (consumeItem) HF.RemoveItem(infos.item); // Actually use the item.
+            if (consumeItem && (HF.Chance(NTC.GetMultiplier(infos.user.Human, "drainageconsumechance"))))
+            {
+                HF.RemoveItem(infos.item); // Actually use the item.. or not use it.
+            }
         });
 
         // Needle
@@ -1691,8 +1694,10 @@ public class NTItemsData
                         HF.AddAffliction(infos.target.Human, "pneumothorax", 1f, infos.user.Human);
                     }
 
-                    // Originally, this had a check for NTSP NTCompat code; I'll do that later. - Lukako
-                    HF.RemoveItem(infos.item);
+                    if (HF.Chance(NTC.GetMultiplier(infos.user.Human, "needleconsumechance")))
+                    {
+                        HF.RemoveItem(infos.item);
+                    }
                 }
                 else
                 {
@@ -2543,7 +2548,11 @@ public class NTItemsData
                 }
 
                 HF.GiveItem(infos.target.Human, "ntsfx_syringe");
-                HF.RemoveItem(infos.item);
+
+                if (HF.Chance(NTC.GetMultiplier(infos.user.Human, "balloonconsumechance")))
+                {
+                    HF.RemoveItem(infos.item);
+                }
             }
         });
 
