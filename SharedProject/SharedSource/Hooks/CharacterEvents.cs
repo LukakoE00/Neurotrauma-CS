@@ -11,27 +11,51 @@ public static class CharacterEvents
 
         foreach (KeyValuePair<NTHuman,Double> kvp in People)
         {
-            Double GibbAmount = kvp.Value/2;
+            Double GibbAmount = kvp.Value;
             Character GibbingPerson = kvp.Key.Human;
             if (kvp.Key.Human.CurrentHull == Person.Human.CurrentHull)
             {
                 Vector2 GibbingDirection = Person.Human.WorldPosition - GibbingPerson.WorldPosition;
                 if (GibbingDirection.X < 0)
                 {
-                    HF.AddAffliction(GibbingPerson, "gibbed_left", (float) GibbAmount);
+                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_left1", (float)GibbAmount);
+                    LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
+                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_left2", (float)GibbAmount);
+                    }, 50);
+                    LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
+                        HF.AddAffliction(GibbingPerson, "gibbed_left", (float)GibbAmount/2);
+                    }, 100);
                 }
                 else
                 {
-                    HF.AddAffliction(GibbingPerson, "gibbed_right", (float)GibbAmount);
+                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_right1", (float)GibbAmount);
+                    LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
+                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_right2", (float)GibbAmount);
+                    }, 50);
+                    LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
+                        HF.AddAffliction(GibbingPerson, "gibbed_right", (float)GibbAmount / 2);
+                    }, 100);
                 }
 
                 if (GibbingDirection.Y > 0)
                 {
-                    HF.AddAffliction(GibbingPerson, "gibbed_top", (float)GibbAmount);
+                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_top1", (float)GibbAmount);
+                    LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
+                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_top2", (float)GibbAmount);
+                    }, 50);
+                    LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
+                        HF.AddAffliction(GibbingPerson, "gibbed_top", (float)GibbAmount / 2);
+                    }, 100);
                 }
                 else
                 {
-                    HF.AddAffliction(GibbingPerson, "gibbed_bottom", (float)GibbAmount);
+                    HF.AddAffliction(GibbingPerson, "gibbed_splatter_bottom1", (float)GibbAmount);
+                    LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
+                        HF.AddAffliction(GibbingPerson, "gibbed_splatter_bottom2", (float)GibbAmount);
+                    }, 50);
+                    LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
+                        HF.AddAffliction(GibbingPerson, "gibbed_bottom", (float)GibbAmount / 2);
+                    }, 100);
                 }
             }
         }
@@ -59,9 +83,18 @@ public static class CharacterEvents
         if (args.Length < 1 || args[0] is not Character character) { return; }
         if (!character.IsHuman) { return; }
 
-        // For our gibbing effect!
-        var People = HF.GetNTHumansTo(character, 100);
-        GibbNearbyPeople(People,NTHuman.getNTHumanFromCharacter(character));
+        List<string> gibbReasons = new() { "blunttrauma", "gunshotwound", "deeptissueinjury", "lacerations" };
+        string afflictionDeath = character.CauseOfDeath.Affliction.Identifier.ToString();
+        double maxDistance = 300;
+
+        if (NTConfig.Get("NT_fancyGibbing", true))
+        {
+            if (gibbReasons.Contains(afflictionDeath)) {
+                // For our gibbing effect!
+                var People = HF.GetNTHumansTo(character, maxDistance);
+                GibbNearbyPeople(People, NTHuman.getNTHumanFromCharacter(character));
+            }
+        }
 
         NTHuman? human = NTHuman.getNTHumanFromCharacter(character);
         if (human == null) { return; }

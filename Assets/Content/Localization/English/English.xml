@@ -1377,6 +1377,10 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <ntconfig.entryname.fracturesremovecasts>Fractures remove casts</ntconfig.entryname.fracturesremovecasts>
 <ntconfig.entrydescription.fracturesremovecasts>If enabled, damage that would fracture an already cast limb will instead remove the cast and re-fracture the limb.</ntconfig.entrydescription.fracturesremovecasts>
 
+<!-- Fancy Gibbing -->
+<ntconfig.entryname.fancygibbing>Fancy Gibbing</ntconfig.entryname.fancygibbing>
+<ntconfig.entrydescription.fancygibbing>Whenever a person dies in some way that will gibb the character (explosion, head blown off or more), a blood splatter will appear on screen. May cause issues with fps on lower end machines.</ntconfig.entrydescription.fancygibbing>
+
 <!-- NPC Consent Required -->
 <ntconfig.entryname.consentrequiredextra>NPCs consent requirement to medical interactions</ntconfig.entryname.consentrequiredextra>
 <ntconfig.entrydescription.consentrequiredextra>Integrated consent required mod.\nIf enabled, NPCs outside of your team or submarine mission will get aggravated by medical interactions.</ntconfig.entrydescription.consentrequiredextra>

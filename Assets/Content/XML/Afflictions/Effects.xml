@@ -22,7 +22,7 @@
 
 		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
 
-		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect_Left.png" />
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect\GibbingEffect_Left.png" />
 	    <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
     </Affliction>
 
@@ -47,7 +47,7 @@
 
 		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
 
-		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect_right.png" />
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect\GibbingEffect_right.png" />
 		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
 	</Affliction>
 
@@ -72,7 +72,7 @@
 
 		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
 
-		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect_Top.png" />
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect\GibbingEffect_Top.png" />
 		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
 	</Affliction>
 
@@ -97,7 +97,209 @@
 
 		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
 
-		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect_Bottom.png" />
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingEffect\GibbingEffect_Bottom.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	  <!-- ///////////////////////////////// SPLATTER EFFECTS \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ -->
+	  
+	<!-- Gibbed Splatter Left 1 -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_splatter_left1"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingSplatter\SplatterEffect_Left1.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Gibbed Splatter Left 2 -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_splatter_left2"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingSplatter\SplatterEffect_Left2.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Gibbed Splatter Right 1 -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_splatter_right1"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingSplatter\SplatterEffect_Right1.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Gibbed Splatter Right 2 -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_splatter_right2"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingSplatter\SplatterEffect_Right2.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Gibbed Splatter Bottom 1 -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_splatter_bottom1"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingSplatter\SplatterEffect_Bottom1.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Gibbed Splatter Bottom 2 -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_splatter_bottom2"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingSplatter\SplatterEffect_Bottom2.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Gibbed Splatter Top 1 -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_splatter_top1"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingSplatter\SplatterEffect_Top1.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Gibbed Splatter Top 2 -->
+	<Affliction
+	name=""
+	description=""
+	identifier="gibbed_splatter_top2"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingSplatter\SplatterEffect_Top2.png" />
 		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
 	</Affliction>
   </Afflictions>
