@@ -2136,10 +2136,10 @@ namespace Neurotrauma
         /// </summary>
         /// <param name="Limb">The Limb to check</param>
         /// <param name="Character">The Character to check</param>
-        /// <returns> True if the limb is not amputated and not in the entry, eslse False. </return>
+        /// <returns> True if the limb is not amputated and not in the entry, else False. </return>
         private static bool TrySetTraumaticAmputationPending(Character Character, LimbType Limb)
         {
-            // try to add Limb to amputate and it's repspective character into the queue otherwise do nothing
+            // try to add Limb to amputate and it's respective character into the set, otherwise do nothing
             lock (PendingTraumaticAmputationsLock)
             {
                 return !LimbIsAmputated(Character, Limb) && PendingTraumaticAmputations.Add((Character, Limb));
@@ -2169,7 +2169,7 @@ namespace Neurotrauma
         {
             LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
             {
-                // try to clear the set if the limb got amputated or something happened to the character. Check 10 times before giving up   
+                // try to clear the set if the limb got amputated, check 10 times before giving up   
                 if (Character == null || Character.Removed || LimbIsAmputated(Character, Limb) || Attempts >= 10)
                 {
                     ClearTraumaticAmputationPending(Character, Limb);
