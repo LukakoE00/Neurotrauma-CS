@@ -1842,6 +1842,23 @@ namespace Neurotrauma
         }
 
         /// <summary>
+        /// Grants a character temporary immunity to traumatic shock when they are created if they have a surgery incision.
+        /// </summary>
+        /// <param name="character">The character to grant temporary traumatic shock immunity.</param>
+        public static void GiveTraumaticShockImmunity(params object[] args)
+        {
+            var character = args[0] as Character;
+            bool ValidCharacter = IsCharacterValid(character) && character.IsHuman;
+            bool HasSurgeryIncision = character.AnimController.Limbs.Any(limb => HasAfflictionLimb(character, "surgeryincision", limb.type, 1)) != true;
+            if (!ValidCharacter || !HasSurgeryIncision)
+            {
+                return;
+            }
+            SetAffliction(character, "tshocktimeout", 101);
+        }
+
+
+        /// <summary>
         /// Handles fibrillation.
         /// </summary>
         /// <param name="Character">Character to undergo fibrillation.</param>
