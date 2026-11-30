@@ -1458,7 +1458,7 @@ public class NTItemsData
 
         SutureAfflictions["aorticrupture"] = new ItemsAfflictionInfos("aorticrupture", 3, infos => {
 
-            if (!NTConfig.Get("NT_HardmodeAorticRupture", false)) return false;
+            if (NTConfig.Get("NT_HardmodeAorticRupture", false)) return false;
 
             return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 95);
         });
