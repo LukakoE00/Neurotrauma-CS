@@ -22,6 +22,12 @@ namespace Neurotrauma.ClientSource
 
         private static readonly FieldInfo SelectedLimbIndexField = typeof(CharacterHealth).GetField("selectedLimbIndex", BindingFlags.Instance | BindingFlags.NonPublic);
 
+        // Cooldown stuff
+        private const double UseCooldown = 1.0;
+        private static double LastUseTime = double.MinValue;
+
+        private static bool IsOnCooldown => Timing.TotalTime < LastUseTime + UseCooldown;
+
         // GO MY PATCHES!!!!!!!!!!!!!!
         public static void InitClient()
         {
@@ -223,6 +229,11 @@ namespace Neurotrauma.ClientSource
 
         static void OnButtonPressed(ButtonData Entry)
         {
+            if (IsOnCooldown)
+            {
+                return;
+            }
+
             // Get the data we need to do treatment!
             CharacterHealth HealthData = CharacterHealth.OpenHealthWindow ?? Character.Controlled?.CharacterHealth;
             Character User = Character.Controlled;
@@ -239,6 +250,7 @@ namespace Neurotrauma.ClientSource
 
             if (GameMain.NetworkMember == null)
             {
+                LastUseTime = Timing.TotalTime;
                 ApplyTreatmentLocally(User, Target, SelectedLimbIndex, ItemIdentifier);
                 return;
             }
@@ -247,6 +259,8 @@ namespace Neurotrauma.ClientSource
             {
                 return;
             }
+
+            LastUseTime = Timing.TotalTime;
 
             // SEND THAT SHIT TO BIKINI BOTTOM NOW!
             IWriteMessage Msg = LuaCsSetup.Instance.Networking.Start("NT.HUIButtonTreatment");
@@ -333,6 +347,7 @@ namespace Neurotrauma.ClientSource
             }
 
             LimbType? SelectedLimb = GetSelectedLimbType();
+            bool OnCooldown = IsOnCooldown;
 
             foreach (ButtonData SubEntry in ContextMenuOwner.SubButtons)
             {
@@ -343,9 +358,18 @@ namespace Neurotrauma.ClientSource
 
                 bool HasItem = HasRequiredItem(SubEntry.RequiredItemIdentifier.ToIdentifier());
                 bool LimbMatches = SubEntry.RequiredLimb == null || SelectedLimb == SubEntry.RequiredLimb;
+                bool CanUse = HasItem && LimbMatches;
 
-                Button.Enabled = HasItem && LimbMatches;
-                Button.ToolTip = Button.Enabled ? RichString.Rich(SubEntry.Tooltip.Value) : RichString.Rich(SubEntry.DisabledTooltip.Value);
+                Button.Enabled = CanUse && !OnCooldown;
+
+                if (OnCooldown)
+                {
+                    Button.ToolTip = RichString.Rich("");
+                }
+                else
+                {
+                    Button.ToolTip = CanUse ? RichString.Rich(SubEntry.Tooltip.Value) : RichString.Rich(SubEntry.DisabledTooltip.Value);
+                }
             }
         }
 
@@ -358,6 +382,8 @@ namespace Neurotrauma.ClientSource
         // HF to check if our buttons should be usable; for instance, you should only be able to use Surgery Tools if you have a Surgery Kit on you.
         static void ToggleButtonUsage()
         {
+            bool OnCooldown = IsOnCooldown;
+
             foreach (ButtonData Entry in RegisteredButtons)
             {
                 if (!Buttons.TryGetValue(Entry.Identifier, out GUIButton? Button))
@@ -365,8 +391,18 @@ namespace Neurotrauma.ClientSource
                     continue;
                 }
 
-                Button.Enabled = HasRequiredItem(Entry.RequiredItemIdentifier.ToIdentifier());
-                Button.ToolTip = Button.Enabled ? RichString.Rich(Entry.Tooltip.Value) : RichString.Rich(Entry.DisabledTooltip.Value);
+                bool HasItem = HasRequiredItem(Entry.RequiredItemIdentifier.ToIdentifier());
+
+                Button.Enabled = HasItem && !OnCooldown;
+
+                if (OnCooldown)
+                {
+                    Button.ToolTip = RichString.Rich("");
+                }
+                else
+                {
+                    Button.ToolTip = HasItem ? RichString.Rich(Entry.Tooltip.Value) : RichString.Rich(Entry.DisabledTooltip.Value);
+                }
             }
         }
 
