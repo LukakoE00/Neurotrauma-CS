@@ -239,7 +239,7 @@
 
 <!-- Increased Heartrate -->
 <afflictionname.cardiacarrest>Остановка сердца</afflictionname.cardiacarrest>
-<afflictiondescription.cardiacarrest>Сердце пациента не бьётся. Препятствует нормализации ‖color:gui.red‖Кровяного давления‖end‖ и вызывает ‖color:gui.red‖Кому‖end‖, если не лечить. Конечный результат ‖color:gui.red‖Фибрилляции‖end‖, а также вызывается ‖color:gui.red‖Гипоксемией‖end‖. Сердце должно быть перезапущено с помощью ‖color:gui.blue‖Дефибриллятора‖end‖, ‖color:gui.blue‖Адреналина‖end‖ или ‖color:gui.blue‖AutoPulse‖end‖.</afflictiondescription.cardiacarrest>
+<afflictiondescription.cardiacarrest>Сердце пациента не бьётся. Препятствует нормализации ‖color:gui.red‖Кровяного давления‖end‖ и вызывает ‖color:gui.red‖Кому‖end‖, если не лечить. Конечный результат ‖color:gui.red‖Фибрилляции‖end‖, а также вызывается ‖color:gui.red‖Гипоксемией‖end‖. Сердце должно быть перезапущено с помощью ‖color:gui.blue‖Дефибриллятора‖end‖, ‖color:gui.blue‖Адреналина‖end‖ или ‖color:gui.blue‖АвтоПульса‖end‖.</afflictiondescription.cardiacarrest>
 
 <!-- Cardiac tamponade -->
 <afflictionname.tamponade>Тампонада сердца</afflictionname.tamponade>
