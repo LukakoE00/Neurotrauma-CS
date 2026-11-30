@@ -36,7 +36,6 @@ public partial class Initialization
 
         LuaCsSetup.Instance.Networking.Receive("NT.HUIButtonTreatment", (object[] args) =>
         {
-            // Get the data sent over by client buttons and use it to do treatment!
             IReadMessage msg = (IReadMessage)args[0];
 
             ushort userId = msg.ReadUInt16();
@@ -44,14 +43,15 @@ public partial class Initialization
             int selectedLimbIndex = msg.ReadInt32();
             string itemIdentifier = msg.ReadString();
 
-            Character user = Character.CharacterList.First(character => character.ID == userId);
-            Character target = Character.CharacterList.First(character => character.ID == targetId);
-            Limb targetLimb = target.AnimController.Limbs.First(limb => limb.HealthIndex == selectedLimbIndex);
+            Character? user = Character.CharacterList.FirstOrDefault(c => c.ID == userId);
+            Character? target = Character.CharacterList.FirstOrDefault(c => c.ID == targetId);
+            Limb? targetLimb = target?.AnimController.Limbs.FirstOrDefault(l => l.HealthIndex == selectedLimbIndex);
+            NTHuman? u = user == null ? null : NTHuman.getNTHumanFromCharacter(user);
+            NTHuman? t = target == null ? null : NTHuman.getNTHumanFromCharacter(target);
 
-            Initialization.NTItemsLoader.Get(itemIdentifier)?.Invoke(new NTItems.ItemUpdateFunctionInfos(null,
-            NTHuman.getNTHumanFromCharacter(user),
-            NTHuman.getNTHumanFromCharacter(target),
-            targetLimb));
+            if (u == null || t == null || targetLimb == null) return;
+
+            Initialization.NTItemsLoader.Get(itemIdentifier)?.Invoke(new NTItems.ItemUpdateFunctionInfos(null, u, t, targetLimb));
         });
     }
 
