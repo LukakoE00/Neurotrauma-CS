@@ -31,7 +31,7 @@
     </Item>
     
     <!-- Refrigerated Container -->
-    <Item name="" identifier="organtoolbox" category="Equipment" tags="mediumitem,mobilecontainer,tool,refrigerated,toolbox" cargocontaineridentifier="" showcontentsintooltip="true" Scale="0.5" fireproof="true" impactsoundtag="impact_metal_heavy" RequireAimToUse="True" description="">
+    <Item name="" identifier="organtoolbox" category="Equipment" tags="mediumitem,mobilecontainer,tool,refrigerated,toolbox,gelipackholder" cargocontaineridentifier="" showcontentsintooltip="true" Scale="0.5" fireproof="true" impactsoundtag="impact_metal_heavy" RequireAimToUse="True" description="">
         <PreferredContainer primary="medcab" minamount="1" maxamount="1"/>
         <PreferredContainer secondary="locker"/>
         
@@ -621,7 +621,7 @@
 
     <!-- ============================================== Miscellaneous Equipment ============================================== -->
     <!-- Manual Defibrillator -->
-    <Item name="" identifier="defibrillator" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical" description="" useinhealthinterface="True" scale="0.3">
+    <Item name="" identifier="defibrillator" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,poweredcontainer " description="" useinhealthinterface="True" scale="0.3">
         <PreferredContainer primary="medcab" minamount="0" maxamount="0" spawnprobability="0"/>
 
         <Fabricate suitablefabricators="fabricator" requiredtime="10">
@@ -662,7 +662,7 @@
     </Item>
 
     <!-- Automated External Defibrillator (AED) -->
-    <Item name="" identifier="aed" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical" description="" useinhealthinterface="True" scale="0.3">
+    <Item name="" identifier="aed" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,poweredcontainer" description="" useinhealthinterface="True" scale="0.3">
         <PreferredContainer primary="medcab" minamount="1" maxamount="1" spawnprobability="1"/>
 
         <Fabricate suitablefabricators="fabricator" requiredtime="40">
@@ -702,7 +702,7 @@
     </Item>
 
     <!-- Ambubag-->
-    <Item name="" identifier="bvm" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical" description="" useinhealthinterface="True" scale="0.370">
+    <Item name="" identifier="bvm" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,plasmacutter" description="" useinhealthinterface="True" scale="0.370">
         <PreferredContainer primary="medcab" minamount="1" maxamount="1" spawnprobability="1"/>
 
         <Fabricate suitablefabricators="fabricator" requiredtime="10">
@@ -812,7 +812,7 @@
     </Item>
 
     <!-- AutoPulse -->
-    <Item name="" identifier="autocpr" category="Equipment" useinhealthinterface="True" tags="smallitem,clothing,medical" scale="0.40" cargocontaineridentifier="metalcrate" description="" impactsoundtag="impact_soft">
+    <Item name="" identifier="autocpr" category="Equipment" useinhealthinterface="True" tags="smallitem,clothing,medical,poweredcontainer" scale="0.40" cargocontaineridentifier="metalcrate" description="" impactsoundtag="impact_soft">
         <Upgrade gameversion="0.9.3.0" scale="0.40"/>
         <PreferredContainer primary="medcab" minamount="2" maxamount="2" spawnprobability="1"/>
 

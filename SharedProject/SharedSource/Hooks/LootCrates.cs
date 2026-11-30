@@ -93,39 +93,4 @@ public static class LootCrates
 
         return null;
     }
-
-    private const string FilledTag = "ntcs_filled";
-
-    private static readonly Dictionary<string, string[]> Fills = new()
-    {
-        ["aed"] = ["batterycell"],
-        ["autocpr"] = ["batterycell"],
-        ["bvm"] = ["oxygentank"],
-        ["antisepticspray"] = ["antiseptic"],
-        ["organtoolbox"] = ["gelipack", "gelipack", "gelipack", "gelipack", "gelipack", "gelipack"],
-    };
-
-    private static void FillContainer(Item item, params string[] identifiers)
-    {
-        if (item.OwnInventory == null) return;
-
-        foreach (var id in identifiers)
-        {
-            HF.SpawnItemPlusFunction(id, item.OwnInventory, InvSlotType.Any, Vector2.Zero, null);
-        }
-    }
-
-    public static void FillMedcabinetItems()
-    {
-        foreach (Item item in Item.ItemList.ToList())
-        {
-            if (Fills.TryGetValue(item.Prefab.Identifier.Value, out var contents)
-                && item.ContainerIdentifier.Value.Contains("medcabinet", StringComparison.OrdinalIgnoreCase)
-                && !item.HasTag(FilledTag.ToIdentifier()))
-            {
-                item.AddTag(FilledTag.ToIdentifier());
-                FillContainer(item, contents);
-            }
-        }
-    }
 }
