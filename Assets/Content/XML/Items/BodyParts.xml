@@ -246,7 +246,7 @@
 
         <Price baseprice="50" soldbydefault="false"></Price>
 
-        <Throwable characterusable="true" canbecombined="true" removeoncombined="true" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+        <Throwable characterusable="true" canbecombined="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
             <StatusEffect target="Character" type="OnSpawn">
                 <Sound file="%ModDir%/Sounds/ItemApplication/Surgical/severed.ogg" range="500"/>
             </StatusEffect>
@@ -286,7 +286,7 @@
 
         <Price baseprice="50" soldbydefault="false"></Price>
 
-        <Throwable characterusable="true" canbecombined="true" removeoncombined="true" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+        <Throwable characterusable="true" canbecombined="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
             <StatusEffect target="Character" type="OnSpawn">
                 <Sound file="%ModDir%/Sounds/ItemApplication/Surgical/severed.ogg" range="500"/>
             </StatusEffect>
@@ -325,7 +325,7 @@
         </Deconstruct>
 
         <Price baseprice="50" soldbydefault="false"></Price>
-        <Throwable characterusable="true" canbecombined="true" removeoncombined="true" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+        <Throwable characterusable="true" canbecombined="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
             <StatusEffect target="Character" type="OnSpawn">
                 <Sound file="%ModDir%/Sounds/ItemApplication/Surgical/severed.ogg" range="500"/>
             </StatusEffect>
@@ -365,7 +365,7 @@
 
         <Price baseprice="50" soldbydefault="false"></Price>
 
-        <Throwable characterusable="true" canbecombined="true" removeoncombined="true" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+        <Throwable characterusable="true" canbecombined="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
             <StatusEffect target="Character" type="OnSpawn">
                 <Sound file="%ModDir%/Sounds/ItemApplication/Surgical/severed.ogg" range="500"/>
             </StatusEffect>
