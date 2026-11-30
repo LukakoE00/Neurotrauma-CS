@@ -681,7 +681,15 @@
       showiconthreshold="999"
       maxstrength="2">
 
-      <icon texture="%ModDir%/Images/AfflictionIcons.png" sourcerect="256,0,128,128" color="68,157,198,255" origin="0,0"/>
+		<Effect minstrength="0" maxstrength="2" strengthchange="-1000">
+			<StatusEffect target="Character" comparison="and" disabledeltatime="true" stackable="false" duration="3" checkconditionalalways="false">
+				<Conditional analgesia="lte 0" anesthesia="lte 0" unconsciousness="lte 0"/>
+				<LuaHook name="NTCS.CauseScreams" />
+			</StatusEffect>
+		</Effect>
+
+
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sourcerect="256,0,128,128" color="68,157,198,255" origin="0,0"/>
     </Affliction>
 
     <!-- Pain. Invisible (yet very apparent). Caused by more specific pains. -->
