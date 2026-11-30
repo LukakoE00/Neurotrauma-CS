@@ -550,6 +550,12 @@
       showiconthreshold="0"
       maxstrength="100">
 
+	  <PeriodicEffect mininterval="4" maxinterval="4">
+		  <StatusEffect target="Character"  multiplyafflictionsbymaxvitality="true" disabledeltatime="true" stackable="false" delay="1" checkconditionalalways="false">
+			  <Affliction identifier="pain" amount="4"/>
+		  </StatusEffect>
+	  </PeriodicEffect>
+
       <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,2" sheetelementsize="128,128" origin="0,0"/>
     </Affliction>
 
