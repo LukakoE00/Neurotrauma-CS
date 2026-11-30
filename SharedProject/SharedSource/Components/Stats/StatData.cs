@@ -72,10 +72,49 @@ public partial class NTStats
             return Res;
         }));
 
+        l.Add(new NTStatBool("lockleftarm", false, (C, dt) =>
+        {
+            return HF.LimbLockedInitial(C, LimbType.LeftArm, "lockleftarm");
+        }));
+
+        l.Add(new NTStatBool("lockrightarm", false, (C, dt) =>
+        {
+            return HF.LimbLockedInitial(C, LimbType.RightArm, "lockrightarm");
+        }));
+
+        l.Add(new NTStatBool("lockleftleg", false, (C, dt) =>
+        {
+            return HF.LimbLockedInitial(C, LimbType.LeftLeg, "lockleftleg");
+        }));
+
+        l.Add(new NTStatBool("lockrightleg", false, (C, dt) =>
+        {
+            return HF.LimbLockedInitial(C, LimbType.RightLeg, "lockrightleg");
+        }));
+
+        l.Add(new NTStatBool("forceprone", false, (C, dt) =>
+        {
+            return C.HasAffliction("forceprone");
+        }));
+
+        l.Add(new NTStatBool("wheelchaired", false, (C, dt) =>
+        {
+            Item OutWearItem = HF.GetItemInOuterWear(C.Human);
+            bool Res = OutWearItem != null && OutWearItem.Prefab.Identifier.Value == "nt_wheelchair";
+
+            if (Res)
+            {
+                C.SetBoolStat("lockleftleg", C.GetBoolStat("lockleftarm"));
+                C.SetBoolStat("lockrightleg", C.GetBoolStat("lockrightarm"));
+            }
+
+            return Res;
+        }));
+
         l.Add(new NTStatFloat("speedmultiplier", 0, 100, 1, (C, dt) =>
         {
             float Res = 1;
-            if (C.GetAfflictionStrength("spinalcordinjury") > 0) Res = -9001f; // Wow, I find this to be a bit overkill    // It indeed might be overkill -Cookie
+            if (C.GetAfflictionStrength("spinalcordinjury") > 0) Res = -9001f;
             if (C.GetAfflictionStrength("vomiting") > 0) Res *= .8f;
             if (C.GetAfflictionStrength("nausea_nt") > 0) Res *= .9f;
             if (C.GetAfflictionStrength("anesthesia") > 0) Res *= .5f;
@@ -109,7 +148,37 @@ public partial class NTStats
 
             Res += C.GetAfflictionStrength("afadrenaline") / 100;
 
-            Res *= (float) NTC.GetSpeed(C.Human);
+            Res *= (float)NTC.GetSpeed(C.Human);
+
+            bool wheelchair = C.GetBoolStat("wheelchaired");
+            bool leftLeg = C.GetBoolStat("lockleftleg");
+            bool rightLeg = C.GetBoolStat("lockrightleg");
+            bool leftArm = C.GetBoolStat("lockleftarm");
+            bool rightArm = C.GetBoolStat("lockrightarm");
+
+            if (leftLeg || rightLeg)
+            {
+                if (C.GetAfflictionStrength("afadrenaline") < 0.1 || wheelchair)
+                {
+                    Res *= .5f;
+                }
+            }
+
+            bool isProne = leftLeg && rightLeg;
+
+            if (isProne && C.Human.IsClimbing)
+            {
+                Res *= .5f;
+            }
+
+            if ((isProne || wheelchair) && leftArm && rightArm)
+            {
+                Res = -9001f;
+            }
+            else if (isProne && (leftArm || rightArm))
+            {
+                Res *= .8f;
+            }
 
             return Res;
         }));
@@ -117,69 +186,6 @@ public partial class NTStats
         l.Add(new NTStatFloat("slowdown", 0, 100, 0, (C, dt) =>
         {
             return Math.Clamp(100 * (1 - C.GetFloatStat("speedmultiplier")), 0, 100);
-        }));
-
-        l.Add(new NTStatBool("lockleftarm", false, (C, dt) =>
-        {
-            return HF.LimbLockedInitial(C, LimbType.LeftArm, "lockleftarm");
-        }));
-
-        l.Add(new NTStatBool("lockrightarm", false, (C, dt) =>
-        {
-            return HF.LimbLockedInitial(C, LimbType.RightArm, "lockrightarm");
-        }));
-
-        l.Add(new NTStatBool("lockleftleg", false, (C, dt) =>
-        {
-            return HF.LimbLockedInitial(C, LimbType.LeftLeg, "lockleftleg");
-        }));
-
-        l.Add(new NTStatBool("lockrightleg", false, (C, dt) =>
-        {
-            return HF.LimbLockedInitial(C, LimbType.RightLeg, "lockrightleg");
-        }));
-
-        l.Add(new NTStatBool("forceprone", false, (C, dt) =>
-        {
-            return C.HasAffliction("forceprone");
-        }));
-
-        l.Add(new NTStatBool("wheelchaired", false, (C, dt) =>
-        {
-            Item OutWearItem = HF.GetItemInOuterWear(C.Human);
-            bool Res = (OutWearItem != null && OutWearItem.Prefab.Identifier.Value == "nt_wheelchair") ? true : false;
-
-            if (Res)
-            {
-                C.SetBoolStat("lockleftleg", C.GetBoolStat("lockleftarm"));
-                C.SetBoolStat("lockrightleg", C.GetBoolStat("lockrightarm"));
-            }
-
-            if (C.GetBoolStat("lockleftleg") || C.GetBoolStat("lockrightleg"))
-            {
-                if (C.GetAfflictionStrength("afadrenaline") < 0.1 || Res)
-                {
-                    C.SetFloatStat("speedmultiplier", C.GetFloatStat("speedmultiplier") * .5f);
-                }
-            }
-
-            bool IsProne = C.GetBoolStat("lockleftleg") && C.GetBoolStat("lockrightleg");
-
-            if (IsProne && C.Human.IsClimbing)
-            {
-                C.SetFloatStat("speedmultiplier", C.GetFloatStat("speedmultiplier") * .5f);
-            }
-
-            if ((IsProne || Res) && C.GetBoolStat("lockleftarm") && C.GetBoolStat("lockrightarm"))
-            {
-                C.SetFloatStat("speedmultiplier", -9001);
-            }
-            else if (IsProne && (C.GetBoolStat("lockleftarm") || C.GetBoolStat("lockrightarm")))
-            {
-                C.SetFloatStat("speedmultiplier", C.GetFloatStat("speedmultiplier") * .8f);
-            }
-
-            return Res;
         }));
 
         l.Add(new NTStatFloat("bonegrowthCount", 0, 100, 0, (C, dt) =>

@@ -1911,7 +1911,7 @@ namespace Neurotrauma
                         && GetAfflictionStrengthLimb(C.Human, Limb, "bandageddirty") <= 0 && GetAfflictionStrength(C.Human, "afadrenaline") <= 0 
                         && LimbIsDislocated(C.Human, Limb, Limb == LimbType.LeftArm || Limb == LimbType.RightArm))
 
-                    || (GetAfflictionStrengthLimb(C.Human, Limb, "gypsumcast") <= 0
+                    || (GetAfflictionStrengthLimb(C.Human, Limb, "plastercast") <= 0
                         && GetAfflictionStrength(C.Human, "afadrenaline") <= 0
                         && LimbIsBroken(C.Human, Limb, Limb == LimbType.LeftArm || Limb == LimbType.RightArm)
            ));
