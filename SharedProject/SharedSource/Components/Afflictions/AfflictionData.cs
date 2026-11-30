@@ -2429,12 +2429,20 @@ public class NTAfflictionsToAdd
                // Passive Increase if no cast
                C.AddAfflictionLimb(ID, Limb, 2 * HF.BoolToNum(!HasCast) * dT);
 
-               // Legs: adrenaline causes Bleeding if no cast and not ragdolled
+               // Legs: adrenaline causes Bleeding if moving consciously while injured!
                if (Limb == LimbType.LeftLeg || Limb == LimbType.RightLeg)
                {
-                   if (!HasCast && HF.HasAffliction(C.Human, "afadrenaline", 1) && !(C.Human.IsRagdolled || C.GetAfflictionStrength("unconsciousness") > 0))
+                   bool ShouldNotBleed =
+                       C.Human.IsRagdolled
+                       || C.Human.IsIncapacitated // Dead, Unconscious (basegame) or Paralyzed (basegame).
+                       || C.GetAfflictionStrength("unconsciousness") > 0
+                       || C.GetAfflictionStrength("paralysis") > 0;
+
+                   bool isMoving = C.Human.AnimController.TargetMovement.LengthSquared() > 0.01f;
+
+                   if (!HasCast && HF.HasAffliction(C.Human, "afadrenaline", 1) && !ShouldNotBleed && isMoving)
                    {
-                       C.AddAfflictionLimb("bleeding", Limb, 15);
+                       C.AddAfflictionLimb("bleeding", Limb, 5);
                    }
                }
 
