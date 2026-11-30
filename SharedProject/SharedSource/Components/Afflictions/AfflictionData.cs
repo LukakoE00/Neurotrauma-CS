@@ -651,7 +651,7 @@ public class NTAfflictionsToAdd
                 }
 
                 // Passive Regeneration
-                C.AddAffliction(ID, 1f * dT);
+                C.AddAffliction(ID, -1f * dT);
 
                 // Effects:
                 // Sweating
