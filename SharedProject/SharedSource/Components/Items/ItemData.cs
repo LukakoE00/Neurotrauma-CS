@@ -713,7 +713,7 @@ public class NTItemsData
             HF.AddAfflictionLimb(infos.target.Human, "infectedwound", infos.targetLimb.type, success ? -72 : -24, infos.user.Human);
 
             // Check for third degree burn might not be working correctly
-            if (HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "burn", 0) < 50)
+            if (HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "burn", 0) <= 50)
             {
                 HF.AddAfflictionLimb(infos.target.Human, "burn", infos.targetLimb.type, success ? -12 : (float)-7.2, infos.user.Human);
             }
