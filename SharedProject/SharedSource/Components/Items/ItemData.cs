@@ -1632,7 +1632,7 @@ public class NTItemsData
 
         DrainageAfflictions["tamponade"] = new ItemsAfflictionInfos("tamponade", 3, infos =>
         {
-            if (NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
+            if (!NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
 
             return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", LimbType.Torso, 95); ;
         }, "tamponade");
