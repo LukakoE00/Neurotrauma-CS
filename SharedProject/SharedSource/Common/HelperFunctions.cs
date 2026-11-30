@@ -2156,6 +2156,8 @@ namespace Neurotrauma
             return true;
         }
 
+        private static readonly HashSet<(Character, LimbType)> AmputationsToDo = new();
+
         /// <summary>
         /// Amputates an extremity and gives the surgeon the respective limb item.
         /// </summary>
@@ -2173,6 +2175,14 @@ namespace Neurotrauma
                 HF.PrintError($"Tried to amputate {GivenLimbType}, which is not a valid limb. Please report this!");
                 return;
             }
+
+            // If the limb is already considered, move on. This prevents 2 different damage types from simultaneously dropping a limb.
+            if (LimbIsAmputated(TargetCharacter, GivenLimbType) || !AmputationsToDo.Add((TargetCharacter, GivenLimbType)))
+            {
+                return;
+            }
+
+            LuaCsSetup.Instance.Timer.Wait(_ => AmputationsToDo.Remove((TargetCharacter, GivenLimbType)), 2000);
 
             if (GivenLimbType == LimbType.Head)
             {
