@@ -1545,7 +1545,7 @@ public class NTItemsData
             
 
             // A slight delay is needed for the Surgery afflictions to clear themselves.
-            if (HF.HasAfflictionLimb(infos.target.Human, "sawedbones", infos.targetLimb.type, 1))
+            if (HF.HasAfflictionLimb(infos.target.Human, "sawedbones", infos.targetLimb.type, 100))
             {
                 if (!infos.target.Human.IsHuman)
                 {
@@ -1957,9 +1957,7 @@ public class NTItemsData
             // Stasis check
             if (HF.HasAffliction(infos.target.Human, "stasis", 0.1f)) return;
 
-            if (!HF.CanPerformSurgeryOn(infos.target.Human) ||
-                !HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f) ||
-                HF.HasAfflictionLimb(infos.target.Human, "sawedbones", infos.targetLimb.type, 1f))
+            if (!HF.CanPerformSurgeryOn(infos.target.Human) || !HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f))
             {
                 return;
             }
