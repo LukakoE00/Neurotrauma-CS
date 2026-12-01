@@ -1848,13 +1848,14 @@ namespace Neurotrauma
         public static void GiveTraumaticShockImmunity(params object[] args)
         {
             var character = args[0] as Character;
-            bool ValidCharacter = IsCharacterValid(character) && character.IsHuman;
-            bool HasSurgeryIncision = character.AnimController.Limbs.Any(limb => HasAfflictionLimb(character, "surgeryincision", limb.type, 1)) != true;
-            if (!ValidCharacter || !HasSurgeryIncision)
+            
+            LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
             {
-                return;
-            }
-            SetAffliction(character, "tshocktimeout", 101);
+                if (HasAffliction(character, "surgeryincision"))
+                {
+                    SetAffliction(character, "tshocktimeout", 300f);
+                }
+            }, 5000);
         }
 
 

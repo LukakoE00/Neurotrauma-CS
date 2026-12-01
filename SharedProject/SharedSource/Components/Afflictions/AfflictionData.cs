@@ -1007,7 +1007,7 @@ public class NTAfflictionsToAdd
             .SetPriority(AfflictionPriority.LOW)
             .SetUpdateAction((C, ID, Limb, dT) =>
             {
-                C.AddAffliction(ID, -3f * dT);
+                C.AddAffliction(ID, -1f * dT);
             })
             .Build()
             );
