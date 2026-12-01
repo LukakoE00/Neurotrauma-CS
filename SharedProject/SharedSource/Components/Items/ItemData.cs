@@ -1632,7 +1632,7 @@ public class NTItemsData
 
         DrainageAfflictions["tamponade"] = new ItemsAfflictionInfos("tamponade", 3, infos =>
         {
-            if (!NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
+            if (NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
 
             return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", LimbType.Torso, 95); ;
         }, "tamponade");
@@ -2532,7 +2532,7 @@ public class NTItemsData
             // Stasis check
             if (HF.HasAffliction(infos.target.Human, "stasis", 0.1f)) return;
 
-            if (infos.targetLimb.type == LimbType.Torso && HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 1f) && HF.HasAffliction(infos.target.Human, "aorticrupture", 1f))
+            if (infos.targetLimb.type == LimbType.Torso && HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 1f) && HF.HasAffliction(infos.target.Human, "aorticrupture", 0.1f))
             {
                 // Main effect
                 HF.AddAffliction(infos.target.Human, "balloonedaorta", 100f, infos.user.Human);
