@@ -47,16 +47,36 @@ NT C# and NT in general is open source (obviously) and encourages others to repo
 
 <hr>
 
-- Tina/Mannatu: For making the original NT mod in Lua.
+<h4>Development Team</h4>
 
-- Heelge: For maintaing/updating the NT Fork.
+* Lukako: Bug fixes and content additions
 
-- Lukako: For porting/making XML, writing Afflictions, writing Item Methods, making Config. + Misc files
+* Cookie:  Item / Affliction / StatTypes Register and Humanupdate loop designer
 
-- Cookie: For writing Priority system, Human Update Template, Stat Template, writing Item Method system. + Misc files
+* BigEvilGreenBean: Main Asset Developer and Original Humanupdate loop designer
+  
+* Finka: Imported Dynamic Item system from Lua
 
-- Finka: For Writing Dynamic Items system. + Misc files
+* Walter: Helped in spirit 🙏
 
-- BigEvilGreenBean: For writing Human Update system, writing Helper Functions, NT types. + Misc files
+<h4>Original Developers</h4>
 
-- Walter: Helped in spirit 🙏
+* Tina/Mannatu: For making the original NT mod in Lua.
+
+* Heelge: For maintaing/updating the NT Fork.
+
+<h4>Community Members</h4>
+
+* Rosa, FancyPants, Captain Isaac, SzaraKryik, JustGlassin, Azure, Medium Tank M4A1 76, Greenie, Lillian Vorpa, daxtimex, miralay1915 for their contributions in the community and/or reporting bugs.
+
+<h4>Localization</h4>
+
+* English: ThousandFields
+
+* Russian: Heelge
+
+* Brazilian Portuguese: Pombo Espadachim
+
+* Italian: Rosa
+
+* Polish: Normal Person
