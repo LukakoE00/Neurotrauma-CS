@@ -673,7 +673,7 @@ public class NTItemsData
         loader.Register("braintransplant", infos =>
         {
             if (infos.targetLimb.type != LimbType.Head) return;
-            if (!HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type)) return;
+            if (!HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99)) return;
             if (!HF.HasAffliction(infos.target.Human, "brainremoved", 1)) return;
 
             float modifier = HF.GetSurgerySkillRequirementMet(infos.user.Human, 100) ? 0f : -40f;
@@ -1333,7 +1333,7 @@ public class NTItemsData
             HF.AddAfflictionLimb(infos.target.Human, "bandaged", infos.targetLimb.type, 50 + successNum * 50, infos.user.Human);
             HF.AddAfflictionLimb(infos.target.Human, "bleeding", infos.targetLimb.type, -24 - successNum * 24, infos.user.Human);
 
-            if (HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type))
+            if (HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99))
             {
                 float affAmount = HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "burn");
                 float healedAmount = Math.Min(affAmount, 200f);
@@ -1449,18 +1449,18 @@ public class NTItemsData
         // Arterialcuts
 
         SutureAfflictions["arterialcut"] = new ItemsAfflictionInfos("arterialcut", 3, infos => {
-            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 95);
+            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
         SutureAfflictions["carotidarterialcut"] = new ItemsAfflictionInfos("carotidarterialcut", 3, infos => {
-            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 95);
+            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
         SutureAfflictions["aorticrupture"] = new ItemsAfflictionInfos("aorticrupture", 3, infos => {
 
             if (NTConfig.Get("NT_HardmodeAorticRupture", false)) return false;
 
-            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 95);
+            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
         // Tamponade
@@ -1469,21 +1469,21 @@ public class NTItemsData
 
             if (NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
 
-            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 95);
+            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
         // Misc
 
         SutureAfflictions["tourniqueted"] = new ItemsAfflictionInfos("tourniqueted", 0, infos => {
-            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 95);
+            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
         SutureAfflictions["internalbleeding"] = new ItemsAfflictionInfos("internalbleeding", 3, infos => {
-            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 95);
+            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
         SutureAfflictions["stroke"] = new ItemsAfflictionInfos("stroke", 6, infos => {
-            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 95);
+            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
         // Surgery Related
@@ -1622,19 +1622,19 @@ public class NTItemsData
         // Drainage
         DrainageAfflictions["pneumothorax"] = new ItemsAfflictionInfos("pneumothorax", 3, infos =>
         {
-            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", LimbType.Torso, 95);
+            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", LimbType.Torso, 99);
         }, "pneumothorax");
 
         DrainageAfflictions["needlec"] = new ItemsAfflictionInfos("needlec", 3, infos =>
         {
-            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", LimbType.Torso, 95);
+            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", LimbType.Torso, 99);
         }, "needlec");
 
         DrainageAfflictions["tamponade"] = new ItemsAfflictionInfos("tamponade", 3, infos =>
         {
             if (NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
 
-            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", LimbType.Torso, 95); ;
+            return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", LimbType.Torso, 99); ;
         }, "tamponade");
 
         // From 48 lines to 12 my point stands, why tf was the lua function so girthy?
@@ -1672,8 +1672,7 @@ public class NTItemsData
             // Stasis check
             if (HF.HasAffliction(infos.target.Human, "stasis", 0.1f)) return;
 
-            if (infos.targetLimb.type == LimbType.Torso &&
-                !HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type))
+            if (infos.targetLimb.type == LimbType.Torso && !HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type))
             {
                 if (HF.GetSkillRequirementMet(infos.user.Human, "medical".ToIdentifier(), 20f))
                 {
@@ -2486,7 +2485,7 @@ public class NTItemsData
             bool hasAntiseptic = containedItem != null && containedItem.Prefab.Identifier == "antiseptic";
 
             // Surgery use
-            if (hasSaline && infos.targetLimb.type == LimbType.Torso && HF.HasAffliction(infos.target.Human, "infectedcavity", 1f) && HF.HasAffliction(infos.target.Human, "retractedskin", 1f))
+            if (hasSaline && infos.targetLimb.type == LimbType.Torso && HF.HasAffliction(infos.target.Human, "infectedcavity", 1f) && HF.HasAffliction(infos.target.Human, "retractedskin", 99f))
             {
                 HF.RemoveItem(containedItem);
                 HF.GiveItem(infos.target.Human, "ntsfx_spray");
