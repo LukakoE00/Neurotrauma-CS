@@ -416,7 +416,7 @@
             </StatusEffect>
             
             <StatusEffect type="OnWearing" target="Character" interval="0.25" disabledeltatime="true">
-                <LuaHook name="bodybag.dragfast" custom="Character" />
+                <LuaHook name="NTCS.DragFast" custom="Character" />
             </StatusEffect>
         </Wearable>
         
@@ -492,7 +492,7 @@
             <StatusEffect type="OnWearing" target="Character" HideFace="true" ObstructVision="true" PressureProtection="7000.0" SpeedMultiplier="-10.0" LowPassMultiplier="0.2" setvalue="true" disabledeltatime="true" />
 
             <StatusEffect type="OnWearing" target="Character" interval="0.25" disabledeltatime="true">
-                <LuaHook name="bodybag.dragfast" custom="Character" />
+                <LuaHook name="NTCS.DragFast" custom="Character" />
             </StatusEffect>
             
             <StatusEffect type="OnWearing" target="This" Condition="-0.25" />

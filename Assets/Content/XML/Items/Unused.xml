@@ -116,7 +116,7 @@
             </StatusEffect>
 
             <StatusEffect type="OnWearing" target="Character" interval="0.25" disabledeltatime="true">
-                <LuaHook name="bodybag.dragfast" custom="Character" />
+                <LuaHook name="NTCS.DragFast" custom="Character" />
             </StatusEffect>
             
             <StatusEffect type="OnBroken" target="This">

@@ -29,6 +29,7 @@ public static class Hooks
         LuaCsSetup.Instance.EventService.Add("roundStart", "NTCS.RoundStartFixItems", OnRoundStart);
         LuaCsSetup.Instance.EventService.Add("item.created", "NTCS.ItemCreatedFixItems", OnItemCreated);
         LuaCsSetup.Instance.EventService.Add("NT.RotOrgan", "NTCS.RotOrgan", OnOrganRot);
+        LuaCsSetup.Instance.EventService.Add("NTCS.DragFast", "NTCS.DragFast", OnFastDrag);
     }
 
     // All functions that should trigger every tick.
@@ -151,6 +152,13 @@ public static class Hooks
     public static object? OnOrganRot(params object[] args)
     {
         NTItemsData.RotOrgan(args);
+        return null;
+    }
+
+    // All functions that should trigger when an item has FastDrag.
+    public static object? OnFastDrag(params object[] args)
+    {
+        Bodybags.DragFast(args);
         return null;
     }
 }

@@ -4348,6 +4348,14 @@ public class NTAfflictionsToAdd
              })
              .Build());
 
+        // Stretchers
+        // Make you drag fast
+        // Applied by items.
+        AfflictionsToAdd.Add(
+            builder.New("stretchers")
+            .Build()
+            );
+
         Initialization.NTAfflLoader.Registers(AfflictionsToAdd);
     }
 }

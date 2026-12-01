@@ -14,6 +14,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Config\ConfigNetworking.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Config\ConfigPresets.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)sharedsource\harmonypatches\HarmonyRegisters.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)sharedsource\hooks\Bodybags.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Hooks\CharacterEvents.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Hooks\HookRegisters.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\components\luacompat\RegisterTypes.cs" />
