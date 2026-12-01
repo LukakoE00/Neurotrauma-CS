@@ -42,10 +42,7 @@ namespace Neurotrauma.ClientSource
             var HealthUIUpdateMethod = AccessTools.Method(typeof(CharacterHealth), nameof(CharacterHealth.AddToGUIUpdateList));
             Harmony.Patch(HealthUIUpdateMethod, postfix: new HarmonyMethod(typeof(ButtonsHUI), nameof(OnHealthAddToGUIUpdateList)));
 
-            foreach (ButtonData Entry in ButtonDefinitions.Entries)
-            {
-                AddButton(Entry);
-            }
+            RefreshButtonUI();
         }
 
         // Create the basic UI element that holds our buttons
@@ -246,29 +243,20 @@ namespace Neurotrauma.ClientSource
                 return;
             }
 
-            Identifier ItemIdentifier = Entry.ItemIdentifier.ToIdentifier();
+            LastUseTime = Timing.TotalTime;
 
             if (GameMain.NetworkMember == null)
             {
-                LastUseTime = Timing.TotalTime;
-                ApplyTreatmentLocally(User, Target, SelectedLimbIndex, ItemIdentifier);
+                ApplyTreatmentLocally(User, Target, SelectedLimbIndex, Entry.ItemIdentifier.ToIdentifier());
                 return;
             }
-
-            if (!GameMain.NetworkMember.IsClient)
-            {
-                return;
-            }
-
-            LastUseTime = Timing.TotalTime;
 
             // SEND THAT SHIT TO BIKINI BOTTOM NOW!
             IWriteMessage Msg = LuaCsSetup.Instance.Networking.Start("NT.HUIButtonTreatment");
 
-            Msg.WriteUInt16(User.ID);
             Msg.WriteUInt16(Target.ID);
             Msg.WriteInt32(SelectedLimbIndex);
-            Msg.WriteString(ItemIdentifier.Value);
+            Msg.WriteString(Entry.Identifier);
 
             LuaCsSetup.Instance.Networking.Send(Msg);
         }
@@ -282,9 +270,9 @@ namespace Neurotrauma.ClientSource
                 return;
             }
 
-            Initialization.NTItemsLoader.Get(ItemIdentifier.Value)?.Invoke(new NTItems.ItemUpdateFunctionInfos(null, 
-                NTHuman.getNTHumanFromCharacter(User), 
-                NTHuman.getNTHumanFromCharacter(Target), 
+            Initialization.NTItemsLoader.Get(ItemIdentifier.Value)?.Invoke(new NTItems.ItemUpdateFunctionInfos(null,
+                NTHuman.getNTHumanFromCharacter(User),
+                NTHuman.getNTHumanFromCharacter(Target),
                 TargetLimb));
         }
 
