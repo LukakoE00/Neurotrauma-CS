@@ -55,6 +55,18 @@
       showiconthreshold="50"
       maxstrength="100">
 
+	    <Effect minstrength="0" maxstrength="6">
+		    <StatusEffect target="Limb">
+				<Conditional plastercast="eq 0"/>
+				<sound file="%ModDir%/Sounds/Bones/bonebreak4.ogg"  selectionmode="random"/>
+				<sound file="%ModDir%/Sounds/Bones/bonebreak3.ogg"/>
+				<sound file="%ModDir%/Sounds/Bones/bonebreak2.ogg"/>
+				<sound file="%ModDir%/Sounds/Bones/bonebreak1.ogg"/>
+		    </StatusEffect>
+	    </Effect>
+
+        <Effect minstrength="6" maxstrength="100"/>
+
       <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="6,2" sheetelementsize="128,128" origin="0,0"/>
     </Affliction>
 

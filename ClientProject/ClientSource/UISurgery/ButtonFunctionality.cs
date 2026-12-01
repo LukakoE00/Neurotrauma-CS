@@ -23,7 +23,7 @@ namespace Neurotrauma.ClientSource
         private static readonly FieldInfo SelectedLimbIndexField = typeof(CharacterHealth).GetField("selectedLimbIndex", BindingFlags.Instance | BindingFlags.NonPublic);
 
         // Cooldown stuff
-        private const double UseCooldown = 1.0;
+        private const double UseCooldown = 0.5;
         private static double LastUseTime = double.MinValue;
 
         private static bool IsOnCooldown => Timing.TotalTime < LastUseTime + UseCooldown;
