@@ -1284,7 +1284,7 @@ namespace Neurotrauma
             } 
 
             float AffStrength = Aff.Strength;
-            if (AffStrength > MinAmount)
+            if (AffStrength >= MinAmount)
             {
                 return true;
             }
