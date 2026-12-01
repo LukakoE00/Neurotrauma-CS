@@ -6,6 +6,9 @@ namespace Neurotrauma;
 
 public partial class Initialization
 {
+    private static readonly Dictionary<Client, double> LastButtonUsed = new();
+    private const double ServerCooldown = 0.4;
+
     public partial void InitProjectSpecific()
     {
         // gulp
@@ -37,25 +40,39 @@ public partial class Initialization
         LuaCsSetup.Instance.Networking.Receive("NT.HUIButtonTreatment", (object[] args) =>
         {
             IReadMessage msg = (IReadMessage)args[0];
+            Client? Sender = args.Length > 1 ? args[1] as Client : null;
 
-            ushort userId = msg.ReadUInt16();
-            ushort targetId = msg.ReadUInt16();
-            int selectedLimbIndex = msg.ReadInt32();
-            string itemIdentifier = msg.ReadString();
+            ushort TargetID = msg.ReadUInt16();
+            int SelectedLimbIndex = msg.ReadInt32();
+            string ButtonID = msg.ReadString();
 
-            Character? user = Character.CharacterList.FirstOrDefault(c => c.ID == userId);
-            Character? target = Character.CharacterList.FirstOrDefault(c => c.ID == targetId);
-            Limb? targetLimb = target?.AnimController.Limbs.FirstOrDefault(l => l.HealthIndex == selectedLimbIndex);
+            Character? user = Sender?.Character;
+            Character? target = Character.CharacterList.FirstOrDefault(c => c.ID == TargetID);
+            Limb? targetLimb = target?.AnimController.Limbs.FirstOrDefault(l => l.HealthIndex == SelectedLimbIndex);
             NTHuman? u = user == null ? null : NTHuman.getNTHumanFromCharacter(user);
             NTHuman? t = target == null ? null : NTHuman.getNTHumanFromCharacter(target);
+            ButtonData? ButtonUsed = ButtonData.Find(ButtonID);
 
-            if (u == null || t == null || targetLimb == null) return;
+            // Does all the data we need even eixist?
+            if (Sender == null || user == null || target == null || u == null || t == null || targetLimb == null) return;
+            // Button pressed on client must also exist as a known button on the server.
+            if (ButtonUsed == null || string.IsNullOrEmpty(ButtonUsed.ItemIdentifier)) return;
+            if (user.IsDead || user.IsIncapacitated || target.Removed) return;
+            // No range shenanigans.
+            if (target != user && !user.CanInteractWith(target)) return;
+            if (ButtonUsed.RequiredLimb != null && targetLimb.type != ButtonUsed.RequiredLimb) return;
+            if (!string.IsNullOrEmpty(ButtonUsed.RequiredItemIdentifier) && user.Inventory?.FindItemByIdentifier(ButtonUsed.RequiredItemIdentifier.ToIdentifier(), recursive: true) == null) return;
+            // Can't spam server requests
+            if (LastButtonUsed.TryGetValue(Sender, out double last) && Timing.TotalTime < last + ServerCooldown) return;
 
-            Initialization.NTItemsLoader.Get(itemIdentifier)?.Invoke(new NTItems.ItemUpdateFunctionInfos(null, u, t, targetLimb));
+            LastButtonUsed[Sender] = Timing.TotalTime;
+
+            Initialization.NTItemsLoader.Get(ButtonUsed.ItemIdentifier)?.Invoke(new NTItems.ItemUpdateFunctionInfos(null, u, t, targetLimb));
         });
     }
 
     partial void DisposeServer()
     {
+        LastButtonUsed.Clear();
     }
 }
