@@ -6,19 +6,15 @@ public class NTItems
 {
     private static Dictionary<string, Action<ItemUpdateFunctionInfos>> NTItemsRegistry { get; } = new Dictionary<string, Action<ItemUpdateFunctionInfos>> { };
 
-
-    
-   
-    
     /// <summary>
     /// Stores which mod defined an item last. 
-    /// Key is Item ID and Value is Mod Name.
+    /// Key is is a tuple of (ModName, ItemID) and Value is Mod Name.
     /// </summary>
     public static Dictionary<string, string> NTItemsModDefinerRegistry { get; } = new Dictionary<string, string>(); // Stores the mod that defined the affliction
 
     /// <summary>
     /// When an Item action is overriden, the old Item action is stored here in case a mod needs to access the original action. 
-    /// The Key is a tuple of (ModName, AfflictionID) and the Value is the old action.
+    /// The Key is a tuple of (ModName, ItemID) and the Value is the old action.
     /// </summary>
     public static Dictionary<(string, string), Action<ItemUpdateFunctionInfos>> NTOldItemsRegistry { get; } = new Dictionary<(string, string), Action<ItemUpdateFunctionInfos>>();
 
@@ -27,6 +23,11 @@ public class NTItems
     /// The Key is a tuple of (OverridingModName, ItemID) and the Value is the replaced action.
     /// </summary>
     public static Dictionary<(string, string), Action<ItemUpdateFunctionInfos>> NTPreviousItemsRegistry { get; } = new Dictionary<(string, string), Action<ItemUpdateFunctionInfos>>();
+
+    /// <summary>
+    /// Key is the Tag and Value is the action called when an item possesses the tag.
+    /// </summary>
+    public static Dictionary<string, Action<ItemUpdateFunctionInfos>> NTTagItemsRegistry { get; } = new Dictionary<string, Action<ItemUpdateFunctionInfos>>();
 
     /// <summary>
     /// Contains everything required to defined and change the behavior of items in Neurotrauma.
@@ -95,6 +96,37 @@ public class NTItems
             }));
         }
 
+        public bool RegisterTag(string Tag, Action<ItemUpdateFunctionInfos> UpdateFunction)
+        {
+            if (NTConfig.Get("NT_DEBUG_MODE", false))
+            {
+                HF.PrintUtility($"[{this.ModID}] Registering item tag: {Tag}");
+            }
+
+            if (NTTagItemsRegistry.ContainsKey(Tag))
+            {
+                HF.PrintError($"[{this.ModID}] Item with tag '{Tag}' already has a registered use function.");
+                return false;
+            }
+
+            NTTagItemsRegistry.Add(Tag, UpdateFunction);
+            return true;
+        }
+
+        public bool RegisterTag(string Tag, LuaCsAction UpdateFunction)
+        {
+            return RegisterTag(Tag, (Action<ItemUpdateFunctionInfos>)((ItemUpdateFunctionInfos) =>
+            {
+                try
+                {
+                    UpdateFunction(ItemUpdateFunctionInfos);
+                }
+                catch (Exception e)
+                {
+                    HF.PrintError($"[Lua] Error when updating item with tag {Tag} : {e}");
+                }
+            }));
+        }
 
         /// <summary>
         /// Overrides the update function for an existing item. If the item does not have a registered update function, it will register it instead.
@@ -437,7 +469,59 @@ public class NTItems
             {
                 HF.PrintError($"[{NTItemsModDefinerRegistry.GetValueOrDefault(itemID)}] Error when updating item {itemID} : {e}");
             }
+
+            return;
         }
+
+        foreach (var item in __instance.tags)
+        {
+            if (NTTagItemsRegistry.TryGetValue(item.ToString(), out var functionTag))
+            {
+                if (user == null)
+                {
+                    HF.PrintError($"Error trying to ApplyTreatment of item {__instance.Name} : user is null");
+                    return;
+                }
+
+                if (character == null)
+                {
+                    HF.PrintError($"Error trying to ApplyTreatment of item {__instance.Name} : target character is null");
+                    return;
+                }
+
+                NTHuman? u = NTHuman.getNTHumanFromCharacter(user);
+                NTHuman? t = NTHuman.getNTHumanFromCharacter(character);
+
+                if (u == null)
+                {
+                    HF.PrintError($"Error trying to ApplyTreatment of item {__instance.Name} : {user.Name} is not an NTHuman!");
+                    return;
+                }
+
+                if (t == null)
+                {
+                    HF.PrintError($"Error trying to ApplyTreatment of item {__instance.Name} : {character.Name} is not an NTHuman!");
+                    return;
+                }
+
+                if (!t.HasAffliction("luabotomy"))
+                {
+                    t.AddAffliction("luabotomy", 0.1f);
+                }
+
+                try
+                {
+                    functionTag.Invoke(new ItemUpdateFunctionInfos(__instance, u, t, targetLimb));
+                }
+                catch (Exception e)
+                {
+                    HF.PrintError($"[{NTItemsModDefinerRegistry.GetValueOrDefault(itemID)}] Error when updating item {itemID} : {e}");
+                }
+
+            }
+        }
+
+        
     }
 
     /// <summary>
