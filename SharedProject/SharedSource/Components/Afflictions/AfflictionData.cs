@@ -1893,7 +1893,7 @@ public class NTAfflictionsToAdd
 
                 // Effects:
                 // Reduce Immunity
-                if (C.GetAfflictionStrength("immunity") >= 2.5)
+                if (C.GetAfflictionStrength("immunity") > 8.5)
                 {
                     C.AddAffliction("immunity", -4 * dT);
                 }
@@ -3708,9 +3708,7 @@ public class NTAfflictionsToAdd
 
                 if (C.GetBoolStat("stasis")) return;
 
-                C.SetAffliction(ID, (float) Math.Clamp(C.GetAfflictionStrength(ID) + (0.5 + C.GetAfflictionStrength(ID, -1) / 100) * dT, 5f, 100f));
-
-                
+                C.SetAffliction(ID, (float) Math.Clamp(C.GetAfflictionStrength(ID) + (0.5 + C.GetAfflictionStrength(ID, -1) / 100) * dT, 5f, 100f)); 
             })
             .Build()
             );
