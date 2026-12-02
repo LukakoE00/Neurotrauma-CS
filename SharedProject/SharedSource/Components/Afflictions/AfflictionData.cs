@@ -2722,11 +2722,6 @@ public class NTAfflictionsToAdd
             .Build()
             );
 
-        // Infected Wound
-        // Not constant; gets applied by other sources.
-        // Type: Limb Specific
-        // Caused By: Burns, Foreign Bodies, Lacerations, Explosive Damage, Gunshot Wounds.
-        // Effects: Inflammation.
         AfflictionsToAdd.Add(
             builder.New("infectedwound")
             .IsLimbSpecific(true)
@@ -2739,16 +2734,26 @@ public class NTAfflictionsToAdd
                 // Does not progress in Stasis
                 if (C.GetBoolStat("stasis")) return;
 
-                // Passive decrease from immunity, bandaged, ointmented
-                float InfectIndex = (-C.GetAfflictionStrength("immunity") / 200
-                    - Math.Clamp(C.GetAfflictionStrengthLimb("bandaged", Limb), 0, 1) * 1.5f
-                    - C.GetAfflictionStrengthLimb("ointmented", Limb) * 3
-                ) * dT;
+                // OK we gotta determine how much infection the wounds will actually cause
+                float WoundGain =
+                    C.GetAfflictionStrengthLimb("burn", Limb) / 20f
+                    + C.GetAfflictionStrengthLimb("lacerations", Limb) / 40f
+                    + C.GetAfflictionStrengthLimb("bitewounds", Limb) / 30f
+                    + C.GetAfflictionStrengthLimb("gunshotwound", Limb) / 40f
+                    + C.GetAfflictionStrengthLimb("explosiondamage", Limb) / 40f;
+
+                float BandageOrOintment = Math.Clamp(C.GetAfflictionStrengthLimb("bandaged", Limb), 0, 1) * 1.5f + C.GetAfflictionStrengthLimb("ointmented", Limb) * 3f;
+
+                // Bandages & Ointment *counter* the infection but cannot go heal more than the infection actually gives
+                float ActualIncrease = Math.Min(BandageOrOintment, WoundGain);
+
+                float InfectIndex = (-C.GetAfflictionStrength("immunity") / 200f - ActualIncrease) * dT;
 
                 // Dirty bandage :skull:
-                if (C.GetAfflictionStrengthLimb("bandageddirty", Limb) > 10)
+                float DirtyBandage = C.GetAfflictionStrengthLimb("bandageddirty", Limb);
+                if (DirtyBandage > 10)
                 {
-                    InfectIndex += (C.GetAfflictionStrengthLimb("bandageddirty", Limb) / 20) * dT;
+                    InfectIndex += (DirtyBandage / 20f) * dT;
                 }
 
                 InfectIndex /= 5f;
@@ -2760,7 +2765,8 @@ public class NTAfflictionsToAdd
 
                 C.AddAfflictionLimb(ID, Limb, InfectIndex);
 
-                if (HF.Chance(str + InfectIndex < 50 ? 0 : (str + InfectIndex) / 1000)) {
+                if (HF.Chance(str + InfectIndex < 50 ? 0 : (str + InfectIndex) / 1000))
+                {
                     C.AddAffliction("sepsis", dT * NTConfig.Get("NT_SepsisRate", 1f));
                 }
 
