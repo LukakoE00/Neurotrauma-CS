@@ -1053,10 +1053,23 @@ public class NTItemsData
             var targetInventory = infos.target.Human.Inventory;
             if (targetInventory == null) return;
 
+            // Retry it if it doesnt work (singleplayer be damned)
+            void RetryEquip()
+            {
+                LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
+                {
+                    if (infos.item == null || infos.item.Removed) return;
+                    if (HF.GetItemInOuterWear(infos.target.Human) == infos.item) return;
+
+                    targetInventory.TryPutItem(infos.item, 4, true, true, infos.user.Human, true, true);
+                }, 100);
+            }
+
             // Try to put the autopulse directly into the target's outerwear slot
             if (targetInventory.TryPutItem(infos.item, 4, true, true, infos.user.Human, true, true))
             {
                 HF.GiveItem(infos.target.Human, "ntsfx_zipper");
+                RetryEquip();
             }
             else
             {
@@ -1088,6 +1101,7 @@ public class NTItemsData
                 if (targetInventory.TryPutItem(infos.item, 4, true, true, infos.user.Human, true, true))
                 {
                     HF.GiveItem(infos.target.Human, "ntsfx_zipper");
+                    RetryEquip();
                 }
             }
         });
@@ -2021,14 +2035,12 @@ public class NTItemsData
             string usecase = "";
 
             // Through surgical wound
-            if (HF.CanPerformSurgeryOn(infos.target.Human) &&
-                HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f))
+            if (HF.CanPerformSurgeryOn(infos.target.Human) && HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f))
             {
                 usecase = "surgery";
             }
             // Through normal wound
-            else if (HF.HasAfflictionLimb(infos.target.Human, "gunshotwound", infos.targetLimb.type, 1f) ||
-                     HF.HasAfflictionLimb(infos.target.Human, "explosiondamage", infos.targetLimb.type, 1f))
+            else if (HF.HasAfflictionLimb(infos.target.Human, "gunshotwound", infos.targetLimb.type, 1f) || HF.HasAfflictionLimb(infos.target.Human, "explosiondamage", infos.targetLimb.type, 1f))
             {
                 usecase = "ghetto";
             }
@@ -2084,6 +2096,8 @@ public class NTItemsData
                 {
                     HF.AddAfflictionLimb(infos.target.Human, "internaldamage", infos.targetLimb.type, 6f, infos.user.Human);
                 }
+
+                HF.GiveItem(infos.target.Human, "ntsfx_squelch");
             }
             else
             {
@@ -2111,6 +2125,8 @@ public class NTItemsData
                         infos.target.SetSymptomTrue("intensepain", 2, infos.targetLimb.type);
                     }
                 }
+
+                HF.GiveItem(infos.target.Human, "ntsfx_squelch");
             }
         });
 
