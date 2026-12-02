@@ -41,7 +41,20 @@ NT C# Template Repository can be found [here](https://github.com/BigEvilGreenBea
 
 <hr>
 
-NT C# and NT in general is open source (obviously) and encourages others to report issues or fix those issues themselves. There is no strict guideline to making a pull request or reporting an issue, however please include details regarding the version of NT, what addons were in use and what the fix does. Any vibe coded pull request will not be accepted, don't waste your time making it.
+When making a pull request or raising an issue, please include the following:
+1. What version of Neurotrauma CS you are using
+2. What addons were in use
+
+The rest is up to you!
+
+<h3>AI Usage in Pull Requests and Issues</h3>
+
+<hr>
+
+AI can be extremely useful for many things, we do not mind it being used when done properly, here are our guidelines for AI Usage in PRs and raising issues:
+1. ZERO AI Generated Images/Assets/Art/Music/Sounds/ or anything artistic, (learn to use your hands, AI doesn't make art)
+2. AI generated code is fine as long as you can say what it does, and the code is good (and it isn't a massive commit, that means don't bloat the codebase with a "simple" fix)
+3. AI usage for translation is fine, as long as you say you use it!
 
 <h3>Credits</h3>
 
