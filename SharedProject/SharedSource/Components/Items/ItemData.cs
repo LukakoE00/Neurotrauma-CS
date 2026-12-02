@@ -2007,14 +2007,12 @@ public class NTItemsData
             string usecase = "";
 
             // Through surgical wound
-            if (HF.CanPerformSurgeryOn(infos.target.Human) &&
-                HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f))
+            if (HF.CanPerformSurgeryOn(infos.target.Human) && HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f))
             {
                 usecase = "surgery";
             }
             // Through normal wound
-            else if (HF.HasAfflictionLimb(infos.target.Human, "gunshotwound", infos.targetLimb.type, 1f) ||
-                     HF.HasAfflictionLimb(infos.target.Human, "explosiondamage", infos.targetLimb.type, 1f))
+            else if (HF.HasAfflictionLimb(infos.target.Human, "gunshotwound", infos.targetLimb.type, 1f) || HF.HasAfflictionLimb(infos.target.Human, "explosiondamage", infos.targetLimb.type, 1f))
             {
                 usecase = "ghetto";
             }
@@ -2070,6 +2068,8 @@ public class NTItemsData
                 {
                     HF.AddAfflictionLimb(infos.target.Human, "internaldamage", infos.targetLimb.type, 6f, infos.user.Human);
                 }
+
+                HF.GiveItem(infos.target.Human, "ntsfx_squelch");
             }
             else
             {
@@ -2097,6 +2097,8 @@ public class NTItemsData
                         infos.target.SetSymptomTrue("intensepain", 2, infos.targetLimb.type);
                     }
                 }
+
+                HF.GiveItem(infos.target.Human, "ntsfx_squelch");
             }
         });
 
