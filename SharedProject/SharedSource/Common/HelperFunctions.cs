@@ -1284,7 +1284,7 @@ namespace Neurotrauma
             } 
 
             float AffStrength = Aff.Strength;
-            if (AffStrength > MinAmount)
+            if (AffStrength >= MinAmount)
             {
                 return true;
             }
@@ -1840,6 +1840,24 @@ namespace Neurotrauma
         {
             return HasAffliction(Character, "analgesia", 1) || HasAffliction(Character, "unconsciousness", (float).1);
         }
+
+        /// <summary>
+        /// Grants a character temporary immunity to traumatic shock when they are created if they have a surgery incision.
+        /// </summary>
+        /// <param name="character">The character to grant temporary traumatic shock immunity.</param>
+        public static void GiveTraumaticShockImmunity(params object[] args)
+        {
+            var character = args[0] as Character;
+            
+            LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
+            {
+                if (HasAffliction(character, "surgeryincision"))
+                {
+                    SetAffliction(character, "tshocktimeout", 300f);
+                }
+            }, 5000);
+        }
+
 
         /// <summary>
         /// Handles fibrillation.

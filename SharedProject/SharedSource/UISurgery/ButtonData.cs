@@ -1,6 +1,4 @@
-﻿using Neurotrauma.ClientSource;
-
-namespace Neurotrauma.ClientSource
+﻿namespace Neurotrauma
 {
     public class ButtonData
     {
@@ -73,9 +71,9 @@ namespace Neurotrauma.ClientSource
                 Target.Add(Button);
             }
 
-            #if CLIENT
-            if (ParentIdentifier == null) ButtonsHUI.RefreshButtonUI();
-            #endif
+#if CLIENT
+            if (ParentIdentifier == null) ClientSource.ButtonsHUI.RefreshButtonUI();
+#endif
 
             return true;
         }
@@ -124,11 +122,11 @@ namespace Neurotrauma.ClientSource
             return AddButton(button, string.IsNullOrEmpty(ParentIdentifier) ? null : ParentIdentifier);
         }
     }
-}
 
-internal static class ButtonDefinitions
-{
-    public static readonly List<ButtonData> Entries = new()
+
+    internal static class ButtonDefinitions
+    {
+        public static readonly List<ButtonData> Entries = new()
     {
         // Scalpel
         new ButtonData
@@ -225,4 +223,5 @@ internal static class ButtonDefinitions
             }
         }
     };
+    }
 }

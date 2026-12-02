@@ -105,7 +105,7 @@ public class NTAfflictionsToAdd
                 // Nausea
                 if (strength > 80)
                 {
-                    C.SetSymptomTrue("nausea", 2);
+                    C.SetSymptomTrue("nausea_nt", 2);
                 }
             })
             .Build()); 
@@ -784,7 +784,7 @@ public class NTAfflictionsToAdd
                 // Nausea & Leg Swelling
                 if (str > 60)
                 {
-                    C.SetSymptomTrue("nausea", 2);
+                    C.SetSymptomTrue("nausea_nt", 2);
 
                     if (HF.GetAfflictionStrength(C.Human, "rl_cyber", 0) < 0.1)
                     {
@@ -1007,7 +1007,7 @@ public class NTAfflictionsToAdd
             .SetPriority(AfflictionPriority.LOW)
             .SetUpdateAction((C, ID, Limb, dT) =>
             {
-                C.AddAffliction(ID, -3f * dT);
+                C.AddAffliction(ID, -1f * dT);
             })
             .Build()
             );
@@ -1363,7 +1363,7 @@ public class NTAfflictionsToAdd
                     // Sweating
                     if (str > 30)
                     {
-                        C.SetSymptomTrue("sweating", 2);
+                        C.SetSymptomTrue("sweating_nt", 2);
 
                         // Nausea
                         if (str > 40)
@@ -1399,7 +1399,7 @@ public class NTAfflictionsToAdd
                         // Nausea
                         if (str > 40)
                         {
-                            C.SetSymptomTrue("nausea", 2);
+                            C.SetSymptomTrue("nausea_nt", 2);
                         }
                     }
                 }
@@ -1448,7 +1448,7 @@ public class NTAfflictionsToAdd
                         // Nausea
                         if (str > 40)
                         {
-                            C.SetSymptomTrue("nausea", 2);
+                            C.SetSymptomTrue("nausea_nt", 2);
 
                             if (str > 50)
                             {
@@ -2013,7 +2013,7 @@ public class NTAfflictionsToAdd
                 if (C.GetAfflictionStrength(ID) == 100)
                 {
                     C.SetAffliction(ID, 0);
-                    C.SetAffliction("infectedcavity", 0);
+                    C.SetAffliction("infectedcavity_nt", 0);
                 }
             })
             .Build()
@@ -3589,7 +3589,7 @@ public class NTAfflictionsToAdd
                     }
 
                     // Nausea
-                    C.SetSymptomTrue("nausea", 2);
+                    C.SetSymptomTrue("nausea_nt", 2);
 
                     // Abdominal Pain
                     if (str < 80)
@@ -4116,7 +4116,7 @@ public class NTAfflictionsToAdd
                     if (case_ < 0.25)
                     {
                         // Nausea
-                        C.SetSymptomTrue("nausea", (int)(5 + Random.Shared.NextDouble() * 10));
+                        C.SetSymptomTrue("nausea_nt", (int)(5 + Random.Shared.NextDouble() * 10));
                     }
                     else if (case_ < 0.5)
                     {

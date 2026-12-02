@@ -51,6 +51,7 @@ public static class Hooks
     {
         CharacterEvents.OnCharacterCreated(args);
         NTBloodTypes.AddBloodAndImmunityToCharacter(args);
+        HF.GiveTraumaticShockImmunity(args);
         return null;
     }
 

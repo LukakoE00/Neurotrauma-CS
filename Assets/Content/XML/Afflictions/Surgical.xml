@@ -169,7 +169,7 @@
       showiconthreshold="0"
       maxstrength="100">
 
-      <Effect minstrength="0" maxstrength="100" strengthchange="10">
+      <Effect minstrength="0" maxstrength="100" strengthchange="0">
         <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" comparison="and">
           <Conditional safesurgery="eq 0" unconsciousness="lte 0.1"/>
           <Affliction identifier="traumaticshock" amount="1.5"/>

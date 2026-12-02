@@ -1,0 +1,1288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Polish" nowhitespace="false" translatedname="Polski">
+  <!-- ================================================= ORIGINAL SKELETON ================================================= -->
+  <!-- Sample Client Setting -->
+  <!--
+<MyModName.SampleSettingClient.DisplayName>Sample Client Setting</MyModName.SampleSettingClient.DisplayName>
+<MyModName.SampleSettingClient.DisplayCategory>Sample</MyModName.SampleSettingClient.DisplayCategory>
+<MyModName.SampleSettingClient.Tooltip>Sample tooltip!</MyModName.SampleSettingClient.Tooltip>
+
+-->
+  <!-- Sample Server Setting -->
+  <!--
+<MyModName.SampleSettingServer.DisplayName>Sample Server Setting</MyModName.SampleSettingServer.DisplayName>
+<MyModName.SampleSettingServer.DisplayCategory>Sample</MyModName.SampleSettingServer.DisplayCategory>
+<MyModName.SampleSettingServer.Tooltip>Sample tooltip!</MyModName.SampleSettingServer.Tooltip>
+
+-->
+  <!-- Sample Shared Setting -->
+  <!--
+<MyModName.SampleSettingShared.DisplayName>Sample Shared Setting</MyModName.SampleSettingShared.DisplayName>
+<MyModName.SampleSettingShared.DisplayCategory>Sample</MyModName.SampleSettingShared.DisplayCategory>
+<MyModName.SampleSettingShared.Tooltip>Sample tooltip!</MyModName.SampleSettingShared.Tooltip>-->
+  <!-- ================================================= COLOUR CODING ================================================= -->
+  <!-- Blue: Used for Items. -->
+  <!-- Green: Beneficial; Effect or Affliction. -->
+  <!-- Red: Detrimental; Effect or Affliction. -->
+  <!-- Orange: Surgical Procedures -->
+  <!-- ================================================= AFFLICTIONS ================================================= -->
+  <!-- TEMPLATE -->
+  <!-- <afflictionname.organdamage>AfflictionName</afflictionname.organdamage> -->
+  <!-- <afflictiondescription.organdamage>AfflictionDescription</afflictiondescription.organdamage> -->
+  <!-- <afflictioncauseofdeath.organdamage>CauseOfDeathOther</afflictioncauseofdeath.organdamage> -->
+  <!-- <afflictioncauseofdeathself.organdamage>CauseOfDeathSelf</afflictioncauseofdeathself.organdamage> -->
+  <!-- ================================================= Any Bodypart ================================================= -->
+  <!-- Bandaged -->
+  <afflictionname.bandaged>Bandaż</afflictionname.bandaged>
+  <afflictiondescription.bandaged>Chroni kończynę przed ‖color:gui.red‖Zakażeniem‖end‖, stabilizuje ‖color:gui.red‖Zwichnięcia‖end‖ i ‖color:gui.red‖Złamania‖end‖, a także zwiększa regenerację drobnych ran otwartych. Jednakże ‖color:gui.red‖zmniejsza‖end‖ szybkość poruszania się.</afflictiondescription.bandaged>
+  <!-- Dirty Bandage -->
+  <afflictionname.bandageddirty>Brudny bandaż</afflictionname.bandageddirty>
+  <afflictiondescription.bandageddirty>‖color:gui.blue‖Bandaż‖end‖, który się zabrudził i wymaga wymiany lub usunięcia; w przeciwnym razie może powodować ‖color:gui.red‖Zakażenie‖end‖. Mimo zabrudzeń nadal spełnia swoją rolę.</afflictiondescription.bandageddirty>
+  <!-- Iced -->
+  <afflictionname.iced>Ochłodzone</afflictionname.iced>
+  <afflictiondescription.iced>Zaaplikowany na tej kończynie ‖color:gui.blue‖Żelowy wkład chłodzący‖end‖ znacznie poprawia stan po ‖color:gui.red‖urazie tępym‖end‖ oraz z czasem może leczyć ‖color:gui.red‖Krwotok wewnętrzny‖end‖. Niestety trochę ‖color:gui.red‖zmniejsza‖end‖ szybkość ruchu oraz ‖color:gui.red‖pogarsza Zakażenia‖end‖.</afflictiondescription.iced>
+  <!-- Ointmented -->
+  <afflictionname.ointmented>Maść z antybiotykiem</afflictionname.ointmented>
+  <afflictiondescription.ointmented>Warstwa żelu z antybiotykiem chroni ranę i oczyszcza ją z wszelkich drobnoustrojów, przez co ‖color:gui.red‖Zakażeniu‖end‖ trudno jest się rozwijać.</afflictiondescription.ointmented>
+  <!-- Infected Wound-->
+  <afflictionname.infectedwound>Zainfekowana rana</afflictionname.infectedwound>
+  <!-- Foreign Body -->
+  <afflictionname.foreignbody>Ciało obce</afflictionname.foreignbody>
+  <!-- First-Degree Burn -->
+  <afflictionname.firstdegreeburn>Oparzenie pierwszego stopnia</afflictionname.firstdegreeburn>
+  <afflictiondescription.firstdegreeburn>Obszar oparzenia jest zaczerwieniony i bolesny w dotyku, a ‖color:gui.red‖Zakażenie‖end‖ może rozwinąć się szybko. ‖color:gui.blue‖Bandaże‖end‖, ‖color:gui.blue‖Klej antybiotykowy‖end‖ lub ‖color:gui.blue‖Maść z antybiotykiem‖end‖ mogą pomóc w leczeniu oparzenia.</afflictiondescription.firstdegreeburn>
+  <!-- Second-Degree Burn-->
+  <afflictionname.seconddegreeburn>Oparzenie drugiego stopnia</afflictionname.seconddegreeburn>
+  <afflictiondescription.seconddegreeburn>Na dotkniętym obszarze znajduje się mnóstwo bardzo bolesnych pęcherzy. Jest duża szansa na ‖color:gui.red‖Zakażenie‖end‖, które prowadzi do śmiertelnej ‖color:gui.red‖Sepsy‖end‖. ‖color:gui.blue‖Bandaże‖end‖, ‖color:gui.blue‖Klej antybiotykowy‖end‖ lub ‖color:gui.blue‖Maść z antybiotykiem‖end‖ mogą być użyte w leczeniu oparzeń.</afflictiondescription.seconddegreeburn>
+  <!-- Third-Degree Burn-->
+  <afflictionname.thirddegreeburn>Oparzenie trzeciego stopnia</afflictionname.thirddegreeburn>
+  <afflictiondescription.thirddegreeburn>Zmieniony chorobowo obszar skóry stał się twardy, ledwo co przypomina skórę i całkowicie stracił nerwy czuciowe. ‖color:gui.red‖Zakażenie‖end‖ rozwija się niemal natychmiast, a w jego następstwie równie szybko może dojść do śmiertelnej ‖color:gui.red‖Sepsy‖end‖. ‖color:gui.blue‖Klej antybiotykowy‖end‖ jest najszybszą metodą leczenia. Podczas ‖color:gui.orange‖operacji‖end‖ można również zastosować ‖color:gui.blue‖Syntskórę‖end‖, całkowicie zastępując uszkodzoną tkankę skórną.</afflictiondescription.thirddegreeburn>
+  <!-- ================================================= Blood ================================================= -->
+  <!-- Blood Pressure -->
+  <afflictionname.bloodpressure>Ciśnienie krwi</afflictionname.bloodpressure>
+  <!-- Hypoxemia -->
+  <afflictionname.hypoxemia>Niedotlenienie komórek</afflictionname.hypoxemia>
+  <!-- Alkalosis -->
+  <afflictionname.alkalosis>Alkaloza</afflictionname.alkalosis>
+  <!-- Acidosis -->
+  <afflictionname.acidosis>Kwasica</afflictionname.acidosis>
+  <!-- Sepsis -->
+  <afflictionname.sepsis>Sepsa</afflictionname.sepsis>
+  <!-- Immunity -->
+  <afflictionname.immunity>Odporność</afflictionname.immunity>
+  <!-- Hemotransfusion Shock -->
+  <afflictionname.hemotransfusionshock>Wstrząs hemotransfuzyjny</afflictionname.hemotransfusionshock>
+  <!-- ================================================= Bones ================================================= -->
+  <!-- Bone Damage-->
+  <afflictionname.bonedamage>Uszkodzenie kości</afflictionname.bonedamage>
+  <!-- Bone Death -->
+  <afflictionname.bonedeath>Martwica</afflictionname.bonedeath>
+  <!-- Stimulated Bone Growth -->
+  <afflictionname.stimulatedbonegrowth>Stymulowany odrost kości</afflictionname.stimulatedbonegrowth>
+  <afflictiondescription.stimulatedbonegrowth>Stymulowano naprawę kości tej części ciała. Aby wyleczyć ‖color:gui.red‖Martwicę‖end‖, procedurę tę trzeba zastosować na każdej części ciała.</afflictiondescription.stimulatedbonegrowth>
+  <!-- Fractured Extremity -->
+  <afflictionname.fracturedextremity>Złamana kość</afflictionname.fracturedextremity>
+  <afflictiondescription.fracturedextremity>Ta kość jest złamana, co powoduje skrajny ‖color:gui.red‖Ból‖end‖. Należy zastosować ‖color:gui.blue‖Gipsowy opatrunek‖end‖ lub wyleczyć kość chirurgicznie.</afflictiondescription.fracturedextremity>
+  <!-- Dislocation -->
+  <afflictionname.dislocation>Zwichnięcie</afflictionname.dislocation>
+  <afflictiondescription.dislocation>W tej kończynie doszło do ‖color:gui.red‖Zwichnięcia‖end‖ kości, co powoduje ‖color:gui.red‖Ból‖end‖ oraz utrudnia używanie kończyny. ‖color:gui.blue‖Bandaż‖end‖ sprawi, że będzie można chwilowo nią poruszać, a ‖color:gui.blue‖Klucz‖end‖ musi zostać użyty, aby nastawić kończynę na swoje miejsce.</afflictiondescription.dislocation>
+  <!-- Fractured Ribs -->
+  <afflictionname.fracturedribs>Złamane żebra</afflictionname.fracturedribs>
+  <afflictiondescription.fracturedribs>Jedno lub więcej żeber zostało złamanych, a jeśli tors nie zostanie ‖color:gui.green‖zabandażowany‖end‖, niestabilność strukturalna może spowodować ‖color:gui.red‖Odmę płucną‖end‖. Żebra można naprawić podczas ‖color:gui.orange‖zabiegu osteosyntezy‖end‖.</afflictiondescription.fracturedribs>
+  <!-- Fractured Skull -->
+  <afflictionname.fracturedskull>Pęknięta czaszka</afflictionname.fracturedskull>
+  <afflictiondescription.fracturedskull>Pęknięcie w czaszce, a niestabilność strukturalna uniemożliwia regenerację ‖color:gui.red‖Niedotlenienia mózgu‖end‖. Czaszkę można naprawić podczas ‖color:gui.orange‖zabiegu osteosyntezy‖end‖.</afflictiondescription.fracturedskull>
+  <!-- Fractured Neck -->
+  <afflictionname.fracturedneck>Złamana szyja</afflictionname.fracturedneck>
+  <afflictiondescription.fracturedneck>Szyja została złamana, a jeśli nie zostanie ‖color:gui.green‖zabandażowana‖end‖, niestabilność strukturalna spowoduje ‖color:gui.red‖Uraz rdzenia kręgowego‖end‖. Szyję trzeba naprawić podczas ‖color:gui.orange‖zabiegu osteosyntezy‖end‖.</afflictiondescription.fracturedneck>
+  <!-- ================================================= Brain ================================================= -->
+  <!-- Stroke -->
+  <afflictionname.stroke>Udar</afflictionname.stroke>
+  <!-- Seizure -->
+  <afflictionname.seizure>Napad drgawek</afflictionname.seizure>
+  <afflictiondescription.seizure>Pacjent ma napad drgawek całego ciała. Zwykle spowodowany ciężką ‖color:gui.red‖Kwasicą‖end‖, ‖color:gui.red‖Alkalozą‖end‖, ‖color:gui.red‖Udarem‖end‖, ‖color:gui.red‖Przedawkowaniem opioidów‖end‖ lub ‖color:gui.red‖Chorobą popromienną‖end‖.</afflictiondescription.seizure>
+  <!-- Coma -->
+  <afflictionname.coma>Śpiączka</afflictionname.coma>
+  <!-- Neurotrauma -->
+  <afflictionname.neurotrauma>Niedotlenienie mózgu</afflictionname.neurotrauma>
+  <afflictioncauseofdeath.neurotrauma>Śmierć przez niedotlenienie mózgu</afflictioncauseofdeath.neurotrauma>
+  <afflictioncauseofdeathself.neurotrauma>Umarłeś przez niedotlenienie mózgu.</afflictioncauseofdeathself.neurotrauma>
+  <!-- Brain Removed -->
+  <afflictionname.brainremoved>Usunięty mózg</afflictionname.brainremoved>
+  <afflictiondescription.brainremoved>Mózg został usunięty chirurgicznie.</afflictiondescription.brainremoved>
+  <afflictioncauseofdeath.brainremoved>Śmierć przez brak mózgu</afflictioncauseofdeath.brainremoved>
+  <afflictioncauseofdeathself.brainremoved>Twój mózg został usunięty.</afflictioncauseofdeathself.brainremoved>
+  <!-- Brain Swap -->
+  <afflictionname.brainswap>Wymiana mózgu</afflictionname.brainswap>
+  <afflictiondescription.brainswap>Stary mózg został chirurgicznie przygotowany do nowego przeszczepu.</afflictiondescription.brainswap>
+  <afflictioncauseofdeath.brainswap>Zmarł z powodu braku mózgu</afflictioncauseofdeath.brainswap>
+  <afflictioncauseofdeathself.brainswap>Twój mózg był w trakcie wymiany.</afflictioncauseofdeathself.brainswap>
+  <!-- ================================================= Extremities ================================================= -->
+  <!-- Plaster Cast -->
+  <afflictionname.plastercast>Gips</afflictionname.plastercast>
+  <afflictiondescription.plastercast>Powoli leczy ‖color:gui.red‖Złamania‖end‖ na kończynach, ale ‖color:gui.red‖spowalnia‖end‖ prędkość ruchu, gdy jest nałożony. Można go usunąć ‖color:gui.blue‖Nożycami ratowniczymi‖end‖.</afflictiondescription.plastercast>
+  <!-- Tourniqueted -->
+  <afflictionname.tourniqueted>Zaciśnięta opaska uciskowa</afflictionname.tourniqueted>
+  <afflictiondescription.tourniqueted>‖color:gui.red‖Krwawienie‖end‖ z tętnicy ustało, ale przepływ krwi w kończynie również. Jeżeli opaska nie zostanie zdjęta na czas, pojawi się ‖color:gui.red‖Gangrena‖end‖.</afflictiondescription.tourniqueted>
+  <!-- Arterial Bleeding -->
+  <afflictionname.arterialcut>Krwawienie tętnicze</afflictionname.arterialcut>
+  <afflictiondescription.arterialcut>Doszło do uszkodzenia tętnicy, co powoduje ‖color:gui.red‖silną utratę krwi‖end‖. Załóż ‖color:gui.blue‖Opaskę uciskową‖end‖ jak najszybciej się da!</afflictiondescription.arterialcut>
+  <!-- Gangrene -->
+  <afflictionname.gangrene>Gangrena</afflictionname.gangrene>
+  <afflictiondescription.gangrene>Kończyna skurczyła się i poczerniała. Powyżej 15% nie da się jej już uratować i ‖color:gui.red‖musi‖end‖ zostać ‖color:gui.orange‖amputowana‖end‖.</afflictiondescription.gangrene>
+  <!-- ================================================= Functionality ================================================= -->
+  <!-- Luabotomy -->
+  <afflictionname.luabotomy>Brak Lua</afflictionname.luabotomy>
+  <afflictiondescription.luabotomy>Lua nie jest uruchomiona. Oznacza to, że Neurotrauma oraz inne mody, które z niej korzystają, nie będą działać. Przeczytaj strony warsztatu modów, z których planujesz korzystać.</afflictiondescription.luabotomy>
+  <!-- Mod Conflict -->
+  <afflictionname.modconflict>Konflikt modów</afflictionname.modconflict>
+  <afflictiondescription.modconflict>Wystąpił konflikt modów. Inny mod nadpisuje niektóre z tych samych przedmiotów co Neurotrauma. Niektóre funkcje mogą nie działać poprawnie. Dostosuj kolejność ładowania modów.</afflictiondescription.modconflict>
+  <!-- Traumatic Shock Immunity -->
+  <afflictionname.tshocktimeout>Odporność na wstrząs urazowy</afflictionname.tshocktimeout>
+  <afflictiondescription.tshocktimeout>Pacjent został pozostawiony bez opieki, więc przez pewien czas nie będzie świadomy tego, że został otwarty.</afflictiondescription.tshocktimeout>
+  <!-- ================================================= Head ================================================= -->
+  <!-- Spinal Cord Injury -->
+  <afflictionname.spinalcordinjury>Uraz rdzenia kręgowego</afflictionname.spinalcordinjury>
+  <afflictiondescription.spinalcordinjury>Rdzeń kręgowy został uszkodzony z powodu ‖color:gui.red‖Złamania szyi‖end‖, powodując ‖color:gui.red‖paraliż całego ciała‖end‖ oraz ‖color:gui.green‖Analgezję‖end‖, mimo to nie powoduje ‖color:gui.red‖utraty przytomności‖end‖. Musi zostać naprawiony podczas operacji z użyciem ‖color:gui.blue‖Implantów rdzenia kręgowego‖end‖.</afflictiondescription.spinalcordinjury>
+  <afflictioncauseofdeath.spinalcordinjury>Umarł z powodu paraliżu</afflictioncauseofdeath.spinalcordinjury>
+  <afflictioncauseofdeathself.spinalcordinjury>Twoja postać zginęła z powodu paraliżu.</afflictioncauseofdeathself.spinalcordinjury>
+  <!-- Carotid Artery Bleeding -->
+  <afflictionname.carotidarterialcut>Krwawienie z tętnicy szyjnej</afflictionname.carotidarterialcut>
+  <afflictiondescription.carotidarterialcut>Tętnica została uszkodzona i powoduje poważną ‖color:gui.red‖utratę krwi‖end‖. Nie można użyć opaski uciskowej na tętnicę szyjną, więc musi zostać naprawiona podczas operacji!</afflictiondescription.carotidarterialcut>
+  <!-- ================================================= Heart ================================================= -->
+  <!-- Increased Heartrate -->
+  <afflictionname.increasedheartrate>Przyspieszone tętno</afflictionname.increasedheartrate>
+  <afflictiondescription.increasedheartrate>Tętno pacjenta jest nienormalnie wysokie. Jeśli ten stan się nasila, dochodzi do potencjalnie śmiertelnego ‖color:gui.red‖Migotania‖end‖; zwykle z powodu ‖color:gui.red‖Niedociśnienia‖end‖ lub ‖color:gui.red‖Niedotlenienia komórek‖end‖.</afflictiondescription.increasedheartrate>
+  <!-- Irregular heartbeat -->
+  <afflictionname.fibrillation>Nieregularne bicie serca</afflictionname.fibrillation>
+  <afflictiondescription.fibrillation>Serce pacjenta bije nieprawidłowo; może to być oznaka potencjalnie śmiertelnego ‖color:gui.red‖Migotania‖end‖, zwykle spowodowanego ‖color:gui.red‖Niedociśnieniem‖end‖ lub ‖color:gui.red‖Niedotlenieniem komórek‖end‖.</afflictiondescription.fibrillation>
+  <!-- Cardiac arrest -->
+  <afflictionname.cardiacarrest>Zatrzymanie akcji serca</afflictionname.cardiacarrest>
+  <afflictiondescription.cardiacarrest>Serce pacjenta nie bije. Uniemożliwia normalizację ‖color:gui.red‖Ciśnienia krwi‖end‖ i bez leczenia powoduje ‖color:gui.red‖Śpiączkę‖end‖. Jest ostatecznym skutkiem ‖color:gui.red‖Migotania‖end‖, a także może być wywołane ‖color:gui.red‖Niedotlenieniem komórek‖end‖. Serce należy ponownie uruchomić za pomocą ‖color:gui.blue‖Defibrylatora‖end‖, ‖color:gui.blue‖Adrenaliny‖end‖ lub ‖color:gui.blue‖AutoPulse‖end‖.</afflictiondescription.cardiacarrest>
+  <!-- Cardiac tamponade -->
+  <afflictionname.tamponade>Tamponada serca</afflictionname.tamponade>
+  <!-- Heart attack -->
+  <afflictionname.heartattack>Zawał serca</afflictionname.heartattack>
+  <!-- Heart damage -->
+  <afflictionname.heartdamage>Uszkodzenie serca</afflictionname.heartdamage>
+  <!-- Heart failure -->
+  <afflictionname.heartfailure>Niewydolność serca</afflictionname.heartfailure>
+  <!-- Heart Removed -->
+  <afflictionname.heartremoved>Usunięte serce</afflictionname.heartremoved>
+  <afflictiondescription.heartremoved>Serce zostało usunięte chirurgicznie.</afflictiondescription.heartremoved>
+  <afflictioncauseofdeath.heartremoved>Zmarł z powodu braku serca</afflictioncauseofdeath.heartremoved>
+  <afflictioncauseofdeathself.heartremoved>Twoje serce zostało usunięte.</afflictioncauseofdeathself.heartremoved>
+  <!-- Heart Swap -->
+  <afflictionname.heartswap>Wymiana serca</afflictionname.heartswap>
+  <afflictiondescription.heartswap>Stare serce zostało chirurgicznie przygotowane do nowego przeszczepu.</afflictiondescription.heartswap>
+  <afflictioncauseofdeath.heartswap>Zmarł z powodu braku serca</afflictioncauseofdeath.heartswap>
+  <afflictioncauseofdeathself.heartswap>Twoje serce było w trakcie wymiany.</afflictioncauseofdeathself.heartswap>
+  <!-- ================================================= Item Derived ================================================= -->
+  <!-- Skin Ointment -->
+  <afflictionname.skinointmented>Maść regeneracyjna</afflictionname.skinointmented>
+  <afflictiondescription.skinointmented>Warstwa żelu regeneracyjnego przyspiesza gojenie oparzeń i urazów tępych.</afflictiondescription.skinointmented>
+  <!-- Needle -->
+  <afflictionname.needlec>Igła</afflictionname.needlec>
+  <afflictiondescription.needlec>Igła z zaworem powietrznym w klatce piersiowej zapobiega pogorszeniu się ‖color:gui.red‖Odmy płucnej‖end‖. Zastosowanie igły u zdrowego pacjenta spowoduje jednak ‖color:gui.red‖Odmę płucną‖end‖; do jej wyleczenia potrzebny będzie ‖color:gui.blue‖Drenażu‖end‖ użyty podczas ‖color:gui.orange‖operacji‖end‖.</afflictiondescription.needlec>
+  <!-- Analgesia -->
+  <afflictionname.analgesia>Analgezja</afflictionname.analgesia>
+  <afflictiondescription.analgesia>Brak odczuwania bólu tłumi niektóre objawy i umożliwia przeprowadzenie operacji. Na wysokich poziomach zwiększa ‖color:gui.green‖odporność na obrażenia i ogłuszenie‖end‖, a także stabilizuje celowanie.</afflictiondescription.analgesia>
+  <!-- Anesthesia -->
+  <afflictionname.anesthesia>Znieczulenie</afflictionname.anesthesia>
+  <afflictiondescription.anesthesia>Kontrolowana ‖color:gui.red‖utrata przytomności‖end‖, prawdopodobnie wywołana lekiem. Przeprowadzanie operacji na tej osobie jest bezpieczne.</afflictiondescription.anesthesia>
+  <!-- Adrenaline -->
+  <afflictionname.afadrenaline>Adrenalina</afflictionname.afadrenaline>
+  <!-- Anti-clot -->
+  <afflictionname.afstreptokinase>Lek przeciwzakrzepowy</afflictionname.afstreptokinase>
+  <!-- Thiamine -->
+  <afflictionname.afthiamine>Tiamina</afflictionname.afthiamine>
+  <!-- Blood pressure reducers -->
+  <afflictionname.afpressuredrug>Leki obniżające ciśnienie</afflictionname.afpressuredrug>
+  <!-- Saline -->
+  <afflictionname.afsaline>Sól fizjologiczna</afflictionname.afsaline>
+  <!-- Ringer's solution -->
+  <afflictionname.afringerssolution>Roztwór Ringera</afflictionname.afringerssolution>
+  <!-- Mannitol -->
+  <afflictionname.afmannitol>Mannitol</afflictionname.afmannitol>
+  <!-- Antibiotics -->
+  <afflictionname.afantibiotics>Antybiotyki</afflictionname.afantibiotics>
+  <!-- Anaesthetics -->
+  <afflictionname.afanaesthetic>Środki znieczulające</afflictionname.afanaesthetic>
+  <!-- Opioids -->
+  <afflictionname.afopioid>Opioidy</afflictionname.afopioid>
+  <!-- Immunosuppressants -->
+  <afflictionname.afimmunosuppressant>Leki immunosupresyjne</afflictionname.afimmunosuppressant>
+  <!-- Laying down on a Surgery Table -->
+  <afflictionname.laytable>Leży</afflictionname.laytable>
+  <afflictiondescription.laytable>Dodatkowe dolegliwości są regenerowane podczas odpoczynku.</afflictiondescription.laytable>
+  <!-- ================================================= Kidneys ================================================= -->
+  <!-- Kidney Damage -->
+  <afflictionname.kidneydamage>Uszkodzenie nerek</afflictionname.kidneydamage>
+  <!-- Kidneys Removed -->
+  <afflictionname.kidneyremoved>Usunięte nerki</afflictionname.kidneyremoved>
+  <afflictiondescription.kidneyremoved>Nerki zostały usunięte chirurgicznie.</afflictiondescription.kidneyremoved>
+  <!-- Replacing Kidneys -->
+  <afflictionname.kidneyswap>Wymiana nerek</afflictionname.kidneyswap>
+  <afflictiondescription.kidneyswap>Stare nerki zostały chirurgicznie przygotowane do nowego przeszczepu.</afflictiondescription.kidneyswap>
+  <!-- ================================================= Liver ================================================= -->
+  <!-- Liver Damage -->
+  <afflictionname.liverdamage>Uszkodzenie wątroby</afflictionname.liverdamage>
+  <!-- Liver Removed -->
+  <afflictionname.liverremoved>Usunięta wątroba</afflictionname.liverremoved>
+  <afflictiondescription.liverremoved>Wątroba została usunięta chirurgicznie.</afflictiondescription.liverremoved>
+  <!-- Replacing Liver -->
+  <afflictionname.liverswap>Wymiana wątroby</afflictionname.liverswap>
+  <afflictiondescription.liverswap>Stara wątroba została chirurgicznie przygotowana do nowego przeszczepu.</afflictiondescription.liverswap>
+  <!-- ================================================= Lungs ================================================= -->
+  <!-- Respiratory Arrest -->
+  <afflictionname.respiratoryarrest>Zatrzymanie oddechu</afflictionname.respiratoryarrest>
+  <afflictiondescription.respiratoryarrest>Pacjent nie oddycha. To śmiertelny stan, który uniemożliwia utlenianie krwi i mózgu. Zazwyczaj spowodowane ‖color:gui.red‖Niedotlenieniem komórek‖end‖, ‖color:gui.red‖Niedotlenieniem mózgu‖end‖ lub ‖color:gui.red‖Przedawkowaniem opioidów‖end‖. ‖color:gui.green‖Sztuczna wentylacja‖end‖ ze ‖color:gui.blue‖Stołu chirurgicznego‖end‖ zneutralizuje negatywne skutki tej dolegliwości.</afflictiondescription.respiratoryarrest>
+  <!-- Hyperventilation -->
+  <afflictionname.hyperventilation>Hiperwentylacja</afflictionname.hyperventilation>
+  <afflictiondescription.hyperventilation>Pacjent oddycha w alarmująco szybkim tempie. Stopniowo zwiększa niegroźną ‖color:gui.red‖Alkalozę‖end‖ i zazwyczaj jest spowodowana ‖color:gui.red‖Niedociśnieniem‖end‖, ‖color:gui.red‖Niedotlenieniem komórek‖end‖ lub ‖color:gui.red‖Odmą płucną‖end‖.</afflictiondescription.hyperventilation>
+  <!-- Hypoventilation -->
+  <afflictionname.hypoventilation>Hipowentylacja</afflictionname.hypoventilation>
+  <afflictiondescription.hypoventilation>Pacjent oddycha w niepokojąco wolnym tempie. Stopniowe narastanie tego stanu może powodować narastanie śmiertelnej dla zdrowia ‖color:gui.red‖Kwasicy‖end‖, czemu można zapobiec dzięki ‖color:gui.green‖sztucznej wentylacji‖end‖ ze ‖color:gui.blue‖Stołu chirurgicznego‖end‖. Hipowentylacja zazwyczaj jest spowodowana przez ‖color:gui.green‖Analgezję‖end‖. Poważna ‖color:gui.red‖Kwasica‖end‖ spowoduje ‖color:gui.red‖Migotanie‖end‖.</afflictiondescription.hypoventilation>
+  <!-- Shortness of Breath -->
+  <afflictionname.shortnessofbreath>Duszności</afflictionname.shortnessofbreath>
+  <afflictiondescription.shortnessofbreath>Oddech pacjenta jest płytki. Zazwyczaj spowodowane ‖color:gui.red‖Tamponadą serca‖end‖, ‖color:gui.red‖Odmą płucną‖end‖ lub ‖color:gui.red‖Niedotlenieniem komórek‖end‖.</afflictiondescription.shortnessofbreath>
+  <!-- Pneumothorax -->
+  <afflictionname.pneumothorax>Odma płucna</afflictionname.pneumothorax>
+  <!-- Lung Damage -->
+  <afflictionname.lungdamage>Uszkodzenie płuc</afflictionname.lungdamage>
+  <!-- Lungs Removed -->
+  <afflictionname.lungremoved>Usunięte płuca</afflictionname.lungremoved>
+  <afflictiondescription.lungremoved>Płuca zostały usunięte chirurgicznie.</afflictiondescription.lungremoved>
+  <afflictioncauseofdeath.lungremoved>Zmarł z powodu braku płuc</afflictioncauseofdeath.lungremoved>
+  <afflictioncauseofdeathself.lungremoved>Twoje płuca zostały usunięte.</afflictioncauseofdeathself.lungremoved>
+  <!-- Lungs Swap-->
+  <afflictionname.lungswap>Wymiana płuc</afflictionname.lungswap>
+  <afflictiondescription.lungswap>Stare płuca zostały chirurgicznie przygotowane do nowego przeszczepu.</afflictiondescription.lungswap>
+  <afflictioncauseofdeath.lungswap>Zmarł z powodu braku płuc</afflictioncauseofdeath.lungswap>
+  <afflictioncauseofdeathself.lungswap>Twoje płuca były w trakcie wymiany.</afflictioncauseofdeathself.lungswap>
+  <!-- ================================================= Surgical ================================================= -->
+  <!-- Surgery Incision -->
+  <afflictionname.surgeryincision>Nacięcie chirurgiczne</afflictionname.surgeryincision>
+  <afflictiondescription.surgeryincision>Nacięcie wykonane ‖color:gui.blue‖Skalpelem‖end‖.</afflictiondescription.surgeryincision>
+  <!-- Clamped Bleeding -->
+  <afflictionname.clampedbleeding>Krwawienie zahamowane zaciskiem</afflictionname.clampedbleeding>
+  <afflictiondescription.clampedbleeding>Krwawienie spowodowane nacięciem zostało zatrzymane za pomocą ‖color:gui.blue‖Kleszczyków hemostatycznych‖end‖.</afflictiondescription.clampedbleeding>
+  <!-- Retracted Skin-->
+  <afflictionname.retractedskin>Rozchylona skóra</afflictionname.retractedskin>
+  <afflictiondescription.retractedskin>Skóra jest utrzymywana w stanie rozchylonym za pomocą ‖color:gui.blue‖Retraktorów skórnych‖end‖.</afflictiondescription.retractedskin>
+  <!-- Drilled Bones -->
+  <afflictionname.drilledbones>Przewiercone kości</afflictionname.drilledbones>
+  <afflictiondescription.drilledbones>Kości przygotowano do zabiegów ortopedycznych za pomocą ‖color:gui.blue‖Wiertarki chirurgicznej‖end‖.</afflictiondescription.drilledbones>
+  <!-- Stitched Incision -->
+  <afflictionname.suturedi>Zszyte nacięcie</afflictionname.suturedi>
+  <afflictiondescription.suturedi>Nacięcie zostało zamknięte za pomocą ‖color:gui.blue‖Szwów‖end‖.</afflictiondescription.suturedi>
+  <!-- Bones Sawed-->
+  <afflictionname.sawedbones>Przepiłowane kości</afflictionname.sawedbones>
+  <afflictiondescription.sawedbones>Kość została przecięta za pomocą ‖color:gui.blue‖Piły chirurgicznej‖end‖.</afflictiondescription.sawedbones>
+  <!-- Ballooned Aorta -->
+  <afflictionname.balloonedaorta>Aorta zablokowana balonem</afflictionname.balloonedaorta>
+  <afflictiondescription.balloonedaorta>Krwawienie z aorty ustało, jednak przepływ krwi do kończyn i narządów również został przerwany.</afflictiondescription.balloonedaorta>
+  <!-- Stitched Wound -->
+  <afflictionname.suturedw>Zszyta rana</afflictionname.suturedw>
+  <afflictiondescription.suturedw>Rany zostały zaszyte za pomocą ‖color:gui.blue‖Szwów‖end‖.</afflictiondescription.suturedw>
+  <!-- Traumatic Shock -->
+  <afflictionname.traumaticshock>Szok traumatyczny</afflictionname.traumaticshock>
+  <afflictiondescription.traumaticshock>Zwykle występuje w niebezpiecznych warunkach operacyjnych, powodując potencjalnie śmiertelne ‖color:gui.red‖Niedociśnienie‖end‖. Aby przeprowadzić bezpieczną operację, pacjent musi znajdować się pod wpływem ‖color:gui.green‖Analgezji‖end‖ oraz blisko jakiegokolwiek ‖color:gui.blue‖łóżka‖end‖, lub być ‖color:gui.red‖nieprzytomny‖end‖.</afflictiondescription.traumaticshock>
+  <!-- Cavity Cleaning -->
+  <afflictionname.caviclean>Czyszczenie jamy</afflictionname.caviclean>
+  <afflictiondescription.caviclean>Jama brzuszna jest przepłukiwana pod ciśnieniem solą fizjologiczną, co oczyszcza ją z infekcji.</afflictiondescription.caviclean>
+  <!-- ================================================= Symptoms ================================================= -->
+  <!-- Cough -->
+  <afflictionname.cough>Kaszel</afflictionname.cough>
+  <afflictiondescription.cough>Pacjent okresowo kaszle. Zazwyczaj spowodowane ‖color:gui.red‖Tamponadą serca‖end‖, ‖color:gui.red‖Uszkodzonymi płucami‖end‖ lub ‖color:gui.red‖Uszkodzonym sercem‖end‖.</afflictiondescription.cough>
+  <!-- Pale Skin -->
+  <afflictionname.paleskin>Blada skóra</afflictionname.paleskin>
+  <afflictiondescription.paleskin>Skóra pacjenta jest blada. Zwykle jest to spowodowane ‖color:gui.red‖Niedotlenieniem komórek‖end‖ lub ‖color:gui.red‖znaczną utratą krwi‖end‖.</afflictiondescription.paleskin>
+  <!-- Lightheadedness -->
+  <afflictionname.lightheadedness>Zawroty głowy</afflictionname.lightheadedness>
+  <afflictiondescription.lightheadedness>Pacjent odczuwa zawroty głowy. Zwykle spowodowane ‖color:gui.red‖Niedociśnieniem‖end‖.</afflictiondescription.lightheadedness>
+  <!-- Blurred Vision -->
+  <afflictionname.blurredvision>Zamazane widzenie</afflictionname.blurredvision>
+  <afflictiondescription.blurredvision>U pacjenta występuje niewyraźne widzenie. Zwykle spowodowane ‖color:gui.red‖Niedociśnieniem‖end‖ lub ‖color:gui.red‖Wstrząsem mózgu‖end‖.</afflictiondescription.blurredvision>
+  <!-- Confusion -->
+  <afflictionname.confusion>Dezorientacja</afflictionname.confusion>
+  <afflictiondescription.confusion>Pacjent wydaje się zdezorientowany i splątany. Zwykle spowodowane ‖color:gui.red‖Niedotlenieniem komórek‖end‖, ‖color:gui.red‖Kwasicą‖end‖ lub ‖color:gui.red‖Wstrząsem mózgu‖end‖.</afflictiondescription.confusion>
+  <!-- Headache -->
+  <afflictionname.headache>Ból głowy</afflictionname.headache>
+  <afflictiondescription.headache>Pacjent odczuwa ból głowy. Zwykle spowodowany ‖color:gui.red‖Niedotlenieniem komórek‖end‖, ‖color:gui.red‖Złamaniem czaszki‖end‖, ‖color:gui.red‖Kwasicą‖end‖, ‖color:gui.red‖Wstrząsem mózgu‖end‖ lub ‖color:gui.red‖Udarem‖end‖.</afflictiondescription.headache>
+  <!-- Leg Swelling -->
+  <afflictionname.legswelling>Obrzęk nóg</afflictionname.legswelling>
+  <afflictiondescription.legswelling>Nogi pacjenta są opuchnięte. Zwykle spowodowane ‖color:gui.red‖uszkodzeniem wątroby‖end‖, ‖color:gui.red‖nerek‖end‖ lub ciężkim ‖color:gui.red‖uszkodzeniem serca‖end‖.</afflictiondescription.legswelling>
+  <!-- Weakness -->
+  <afflictionname.weakness>Osłabienie</afflictionname.weakness>
+  <afflictiondescription.weakness>Pacjent odczuwa osłabienie kończyn. Zwykle spowodowane ‖color:gui.red‖Tamponadą serca‖end‖, ‖color:gui.red‖utratą krwi‖end‖ lub ‖color:gui.red‖Kwasicą‖end‖.</afflictiondescription.weakness>
+  <!-- Wheezing -->
+  <afflictionname.wheezing>Świszczący oddech</afflictionname.wheezing>
+  <afflictiondescription.wheezing>Oddech pacjenta wydaje wysoki, świszczący dźwięk. Zwykle spowodowany ‖color:gui.red‖Wstrząsem hemotransfuzyjnym‖end‖.</afflictiondescription.wheezing>
+  <!-- Vomiting -->
+  <afflictionname.vomiting>Wymioty</afflictionname.vomiting>
+  <afflictiondescription.vomiting>Pacjent okresowo wymiotuje. Zwykle spowodowane ‖color:gui.red‖uszkodzeniem nerek‖end‖, spożyciem alkoholu lub ‖color:gui.red‖Wstrząsem hemotransfuzyjnym‖end‖. Wymioty powodują ‖color:gui.red‖Alkalozę‖end‖.</afflictiondescription.vomiting>
+  <afflictioncauseofdeath.vomiting>Udławił się wymiocinami</afflictioncauseofdeath.vomiting>
+  <afflictioncauseofdeathself.vomiting>Udławiłeś się własnymi wymiocinami.</afflictioncauseofdeathself.vomiting>
+  <!-- Vomiting Blood -->
+  <afflictionname.vomitingblood>Wymioty krwią</afflictionname.vomitingblood>
+  <afflictiondescription.vomitingblood>Pacjent okresowo wymiotuje krwią. Zwykle spowodowane ciężkim ‖color:gui.red‖Krwotokiem wewnętrznym‖end‖ lub ‖color:gui.red‖uszkodzeniem wątroby‖end‖.</afflictiondescription.vomitingblood>
+  <!-- Fever -->
+  <afflictionname.fever>Gorączka</afflictionname.fever>
+  <afflictiondescription.fever>Temperatura ciała pacjenta jest podwyższona. Zwykle spowodowana ‖color:gui.red‖Sepsą‖end‖ lub ‖color:gui.red‖Zakażoną jamą brzuszną‖end‖.</afflictiondescription.fever>
+  <!-- Abdominal Discomfort -->
+  <afflictionname.abdominaldiscomfort>Dyskomfort w jamie brzusznej</afflictionname.abdominaldiscomfort>
+  <afflictiondescription.abdominaldiscomfort>Pacjent odczuwa dyskomfort w jamie brzusznej. Zwykle spowodowany ‖color:gui.red‖uszkodzeniem wątroby‖end‖.</afflictiondescription.abdominaldiscomfort>
+  <!-- Bloating -->
+  <afflictionname.bloating>Wzdęcia</afflictionname.bloating>
+  <afflictiondescription.bloating>Brzuch pacjenta jest wzdęty. Zwykle spowodowane ‖color:gui.red‖uszkodzeniem wątroby‖end‖.</afflictiondescription.bloating>
+  <!-- Jaundice -->
+  <afflictionname.jaundice>Żółtaczka</afflictionname.jaundice>
+  <afflictiondescription.jaundice>Skóra pacjenta przybrała chorobliwie żółty odcień. Zwykle spowodowana ciężkim ‖color:gui.red‖uszkodzeniem wątroby‖end‖.</afflictiondescription.jaundice>
+  <!-- Sweating -->
+  <afflictionname.sweating>Potliwość</afflictionname.sweating>
+  <afflictiondescription.sweating>Pacjent poci się nadmiernie. Zwykle spowodowane ‖color:gui.red‖Zawałem serca‖end‖ lub ‖color:gui.red‖Zespołem odstawiennym‖end‖.</afflictiondescription.sweating>
+  <!-- Palpitations -->
+  <afflictionname.palpitations>Kołatanie serca</afflictionname.palpitations>
+  <afflictiondescription.palpitations>Pacjent odczuwa kołatanie serca. Zwykle spowodowane ‖color:gui.red‖Alkalozą‖end‖.</afflictiondescription.palpitations>
+  <!-- Unconsciousness -->
+  <afflictionname.unconsciousness>Utrata przytomności</afflictionname.unconsciousness>
+  <afflictiondescription.unconsciousness>Pacjent jest nieprzytomny. Zwykle spowodowane ciężkim urazem fizycznym, ‖color:gui.red‖Niedotlenieniem komórek‖end‖, ‖color:gui.red‖Niedotlenieniem mózgu‖end‖, ‖color:gui.red‖Pęknięciem aorty‖end‖ lub ‖color:gui.red‖Przedawkowaniem opioidów‖end‖.</afflictiondescription.unconsciousness>
+  <!-- Inflammation -->
+  <afflictionname.inflammation>Stan zapalny</afflictionname.inflammation>
+  <afflictiondescription.inflammation>Obszar jest zaczerwieniony, opuchnięty i ciepły. Zwykle spowodowany ‖color:gui.red‖Zakażeniem‖end‖ lub ‖color:gui.red‖Ciałami obcymi‖end‖.</afflictiondescription.inflammation>
+  <!-- Spasms -->
+  <afflictionname.spasm>Skurcze</afflictionname.spasm>
+  <afflictiondescription.spasm>Pacjent nie panuje nad chaotycznymi ruchami kończyny. Zwykle spowodowane ciężką ‖color:gui.red‖Kwasicą‖end‖, ‖color:gui.red‖Alkalozą‖end‖, ‖color:gui.red‖Udarem‖end‖, ‖color:gui.red‖Przedawkowaniem opioidów‖end‖ lub ‖color:gui.red‖Chorobą popromienną‖end‖.</afflictiondescription.spasm>
+  <!-- Craving -->
+  <afflictionname.craving>Głód narkotykowy</afflictionname.craving>
+  <afflictiondescription.craving>Głód narkotyków, spowodowany ‖color:gui.red‖Zespołem odstawiennym‖end‖.</afflictiondescription.craving>
+  <!-- Nausea -->
+  <afflictionname.nausea_nt>Nudności</afflictionname.nausea_nt>
+  <afflictiondescription.nausea_nt>Skóra jest wilgotna, a pacjent ma mdłości. Zwykle spowodowane ‖color:gui.red‖uszkodzeniem nerek‖end‖, ‖color:gui.red‖Wstrząsem mózgu‖end‖, ‖color:gui.red‖Zespołem odstawiennym‖end‖ lub ‖color:gui.red‖Wstrząsem hemotransfuzyjnym‖end‖. Wymioty powodują ‖color:gui.red‖Alkalozę‖end‖.</afflictiondescription.nausea_nt>
+  <!-- On Fire -->
+  <afflictionname.onfire>OGIEŃ!</afflictionname.onfire>
+  <afflictiondescription.onfire>Pacjent płonie żywcem! Chwyć gaśnicę!</afflictiondescription.onfire>
+  <!-- Chest Pain -->
+  <afflictionname.chestpain>Ból w klatce piersiowej</afflictionname.chestpain>
+  <afflictiondescription.chestpain>Pacjent odczuwa ostry, przeszywający ból w klatce piersiowej. Zwykle spowodowany ‖color:gui.red‖Wstrząsem hemotransfuzyjnym‖end‖ lub ‖color:gui.red‖Złamanymi żebrami‖end‖.</afflictiondescription.chestpain>
+  <!-- Abdominal Pain -->
+  <afflictionname.abdominalpain>Ból brzucha</afflictionname.abdominalpain>
+  <afflictiondescription.abdominalpain>Pacjent odczuwa uporczywy ból w jamie brzusznej. Zwykle spowodowany ‖color:gui.red‖Wstrząsem hemotransfuzyjnym‖end‖.</afflictiondescription.abdominalpain>
+  <!-- Intense Pain -->
+  <afflictionname.intensepain>Intensywny ból</afflictionname.intensepain>
+  <afflictiondescription.intensepain>Pacjent odczuwa intensywny ból w dotkniętym obszarze. Zwykle spowodowany ‖color:gui.red‖Zwichnięciami‖end‖ lub ‖color:gui.red‖Złamaniami‖end‖.</afflictiondescription.intensepain>
+  <!-- ================================================= Torso ================================================= -->
+  <!-- Internal Bleeding -->
+  <afflictionname.internalbleeding>Krwotok wewnętrzny</afflictionname.internalbleeding>
+  <!-- Aortic Rupture -->
+  <afflictionname.aorticrupture>Pęknięta aorta</afflictionname.aorticrupture>
+  <!-- Infected Stomach Cavity -->
+  <afflictionname.infectedcavity>Zakażona jama brzuszna</afflictionname.infectedcavity>
+  <!-- ================================================= Invisible Afflictions ================================================= -->
+  <afflictionname.safesurgery>Bezpieczna operacja</afflictionname.safesurgery>
+  <afflictionname.artificialventilation>Sztuczna wentylacja</afflictionname.artificialventilation>
+  <!-- ================================================= ITEMS ================================================= -->
+  <!-- ================================================= Blood Stuff ================================================= -->
+  <!-- Hematology Analyzer -->
+  <entityname.bloodanalyzer>Analizator hematologiczny</entityname.bloodanalyzer>
+  <entitydescription.bloodanalyzer>Narzędzie wyświetlające grupę krwi i odporność pacjenta. Dodatkowo pokazuje, czy pacjent ma ‖color:gui.red‖utratę krwi‖end‖, ‖color:gui.red‖Sepsę‖end‖, ‖color:gui.red‖Kwasicę‖end‖, ‖color:gui.red‖Alkalozę‖end‖ lub leki we krwi. Po włożeniu ‖color:gui.blue‖pustej karty dawcy‖end‖ nadrukuje na niej grupę krwi pacjenta. Po włożeniu ‖color:gui.blue‖worka z krwią‖end‖ pokaże ewentualną ‖color:gui.red‖Sepsę‖end‖, ‖color:gui.red‖Kwasicę‖end‖ lub ‖color:gui.red‖Alkalozę‖end‖. Do drukowania kart dawcy analizator potrzebuje odrobiny ‖color:gui.red‖krwi‖end‖.</entitydescription.bloodanalyzer>
+  <!-- Blank Donor Card -->
+  <entityname.bloodcollector>Pusta karta dawcy</entityname.bloodcollector>
+  <entitydescription.bloodcollector>Pusta karta dawcy używana przez ‖color:gui.blue‖analizator hematologiczny‖end‖ do zapisania grupy krwi pacjenta.</entitydescription.bloodcollector>
+  <!-- Empty Blood Pack -->
+  <entityname.emptybloodpack>Pusty worek na krew</entityname.emptybloodpack>
+  <entitydescription.emptybloodpack>Pusty worek do pobierania krwi. Pobrana krew zachowa niewielką ilość ‖color:gui.red‖Kwasicy‖end‖, ‖color:gui.red‖Alkalozy‖end‖ lub ‖color:gui.red‖Sepsy‖end‖ dawcy, jeśli ją miał. Pobranie jednego worka krwi od zdrowego pacjenta jest bezpieczne. W razie niepowodzenia pobrana zostanie ‖color:gui.red‖potencjalnie śmiertelna‖end‖ ilość krwi.</entitydescription.emptybloodpack>
+  <!-- Blood Pack O+ -->
+  <entityname.bloodpacko_positive>Worek krwi O+</entityname.bloodpacko_positive>
+  <entitydescription.bloodpacko_positive>Można podać: O+, A+, B+, AB+</entitydescription.bloodpacko_positive>
+  <!-- Blood Pack O- -->
+  <entityname.antibloodloss2>Worek krwi O-</entityname.antibloodloss2>
+  <entitydescription.antibloodloss2>Uniwersalny typ krwi który można podać każdemu.</entitydescription.antibloodloss2>
+  <!-- Blood Pack A+ -->
+  <entityname.bloodpacka_positive>Worek krwi A+</entityname.bloodpacka_positive>
+  <entitydescription.bloodpacka_positive>Można podać: A+, AB+</entitydescription.bloodpacka_positive>
+  <!-- Blood Pack A- -->
+  <entityname.bloodpacka_negative>Worek krwi A-</entityname.bloodpacka_negative>
+  <entitydescription.bloodpacka_negative>Można podać: A-, A+, AB-, AB+</entitydescription.bloodpacka_negative>
+  <!-- Blood Pack B+ -->
+  <entityname.bloodpackb_positive>Worek krwi B+</entityname.bloodpackb_positive>
+  <entitydescription.bloodpackb_positive>Można podać: B+, AB+</entitydescription.bloodpackb_positive>
+  <!-- Blood Pack B- -->
+  <entityname.bloodpackb_negative>Worek krwi B-</entityname.bloodpackb_negative>
+  <entitydescription.bloodpackb_negative>Można podać: B-, B+, AB-, AB+</entitydescription.bloodpackb_negative>
+  <!-- Blood Pack AB+ -->
+  <entityname.bloodpackab_positive>Worek krwi AB+</entityname.bloodpackab_positive>
+  <entitydescription.bloodpackab_positive>Można podać: AB+</entitydescription.bloodpackab_positive>
+  <!-- Blood Pack AB- -->
+  <entityname.bloodpackab_negative>Worek krwi AB-</entityname.bloodpackab_negative>
+  <entitydescription.bloodpackab_negative>Można podać: AB-, AB+</entitydescription.bloodpackab_negative>
+  <!-- Donor card O- -->
+  <entityname.o_negativecard>Karta dawcy O-</entityname.o_negativecard>
+  <entitydescription.o_negativecard>Może pobrać krew od: O-
+Może oddać krew dla: wszystkich</entitydescription.o_negativecard>
+  <!-- Donor card O+ -->
+  <entityname.o_positivecard>Karta dawcy O+</entityname.o_positivecard>
+  <entitydescription.o_positivecard>Może pobrać krew od: O-, O+
+Może oddać krew dla: O+, A+, B+, AB+</entitydescription.o_positivecard>
+  <!-- Donor card A- -->
+  <entityname.a_negativecard>Karta dawcy A-</entityname.a_negativecard>
+  <entitydescription.a_negativecard>Może pobrać krew od: O-, A-
+Może oddać krew dla: A-, A+, AB-, AB+</entitydescription.a_negativecard>
+  <!-- Donor card A+ -->
+  <entityname.a_positivecard>Karta dawcy A+</entityname.a_positivecard>
+  <entitydescription.a_positivecard>Może pobrać krew od: O-, O+, A-, A+
+Może oddać krew dla: A+, AB+</entitydescription.a_positivecard>
+  <!-- Donor card B- -->
+  <entityname.b_negativecard>Karta dawcy B-</entityname.b_negativecard>
+  <entitydescription.b_negativecard>Może pobrać krew od: O-, B-
+Może oddać krew dla: B-, B+, AB-, AB+</entitydescription.b_negativecard>
+  <!-- Donor card B+ -->
+  <entityname.b_positivecard>Karta dawcy B+</entityname.b_positivecard>
+  <entitydescription.b_positivecard>Może pobrać krew od: O-, O+, B-, B+
+Może oddać krew dla: B+, AB+</entitydescription.b_positivecard>
+  <!-- Donor card AB- -->
+  <entityname.ab_negativecard>Karta dawcy AB-</entityname.ab_negativecard>
+  <entitydescription.ab_negativecard>Może pobrać krew od: O-, A-, B-, AB-
+Może oddać krew dla: AB-, AB+</entitydescription.ab_negativecard>
+  <!-- Donor card AB+ -->
+  <entityname.ab_positivecard>Karta dawcy AB+</entityname.ab_positivecard>
+  <entitydescription.ab_positivecard>Może pobrać krew od: wszystkich
+Może oddać krew dla: AB+</entitydescription.ab_positivecard>
+  <!-- ================================================= Bodyparts ================================================= -->
+  <!-- Right Arm -->
+  <entityname.rarm>Prawa ręka</entityname.rarm>
+  <entitydescription.rarm>Odcięta prawa ręka. Można ją chirurgicznie przyszyć po ‖color:gui.orange‖przepiłowaniu kości‖end‖. Odcięte kończyny powoli ulegają rozkładowi, o ile nie są schłodzone, jednak stan kończyny nie ma znaczenia przy przeszczepie. Kości są bogate w ‖color:gui.blue‖wapń‖end‖ i stanowią smaczny przysmak dla zwierzaków.</entitydescription.rarm>
+  <!-- Left Arm -->
+  <entityname.larm>Lewa ręka</entityname.larm>
+  <entitydescription.larm>Odcięta lewa ręka. Można ją chirurgicznie przyszyć po ‖color:gui.orange‖przepiłowaniu kości‖end‖. Odcięte kończyny powoli ulegają rozkładowi, o ile nie są schłodzone, jednak stan kończyny nie ma znaczenia przy przeszczepie. Kości są bogate w ‖color:gui.blue‖wapń‖end‖ i stanowią smaczny przysmak dla zwierzaków.</entitydescription.larm>
+  <!-- Right Leg -->
+  <entityname.rleg>Prawa noga</entityname.rleg>
+  <entitydescription.rleg>Odcięta prawa noga. Można ją chirurgicznie przyszyć po ‖color:gui.orange‖przepiłowaniu kości‖end‖. Odcięte kończyny powoli ulegają rozkładowi, o ile nie są schłodzone, jednak stan kończyny nie ma znaczenia przy przeszczepie. Kości są bogate w ‖color:gui.blue‖wapń‖end‖ i stanowią smaczny przysmak dla zwierzaków.</entitydescription.rleg>
+  <!-- Left Leg -->
+  <entityname.lleg>Lewa noga</entityname.lleg>
+  <entitydescription.lleg>Odcięta lewa noga. Można ją chirurgicznie przyszyć po ‖color:gui.orange‖przepiłowaniu kości‖end‖. Odcięte kończyny powoli ulegają rozkładowi, o ile nie są schłodzone, jednak stan kończyny nie ma znaczenia przy przeszczepie. Kości są bogate w ‖color:gui.blue‖wapń‖end‖ i stanowią smaczny przysmak dla zwierzaków.</entitydescription.lleg>
+  <!-- Severed Head -->
+  <entityname.headta>Szczątki głowy</entityname.headta>
+  <entitydescription.headta>Szczątki ludzkiej głowy, która została odstrzelona. Twarz jest zmasakrowana i praktycznie nie do rozpoznania, głowa będzie powoli ulegać rozkładowi, o ile nie zostanie schłodzona. Kości są bogate w ‖color:gui.blue‖wapń‖end‖ i stanowią smaczny przysmak dla zwierzaków. Nie, nie da się jej przeszczepić, nawet o tym nie myśl.</entitydescription.headta>
+  <!-- Amputated Head -->
+  <entityname.headsa>Amputowana głowa</entityname.headsa>
+  <entitydescription.headsa>Amputowana głowa w worku, która będzie powoli ulegać rozkładowi, o ile nie zostanie schłodzona. Kości są bogate w ‖color:gui.blue‖wapń‖end‖ i stanowią smaczny przysmak dla zwierzaków. Nie, nie da się jej przeszczepić, nawet o tym nie myśl.</entitydescription.headsa>
+  <!-- Right Arm Prosthesis -->
+  <!--<entityname.rarmp>Right Arm Bionic Prosthesis</entityname.rarmp>
+  <entitydescription.rarmp>A bionic right arm. Can be used to treat amputation, transforming into a biological arm. Can be attached after ‖color:gui.orange‖Sawing Bones‖end‖.</entitydescription.rarmp> -->
+  <!-- Left Arm Prosthesis -->
+  <!--<entityname.larmp>Left Arm Bionic Prosthesis</entityname.larmp>
+  <entitydescription.larmp>A bionic left arm. Can be used to treat amputation, transforming into a biological arm. Can be attached after ‖color:gui.orange‖Sawing Bones‖end‖.</entitydescription.larmp> -->
+  <!-- Right Leg Prosthesis -->
+  <!--<entityname.rlegp>Right Leg Bionic Prosthesis</entityname.rlegp>
+  <entitydescription.rlegp>A bionic right leg. Can be used to treat amputation, transforming into a biological arm. Can be attached after ‖color:gui.orange‖Sawing Bones‖end‖.</entitydescription.rlegp> -->
+  <!-- Left Leg Prosthesis -->
+  <!--<entityname.llegp>Left Leg Bionic Prosthesis</entityname.llegp>
+  <entitydescription.llegp>A bionic left leg. Can be used to treat amputation, transforming into a biological arm. Can be attached after ‖color:gui.orange‖Sawing Bones‖end‖.</entitydescription.llegp> -->
+  <!-- Liver Transplant Item -->
+  <entityname.livertransplant>Przeszczep wątroby</entityname.livertransplant>
+  <entitydescription.livertransplant>Ludzka wątroba. Aby dokonać przeszczepu narządu, stary trzeba usunąć, a na jego miejsce włożyć nowy. Narządy szybko ulegają rozkładowi, jeśli nie są schłodzone ani umieszczone w człowieku, i są smacznym przysmakiem dla zwierzaków.</entitydescription.livertransplant>
+  <entityname.livertransplant_q1>Przeszczep wątroby</entityname.livertransplant_q1>
+  <entitydescription.livertransplant_q1>Ludzka wątroba. Aby dokonać przeszczepu narządu, stary trzeba usunąć, a na jego miejsce włożyć nowy. Narządy szybko ulegają rozkładowi, jeśli nie są schłodzone ani umieszczone w człowieku, i są smacznym przysmakiem dla zwierzaków.</entitydescription.livertransplant_q1>
+  <entityname.livertransplant_q2>Przeszczep wątroby</entityname.livertransplant_q2>
+  <entityname.livertransplant_q3>Przeszczep wątroby</entityname.livertransplant_q3>
+  <entityname.livertransplant_q4>Przeszczep wątroby</entityname.livertransplant_q4>
+  <entityname.livertransplant_q5>Przeszczep wątroby</entityname.livertransplant_q5>
+  <!-- Lungs Transplant Item -->
+  <entityname.lungtransplant>Przeszczep płuc</entityname.lungtransplant>
+  <entitydescription.lungtransplant>Ludzkie płuca. Aby dokonać przeszczepu narządu, stary trzeba usunąć, a na jego miejsce włożyć nowy. Narządy szybko ulegają rozkładowi, jeśli nie są schłodzone ani umieszczone w człowieku, i są smacznym przysmakiem dla zwierzaków.</entitydescription.lungtransplant>
+  <entityname.lungtransplant_q1>Przeszczep płuc</entityname.lungtransplant_q1>
+  <entitydescription.lungtransplant_q1>Ludzkie płuca. Aby dokonać przeszczepu narządu, stary trzeba usunąć, a na jego miejsce włożyć nowy. Narządy szybko ulegają rozkładowi, jeśli nie są schłodzone ani umieszczone w człowieku, i są smacznym przysmakiem dla zwierzaków.</entitydescription.lungtransplant_q1>
+  <entityname.lungtransplant_q2>Przeszczep płuc</entityname.lungtransplant_q2>
+  <entityname.lungtransplant_q3>Przeszczep płuc</entityname.lungtransplant_q3>
+  <entityname.lungtransplant_q4>Przeszczep płuc</entityname.lungtransplant_q4>
+  <entityname.lungtransplant_q5>Przeszczep płuc</entityname.lungtransplant_q5>
+  <!-- Kidney Transplant Item -->
+  <entityname.kidneytransplant>Przeszczep nerki</entityname.kidneytransplant>
+  <entitydescription.kidneytransplant>Ludzka nerka. Aby dokonać przeszczepu narządu, stary trzeba usunąć, a na jego miejsce włożyć nowy. Narządy szybko ulegają rozkładowi, jeśli nie są schłodzone ani umieszczone w człowieku, i są smacznym przysmakiem dla zwierzaków.</entitydescription.kidneytransplant>
+  <entityname.kidneytransplant_q1>Przeszczep nerki</entityname.kidneytransplant_q1>
+  <entitydescription.kidneytransplant_q1>Ludzka nerka. Aby dokonać przeszczepu narządu, stary trzeba usunąć, a na jego miejsce włożyć nowy. Narządy szybko ulegają rozkładowi, jeśli nie są schłodzone ani umieszczone w człowieku, i są smacznym przysmakiem dla zwierzaków.</entitydescription.kidneytransplant_q1>
+  <entityname.kidneytransplant_q2>Przeszczep nerki</entityname.kidneytransplant_q2>
+  <entityname.kidneytransplant_q3>Przeszczep nerki</entityname.kidneytransplant_q3>
+  <entityname.kidneytransplant_q4>Przeszczep nerki</entityname.kidneytransplant_q4>
+  <entityname.kidneytransplant_q5>Przeszczep nerki</entityname.kidneytransplant_q5>
+  <!-- Heart Transplant Item -->
+  <entityname.hearttransplant>Przeszczep serca</entityname.hearttransplant>
+  <entitydescription.hearttransplant>Ludzkie serce. Aby dokonać przeszczepu narządu, stary trzeba usunąć, a na jego miejsce włożyć nowy. Narządy szybko ulegają rozkładowi, jeśli nie są schłodzone ani umieszczone w człowieku, i są smacznym przysmakiem dla zwierzaków.</entitydescription.hearttransplant>
+  <entityname.hearttransplant_q1>Przeszczep serca</entityname.hearttransplant_q1>
+  <entitydescription.hearttransplant_q1>Ludzkie serce. Aby dokonać przeszczepu narządu, stary trzeba usunąć, a na jego miejsce włożyć nowy. Narządy szybko ulegają rozkładowi, jeśli nie są schłodzone ani umieszczone w człowieku, i są smacznym przysmakiem dla zwierzaków.</entitydescription.hearttransplant_q1>
+  <entityname.hearttransplant_q2>Przeszczep serca</entityname.hearttransplant_q2>
+  <entityname.hearttransplant_q3>Przeszczep serca</entityname.hearttransplant_q3>
+  <entityname.hearttransplant_q4>Przeszczep serca</entityname.hearttransplant_q4>
+  <entityname.hearttransplant_q5>Przeszczep serca</entityname.hearttransplant_q5>
+  <!-- Brain Transplant Item -->
+  <entityname.braintransplant>Przeszczep mózgu</entityname.braintransplant>
+  <entitydescription.braintransplant>Ludzki mózg. Aby dokonać przeszczepu narządu, stary trzeba usunąć, a na jego miejsce włożyć nowy. Mózg ulega rozkładowi nawet po schłodzeniu, jest wyjątkowo delikatny i również jest smacznym przysmakiem dla zwierzaków.</entitydescription.braintransplant>
+  <!-- Arm Locks -->
+  <entityname.armlock>Niesprawna ręka</entityname.armlock>
+  <entitydescription.armlock>Ta ręka stała się bezużyteczna! \nMoże to być spowodowane ‖color:gui.red‖Zwichnięciem‖end‖, ‖color:gui.red‖Złamaniem‖end‖ lub ‖color:gui.red‖Amputacją‖end‖.</entitydescription.armlock>
+  <!-- ================================================= Consumables ================================================= -->
+  <!-- Mannitol -->
+  <entityname.mannitol>Mannitol</entityname.mannitol>
+  <entitydescription.mannitol>Alkohol cukrowy stosowany w leczeniu znacznego ‖color:gui.green‖Niedotlenienia mózgu‖end‖ i zmniejszający o połowę tempo jego narastania. Nie zadziała jednak, jeśli pacjent ma poniżej 70% ciśnienia krwi lub nieutlenioną krew. Dodatkowo powoduje ‖color:gui.red‖uszkodzenie serca‖end‖ i ‖color:gui.red‖nerek‖end‖. W razie niepowodzenia jest mniej skuteczny i powoduje więcej ‖color:gui.red‖uszkodzeń serca‖end‖ i ‖color:gui.red‖nerek‖end‖.</entitydescription.mannitol>
+  <!-- Streptokinase -->
+  <entityname.streptokinase>Streptokinaza</entityname.streptokinase>
+  <entitydescription.streptokinase>Enzym rozkładający zakrzepy, przydatny w leczeniu ‖color:gui.green‖Zawałów serca‖end‖. Zwiększa jednak ryzyko ‖color:gui.red‖Udaru‖end‖, jeśli użytkownik ma ponad 150% ciśnienia krwi. Dodatkowo służy do leczenia ‖color:gui.green‖Wstrząsu hemotransfuzyjnego‖end‖.</entitydescription.streptokinase>
+  <!-- Azathioprine -->
+  <entityname.immunosuppressant>Azatiopryna</entityname.immunosuppressant>
+  <entitydescription.immunosuppressant>Lek immunosupresyjny, który obniża ‖color:gui.green‖Odporność‖end‖ pacjenta. Jest przydatny, aby zapobiec ‖color:gui.green‖odrzuceniu przeszczepu‖end‖ lub ‖color:gui.green‖podać niezgodną grupę krwi‖end‖ bez wywołania reakcji immunologicznej. Niższa odporność czyni jednak pacjenta bardziej podatnym na ‖color:gui.red‖Sepsę‖end‖. Jeśli po przeszczepie narządu natychmiast przestaje on działać, został odrzucony przez układ odpornościowy. W razie niepowodzenia powoduje ‖color:gui.red‖Sepsę‖end‖.</entitydescription.immunosuppressant>
+  <!-- Thiamine -->
+  <entityname.thiamine>Tiamina</entityname.thiamine>
+  <entitydescription.thiamine>Znana również jako witamina B1. Te tabletki nieznacznie zwiększają ‖color:gui.green‖regenerację narządów‖end‖. W razie niepowodzenia są mniej skuteczne.</entitydescription.thiamine>
+  <!-- Antibiotic ointment -->
+  <entityname.ointment>Maść z antybiotykiem</entityname.ointment>
+  <entitydescription.ointment>Antyseptyczny żel wspomagający walkę z ‖color:gui.green‖Zainfekowanymi ranami‖end‖ i łagodzący drobne ‖color:gui.green‖Oparzenia‖end‖. W razie niepowodzenia jest mniej skuteczna.</entitydescription.ointment>
+  <!-- Tourniquet -->
+  <entityname.tourniquet>Opaska uciskowa</entityname.tourniquet>
+  <entitydescription.tourniquet>Przedmiot zapobiegający ‖color:gui.green‖utracie krwi przy krwawieniu tętniczym‖end‖. Nie można jej użyć na ‖color:gui.red‖tętnicy szyjnej‖end‖. Kończyna z założoną opaską z czasem ulegnie ‖color:gui.red‖Gangrenie‖end‖, a opaska jest zdejmowana podczas operacji. W razie niepowodzenia powoduje ‖color:gui.red‖uraz tępy‖end‖.</entitydescription.tourniquet>
+  <!-- Drainage -->
+  <entityname.drainage>Drenaż</entityname.drainage>
+  <entitydescription.drainage>Leczy ‖color:gui.green‖Odmę płucną‖end‖ i ‖color:gui.green‖Tamponadę serca‖end‖, odprowadzając odpowiednio powietrze i płyn. Można go użyć po ‖color:gui.orange‖rozchyleniu skóry‖end‖.</entitydescription.drainage>
+  <!-- Needle -->
+  <entityname.needle>Igła</entityname.needle>
+  <entitydescription.needle>Specjalistyczna igła służąca do rozprężania nagromadzonego powietrza i płynu, stosowana jako pierwsza pomoc przy ‖color:gui.green‖Odmie płucnej‖end‖ i ‖color:gui.green‖Tamponadzie serca‖end‖. Jeśli pacjent nie ma jeszcze Odmy płucnej, ‖color:gui.red‖spowoduje ją‖end‖. W razie niepowodzenia powoduje ‖color:gui.red‖uszkodzenie narządów‖end‖ i ‖color:gui.red‖krwawienie‖end‖.</entitydescription.needle>
+  <!-- Ringer's solution -->
+  <entityname.ringerssolution>Roztwór Ringera</entityname.ringerssolution>
+  <entitydescription.ringerssolution>Roztwór izotoniczny zwiększający ‖color:gui.green‖Ciśnienie krwi‖end‖, który dodatkowo powoduje ‖color:gui.green‖Alkalozę‖end‖. W razie niepowodzenia działa krócej.</entitydescription.ringerssolution>
+  <!-- Propofol -->
+  <entityname.propofol>Propofol</entityname.propofol>
+  <entitydescription.propofol>Ogólny ‖color:gui.green‖środek znieczulający‖end‖. Jego działanie rozpoczyna się po pewnym czasie i nie trwa zbyt długo. Pacjenci pod wpływem znieczulenia są ‖color:gui.red‖nieprzytomni‖end‖ i nie otrzymują ‖color:gui.green‖Szoku traumatycznego‖end‖ od zabiegów chirurgicznych. Stosowanie może wiązać się z różnymi niegroźnymi ‖color:gui.red‖skutkami ubocznymi‖end‖.</entitydescription.propofol>
+  <!-- Gypsum -->
+  <entityname.gypsum>Gips</entityname.gypsum>
+  <entitydescription.gypsum>Proszek, z którego można uformować opatrunek gipsowy. Służy do unieruchomienia ‖color:gui.green‖Złamań kończyn‖end‖, umożliwiając ich zrost. Używany po ‖color:gui.blue‖zabandażowaniu‖end‖ kończyny. W razie niepowodzenia zostaje zużyty bez utworzenia opatrunku.</entitydescription.gypsum>
+  <!-- Gel coolant pack -->
+  <entityname.gelipack>Żelowy wkład chłodzący</entityname.gelipack>
+  <entitydescription.gelipack>Opakowanie z zimnym żelem, które znacznie zwiększa naturalne gojenie ‖color:gui.green‖Urazów tępych‖end‖ i z czasem leczy ‖color:gui.green‖Krwotok wewnętrzny‖end‖. Jest nieskuteczny przy ‖color:gui.red‖innych rodzajach obrażeń‖end‖ i pogarsza ‖color:gui.red‖Zakażenia‖end‖. Efekty zwiększające naturalne gojenie nie działają, jeśli uraz przekracza próg naturalnego gojenia. Można go użyć do trzech razy i traci skuteczność, jeśli nie jest przechowywany w chłodzie. Po schłodzeniu jego stan z czasem się regeneruje. W razie niepowodzenia czas chłodzenia jest krótszy.</entitydescription.gelipack>
+  <!-- ================================================= Other Equipment ================================================= -->
+  <!-- Manual defibrillator -->
+  <entityname.defibrillator>Ręczny defibrylator</entityname.defibrillator>
+  <entitydescription.defibrillator>Narzędzie wykorzystujące energię baterii do leczenia ‖color:gui.green‖Zatrzymania akcji serca‖end‖ lub ‖color:gui.green‖Migotania‖end‖. Do leczenia Zatrzymania akcji serca lepiej używać ‖color:gui.blue‖AED‖end‖, jeśli umiejętność medyczna jest poniżej 80. Do leczenia Migotania użyj zamiast niego ‖color:gui.blue‖AED‖end‖, jeśli umiejętność medyczna jest poniżej 100. W razie niepowodzenia powoduje ‖color:gui.red‖Zatrzymanie akcji serca‖end‖.</entitydescription.defibrillator>
+  <!-- Automated external defibrillator / AED -->
+  <entityname.aed>AED</entityname.aed>
+  <entitydescription.aed>AED wykorzystuje energię baterii, dając niewielką szansę na wyleczenie ‖color:gui.green‖Zatrzymania akcji serca‖end‖ i gwarantując zresetowanie ‖color:gui.green‖Migotania‖end‖. Do leczenia Zatrzymania akcji serca użyj zamiast niego ‖color:gui.blue‖Ręcznego defibrylatora‖end‖, jeśli umiejętność medyczna jest powyżej 80.</entitydescription.aed>
+  <!-- Ambu bag -->
+  <entityname.bvm>Worek Ambu</entityname.bvm>
+  <entitydescription.bvm>Worek Ambu leczy ‖color:gui.green‖niski poziom tlenu‖end‖ po podłączeniu butli z tlenem, a gdy będzie w butli tlenit to leczy także ‖color:gui.green‖Zatrzymanie oddechu‖end‖.</entitydescription.bvm>
+  <!-- AutoPulse -->
+  <entityname.autocpr>AutoPulse</entityname.autocpr>
+  <entitydescription.autocpr>Urządzenie zakładane na tors pacjenta. Z czasem leczy ‖color:gui.green‖Zatrzymanie akcji serca‖end‖ i ‖color:gui.green‖Migotanie‖end‖. Noszenie AutoPulse dodatkowo zwiększa ‖color:gui.green‖Ciśnienie krwi‖end‖, co może być przydatne w nagłych wypadkach. Pamiętaj, aby je zdjąć, gdy nie jest już potrzebne! Można je też założyć przez interfejs zdrowia, a zdjąć za pomocą ‖color:gui.blue‖Klucza‖end‖ użytego na torsie.</entitydescription.autocpr>
+  <!-- Trauma shears -->
+  <entityname.traumashears>Nożyce ratownicze</entityname.traumashears>
+  <entitydescription.traumashears>Narzędzie służące do zdejmowania ‖color:gui.green‖Bandaży‖end‖ lub ‖color:gui.green‖Gipsu‖end‖. W razie niepowodzenia powoduje ‖color:gui.red‖krwawienie‖end‖ i ‖color:gui.red‖rany szarpane‖end‖.</entitydescription.traumashears>
+  <!-- Wheelchair -->
+  <entityname.nt_wheelchair>Wózek inwalidzki</entityname.nt_wheelchair>
+  <entitydescription.nt_wheelchair>Przedmiot zajmujący miejsce odzieży wierzchniej pacjenta. Pozwala poruszać się za pomocą rąk, dzięki czemu łatwiej się przemieszczać z uszkodzonymi nogami.</entitydescription.nt_wheelchair>
+  <!-- Blue Shark -->
+  <entityname.blahaj>Niebieski rekin</entityname.blahaj>
+  <entitydescription.blahaj>Słodka maskotka, która nieznacznie zmniejsza ‖color:gui.green‖Psychozę‖end‖ za każdym razem, gdy pacjent zostanie nią uderzony :3</entitydescription.blahaj>
+  <!-- Lizard Doggo -->
+  <entityname.lizarddoggo>Jaszczurzy piesek</entityname.lizarddoggo>
+  <entitydescription.lizarddoggo>Słodka maskotka, która nieznacznie zmniejsza ‖color:gui.green‖Psychozę‖end‖ za każdym razem, gdy pacjent zostanie nią uderzony. NIE KARM GO ODPADAMI RADIOAKTYWNYMI!!!</entitydescription.lizarddoggo>
+  <!-- Analgesic Tank -->
+  <entityname.analgesictank>Zbiornik z analgetykiem</entityname.analgesictank>
+  <entitydescription.analgesictank>Zbiornik z analgetykami, który można zamontować na ‖color:gui.blue‖Stole chirurgicznym‖end‖, aby zapewnić leżącemu pacjentowi wystarczającą ‖color:gui.green‖Analgezję‖end‖ do przeprowadzenia operacji. Można go też użyć w ‖color:gui.blue‖Worku Ambu‖end‖, ale powoduje wtedy dodatkowe ‖color:gui.red‖Uzależnienie‖end‖.</entitydescription.analgesictank>
+  <!-- Dialysis Filter -->
+  <entityname.dialyzer>Filtr dializacyjny</entityname.dialyzer>
+  <entitydescription.dialyzer>Filtr, który można zamontować na ‖color:gui.blue‖Stole chirurgicznym‖end‖, aby zmniejszyć ‖color:gui.green‖Alkalozę‖end‖ i ‖color:gui.green‖Kwasicę‖end‖ leżącego pacjenta. Redukowanie tych dolegliwości niesie niewielkie ryzyko wystąpienia ‖color:gui.red‖Sepsy‖end‖.</entitydescription.dialyzer>
+  <!-- Toxin Filter -->
+  <entityname.toxfilter>Filtr toksyn</entityname.toxfilter>
+  <entitydescription.toxfilter>Filtr, który można zamontować na ‖color:gui.blue‖Stole chirurgicznym‖end‖, aby leczyć ‖color:gui.green‖Zatrucia‖end‖ leżącego pacjenta. Choć działa wolniej niż antidota, potrafi leczyć wszystkie podstawowe trucizny. Leczenie zatruć niesie niewielkie ryzyko wystąpienia ‖color:gui.red‖Sepsy‖end‖.</entitydescription.toxfilter>
+  <!-- Health scanner -->
+  <entityname.healthscanner>Skaner zdrowia</entityname.healthscanner>
+  <entitydescription.healthscanner>Narzędzie wykorzystujące energię baterii do wyświetlania dolegliwości. Można go wycelować w osobę, aby uzyskać skan całego ciała, lub użyć w interfejsie zdrowia, aby wyświetlić dolegliwości konkretnej części ciała. Użycie skanera powoduje niewielką ilość ‖color:gui.red‖Choroby popromiennej‖end‖. Nie wyświetla grupy krwi, ‖color:gui.red‖Sepsy‖end‖, ‖color:gui.green‖Odporności‖end‖, ‖color:gui.red‖Kwasicy‖end‖, ‖color:gui.red‖Alkalozy‖end‖ ani leków; do tego potrzebny jest ‖color:gui.blue‖Analizator hematologiczny‖end‖.</entitydescription.healthscanner>
+  <!-- Medical container -->
+  <entityname.medtoolbox>Pojemnik medyczny</entityname.medtoolbox>
+  <entitydescription.medtoolbox>Może przechowywać leki i narzędzia medyczne.</entitydescription.medtoolbox>
+  <!-- Surgery toolbox -->
+  <!--<entityname.surgerytoolbox>Surgery Toolbox</entityname.surgerytoolbox>
+  <entitydescription.surgerytoolbox>Can store many small items that are used during surgery</entitydescription.surgerytoolbox> -->
+  <!-- Surgery toolbox (Kit) -->
+  <!--<entityname.surgerytoolboxset>Surgery Toolbox</entityname.surgerytoolboxset>
+  <entitydescription.surgerytoolboxset>Can store many small items that are used during surgery</entitydescription.surgerytoolboxset>
+  <displayname.surgeryset>[itemname] (kit)</displayname.surgeryset>
+  <displayname.surgerysetscalpel>[itemname] (kit, organ scalpels)</displayname.surgerysetscalpel> -->
+  <!-- Refrigerated crate -->
+  <entityname.organcrate>Chłodzona skrzynia</entityname.organcrate>
+  <entitydescription.organcrate>Skrzynia do przechowywania cennych narządów i kończyn gotowych do przeszczepu. Narządy szybko ulegają rozkładowi poza skrzynią, a kończyny wolniej. Narządy i kończyny regenerują się w chłodzie, ale tylko jeśli narząd ma ponad 90% sprawności, a kończyna ponad 95%.</entitydescription.organcrate>
+  <!-- Medical starter crate -->
+  <entityname.medstartercrate>Medyczna skrzynia startowa</entityname.medstartercrate>
+  <entitydescription.medstartercrate>Po zdobyciu ta skrzynia wygeneruje przedmioty pierwszej pomocy i niezbędne narzędzia chirurgiczne.</entitydescription.medstartercrate>
+  <!-- Refrigerated container -->
+  <entityname.organtoolbox>Chłodzony pojemnik</entityname.organtoolbox>
+  <entitydescription.organtoolbox>Pojemnik do przechowywania cennych narządów i kończyn gotowych do przeszczepu. Narządy szybko ulegają rozkładowi poza pojemnikiem, a kończyny wolniej. Narządy i kończyny regenerują się w chłodzie, ale tylko jeśli narząd ma ponad 90% sprawności, a kończyna ponad 95%.</entitydescription.organtoolbox>
+  <!-- Body bag -->
+  <entityname.bodybag>Worek na zwłoki</entityname.bodybag>
+  <entitydescription.bodybag>Worek zajmujący miejsce odzieży wierzchniej pacjenta lub zwłok. Pozwala ‖color:gui.green‖ciągnąć je z pełną prędkością‖end‖, ale żywa osoba nie może oddychać przez worek, co powoduje ‖color:gui.red‖niski poziom tlenu‖end‖.</entitydescription.bodybag>
+  <!-- Stasis bag -->
+  <entityname.stasisbag>Worek stazy</entityname.stasisbag>
+  <entitydescription.stasisbag>Worek zajmujący miejsce odzieży wierzchniej pacjenta, chroniący przed ciśnieniem do głębokości 7000 metrów. Powoduje ‖color:gui.red‖Zatrzymanie akcji serca‖end‖, ‖color:gui.red‖Zatrzymanie oddechu‖end‖, ‖color:gui.red‖utratę przytomności‖end‖ i ‖color:gui.red‖uniemożliwia operacje chirurgiczne‖end‖, ale w trakcie noszenia ‖color:gui.green‖wstrzymuje postęp negatywnych dolegliwości‖end‖. Podczas noszenia worek zużywa się o 1% co cztery sekundy.</entitydescription.stasisbag>
+  <stasisbagequipconfirmation>Stracisz przytomność. Czy na pewno chcesz założyć worek stazy?</stasisbagequipconfirmation>
+  <!-- ================================================= Surgical Equipment ================================================= -->
+  <!-- Scalpel -->
+  <entityname.advscalpel>Skalpel</entityname.advscalpel>
+  <entitydescription.advscalpel>Narzędzie służące do wykonywania ‖color:gui.orange‖nacięć chirurgicznych‖end‖ podczas operacji. Nacięcie to pierwszy krok każdej operacji, ale powoduje ‖color:gui.red‖utratę krwi‖end‖, chyba że potem użyje się ‖color:gui.blue‖Kleszczyków hemostatycznych‖end‖. Dodatkowo nacięć można dokonać tylko wtedy, gdy pacjent nie czuje bólu, a pacjenci, którzy odzyskają czucie bólu w trakcie operacji, otrzymają ‖color:gui.red‖Szok traumatyczny‖end‖. W razie niepowodzenia powoduje ‖color:gui.red‖krwawienie‖end‖ i ‖color:gui.red‖rany szarpane‖end‖.</entitydescription.advscalpel>
+  <!-- Hemostat -->
+  <entityname.advhemostat>Kleszczyki hemostatyczne</entityname.advhemostat>
+  <entitydescription.advhemostat>Narzędzie służące do ‖color:gui.orange‖zaciskania naczyń krwionośnych‖end‖ podczas operacji. Drugi krok w większości operacji, wykonywany po ‖color:gui.orange‖nacięciu chirurgicznym‖end‖.</entitydescription.advhemostat>
+  <!-- Skin retractors -->
+  <entityname.advretractors>Retraktory skórne</entityname.advretractors>
+  <entitydescription.advretractors>Narzędzie służące do ‖color:gui.orange‖rozchylania skóry‖end‖ podczas operacji. Rozchylenie skóry to trzeci krok w większości operacji, ale powoduje ‖color:gui.red‖Szok traumatyczny‖end‖, jeśli pacjent jest przytomny i nie leży na łóżku ani nie znajduje się w pobliżu ‖color:gui.blue‖Stołu chirurgicznego‖end‖ lub szpitalnego łóżka. Używane po ‖color:gui.orange‖zaciśnięciu kleszczykami hemostatycznymi‖end‖. W razie niepowodzenia powoduje ‖color:gui.red‖uszkodzenia wewnętrzne‖end‖.</entitydescription.advretractors>
+  <!-- Tweezers -->
+  <entityname.tweezers>Pinceta</entityname.tweezers>
+  <entitydescription.tweezers>Małe narzędzie służące do usuwania niepożądanych tkanek. Po ‖color:gui.orange‖rozchyleniu skóry‖end‖ pinceta może posłużyć do usunięcia niektórych ‖color:gui.green‖Ciał obcych‖end‖ lub zamiany ‖color:gui.green‖Urazu tępego‖end‖ i ‖color:gui.green‖Uszkodzeń wewnętrznych‖end‖ w ‖color:gui.blue‖możliwe do zszycia‖end‖ ‖color:gui.red‖rany szarpane‖end‖. ‖color:gui.green‖Ciała obce‖end‖ można też usuwać przez otwarte rany postrzałowe lub głębokie uszkodzenia tkanek, ale powoduje to niewielki ‖color:gui.red‖Szok traumatyczny‖end‖. W razie niepowodzenia powoduje ‖color:gui.red‖uszkodzenia wewnętrzne‖end‖.</entitydescription.tweezers>
+  <!-- Surgical saw -->
+  <entityname.surgerysaw>Piła chirurgiczna</entityname.surgerysaw>
+  <entitydescription.surgerysaw>Narzędzie służące do ‖color:gui.orange‖przepiłowywania kości‖end‖. Po ‖color:gui.orange‖rozchyleniu skóry‖end‖ kości można przepiłować, aby usunąć istniejące kończyny lub dodać nowe. Wymiana kończyn jest wymagana, jeśli Gangrena przekroczy 15%. W razie niepowodzenia powoduje ‖color:gui.red‖krwawienie‖end‖, ‖color:gui.red‖uszkodzenia wewnętrzne‖end‖ i ‖color:gui.red‖rany szarpane‖end‖.</entitydescription.surgerysaw>
+  <!-- Suture -->
+  <entityname.suture>Szwy</entityname.suture>
+  <entitydescription.suture>Biodegradowalne szwy służące do zakończenia operacji. Użycie kończy operację na dowolnym etapie. Dodatkowo można nimi ‖color:gui.orange‖zszywać‖end‖ ‖color:gui.green‖Rany otwarte‖end‖ i znacznie zmniejszać zewnętrzne ‖color:gui.green‖Krwawienie‖end‖. W razie niepowodzenia powodują ‖color:gui.red‖uszkodzenia wewnętrzne‖end‖.</entitydescription.suture>
+  <!-- Surgical drill -->
+  <entityname.surgicaldrill>Wiertarka chirurgiczna</entityname.surgicaldrill>
+  <entitydescription.surgicaldrill>Narzędzie służące do ‖color:gui.orange‖wiercenia kości‖end‖ podczas operacji. Po ‖color:gui.orange‖rozchyleniu skóry‖end‖ kości można nawiercić, aby przeprowadzić ‖color:gui.orange‖zabieg osteosyntezy‖end‖, który może naprawić Złamania. W razie niepowodzenia powoduje ‖color:gui.red‖krwawienie‖end‖ i ‖color:gui.red‖uszkodzenia wewnętrzne‖end‖.</entitydescription.surgicaldrill>
+  <!-- Osteosynthesis implants -->
+  <entityname.osteosynthesisimplants>Implanty osteosyntezy</entityname.osteosynthesisimplants>
+  <entitydescription.osteosynthesisimplants>Tytanowe implanty służące do naprawy Złamań. Można je zamontować po ‖color:gui.orange‖nawierceniu kości‖end‖. W przypadku całkowitej Martwicy kości ‖color:gui.orange‖zabieg osteosyntezy‖end‖ trzeba wykonać na wszystkich częściach ciała. W razie niepowodzenia powodują ‖color:gui.red‖krwawienie‖end‖ i ‖color:gui.red‖uszkodzenia wewnętrzne‖end‖.</entitydescription.osteosynthesisimplants>
+  <!-- Spinal cord implants -->
+  <entityname.spinalimplant>Implanty rdzenia kręgowego</entityname.spinalimplant>
+  <entitydescription.spinalimplant>Tytanowe implanty służące do naprawy urazów rdzenia kręgowego. Można je zamontować po ‖color:gui.orange‖rozchyleniu skóry‖end‖. Rdzeń kręgowy zostanie jednak ponownie uszkodzony, jeśli Złamanie szyi nie zostanie naprawione ‖color:gui.orange‖zabiegiem osteosyntezy‖end‖. W razie niepowodzenia powodują ‖color:gui.red‖krwawienie‖end‖ i ‖color:gui.red‖uszkodzenia wewnętrzne‖end‖.</entitydescription.spinalimplant>
+  <!-- Surgery table -->
+  <entityname.operatingtable>Stół chirurgiczny</entityname.operatingtable>
+  <entitydescription.operatingtable>Przenośna wersja szpitalnego łóżka, przeznaczona do montażu na okrętach podwodnych. Podobnie jak szpitalne łóżko zapewnia ‖color:gui.green‖Sztuczną wentylację‖end‖. Dodatkowo ma zainstalowane elektryczne styki, które wyświetlają parametry życiowe osoby. Wbudowane są miejsca na ‖color:gui.blue‖Zbiornik z analgetykiem‖end‖, jeden z ‖color:gui.blue‖Filtrów‖end‖ oraz ‖color:gui.blue‖Chłodzoną skrzynię‖end‖. Aby użyć ‖color:gui.blue‖Zbiornika z analgetykiem‖end‖ i ‖color:gui.blue‖Filtrów‖end‖ na nieprzytomnym pacjencie, trzeba go przymusowo położyć na stole.</entitydescription.operatingtable>
+  <itemmsgmodifytable>[[attack]] Interakcja</itemmsgmodifytable>
+  <operatingtabellabel>Ulepszenia stołu chirurgicznego</operatingtabellabel>
+  <!-- Multipurpose scalpel -->
+  <entityname.multiscalpel>Wielofunkcyjny skalpel</entityname.multiscalpel>
+  <entitydescription.multiscalpel>Nowatorski skalpel. Jest wyłączony i wymaga aktywacji. W rękach praktyka panel przycisków pozwala aktywować skalpel i przełączać się między operacjami: wykonywaniem nacięć, pobieraniem narządów, zdejmowaniem bandaży lub popełnianiem błędów w sztuce.</entitydescription.multiscalpel>
+  <multiscalpel.incision>Aktywny tryb: nacięcie chirurgiczne</multiscalpel.incision>
+  <multiscalpel.kidneys>Aktywny tryb: pobranie nerek</multiscalpel.kidneys>
+  <multiscalpel.liver>Aktywny tryb: pobranie wątroby</multiscalpel.liver>
+  <multiscalpel.lungs>Aktywny tryb: pobranie płuc</multiscalpel.lungs>
+  <multiscalpel.heart>Aktywny tryb: pobranie serca</multiscalpel.heart>
+  <multiscalpel.brain>Aktywny tryb: pobranie mózgu</multiscalpel.brain>
+  <multiscalpel.bandage>Aktywny tryb: zdejmowanie bandaży i gipsu / błąd w sztuce</multiscalpel.bandage>
+  <multiscalpel.speedflex>Tryb: adaptacyjne pobieranie narządów. Po ‖color:gui.orange‖rozchyleniu skóry‖end‖ użyj na odpowiedniej kończynie, aby usunąć następujące ‖color:gui.blue‖narządy‖end‖. Aby pobrać ‖color:gui.blue‖narządy‖end‖ bez wszczepiania nowych, użyj na odpowiedniej kończynie dwukrotnie. Weź do ręki, aby zmienić tryb.
+- Głowa: ‖color:gui.blue‖Mózg‖end‖
+- Lewa ręka: ‖color:gui.blue‖Nerki‖end‖
+- Tors: ‖color:gui.blue‖Wątroba‖end‖
+- Prawa ręka: ‖color:gui.blue‖Serce‖end‖
+- Lewa noga: ‖color:gui.blue‖Płuca‖end‖</multiscalpel.speedflex>
+  <multiscalpel.btn.incision>Nacięcie</multiscalpel.btn.incision>
+  <multiscalpel.btn.kidneys>Nerki</multiscalpel.btn.kidneys>
+  <multiscalpel.btn.liver>Wątroba</multiscalpel.btn.liver>
+  <multiscalpel.btn.lungs>Płuca</multiscalpel.btn.lungs>
+  <multiscalpel.btn.heart>Serce</multiscalpel.btn.heart>
+  <multiscalpel.btn.brain>Mózg</multiscalpel.btn.brain>
+  <multiscalpel.btn.bandage>Bandaże, gips, błąd w sztuce</multiscalpel.btn.bandage>
+  <multiscalpel.btn.speedflex>Adaptacyjne pobieranie narządów</multiscalpel.btn.speedflex>
+  <!-- Surgery Kit -->
+  <entityname.surgerykit>Zestaw chirurgiczny</entityname.surgerykit>
+  <entitydescription.surgerykit>Zestaw zawierający wszystkie podstawowe narzędzia chirurgiczne, jakich może potrzebować medyk, z dodatkowym miejscem na inne przedmioty. \n\n‖color:gui.blue‖Umożliwia używanie wszystkich podstawowych narzędzi Neurotrauma w menu zdrowia.‖end‖</entitydescription.surgerykit>
+  <!-- ================================================= Toggleable ================================================= -->
+  <!-- Sodium nitroprusside -->
+  <entityname.pressuremeds>Nitroprusydek sodu</entityname.pressuremeds>
+  <entitydescription.pressuremeds>Lek stosowany do obniżania ‖color:gui.green‖Ciśnienia krwi‖end‖. W razie niepowodzenia jest mniej skuteczny.</entitydescription.pressuremeds>
+  <!-- Endovascular balloon -->
+  <entityname.endovascballoon>Balon wewnątrznaczyniowy</entityname.endovascballoon>
+  <entitydescription.endovascballoon>Balon wprowadzany do pękniętej aorty. Zapobiega ‖color:gui.green‖utracie krwi‖end‖ spowodowanej pęknięciem, ale zator powoduje z czasem ‖color:gui.red‖Gangrenę‖end‖. Można go zainstalować po ‖color:gui.orange‖nacięciu skalpelem‖end‖.</entitydescription.endovascballoon>
+  <!-- Medical stent -->
+  <entityname.medstent>Stent medyczny</entityname.medstent>
+  <entitydescription.medstent>Stent, który można wprowadzić do aorty, aby naprawić pęknięcie. Należy go użyć po ‖color:gui.blue‖Balonie wewnątrznaczyniowym‖end‖.</entitydescription.medstent>
+  <!-- Antiseptic -->
+  <entityname.antiseptic>Antyseptyk</entityname.antiseptic>
+  <entitydescription.antiseptic>Używany przez ‖color:gui.blue‖Spryskiwacz antyseptyczny‖end‖, skutecznie leczy ‖color:gui.green‖Zainfekowane rany‖end‖.</entitydescription.antiseptic>
+  <!-- Antiseptic sprayer -->
+  <entityname.antisepticspray>Spryskiwacz antyseptyczny</entityname.antisepticspray>
+  <entitydescription.antisepticspray>Aplikuje ‖color:gui.blue‖Antyseptyk‖end‖ do walki z ‖color:gui.green‖Zainfekowanymi ranami‖end‖.</entitydescription.antisepticspray>
+  <!-- Organ procurement scalpel: Liver -->
+  <entityname.organscalpel_liver>Skalpel do pobierania narządów: wątroba</entityname.organscalpel_liver>
+  <entitydescription.organscalpel_liver>Specjalistyczny skalpel do usuwania wątroby.</entitydescription.organscalpel_liver>
+  <!-- Organ procurement scalpel: Kidneys -->
+  <entityname.organscalpel_kidneys>Skalpel do pobierania narządów: nerki</entityname.organscalpel_kidneys>
+  <entitydescription.organscalpel_kidneys>Specjalistyczny skalpel do usuwania nerek.</entitydescription.organscalpel_kidneys>
+  <!-- Organ procurement scalpel: Lungs -->
+  <entityname.organscalpel_lungs>Skalpel do pobierania narządów: płuca</entityname.organscalpel_lungs>
+  <entitydescription.organscalpel_lungs>Specjalistyczny skalpel do usuwania płuc.</entitydescription.organscalpel_lungs>
+  <!-- Organ procurement scalpel: Heart -->
+  <entityname.organscalpel_heart>Skalpel do pobierania narządów: serce</entityname.organscalpel_heart>
+  <entitydescription.organscalpel_heart>Specjalistyczny skalpel do usuwania serca.</entitydescription.organscalpel_heart>
+  <!-- Organ procurement scalpel: Brain -->
+  <entityname.organscalpel_brain>Skalpel do pobierania narządów: mózg</entityname.organscalpel_brain>
+  <entitydescription.organscalpel_brain>Specjalistyczny skalpel do usuwania mózgu.</entitydescription.organscalpel_brain>
+  <!-- ================================================= Vanilla Overrides ================================================= -->
+  <!-- 99% of this is by the goat ThousandFields. -->
+  <!-- Alien Blood -->
+  <entitydescription.alienblood>Krew pobrana z europańskiej formy życia. Jest ‖color:gui.red‖niezgodna‖end‖ z ludzką krwią i nie powinno sie ludzią jej dawać.</entitydescription.alienblood>
+  <!-- Saline -->
+  <entitydescription.antibloodloss1>Wlew chlorku sodu zwiększający ‖color:gui.green‖Ciśnienie krwi‖end‖, który dodatkowo powoduje ‖color:gui.green‖Kwasicę‖end‖. W razie niepowodzenia działa krócej.</entitydescription.antibloodloss1>
+  <!-- Bandages -->
+  <entitydescription.antibleeding1>Podstawowe bandaże, przydatne w leczeniu ‖color:gui.green‖Krwawienia‖end‖, zwiększające naturalne gojenie ‖color:gui.green‖drobnych Oparzeń‖end‖ i ‖color:gui.green‖ran‖end‖. Dodatkowo zabandażowanie stabilizuje ‖color:gui.green‖Złamania‖end‖ i ‖color:gui.green‖Zwichnięcia‖end‖. Efekty zwiększające tempo naturalnego gojenia nie działają, jeśli uraz przekracza próg naturalnego gojenia. W razie niepowodzenia są mniej skuteczne. Stabilizacja zapobiega: \n- osiągnięciu przez złamania rąk 100% \n- wywołaniu przez złamania szyi urazu rdzenia kręgowego i uszkodzeń wewnętrznych \n- wywołaniu przez złamania żeber odmy płucnej \n- wywołaniu przez zwichnięcia uszkodzeń wewnętrznych \n- zablokowaniu rąk przez zwichnięcia \n- oraz przywraca sprawność zwichniętych nóg</entitydescription.antibleeding1>
+  <!-- Plastiseal -->
+  <entitydescription.antibleeding2>Syntetyczna skóra o właściwościach hemostatycznych, skutecznie tamująca ‖color:gui.green‖krwawienia‖end‖ i dobrze leczy ‖color:gui.green‖drobne Oparzenia‖end‖, jednocześnie zwiększając naturalne gojenie ‖color:gui.green‖Ran‖end‖. Dodatkowo stabilizuje ‖color:gui.green‖Złamania‖end‖ i ‖color:gui.green‖Zwichnięcia‖end‖. Można go też użyć do leczenia ‖color:gui.green‖Oparzeń trzeciego stopnia‖end‖ po ‖color:gui.orange‖rozchyleniu skóry‖end‖. W razie niepowodzenia jest mniej skuteczny.</entitydescription.antibleeding2>
+  <!-- Opium -->
+  <entitydescription.opium>Stosunkowo łagodny ‖color:gui.blue‖Opioid‖end‖ o działaniu ‖color:gui.green‖przeciwbólowym‖end‖, pozyskiwany z wodnego maku. Najczęściej używany do produkcji morfiny i fentanylu. W razie niepowodzenia jest mniej skuteczny, a ryzyko ‖color:gui.red‖Uzależnienia‖end‖ i ‖color:gui.red‖Przedawkowania‖end‖ jest większe.</entitydescription.opium>
+  <!-- Morphine -->
+  <entitydescription.antidama1>Silny ‖color:gui.blue‖Opioid‖end‖ o działaniu ‖color:gui.green‖przeciwbólowym‖end‖, ale nadużywanie powoduje ‖color:gui.red‖Uzależnienie‖end‖ i ‖color:gui.red‖Przedawkowanie‖end‖. W razie niepowodzenia jest mniej skuteczna, a ryzyko ‖color:gui.red‖Uzależnienia‖end‖ i ‖color:gui.red‖Przedawkowania‖end‖ jest większe.</entitydescription.antidama1>
+  <!-- Fentanyl -->
+  <entitydescription.antidama2>Bardzo silny ‖color:gui.blue‖Opioid‖end‖ o działaniu ‖color:gui.green‖przeciwbólowym‖end‖, ale nadużywanie powoduje ‖color:gui.red‖Uzależnienie‖end‖ i ‖color:gui.red‖Przedawkowanie‖end‖. Analgezja nie tylko zapobiega ‖color:gui.green‖bólowi‖end‖, ale także zmniejsza ‖color:gui.green‖otrzymywane obrażenia‖end‖ i zwiększa ‖color:gui.green‖odporność na ogłuszenie‖end‖. W razie niepowodzenia jest mniej skuteczny, a ryzyko ‖color:gui.red‖uzależnienia‖end‖ i ‖color:gui.red‖przedawkowania‖end‖ jest większe.</entitydescription.antidama2>
+  <!-- Naloxone -->
+  <entitydescription.antinarc>Antagonista opioidów stosowany w leczeniu ‖color:gui.green‖Zespołu odstawiennego‖end‖ i ‖color:gui.green‖Przedawkowania‖end‖ opioidów. Dodatkowo zmniejsza ‖color:gui.green‖Analgezję‖end‖. W razie niepowodzenia jest mniej skuteczny i może wywołać krótką ‖color:gui.red‖Śpiączkę‖end‖.</entitydescription.antinarc>
+  <!-- Broad-Spectrum Antibiotics -->
+  <entitydescription.antibiotics>Antybiotyk działający na szeroki zakres bakterii, co czyni go skutecznym lekiem na ‖color:gui.green‖Sepsę‖end‖ i, w mniejszym stopniu, na ‖color:gui.green‖Zakażenie Skorupnikiem‖end‖. Jednak jego szerokie działanie powoduje ‖color:gui.red‖uszkodzenie narządów‖end‖. Używany jako składnik wielu związków medycznych. W razie niepowodzenia jest mniej skuteczny.</entitydescription.antibiotics>
+  <!-- Adrenaline -->
+  <entitydescription.adrenaline>Naturalnie występujący hormon. Na krótki czas podnosi ‖color:gui.green‖Ciśnienie krwi‖end‖ pacjenta, zwiększa ‖color:gui.green‖obrażenia w walce wręcz‖end‖, zmniejsza o połowę ‖color:gui.green‖tempo Migotania‖end‖, zapobiega ‖color:gui.green‖bólowi‖end‖ oraz blokowaniu kończyn i spowolnieniom wynikającym ze ‖color:gui.green‖Złamań‖end‖ i ‖color:gui.green‖Zwichnięć‖end‖. Po użyciu leczy też ‖color:gui.green‖Zatrzymanie akcji serca‖end‖, usuwa ‖color:gui.green‖ogłuszenie‖end‖ i na krótko zmniejsza ‖color:gui.green‖nadchodzące ogłuszenia‖end‖.</entitydescription.adrenaline>
+  <!-- Captain's Pipe -->
+  <entitydescription.captainspipe>Na uspokojenie nerwów, gdy morze jest wzburzone. Niestety płuca to też poczują.</entitydescription.captainspipe>
+  <!-- Cigar -->
+  <entitydescription.cigar>Życie marynarza podwodnego jest wyczerpujące psychicznie, ale może to wyśmienicie wykonane cygaro trochę ukoi twoje nerwy. Niestety płuca to też poczują.</entitydescription.cigar>
+  <!-- Liquid Oxygenite -->
+  <entitydescription.liquidoxygenite>‖color:gui.red‖Niestabilna‖end‖ strzykawka z tlenitem, którą można wstrzyknąć, wymuszając na krótki czas ‖color:gui.green‖utlenowanie krwi‖end‖. Jej toksyczność powoduje jednak niewielkie ‖color:gui.red‖uszkodzenie narządów‖end‖. W razie niepowodzenia utlenowanie jest ‖color:gui.red‖chwilowe‖end‖, a ‖color:gui.red‖narządy są dodatkowo uszkadzane‖end‖. Niedotlenienie komórek uszkadza mózg i narządy i jest główną przyczyną śmierci w wyniku obrażeń bojowych.</entitydescription.liquidoxygenite>
+  <!-- Deusizine -->
+  <entitydescription.deusizine>Stymulant zwiększający ‖color:gui.green‖wytrzymałość mięśni‖end‖, który można stosować w leczeniu ‖color:gui.green‖Uszkodzeń wewnętrznych‖end‖, ‖color:gui.green‖Niedotlenienia‖end‖ i ‖color:gui.green‖Utraty krwi‖end‖. W razie niepowodzenia jest mniej skuteczny.</entitydescription.deusizine>
+  <!-- Antibiotic Glue -->
+  <entitydescription.antibleeding3>Klej antybiotykowy o właściwościach hemostatycznych. Niemal natychmiast zasklepia ‖color:gui.green‖krwawiące‖end‖ rany i zapobiega ich ‖color:gui.green‖Zakażeniu‖end‖. Skuteczny również przy ‖color:gui.green‖Oparzeniach‖end‖. W razie niepowodzenia może spowodować ‖color:gui.red‖ruchome skrzepy‖end‖ w krwiobiegu.</entitydescription.antibleeding3>
+  <!-- Methamphetamine -->
+  <entitydescription.meth>Silny stymulant układu nerwowego, tymczasowo zwiększający ‖color:gui.green‖szybkość mięśni‖end‖. Jest jednak ‖color:gui.red‖uzależniający‖end‖, nieznacznie uszkadza ‖color:gui.red‖narządy‖end‖ i powoduje trochę ‖color:gui.red‖Niedotlenienia mózgu‖end‖. W razie niepowodzenia jest mniej skuteczna, bardziej ‖color:gui.red‖uzależniająca‖end‖ i powoduje większe ‖color:gui.red‖obrażenia‖end‖.</entitydescription.meth>
+  <!-- Anabolic Steroids -->
+  <entitydescription.steroids>Tymczasowo zwiększają ‖color:gui.green‖siłę mięśni‖end‖ i ‖color:gui.green‖wytrzymałość‖end‖. Są uzależniające. W razie niepowodzenia są mniej skuteczne i bardziej ‖color:gui.red‖uzależniające‖end‖.</entitydescription.steroids>
+  <!-- Hyperzine -->
+  <entitydescription.hyperzine>Wyjątkowo silny stymulant mięśni na te chwile, gdy musisz biec szybciej. Zwiększa ‖color:gui.green‖siłę mięśni‖end‖, ‖color:gui.green‖wytrzymałość‖end‖ i ‖color:gui.green‖szybkość‖end‖ oraz zmniejsza ‖color:gui.green‖podatność na ogłuszenie‖end‖. Jest ‖color:gui.red‖uzależniający‖end‖ i powoduje niewielką ilość ‖color:gui.red‖Niedotlenienia mózgu‖end‖. W razie niepowodzenia jest bardziej ‖color:gui.red‖uzależniający‖end‖ i powoduje większe ‖color:gui.red‖uszkodzenie mózgu‖end‖.</entitydescription.hyperzine>
+  <!-- Haloperidol -->
+  <entitydescription.antipsychosis>Silny lek ‖color:gui.green‖przeciwpsychotyczny‖end‖, skuteczny w leczeniu ‖color:gui.green‖Zespołu odstawiennego po alkoholu‖end‖. W razie niepowodzenia jest mniej skuteczny.</entitydescription.antipsychosis>
+  <!-- Anaparalyzant -->
+  <entitydescription.antiparalysis>Lek na ‖color:gui.green‖Paraliż‖end‖, który przedwcześnie kończy ‖color:gui.green‖Znieczulenie‖end‖. Nadmierne stosowanie może powodować ‖color:gui.red‖Psychozę‖end‖. W razie niepowodzenia jest mniej skuteczny i powoduje więcej ‖color:gui.red‖Psychozy‖end‖.</entitydescription.antiparalysis>
+  <!-- Tonic Liquid -->
+  <entitydescription.tonicliquid>Roztwór medyczny o umiarkowanej skuteczności w leczeniu ‖color:gui.green‖Uszkodzeń wewnętrznych‖end‖, ale częściej używany do ‖color:gui.green‖wydłużania czasu działania‖end‖ leków we krwi i środków zwiększających wydolność.</entitydescription.tonicliquid>
+  <!-- Nitroglycerin -->
+  <entitydescription.nitroglycerin>Wysoce niestabilna ciecz, która może wybuchnąć pod wpływem ciepła lub uderzenia. Podana pacjentowi powoduje rozszerzenie naczyń i obniża ‖color:gui.green‖Ciśnienie krwi‖end‖.</entitydescription.nitroglycerin>
+  <!-- Pomegrenade Extract -->
+  <entitydescription.pomegrenadeextract>Skoncentrowany sok z granatu. Ma niewielkie właściwości ‖color:gui.green‖gojące rany‖end‖, w tym ‖color:gui.green‖Rany zszyte‖end‖. W razie niepowodzenia jest mniej skuteczny.</entitydescription.pomegrenadeextract>
+  <!-- Combat Stimulant -->
+  <entitydescription.combatstimulantsyringe>Wysoce zaawansowany stymulant, dzięki któremu użytkownik szybko regeneruje się po ‖color:gui.green‖Obrażeniach‖end‖, ‖color:gui.green‖Oparzeniach‖end‖ i ‖color:gui.green‖Utracie krwi‖end‖. Dodatkowo szybko krzepnie ‖color:gui.green‖zewnętrzne‖end‖ i ‖color:gui.green‖wewnętrzne krwawienie‖end‖. Jest ‖color:gui.red‖uzależniający‖end‖. W razie niepowodzenia jest bardziej ‖color:gui.red‖uzależniający‖end‖.</entitydescription.combatstimulantsyringe>
+  <!-- Ethanol -->
+  <entitydescription.ethanol>Alkohol medyczny używany jako składnik w produkcji różnych leków. Picie w trakcie służby nie jest zalecane, a nadmierne picie obciąża wątrobę.</entitydescription.ethanol>
+  <!-- Rum -->
+  <entitydescription.rum>Wyborny trunek wytwarzany min. z ekstraktu ze zguby raptora lub soku z granatu. Niektórzy puryści twierdzą, że prawdziwy rum robi się z trzciny cukrowej, ale powodzenia w szukaniu jej na Europie. Jego moc wystarcza, by wyleczyć wczesną fazę ‖color:gui.green‖Zakażenia Skorupnika‖end‖, nadmierne picie obciąży wątrobę.</entitydescription.rum>
+  <!-- Diving Knife -->
+  <entitydescription.divingknife>Dźga, kłuje, tnie i rąbie. Można go też użyć do zdejmowania starych ‖color:gui.green‖Bandaży‖end‖. W razie niepowodzenia powoduje ‖color:gui.red‖rany szarpane‖end‖ i ‖color:gui.red‖krwawienie‖end‖.</entitydescription.divingknife>
+  <!-- Raptor Bane Extract -->
+  <entitydescription.raptorbaneextract>Skoncentrowany sok z zguby raptora. Łagodnie trujący dla ludzi, katastrofalnie trujący dla błotozaurów. Wywołuje u ludzi wymioty, co czyni go dobrym lekiem na ‖color:gui.green‖Kwasicę‖end‖. W razie niepowodzenia nie wywołuje wymiotów.</entitydescription.raptorbaneextract>
+  <!-- Protein Bar -->
+  <entitydescription.proteinbar>Może zawierać śladowe ilości galeny. Leczy część zewnętrznych ‖color:gui.green‖Obrażeń‖end‖ i ‖color:gui.green‖Oparzeń‖end‖.</entitydescription.proteinbar>
+  <!-- Stabilozine -->
+  <entitydescription.stabilozine>Używana jako składnik w produkcji różnych leków. Sama w sobie może spowalniać skutki ‖color:gui.green‖trucizn‖end‖ i ‖color:gui.green‖Choroby popromiennej‖end‖. W razie niepowodzenia jest mniej skuteczna.</entitydescription.stabilozine>
+  <!-- Hallucinogenic Bufotoxin -->
+  <entitydescription.hallucinogenicbufotoxin>Halucynogenna toksyna wydzielana przez niektóre europańskie gatunki. W razie potrzeby służy jako ‖color:gui.green‖lek przeciwparalityczny‖end‖.</entitydescription.hallucinogenicbufotoxin>
+  <!-- Cyanide -->
+  <entitydescription.cyanide>Wysoce toksyczna substancja chemiczna, która powoduje szybką śmierć po podaniu wystarczająco dużej dawki. Może być używana jako ryzykowna metoda eliminacji ‖color:gui.green‖Zakażeń Skorupnikiem‖end‖.</entitydescription.cyanide>
+  <!-- Europabrew -->
+  <entitydescription.europabrew>Obosieczny wywar chemiczny. Choć aktywuje układ odpornościowy, umiarkowanie lecząc ‖color:gui.green‖zatrucia‖end‖, znacząco osłabia też cel, czyniąc go bardziej podatnym na wszelkie ‖color:gui.red‖Obrażenia‖end‖, ‖color:gui.red‖Oparzenia‖end‖ i ‖color:gui.red‖Zakażenia Skorupnika‖end‖.</entitydescription.europabrew>
+  <!-- Sufforin -->
+  <entitydescription.sufforin>Podstępna neurotoksyna, niewykrywalna we wczesnych stadiach. Powoduje utratę wzroku i ostatecznie śmierć. Może być używana jako ryzykowna metoda eliminacji ‖color:gui.green‖Zakażeń Skorupnika‖end‖.</entitydescription.sufforin>
+  <!-- Antirad -->
+  <entitydescription.antirad>Spowalnia degradację komórek spowodowaną promieniowaniem. W razie niepowodzenia jest mniej skuteczny.</entitydescription.antirad>
+  <!-- Calyxanide -->
+  <entitydescription.calyxanide>Lek przeciwpasożytniczy stosowany w leczeniu ‖color:gui.green‖Zakażeń Skorupnikiem‖end‖. W razie niepowodzenia jest mniej skuteczny.</entitydescription.calyxanide>
+  <!-- Extinguisher -->
+  <entitydescription.extinguisher>Ręczna gaśnica na dwutlenek węgla. Gasi również płonących ludzi.</entitydescription.extinguisher>
+  <!-- Diving Suit -->
+  <entitydescription.divingsuit>Atmosferyczny skafander nurkowy zdolny wytrzymać ogromne ciśnienie pod skorupą Europy. Zapewnia odpowiednią ochronę tylko do głębokości 4000 metrów; poniżej wymagany jest skafander otchłanny lub bojowy. Hermetyczne skafandry tego typu z łatwością gaszą płomienie.</entitydescription.divingsuit>
+  <!-- Repair Pack -->
+  <entitydescription.repairpack>Prowizoryczne narzędzie wielofunkcyjne, zdolne szybko naprawić zarówno usterki mechaniczne, jak i elektryczne. Podobnie jak ‖color:gui.blue‖Klucz‖end‖ można go użyć do nastawiania ‖color:gui.green‖Zwichnięć‖end‖. W razie niepowodzenia skutkuje ‖color:gui.red‖Złamaniem‖end‖.</entitydescription.repairpack>
+  <!-- Wrench -->
+  <entitydescription.wrench>Umożliwia naprawy mechaniczne. Służy też do nastawiania ‖color:gui.green‖Zwichnięć‖end‖, co wymaga o połowę mniejszej umiejętności, jeśli pacjent nie czuje bólu. Nieudane nastawienie Zwichnięcia skutkuje jednak ‖color:gui.red‖Złamaniem‖end‖.</entitydescription.wrench>
+  <!-- Syringe Gun -->
+  <entitydescription.syringegun>Wystrzeliwuje ampułko-strzykawki z lekami lub truciznami. Wygląda na to, że nie jest kompatybilny z ‖color:gui.blue‖Opioidami‖end‖.</entitydescription.syringegun>
+  <!-- Advanced Syringe Gun -->
+  <entitydescription.advancedsyringegun>Wystrzeliwuje ampułko-strzykawki z lekami lub truciznami. Ma większą pojemność i wbudowany skaner zdrowia. Wygląda na to, że nie jest kompatybilny z ‖color:gui.blue‖Opioidami‖end‖.</entitydescription.advancedsyringegun>
+  <!-- ================================================= Unused ================================================= -->
+  <!-- Emergency Suit -->
+  <!--<entityname.emergencysuit>Emergency suit</entityname.emergencysuit>
+<entitydescription.emergencysuit>Makes it relatively safe for using a defibrillator and performing all kinds of surgeries. Stops movement, but has a battery slot to power artificial ventilation.</entitydescription.emergencysuit>-->
+  <!-- Regenerative ointment -->
+  <entityname.skinaid>Maść regeneracyjna</entityname.skinaid>
+  <entitydescription.skinaid>Silny żel regeneracyjny wspomagający naturalne gojenie większości powierzchownych urazów.</entitydescription.skinaid>
+  <!-- ================================================= Miscellaneous Translations ================================================= -->
+  <!-- Emergency Suit Equip Warning -->
+  <!--<emergencysuitequipconfirmation>Equipping this will cause you to go immobile. Are you sure?</emergencysuitequipconfirmation>-->
+  <!-- ================================================= AI Voicelines ================================================= -->
+  <!-- Fractured Neck -->
+  <npcdialogsym.fracturedneck_1>Chyba złamałem sobie kark do jasne cholery!</npcdialogsym.fracturedneck_1>
+  <npcdialogsym.fracturedneck_2>Moja szyja głośno chrupnęła!</npcdialogsym.fracturedneck_2>
+  <!-- Carotid Arterial Bleeding -->
+  <npcdialogsym.carotidarterialcut_1>KREW MI TRYSKA Z TĘTNICY!</npcdialogsym.carotidarterialcut_1>
+  <npcdialogsym.carotidarterialcut_2>K###A TRACĘ KREW!</npcdialogsym.carotidarterialcut_2>
+  <!-- Arterial Bleeding -->
+  <npcdialogsym.arterialcut_1>K###a krew tryska mi z jednej z kończyn!</npcdialogsym.arterialcut_1>
+  <npcdialogsym.arterialcut_2>Mocno krwawię z jednej z kończyn!</npcdialogsym.arterialcut_2>
+  <!-- Vomiting Blood -->
+  <npcdialogsym.vomitingblood_1>Wymiotuję krwią!</npcdialogsym.vomitingblood_1>
+  <npcdialogsym.vomitingblood_2>Przed chwilą zwymiotowałem krwią!</npcdialogsym.vomitingblood_2>
+  <npcdialogsym.vomitingblood_3>Moje wymiociny są krwawe!</npcdialogsym.vomitingblood_3>
+  <!-- Pale Skin -->
+  <npcdialogsym.paleskin_1>Moja skóra blednie!</npcdialogsym.paleskin_1>
+  <npcdialogsym.paleskin_2>Jest mi zimno, a skóra zmienia kolor!</npcdialogsym.paleskin_2>
+  <!-- Confusion -->
+  <npcdialogsym.confusion_1>Czuję się zdezorientowany..</npcdialogsym.confusion_1>
+  <npcdialogsym.confusion_2>Zupełnie się pogubiłem.. co się kurna dzieje?</npcdialogsym.confusion_2>
+  <npcdialogsym.confusion_3>Co sie dzieje..</npcdialogsym.confusion_3>
+  <!-- Lightheadedness -->
+  <npcdialogsym.lightheadedness_1>Kręci mi się w głowie..</npcdialogsym.lightheadedness_1>
+  <npcdialogsym.lightheadedness_2>Wszystko wiruje wokół mnie..</npcdialogsym.lightheadedness_2>
+  <npcdialogsym.lightheadedness_3>Czuję się jakoś dziwnie..</npcdialogsym.lightheadedness_3>
+  <!-- Abdominal Pain -->
+  <npcdialogsym.abdominalpain_1>Strasznie boli mnie brzuch!</npcdialogsym.abdominalpain_1>
+  <npcdialogsym.abdominalpain_2>Coś w moim brzuchu bardzo mnie boli!</npcdialogsym.abdominalpain_2>
+  <npcdialogsym.abdominalpain_3>Czuję ból w brzuchu!</npcdialogsym.abdominalpain_3>
+  <!-- Inflammation -->
+  <npcdialogsym.inflammation_1>Jedna z moich ran jest bardzo ciepła!</npcdialogsym.inflammation_1>
+  <npcdialogsym.inflammation_2>Jedna z moich ran puchnie!</npcdialogsym.inflammation_2>
+  <npcdialogsym.inflammation_3>Jedna z moich ran jest bardzo czerwona!</npcdialogsym.inflammation_3>
+  <!-- Gangrene -->
+  <npcdialogsym.gangrene_1>Jedna z moich kończyn czernieje!</npcdialogsym.gangrene_1>
+  <npcdialogsym.gangrene_2>Tracę czucie w jednej z kończyn!</npcdialogsym.gangrene_2>
+  <npcdialogsym.gangrene_3>Chyba jedna z moich kończyn gnije!</npcdialogsym.gangrene_3>
+  <!-- Fever -->
+  <npcdialogsym.fever_1>Czuję, jakbym płonął do cholery!</npcdialogsym.fever_1>
+  <npcdialogsym.fever_2>Mam gorączkę!</npcdialogsym.fever_2>
+  <npcdialogsym.fever_3>Jest mi gorąco, a mimo to cały drżę!</npcdialogsym.fever_3>
+  <!-- Headache -->
+  <npcdialogsym.headache_1>Głowa mi pęka!</npcdialogsym.headache_1>
+  <npcdialogsym.headache_2>Głowa mnie ciągle nap####dala!</npcdialogsym.headache_2>
+  <npcdialogsym.headache_3>Ma ktoś ibuprofen? Boli mnie głowa.</npcdialogsym.headache_3>
+  <npcdialogsym.headache_4>Mam pulsujący ból głowy!</npcdialogsym.headache_4>
+  <!-- Blurred Vision -->
+  <npcdialogsym.blurredvision_1>Nic nie widzę, cały ekran przed oczami mam rozmazany!</npcdialogsym.blurredvision_1>
+  <npcdialogsym.blurredvision_2>Na niczym nie mogę skupić wzroku!</npcdialogsym.blurredvision_2>
+  <npcdialogsym.blurredvision_3>Nie widzę prawidłowo z jakiegoś powodu!</npcdialogsym.blurredvision_3>
+  <!-- Fractured Ribs -->
+  <npcdialogsym.fracturedribs_1>Trudno mi sie oddycha i coś mnie kuje w torsie!</npcdialogsym.fracturedribs_1>
+  <npcdialogsym.fracturedribs_2>Moja klatka piersiowa głośno trzasnęła!</npcdialogsym.fracturedribs_2>
+  <npcdialogsym.fracturedribs_3>Klatka boli mnie przy oddychaniu!</npcdialogsym.fracturedribs_3>
+  <!-- Fractured Skull -->
+  <npcdialogsym.fracturedskull_1>Moja czaszka głośno trzasnęła!</npcdialogsym.fracturedskull_1>
+  <npcdialogsym.fracturedskull_2>Ała.. Coś jest nie tak z moją głową!</npcdialogsym.fracturedskull_2>
+  <npcdialogsym.fracturedskull_3>Chyba za bardzo dostałem w głowę...</npcdialogsym.fracturedskull_3>
+  <!-- Fractured Extremity -->
+  <npcdialogsym.fracturedextremity_1>Chyba złamałem jedną z kończyn!</npcdialogsym.fracturedextremity_1>
+  <npcdialogsym.fracturedextremity_2>Jedna z moich kończyn głośno trzasnęła!</npcdialogsym.fracturedextremity_2>
+  <npcdialogsym.fracturedextremity_3>Nie mogę prawidłowo poruszyć kończyną!</npcdialogsym.fracturedextremity_3>
+  <!-- Dislocation -->
+  <npcdialogsym.dislocation_1>Zwichnąłem jedną z kończyn...</npcdialogsym.dislocation_1>
+  <npcdialogsym.dislocation_2>AAAŁ Jedna z moich kończyn dosłownie wyskoczyła ze stawu!!</npcdialogsym.dislocation_2>
+  <npcdialogsym.dislocation_3>Nie mogę prawidłowo poruszyć kończyną!</npcdialogsym.dislocation_3>
+  <!-- Chest Pain -->
+  <npcdialogsym.chestpain_1>Boli mnie w klatce piersiowej!</npcdialogsym.chestpain_1>
+  <npcdialogsym.chestpain_2>Ała czuję coś w klatce piersiowej!</npcdialogsym.chestpain_2>
+  <npcdialogsym.chestpain_3>Czuję ból w klatce piersiowej!</npcdialogsym.chestpain_3>
+  <!-- Weakness -->
+  <npcdialogsym.weakness_1>Czuję się taki słaby..</npcdialogsym.weakness_1>
+  <npcdialogsym.weakness_2>Nie chce mi sie pracować jak jestem tak osłabiony..</npcdialogsym.weakness_2>
+  <!-- Sweating -->
+  <npcdialogsym.sweating_1>Strasznie się pocę!</npcdialogsym.sweating_1>
+  <npcdialogsym.sweating_2>Jestem cały mokry przez ten pot cholerny!</npcdialogsym.sweating_2>
+  <npcdialogsym.sweating_3>Pot się ze mnie leje jak cholera!</npcdialogsym.sweating_3>
+  <!-- Shortness of Breath -->
+  <npcdialogsym.shortnessofbreath_1>Nie mogę normalnie oddychać!</npcdialogsym.shortnessofbreath_1>
+  <npcdialogsym.shortnessofbreath_2>Mam wrażenie, że nie mogę oddychać!?</npcdialogsym.shortnessofbreath_2>
+  <npcdialogsym.shortnessofbreath_3>Coś jest nie tak z moim oddechem...</npcdialogsym.shortnessofbreath_3>
+  <!-- Bloating -->
+  <npcdialogsym.bloating_1>Mój brzuch jest wzdęty!</npcdialogsym.bloating_1>
+  <npcdialogsym.bloating_2>Mój brzuch jest spuchnięty!</npcdialogsym.bloating_2>
+  <!-- Leg Swelling -->
+  <npcdialogsym.legswelling_1>Noga mi puchnie!</npcdialogsym.legswelling_1>
+  <npcdialogsym.legswelling_2>Moja noga jest dużo większa niż zwykle!</npcdialogsym.legswelling_2>
+  <!-- Craving -->
+  <npcdialogsym.craving_1>Naprawdę potrzebuję swojej działki..</npcdialogsym.craving_1>
+  <npcdialogsym.craving_2>Przydałoby mi się coś na poprawę humoru..</npcdialogsym.craving_2>
+  <!-- Palpitations -->
+  <npcdialogsym.palpitations_1>Serce mi wali jak masakra!</npcdialogsym.palpitations_1>
+  <npcdialogsym.palpitations_2>Moje serce bije szybciej niż zwykle!</npcdialogsym.palpitations_2>
+  <npcdialogsym.palpitations_3>Serce mi łomocze!</npcdialogsym.palpitations_3>
+  <!-- ================================================= HUI Button Translations ================================================= -->
+  <!-- Surgery Tools Button -->
+  <nt_huibutton_surgerytools>Narzędzia chirurgiczne</nt_huibutton_surgerytools>
+  <!-- Scalpel Button -->
+  <nt_huibutton_enabled_scalpel>Użyj skalpela na aktualnie wybranej kończynie. \nWymagana umiejętność medyczna: ‖color:gui.green‖30‖end‖</nt_huibutton_enabled_scalpel>
+  <!-- Hemostat Button -->
+  <nt_huibutton_enabled_hemostat>Użyj kleszczyków hemostatycznych na aktualnie wybranej kończynie. \nWymagana umiejętność medyczna: ‖color:gui.green‖Brak‖end‖</nt_huibutton_enabled_hemostat>
+  <!-- Skin Retractors Button -->
+  <nt_huibutton_enabled_skinretractors>Użyj retraktorów skórnych na aktualnie wybranej kończynie. \nWymagana umiejętność medyczna: ‖color:gui.green‖30‖end‖</nt_huibutton_enabled_skinretractors>
+  <!-- Surgical Drill Button -->
+  <nt_huibutton_enabled_surgicaldrill>Użyj wiertarki chirurgicznej na aktualnie wybranej kończynie. \nWymagana umiejętność medyczna: ‖color:gui.green‖45‖end‖</nt_huibutton_enabled_surgicaldrill>
+  <!-- Surgery Saw Button -->
+  <nt_huibutton_enabled_surgerysaw>Użyj piły chirurgicznej na aktualnie wybranej kończynie. \nWymagana umiejętność medyczna: ‖color:gui.green‖50‖end‖</nt_huibutton_enabled_surgerysaw>
+  <!-- Tweezers Button -->
+  <nt_huibutton_enabled_tweezers>Użyj pinczety na aktualnie wybranej kończynie. \nWymagana umiejętność medyczna: ‖color:gui.green‖30‖end‖</nt_huibutton_enabled_tweezers>
+  <!-- Trauma Shears Button -->
+  <nt_huibutton_enabled_traumashears>Użyj nożyc ratowniczych na aktualnie wybranej kończynie. \nWymagana umiejętność medyczna: ‖color:gui.green‖10‖end‖</nt_huibutton_enabled_traumashears>
+  <!-- Organ Scalpel Button -->
+  <nt_huibutton_enabled_organscalpel>Wymień lub usuń wybrany narząd w torsie lub głowie, w zależności od aktualnie wybranej kończyny.</nt_huibutton_enabled_organscalpel>
+  <!-- Disabled Tooltip for Surgery Kit Dependencies -->
+  <nt_huibutton_disabled_surgerykit>Wymaga Zestawu chirurgicznego w ekwipunku!</nt_huibutton_disabled_surgerykit>
+  <!-- ================================================= Config Options ================================================= -->
+  <!-- Pause Menu Button -->
+  <ntconfig.header.pausemenu>Konfiguracja Neurotraumy</ntconfig.header.pausemenu>
+  <!-- Save Preset -->
+  <ntconfig.tooltip.savepresetbutton>Utwórz nowy preset z aktualnie wybranymi ustawieniami.</ntconfig.tooltip.savepresetbutton>
+  <ntconfig.header.savepreset>Utwórz nowy preset</ntconfig.header.savepreset>
+  <!-- Load Preset -->
+  <ntconfig.tooltip.loadpresetbutton>Wczytaj istniejący preset i odpowiednio zmień ustawienia.</ntconfig.tooltip.loadpresetbutton>
+  <ntconfig.header.loadpreset>Wczytaj istniejący preset</ntconfig.header.loadpreset>
+  <!-- Button Row-->
+  <ntconfig.button.saveexit>Zapisz ustawienia w presecie i wyjdź</ntconfig.button.saveexit>
+  <ntconfig.button.discardexit>Odrzuć zmiany i wyjdź</ntconfig.button.discardexit>
+  <ntconfig.button.resetexit>Przywróć ustawienia domyślne i wyjdź</ntconfig.button.resetexit>
+  <ntconfig.resetconfirm.header>Resetowanie ustawień Neurotrauma</ntconfig.resetconfirm.header>
+  <ntconfig.resetconfirm.body>Czy na pewno chcesz przywrócić domyślne wartości ustawień Neurotrauma?</ntconfig.resetconfirm.body>
+  <ntconfig.resetconfirm.yes>Tak</ntconfig.resetconfirm.yes>
+  <ntconfig.resetconfirm.no>Nie</ntconfig.resetconfirm.no>
+  <!-- Default Pages -->
+  <ntconfig.defaultpage.prices>Dostosuj ceny przedmiotów</ntconfig.defaultpage.prices>
+  <ntconfig.defaultpage.itemchanges>Dostosuj przedmioty</ntconfig.defaultpage.itemchanges>
+  <ntconfig.defaultpage.afflictionchanges>Dostosuj dolegliwości</ntconfig.defaultpage.afflictionchanges>
+  <ntconfig.defaultpage.experimental>Eksperymentalne</ntconfig.defaultpage.experimental>
+  <!-- Default Warning -->
+  <ntconfig.body.defaultwarning>Konfigurację serwera może zmieniać tylko host lub upoważnieni klienci.</ntconfig.body.defaultwarning>
+  <!-- Reset Button-->
+  <ntconfig.tooltip.resetbutton>Przywróć domyślne</ntconfig.tooltip.resetbutton>
+  <!-- Credits -->
+  <ntconfig.header.credits>Twórcy moda</ntconfig.header.credits>
+  <!-- =================== Default Config Content =================== -->
+  <!-- Dislocation chance multiplier -->
+  <ntconfig.entryname.dislocationchance>Mnożnik szansy na Zwichnięcie</ntconfig.entryname.dislocationchance>
+  <ntconfig.entrydescription.dislocationchance>‖color:gui.green‖Wyłącz Zwichnięcia, ustawiając tę wartość na 0.‖end‖\n\nDostosuj szansę wystąpienia Zwichnięcia. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.dislocationchance>
+  <!-- Fracture chance multiplier -->
+  <ntconfig.entryname.fracturechance>Mnożnik szansy na Złamanie</ntconfig.entryname.fracturechance>
+  <ntconfig.entrydescription.fracturechance>‖color:gui.green‖Wyłącz Złamania, ustawiając tę wartość na 0.‖end‖\n\nDostosuj szansę wystąpienia Złamania. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.fracturechance>
+  <!-- Pneumothorax chance multiplier -->
+  <ntconfig.entryname.pneumothoraxchance>Mnożnik szansy na Odmę płucną</ntconfig.entryname.pneumothoraxchance>
+  <ntconfig.entrydescription.pneumothoraxchance>‖color:gui.green‖Wyłącz Odmy płucne, ustawiając tę wartość na 0.‖end‖\n\nDostosuj szansę wystąpienia Odmy płucnej. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.pneumothoraxchance>
+  <!-- Tamponade chance multiplier -->
+  <ntconfig.entryname.tamponadechance>Mnożnik szansy na Tamponadę serca</ntconfig.entryname.tamponadechance>
+  <ntconfig.entrydescription.tamponadechance>‖color:gui.green‖Wyłącz Tamponadę serca, ustawiając tę wartość na 0.‖end‖\n\nDostosuj szansę wystąpienia Tamponady serca. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.tamponadechance>
+  <!-- Heart attack chance multiplier -->
+  <ntconfig.entryname.heartattackchance>Mnożnik szansy na Zawał serca</ntconfig.entryname.heartattackchance>
+  <ntconfig.entrydescription.heartattackchance>‖color:gui.green‖Wyłącz Zawały serca, ustawiając tę wartość na 0.‖end‖\n\nDostosuj szansę wystąpienia Zawału serca. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.heartattackchance>
+  <!-- Stroke chance multiplier -->
+  <ntconfig.entryname.strokechance>Mnożnik szansy na Udar</ntconfig.entryname.strokechance>
+  <ntconfig.entrydescription.strokechance>‖color:gui.green‖Wyłącz Udary, ustawiając tę wartość na 0.‖end‖\n\nDostosuj szansę wystąpienia Udaru. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.strokechance>
+  <!-- Infection rate multiplier -->
+  <ntconfig.entryname.infectionrate>Mnożnik tempa Zakażeń</ntconfig.entryname.infectionrate>
+  <ntconfig.entrydescription.infectionrate>‖color:gui.green‖Wyłącz Zainfekowane rany, ustawiając tę wartość na 0.‖end‖\n\nDostosuj szansę wystąpienia Zainfekowanych ran. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.infectionrate>
+  <!-- Sepsis rate multiplier -->
+  <ntconfig.entryname.sepsisrate>Mnożnik tempa Sepsy</ntconfig.entryname.sepsisrate>
+  <ntconfig.entrydescription.sepsisrate>‖color:gui.green‖Wyłącz Sepsę, ustawiając tę wartość na 0.‖end‖\n\nDostosuj szansę wystąpienia Sepsy. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.sepsisrate>
+  <!-- CPR fracture chance multiplier -->
+  <ntconfig.entryname.cprfracturechance>Mnożnik szansy na Złamanie przy RKO (CPR)</ntconfig.entryname.cprfracturechance>
+  <ntconfig.entrydescription.cprfracturechance>‖color:gui.green‖Wyłącz Złamania przy RKO, ustawiając tę wartość na 0.‖end‖\n\nDostosuj szansę, że RKO spowoduje Złamania. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.cprfracturechance>
+  <!-- Traumatic amputation chance multiplier -->
+  <ntconfig.entryname.traumaticamputationchance>Mnożnik szansy na Amputację urazową</ntconfig.entryname.traumaticamputationchance>
+  <ntconfig.entrydescription.traumaticamputationchance>‖color:gui.green‖Wyłącz Amputacje urazowe, ustawiając tę wartość na 0.‖end‖\n\nDostosuj szansę wystąpienia Amputacji urazowej. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.traumaticamputationchance>
+  <!-- Neurotrauma gain rate -->
+  <ntconfig.entryname.neurotraumagain>Tempo narastania Niedotlenienia mózgu</ntconfig.entryname.neurotraumagain>
+  <ntconfig.entrydescription.neurotraumagain>Dostosuj tempo zmian Niedotlenienia mózgu. Mnożnik 0,5 zmniejszy tempo o 50%, a zwiększenie go do 1,5 zwiększy je o 50%.</ntconfig.entrydescription.neurotraumagain>
+  <!-- Organ damage gain rate -->
+  <ntconfig.entryname.organdamagegain>Tempo narastania uszkodzeń narządów</ntconfig.entryname.organdamagegain>
+  <ntconfig.entrydescription.organdamagegain>Dostosuj tempo zmian uszkodzeń poszczególnych narządów. Mnożnik 0,5 zmniejszy tempo o 50%, a zwiększenie go do 1,5 zwiększy je o 50%.</ntconfig.entrydescription.organdamagegain>
+  <!-- Fibrillation gain rate -->
+  <ntconfig.entryname.fibrillationspeed>Tempo narastania Migotania</ntconfig.entryname.fibrillationspeed>
+  <ntconfig.entrydescription.fibrillationspeed>Dostosuj tempo zmian Migotania. Mnożnik 0,5 zmniejszy tempo o 50%, a zwiększenie go do 1,5 zwiększy je o 50%.</ntconfig.entrydescription.fibrillationspeed>
+  <!-- Gangrene gain rate -->
+  <ntconfig.entryname.gangrenespeed>Tempo narastania Gangreny</ntconfig.entryname.gangrenespeed>
+  <ntconfig.entrydescription.gangrenespeed>Dostosuj tempo zmian Gangreny. Mnożnik 0,5 zmniejszy tempo o 50%, a zwiększenie go do 1,5 zwiększy je o 50%.</ntconfig.entrydescription.gangrenespeed>
+  <!-- Maximum fall damage multiplier -->
+  <ntconfig.entryname.falldamageceiling>Mnożnik maksymalnych obrażeń od upadku</ntconfig.entryname.falldamageceiling>
+  <ntconfig.entrydescription.falldamageceiling>‖color:gui.green‖Wyłącz obrażenia od upadku, ustawiając tę wartość na 0.‖end‖\n\nDostosuj maksymalną ilość obrażeń otrzymywanych od upadku. Mnożnik 0,5 zmniejszy ilość o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.falldamageceiling>
+  <!-- Falldamage multiplier -->
+  <ntconfig.entryname.falldamage>Mnożnik obrażeń od upadku</ntconfig.entryname.falldamage>
+  <ntconfig.entrydescription.falldamage>‖color:gui.green‖Wyłącz obrażenia od upadku, ustawiając tę wartość na 0.‖end‖\n\nDostosuj ilość obrażeń otrzymywanych od upadku. Mnożnik 0,5 zmniejszy ilość o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.falldamage>
+  <!-- Falldamage serious injury chance multiplier -->
+  <ntconfig.entryname.falldamageseriousinjurychance>Mnożnik szansy na poważne obrażenia od upadku</ntconfig.entryname.falldamageseriousinjurychance>
+  <ntconfig.entrydescription.falldamageseriousinjurychance>‖color:gui.green‖Sprawia, że upadek powoduje tylko drobne obrażenia, gdy ustawisz tę wartość na 0.‖end‖\n\nDostosuj szansę na poważne obrażenia spowodowane upadkiem. Mnożnik 0,5 zmniejszy szansę o 50%, a zwiększenie go do 1,5 zwiększy ją o 50%.</ntconfig.entrydescription.falldamageseriousinjurychance>
+  <!-- Clientside: Show HUI Buttons -->
+  <ntconfig.entryname.DoHUIButtons>Pokaż przyciski narzędzi Neurotrauma</ntconfig.entryname.DoHUIButtons>
+  <ntconfig.entrydescription.DoHUIButtons>‖color:gui.green‖Opcja po stronie klienta.‖end‖\n\nDodaje dodatkową nakładkę do interfejsu zdrowia, którą można kliknąć, aby użyć przedstawionego przedmiotu. Wyłącz, jeśli nie planujesz z nich korzystać lub uważasz je za irytujące.</ntconfig.entrydescription.DoHUIButtons>
+  <!-- Deterministic Blood Types -->
+  <ntconfig.entryname.DoDeterministicBloodTypes>Deterministyczne grupy krwi</ntconfig.entryname.DoDeterministicBloodTypes>
+  <ntconfig.entrydescription.DoDeterministicBloodTypes>Jeśli włączone, grupa krwi jest obliczana na podstawie imienia postaci zamiast losowana. Oznacza to, że zachowasz tę samą grupę krwi między kolejnymi życiami i nie będzie można jej przelosować.</ntconfig.entrydescription.DoDeterministicBloodTypes>
+  <!-- Character calculations -->
+  <ntconfig.entryname.calculations>Funkcjonalność moda Neurotrauma</ntconfig.entryname.calculations>
+  <ntconfig.entrydescription.calculations>‖color:gui.red‖Wyłączenie tej opcji sprawi, że mod przestanie działać prawidłowo.‖end‖\n\nWyłącza obliczenia aktualizacji moda. Nie należy tego robić, chyba że występują poważne desynchronizacje lub lagi, ponieważ wyłączenie obliczeń NT może wtedy przywrócić grywalność.</ntconfig.entrydescription.calculations>
+  <!-- Vanilla skill check formula -->
+  <ntconfig.entryname.vanillaskillcheck>Wzór testu umiejętności z podstawowej gry</ntconfig.entryname.vanillaskillcheck>
+  <ntconfig.entrydescription.vanillaskillcheck>Używa wzoru testu umiejętności z podstawowej gry zamiast zmodyfikowanego wzoru Neurotrauma. Faktyczna zmiana: Umiejętność / WymaganaUmiejętność (NTCS) na 100 - (WymaganaUmiejętność - Umiejętność) / 100 (podstawowa gra).</ntconfig.entrydescription.vanillaskillcheck>
+  <!-- Disable bot treatment algorithms -->
+  <ntconfig.entryname.disablebotalgorithms>Wyłącz algorytmy leczenia botów</ntconfig.entryname.disablebotalgorithms>
+  <ntconfig.entrydescription.disablebotalgorithms>Uniemożliwia botom próby leczenia dolegliwości.\nJest to pożądane, ponieważ boty na razie kiepsko leczą.</ntconfig.entrydescription.disablebotalgorithms>
+  <!-- Screams -->
+  <ntconfig.entryname.screams>Krzyki</ntconfig.entryname.screams>
+  <ntconfig.entrydescription.screams>Jeśli włączone, postacie mogą krzyczeć przy silnym bólu.</ntconfig.entrydescription.screams>
+  <!-- Organ rejection -->
+  <ntconfig.entryname.organrejection>Odrzucenie narządów</ntconfig.entryname.organrejection>
+  <ntconfig.entrydescription.organrejection>Jeśli włączone, istnieje szansa, że przeszczepiony narząd zostanie odrzucony.\n\nIm wyższa odporność pacjenta w chwili przeszczepu, tym większa szansa odrzucenia.</ntconfig.entrydescription.organrejection>
+  <!-- Fractures remove casts -->
+  <ntconfig.entryname.fracturesremovecasts>Złamania usuwają gips</ntconfig.entryname.fracturesremovecasts>
+  <ntconfig.entrydescription.fracturesremovecasts>Jeśli włączone, obrażenia, które złamałyby kończynę w gipsie, zamiast tego usuną gips i ponownie złamią kończynę.</ntconfig.entrydescription.fracturesremovecasts>
+  <!-- Fancy Gibbing -->
+  <ntconfig.entryname.fancygibbing>Rozczłonkowanie z efektami</ntconfig.entryname.fancygibbing>
+  <ntconfig.entrydescription.fancygibbing>Gdy osoba umrze w sposób który spowoduje odłączenie części ciała od reszty (explozje, dekapitacja i inne), ekran wówczas zaleje się krwą. Może to powodować spadki fpsów na starszych komputerach.</ntconfig.entrydescription.fancygibbing>
+  <!-- NPC Consent Required -->
+  <ntconfig.entryname.consentrequiredextra>Wymóg zgody NPC na interakcje medyczne</ntconfig.entryname.consentrequiredextra>
+  <ntconfig.entrydescription.consentrequiredextra>Zintegrowany mod wymagający zgody.\nJeśli włączone, NPC spoza twojej drużyny lub misji okrętu podwodnego będą się irytować interakcjami medycznymi.</ntconfig.entrydescription.consentrequiredextra>
+  <!-- Excluded creatures that abuse the fall damage mechanic -->
+  <ntconfig.entryname.creaturenofalldamage>Wykluczone stworzenia nadużywające mechaniki obrażeń od upadku</ntconfig.entryname.creaturenofalldamage>
+  <ntconfig.style.creaturenofalldamage>SpeciesName,SpeciesName</ntconfig.style.creaturenofalldamage>
+  <ntconfig.entrydescription.creaturenofalldamage>Niektóre stworzenia nadużywają obliczeń obrażeń od upadku w sposób powodujący zdecydowanie zbyt duże obrażenia; obrażenia zadawane przez stworzenia z tej listy są zmniejszane, aby to zrównoważyć.\n\nMożesz dodawać lub usuwać stworzenia, aby dostosować listę do swoich upodobań. Użyj komendy debugowania `nt_listcreatures`, aby wyświetlić SpeciesName stworzenia, które łatasz w swojej grze.\n\nZgłaszaj inne stworzenia nadużywające obrażeń od upadku na serwerze Discord, aby ulepszyć tę domyślną listę.</ntconfig.entrydescription.creaturenofalldamage>
+  <!-- =================== Scanner Settings =================== -->
+  <ntconfig.entryname.header2>Ustawienia skanera</ntconfig.entryname.header2>
+  <!-- Colored Scanner -->
+  <ntconfig.entryname.enablecoloredscanner>Kolorowy skaner</ntconfig.entryname.enablecoloredscanner>
+  <ntconfig.entrydescription.enablecoloredscanner>Włącz kolorowe komunikaty tekstowe skanera zdrowia.</ntconfig.entrydescription.enablecoloredscanner>
+  <!-- Low-Medium Text Threshold -->
+  <ntconfig.entryname.lowmedthreshold>Próg tekstu niski-średni</ntconfig.entryname.lowmedthreshold>
+  <ntconfig.entrydescription.lowmedthreshold>Miejsce, w którym kończy się kolor niskiego postępu, a zaczyna kolor średniego postępu.</ntconfig.entrydescription.lowmedthreshold>
+  <!-- Medium-High Text Threshold -->
+  <ntconfig.entryname.medhighthreshold>Próg tekstu średni-wysoki</ntconfig.entryname.medhighthreshold>
+  <ntconfig.entrydescription.medhighthreshold>Miejsce, w którym kończy się kolor średniego postępu, a zaczyna kolor wysokiego postępu.</ntconfig.entrydescription.medhighthreshold>
+  <!-- Base Text Color -->
+  <ntconfig.entryname.basecolor>Bazowy kolor tekstu</ntconfig.entryname.basecolor>
+  <ntconfig.style.basecolor>R,G,B</ntconfig.style.basecolor>
+  <ntconfig.entrydescription.basecolor>Kolor tekstu skanera.</ntconfig.entrydescription.basecolor>
+  <!-- Name Text Color -->
+  <ntconfig.entryname.namecolor>Kolor tekstu imion</ntconfig.entryname.namecolor>
+  <ntconfig.style.namecolor>R,G,B</ntconfig.style.namecolor>
+  <ntconfig.entrydescription.namecolor>Kolor tekstu skanera dla nazw graczy.</ntconfig.entrydescription.namecolor>
+  <!-- Low Priority Color -->
+  <ntconfig.entryname.lowcolor>Kolor niskiego priorytetu</ntconfig.entryname.lowcolor>
+  <ntconfig.style.lowcolor>R,G,B</ntconfig.style.lowcolor>
+  <ntconfig.entrydescription.lowcolor>Kolor tekstu skanera dla dolegliwości o niskim postępie.</ntconfig.entrydescription.lowcolor>
+  <!-- Medium Priority Color -->
+  <ntconfig.entryname.medcolor>Kolor średniego priorytetu</ntconfig.entryname.medcolor>
+  <ntconfig.style.medcolor>R,G,B</ntconfig.style.medcolor>
+  <ntconfig.entrydescription.medcolor>Kolor tekstu skanera dla dolegliwości o średnim postępie.</ntconfig.entrydescription.medcolor>
+  <!-- High Priority Color -->
+  <ntconfig.entryname.highcolor>Kolor wysokiego priorytetu</ntconfig.entryname.highcolor>
+  <ntconfig.style.highcolor>R,G,B</ntconfig.style.highcolor>
+  <ntconfig.entrydescription.highcolor>Kolor tekstu skanera dla dolegliwości o wysokim postępie.</ntconfig.entrydescription.highcolor>
+  <!-- Vital Priority Color -->
+  <ntconfig.entryname.vitalcolor>Kolor priorytetu krytycznego</ntconfig.entryname.vitalcolor>
+  <ntconfig.style.vitalcolor>R,G,B</ntconfig.style.vitalcolor>
+  <ntconfig.entrydescription.vitalcolor>Kolor tekstu skanera dla dolegliwości krytycznych (krwawienie tętnicze, amputacja urazowa).</ntconfig.entrydescription.vitalcolor>
+  <!-- Removed Organ Color -->
+  <ntconfig.entryname.removalcolor>Kolor usuniętych narządów</ntconfig.entryname.removalcolor>
+  <ntconfig.style.removalcolor>R,G,B</ntconfig.style.removalcolor>
+  <ntconfig.entrydescription.removalcolor>Kolor tekstu skanera dla usuniętych narządów (usunięte serce, amputacja nogi).</ntconfig.entrydescription.removalcolor>
+  <!-- Custom Category Color -->
+  <ntconfig.entryname.customcolor>Kolor kategorii niestandardowej</ntconfig.entryname.customcolor>
+  <ntconfig.style.customcolor>R,G,B</ntconfig.style.customcolor>
+  <ntconfig.entrydescription.customcolor>Kolor tekstu skanera dla kategorii niestandardowej.</ntconfig.entrydescription.customcolor>
+  <!-- Included Vital Afflictions -->
+  <ntconfig.entryname.vitalcategory>Uwzględnione dolegliwości krytyczne</ntconfig.entryname.vitalcategory>
+  <ntconfig.style.vitalcategory>identifier,identifier</ntconfig.style.vitalcategory>
+  <ntconfig.entrydescription.vitalcategory>Możesz dodawać lub usuwać dolegliwości, aby dostosować tę listę do swoich upodobań.</ntconfig.entrydescription.vitalcategory>
+  <!-- Included Removal Affictions -->
+  <ntconfig.entryname.removalcategory>Uwzględnione dolegliwości usunięć</ntconfig.entryname.removalcategory>
+  <ntconfig.style.removalcategory>identifier,identifier</ntconfig.style.removalcategory>
+  <ntconfig.entrydescription.removalcategory>Możesz dodawać lub usuwać dolegliwości, aby dostosować tę listę do swoich upodobań.</ntconfig.entrydescription.removalcategory>
+  <!-- Custom Affliction Category -->
+  <ntconfig.entryname.customcategory>Niestandardowa kategoria dolegliwości</ntconfig.entryname.customcategory>
+  <ntconfig.style.customcategory>identifier,identifier</ntconfig.style.customcategory>
+  <ntconfig.entrydescription.customcategory>Możesz dodawać lub usuwać dolegliwości, aby dostosować tę listę do swoich upodobań.</ntconfig.entrydescription.customcategory>
+  <!-- Ignored Afflictions -->
+  <ntconfig.entryname.ignoredcategory>Ignorowane dolegliwości</ntconfig.entryname.ignoredcategory>
+  <ntconfig.style.ignoredcategory>identifier,identifier</ntconfig.style.ignoredcategory>
+  <ntconfig.entrydescription.ignoredcategory>Dolegliwości dodane do tej kategorii będą ignorowane przez skaner zdrowia.</ntconfig.entrydescription.ignoredcategory>
+  <ntconfigname_debugmode>Tryb debugowania</ntconfigname_debugmode>
+  <ntconfigdescription_debugmode>WIĘCEJ LOGÓW! Przydatne, jeśli debugujesz lub tworzysz dodatek.</ntconfigdescription_debugmode>
+  <!-- =================== Common Item Price Multipliers =================== -->
+  <ntconfig.entryname.header3>Mnożniki cen popularnych przedmiotów</ntconfig.entryname.header3>
+  <!-- Morphine -->
+  <ntconfig.entryname.itemprice_antidama1>Morfina</ntconfig.entryname.itemprice_antidama1>
+  <!-- Gypsum -->
+  <ntconfig.entryname.itemprice_gypsum>Gips</ntconfig.entryname.itemprice_gypsum>
+  <!-- Suture -->
+  <ntconfig.entryname.itemprice_suture>Szwy</ntconfig.entryname.itemprice_suture>
+  <!-- Tourniquet -->
+  <ntconfig.entryname.itemprice_tourniquet>Opaska uciskowa</ntconfig.entryname.itemprice_tourniquet>
+  <!-- Needle -->
+  <ntconfig.entryname.itemprice_needle>Igła</ntconfig.entryname.itemprice_needle>
+  <!-- Drainage -->
+  <ntconfig.entryname.itemprice_drainage>Drenaż</ntconfig.entryname.itemprice_drainage>
+  <!-- Gel Coolant Pack -->
+  <ntconfig.entryname.itemprice_gelipack>Żelowy wkład chłodzący</ntconfig.entryname.itemprice_gelipack>
+  <!-- Antibiotic Ointment -->
+  <ntconfig.entryname.itemprice_ointment>Maść z antybiotykiem</ntconfig.entryname.itemprice_ointment>
+  <!-- Bandage -->
+  <ntconfig.entryname.itemprice_antibleeding1>Bandaż</ntconfig.entryname.itemprice_antibleeding1>
+  <!-- Plastiseal -->
+  <ntconfig.entryname.itemprice_antibleeding2>Syntskóra</ntconfig.entryname.itemprice_antibleeding2>
+  <!-- Blood Packs -->
+  <ntconfig.entryname.itemprice_bloodpacks>Worki z krwią</ntconfig.entryname.itemprice_bloodpacks>
+  <!-- Empty Blood Pack -->
+  <ntconfig.entryname.itemprice_emptybloodpack>Pusty worek na krew</ntconfig.entryname.itemprice_emptybloodpack>
+  <!-- Osteosynthesis Implants -->
+  <ntconfig.entryname.itemprice_osteosynthesisimplants>Implanty osteosyntezy</ntconfig.entryname.itemprice_osteosynthesisimplants>
+  <!-- Spinal Cord Implants -->
+  <ntconfig.entryname.itemprice_spinalimplant>Implanty rdzenia kręgowego</ntconfig.entryname.itemprice_spinalimplant>
+  <!-- =================== Bodypart Price Multipliers =================== -->
+  <ntconfig.entryname.header4>Mnożniki cen części ciała</ntconfig.entryname.header4>
+  <!-- Arms -->
+  <ntconfig.entryname.itemprice_arms>Ręce</ntconfig.entryname.itemprice_arms>
+  <!-- Legs -->
+  <ntconfig.entryname.itemprice_legs>Nogi</ntconfig.entryname.itemprice_legs>
+  <!-- Bionic Arms -->
+  <ntconfig.entryname.itemprice_bionicarms>Ręce bioniczne</ntconfig.entryname.itemprice_bionicarms>
+  <!-- Bionic Legs -->
+  <ntconfig.entryname.itemprice_bioniclegs>Nogi bioniczne</ntconfig.entryname.itemprice_bioniclegs>
+  <!-- Liver Transplant -->
+  <ntconfig.entryname.itemprice_livertransplant>Przeszczep wątroby</ntconfig.entryname.itemprice_livertransplant>
+  <!-- Lung Transplant -->
+  <ntconfig.entryname.itemprice_lungtransplant>Przeszczep płuc</ntconfig.entryname.itemprice_lungtransplant>
+  <!-- Kidney Transplant -->
+  <ntconfig.entryname.itemprice_kidneytransplant>Przeszczep nerki</ntconfig.entryname.itemprice_kidneytransplant>
+  <!-- Heart Transplant -->
+  <ntconfig.entryname.itemprice_hearttransplant>Przeszczep serca</ntconfig.entryname.itemprice_hearttransplant>
+  <!-- =================== Gear Price Multipliers =================== -->
+  <ntconfig.entryname.header5>Mnożniki cen wyposażenia</ntconfig.entryname.header5>
+  <!-- Health Scanner -->
+  <ntconfig.entryname.itemprice_healthscanner>Skaner zdrowia</ntconfig.entryname.itemprice_healthscanner>
+  <!-- Hematology Analyzer -->
+  <ntconfig.entryname.itemprice_bloodanalyzer>Analizator hematologiczny</ntconfig.entryname.itemprice_bloodanalyzer>
+  <!-- Manual Defibrillator -->
+  <ntconfig.entryname.itemprice_defibrillator>Ręczny defibrylator</ntconfig.entryname.itemprice_defibrillator>
+  <!-- Automated External Defibrillator -->
+  <ntconfig.entryname.itemprice_aed>Automatyczny defibrylator zewnętrzny</ntconfig.entryname.itemprice_aed>
+  <!-- BVM -->
+  <ntconfig.entryname.itemprice_bvm>Worek Ambu</ntconfig.entryname.itemprice_bvm>
+  <!-- AutoPulse -->
+  <ntconfig.entryname.itemprice_autocpr>AutoPulse</ntconfig.entryname.itemprice_autocpr>
+  <!-- Refrigerated Crate -->
+  <ntconfig.entryname.itemprice_organcrate>Chłodzona skrzynia</ntconfig.entryname.itemprice_organcrate>
+  <!-- Refrigerated Container -->
+  <ntconfig.entryname.itemprice_organtoolbox>Chłodzony pojemnik</ntconfig.entryname.itemprice_organtoolbox>
+  <!-- Medical Container -->
+  <ntconfig.entryname.itemprice_medtoolbox>Pojemnik medyczny</ntconfig.entryname.itemprice_medtoolbox>
+  <!-- Surgery Toolbox -->
+  <!--<ntconfig.entryname.itemprice_surgerytoolbox>Surgery Toolbox</ntconfig.entryname.itemprice_surgerytoolbox> -->
+  <!-- Surgery Toolbox (Kit) -->
+  <!--<ntconfig.entryname.itemprice_surgerytoolboxset>Surgery Toolbox (Kit)</ntconfig.entryname.itemprice_surgerytoolboxset> -->
+  <!-- Medical Starter Crate -->
+  <ntconfig.entryname.itemprice_medstartercrate>Medyczna skrzynia startowa</ntconfig.entryname.itemprice_medstartercrate>
+  <!-- Bodybag -->
+  <ntconfig.entryname.itemprice_bodybag>Worek na zwłoki</ntconfig.entryname.itemprice_bodybag>
+  <!-- Stasis Bag -->
+  <ntconfig.entryname.itemprice_stasisbag>Worek stazy</ntconfig.entryname.itemprice_stasisbag>
+  <!-- Wheelchair -->
+  <ntconfig.entryname.itemprice_wheelchair>Wózek inwalidzki</ntconfig.entryname.itemprice_wheelchair>
+  <!-- Analgesic Tank -->
+  <ntconfig.entryname.itemprice_analgesictank>Zbiornik z analgetykiem</ntconfig.entryname.itemprice_analgesictank>
+  <!-- Toxin Filter -->
+  <ntconfig.entryname.itemprice_toxfilter>Filtr toksyn</ntconfig.entryname.itemprice_toxfilter>
+  <!-- Dialyzer -->
+  <ntconfig.entryname.itemprice_dialyzer>Filtr dializacyjny</ntconfig.entryname.itemprice_dialyzer>
+  <!-- =================== Other Medicine Items Price Multipliers =================== -->
+  <ntconfig.entryname.header6>Mnożniki cen pozostałych leków</ntconfig.entryname.header6>
+  <!-- Saline -->
+  <ntconfig.entryname.itemprice_antibloodloss1>Sól fizjologiczna</ntconfig.entryname.itemprice_antibloodloss1>
+  <!-- Opium -->
+  <ntconfig.entryname.itemprice_opium>Opium</ntconfig.entryname.itemprice_opium>
+  <!-- Fentanyl -->
+  <ntconfig.entryname.itemprice_antidama2>Fentanyl</ntconfig.entryname.itemprice_antidama2>
+  <!-- Ringer's Solution -->
+  <ntconfig.entryname.itemprice_ringerssolution>Roztwór Ringera</ntconfig.entryname.itemprice_ringerssolution>
+  <!-- Mannitol -->
+  <ntconfig.entryname.itemprice_mannitol>Mannitol</ntconfig.entryname.itemprice_mannitol>
+  <!-- Azathioprine -->
+  <ntconfig.entryname.itemprice_immunosuppressant>Azatiopryna</ntconfig.entryname.itemprice_immunosuppressant>
+  <!-- Thiamine -->
+  <ntconfig.entryname.itemprice_thiamine>Tiamina</ntconfig.entryname.itemprice_thiamine>
+  <!-- Streptokinase -->
+  <ntconfig.entryname.itemprice_streptokinase>Streptokinaza</ntconfig.entryname.itemprice_streptokinase>
+  <!-- Naloxone -->
+  <ntconfig.entryname.itemprice_antinarc>Nalokson</ntconfig.entryname.itemprice_antinarc>
+  <!-- Broad-Spectrum Antibiotics -->
+  <ntconfig.entryname.itemprice_antibiotics>Antybiotyki szerokowidmowe</ntconfig.entryname.itemprice_antibiotics>
+  <!-- Adrenaline -->
+  <ntconfig.entryname.itemprice_adrenaline>Adrenalina</ntconfig.entryname.itemprice_adrenaline>
+  <!-- Liquid Oxygenite -->
+  <ntconfig.entryname.itemprice_liquidoxygenite>Płynny tlenit</ntconfig.entryname.itemprice_liquidoxygenite>
+  <!-- Deusizine -->
+  <ntconfig.entryname.itemprice_deusizine>Deusyzyna</ntconfig.entryname.itemprice_deusizine>
+  <!-- Antibiotic Glue -->
+  <ntconfig.entryname.itemprice_antibleeding3>Klej antybiotykowy</ntconfig.entryname.itemprice_antibleeding3>
+  <!-- Methamphetamine -->
+  <ntconfig.entryname.itemprice_meth>Metamfetamina</ntconfig.entryname.itemprice_meth>
+  <!-- Hyperzine -->
+  <ntconfig.entryname.itemprice_hyperzine>Hyperzyna</ntconfig.entryname.itemprice_hyperzine>
+  <!-- Haloperidol -->
+  <ntconfig.entryname.itemprice_antipsychosis>Haloperydol</ntconfig.entryname.itemprice_antipsychosis>
+  <!-- Anaparalyzant -->
+  <ntconfig.entryname.itemprice_antiparalysis>Środek przciw wiotczeniu mięśni</ntconfig.entryname.itemprice_antiparalysis>
+  <!-- Nitroglycerin -->
+  <ntconfig.entryname.itemprice_nitroglycerin>Nitrogliceryna</ntconfig.entryname.itemprice_nitroglycerin>
+  <!-- =================== Surgical Tools Price Multipliers =================== -->
+  <ntconfig.entryname.header7>Mnożniki cen narzędzi chirurgicznych</ntconfig.entryname.header7>
+  <!-- Hemostat -->
+  <ntconfig.entryname.itemprice_advhemostat>Kleszczyki hemostatyczne</ntconfig.entryname.itemprice_advhemostat>
+  <!-- Retractors -->
+  <ntconfig.entryname.itemprice_advretractors>Retraktory</ntconfig.entryname.itemprice_advretractors>
+  <!-- Surgical Drill -->
+  <ntconfig.entryname.itemprice_surgicaldrill>Wiertarka chirurgiczna</ntconfig.entryname.itemprice_surgicaldrill>
+  <!-- Surgical Saw -->
+  <ntconfig.entryname.itemprice_surgerysaw>Piła chirurgiczna</ntconfig.entryname.itemprice_surgerysaw>
+  <!-- Tweezers -->
+  <ntconfig.entryname.itemprice_tweezers>Pinceta</ntconfig.entryname.itemprice_tweezers>
+  <!-- Trauma Shears -->
+  <ntconfig.entryname.itemprice_traumashears>Nożyce ratownicze</ntconfig.entryname.itemprice_traumashears>
+  <!-- Multipurpose Scalpel -->
+  <ntconfig.entryname.itemprice_advscalpel>Wielofunkcyjny skalpel</ntconfig.entryname.itemprice_advscalpel>
+  <!-- =================== Item Changes ===================-->
+  <ntconfig.entryname.header8>Dostosuj funkcjonalność przedmiotów</ntconfig.entryname.header8>
+  <!-- Osteosynthesis Implant Uses -->
+  <ntconfig.entryname.osteoimplants_uses>Liczba użyć implantów osteosyntezy</ntconfig.entryname.osteoimplants_uses>
+  <!-- Spinal Cord Implant Uses -->
+  <ntconfig.entryname.spinalimplants_uses>Liczba użyć implantów rdzenia kręgowego</ntconfig.entryname.spinalimplants_uses>
+  <!-- Enable Sodium Nitroprusside -->
+  <ntconfig.entryname.donitroprusside>Włącz nitroprusydek sodu</ntconfig.entryname.donitroprusside>
+  <ntconfig.entrydescription.donitroprusside>To ustawienie można zmienić w dowolnym momencie. \n\n‖color:gui.green‖Włączone:‖end‖ Nitroprusydek sodu można znaleźć/kupić/wytworzyć. \n\n‖color:gui.red‖Wyłączone:‖end‖ Nitroprusydku sodu nie można znaleźć/kupić/wytworzyć.</ntconfig.entrydescription.donitroprusside>
+  <!-- Enable Organ Scalpels -->
+  <ntconfig.entryname.doorganscalpels>Włącz skalpele do pobierania narządów</ntconfig.entryname.doorganscalpels>
+  <ntconfig.entrydescription.doorganscalpels>To ustawienie można zmienić w dowolnym momencie. \n\n‖color:gui.green‖Włączone:‖end‖ Skalpele do pobierania narządów można znaleźć/kupić/wytworzyć. \n\n‖color:gui.red‖Wyłączone:‖end‖ Skalpeli do pobierania narządów nie można znaleźć/kupić/wytworzyć.\n\nWielofunkcyjny skalpel jest wyłączony spod tego ustawienia.</ntconfig.entrydescription.doorganscalpels>
+  <!-- Enable Additional Surgery Table Healing -->
+  <ntconfig.entryname.surgerytablehealsmore>Dodatkowe leczenie na stole chirurgicznym</ntconfig.entryname.surgerytablehealsmore>
+  <ntconfig.entrydescription.surgerytablehealsmore>To ustawienie można zmienić w dowolnym momencie. \n\nSprawia, że stół chirurgiczny leczy dodatkowe uszkodzenia narządów Neurotrauma, gdy na nim leżysz.</ntconfig.entrydescription.surgerytablehealsmore>
+  <!-- =================== Affliction Changes =================== -->
+  <ntconfig.entryname.afflictionchanges>Dostosuj funkcjonalność dolegliwości</ntconfig.entryname.afflictionchanges>
+  <!-- Hardmode Aortic Rupture -->
+  <ntconfig.entryname.hardmodeaorticrupture>Pęknięcie aorty hardcore</ntconfig.entryname.hardmodeaorticrupture>
+  <ntconfig.entrydescription.hardmodeaorticrupture>To ustawienie można zmienić w dowolnym momencie. \n\n‖color:gui.green‖Włączone:‖end‖ Pęknięcia aorty będą wymagać Stentu medycznego i Balonu wewnątrznaczyniowego do wyleczenia; umożliwia też znalezienie/kupienie/wytworzenie tych przedmiotów. \n\n‖color:gui.red‖Wyłączone:‖end‖ Pęknięcia aorty można wyleczyć samą operacją otwarcia i zamknięcia; zapewnia też, że Stentów medycznych i Balonów wewnątrznaczyniowych nie można znaleźć/kupić/wytworzyć.</ntconfig.entrydescription.hardmodeaorticrupture>
+  <!-- Open Close Tamponade -->
+  <ntconfig.entryname.openclosetamponade>Tamponada leczona operacją otwarcia i zamknięcia</ntconfig.entryname.openclosetamponade>
+  <ntconfig.entrydescription.openclosetamponade>To ustawienie można zmienić w dowolnym momencie. \n\n‖color:gui.green‖Włączone:‖end‖ Tamponadę serca można wyleczyć samą operacją otwarcia i zamknięcia. \n\n‖color:gui.red‖Wyłączone:‖end‖ Tamponadę serca można wyleczyć tylko za pomocą Drenażu podczas operacji.</ntconfig.entrydescription.openclosetamponade>
+  <!-- Additional Matriarch Genes Healing -->
+  <ntconfig.entryname.extramatriarchhealing>Dodatkowe leczenie od genów Matriarchy</ntconfig.entryname.extramatriarchhealing>
+  <ntconfig.entrydescription.extramatriarchhealing>To ustawienie można zmienić w dowolnym momencie. \n\nSprawia, że geny Matriarchy Hammerheada leczą uszkodzenia narządów Neurotrauma, w zależności od siły genu.</ntconfig.entrydescription.extramatriarchhealing>
+  <!-- =================== EXPERIMENTAL =================== -->
+  <ntconfigname_header9>Ustawienia eksperymentalne</ntconfigname_header9>
+  <ntconfigname_description1>Poniższe ustawienia określają czas (w tickach, 60 ticków na sekundę) między kolejnymi cyklami aktualizacji. Dolegliwości są podzielone na różne poziomy priorytetu w zależności od ich „ważności”. Zmiana tych wartości może powodować niezamierzone zachowania, zmieniaj je tylko wtedy, gdy wiesz, co robisz!</ntconfigname_description1>
+  <ntconfigname_description2></ntconfigname_description2>
+  <ntconfigname_updateinterval_high>Interwał aktualizacji (dolegliwości wysokiego priorytetu)</ntconfigname_updateinterval_high>
+  <ntconfigname_updateinterval_medium>Interwał aktualizacji (dolegliwości średniego priorytetu)</ntconfigname_updateinterval_medium>
+  <ntconfigname_updateinterval_low>Interwał aktualizacji (dolegliwości niskiego priorytetu)</ntconfigname_updateinterval_low>
+  <ntconfigname_updateinterval_monster>Interwał aktualizacji (potwory)</ntconfigname_updateinterval_monster>
+  <ntconfigdescription_updateinterval_high></ntconfigdescription_updateinterval_high>
+  <ntconfigdescription_updateinterval_medium></ntconfigdescription_updateinterval_medium>
+  <ntconfigdescription_updateinterval_low></ntconfigdescription_updateinterval_low>
+  <ntconfigdescription_updateinterval_monster></ntconfigdescription_updateinterval_monster>
+  <ntconfig.entryname.reviveexcluded>Wykluczone dolegliwości przy wskrzeszeniu</ntconfig.entryname.reviveexcluded>
+  <ntconfig.style.reviveexcluded>identifier,identifier</ntconfig.style.reviveexcluded>
+  <ntconfig.entrydescription.reviveexcluded>Dolegliwości z tej listy ‖color:gui.red‖nie‖end‖ zostaną usunięte po użyciu komendy "Revive"</ntconfig.entrydescription.reviveexcluded>
+</infotexts>
+
+<!-- Guest pozdrawia -->

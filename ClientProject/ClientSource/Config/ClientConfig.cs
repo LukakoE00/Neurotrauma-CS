@@ -1387,15 +1387,16 @@ namespace Neurotrauma
             "- " + Coloured("Lillian Vorpa", 225, 157, 237) + " supplying additional ideas." + "\n" +
 
             "\n" + "Notable Testers:" + "\n" +
-            "- Captain Isaac, SzaraKryik, JustGlassin, Azure." + "\n" +
+            "- Captain Isaac, SzaraKryik, JustGlassin, Azure, daxtimex, miralay1915, Greenie." + "\n" +
 
             "\n" + "Notable Community Members:" + "\n" +
             "- Rosa, FancyPants, MediumTank M4A1 76." + "\n" +
 
             "\n" + "Translations:" + "\n" +
             "- Russian : " + Coloured("Heelge", 255, 102, 102) + "\n" +
-            "- Portuguese : Pombo Espadachim" + "\n" +
-            "- Italian : Rosa" + "\n" 
+            "- Brazilian Portuguese : Pombo Espadachim" + "\n" +
+            "- Italian : Rosa" + "\n" +
+            "- Polish : Normal Person"
         ;
 
         public static void OpenCredits()

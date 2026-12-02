@@ -62,6 +62,7 @@
 				<sound file="%ModDir%/Sounds/Bones/bonebreak3.ogg"/>
 				<sound file="%ModDir%/Sounds/Bones/bonebreak2.ogg"/>
 				<sound file="%ModDir%/Sounds/Bones/bonebreak1.ogg"/>
+				<Affliction identifier="severepain" amount="1" />
 		    </StatusEffect>
 	    </Effect>
 
