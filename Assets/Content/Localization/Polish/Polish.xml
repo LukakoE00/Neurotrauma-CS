@@ -656,6 +656,20 @@ Może oddać krew dla: AB+</entitydescription.ab_positivecard>
   <entitydescription.operatingtable>Przenośna wersja szpitalnego łóżka, przeznaczona do montażu na okrętach podwodnych. Podobnie jak szpitalne łóżko zapewnia ‖color:gui.green‖Sztuczną wentylację‖end‖. Dodatkowo ma zainstalowane elektryczne styki, które wyświetlają parametry życiowe osoby. Wbudowane są miejsca na ‖color:gui.blue‖Zbiornik z analgetykiem‖end‖, jeden z ‖color:gui.blue‖Filtrów‖end‖ oraz ‖color:gui.blue‖Chłodzoną skrzynię‖end‖. Aby użyć ‖color:gui.blue‖Zbiornika z analgetykiem‖end‖ i ‖color:gui.blue‖Filtrów‖end‖ na nieprzytomnym pacjencie, trzeba go przymusowo położyć na stole.</entitydescription.operatingtable>
   <itemmsgmodifytable>[[attack]] Interakcja</itemmsgmodifytable>
   <operatingtabellabel>Ulepszenia stołu chirurgicznego</operatingtabellabel>
+  <!-- /// SIGNALS /// -->
+  <connection.aliveout>Żywy</connection.aliveout>
+  <connection.consciousout>Przytomny</connection.consciousout>
+  <connection.nameout>Imię_pacjenta</connection.nameout>
+  <connection.vitalityout>Witalność</connection.vitalityout>
+  <connection.heartrateout>Tętno</connection.heartrateout>
+  <connection.breathingrateout>Częstość_oddechów</connection.breathingrateout>
+  <connection.bloodpressureout>Ciśnienie_krwi</connection.bloodpressureout>
+  <connection.bloodoxygenout>Tlen_we_krwi</connection.bloodoxygenout>
+  <connection.neurotraumaout>Neurotrauma</connection.neurotraumaout>
+  <connection.organdamageout>Uszkodzenie_narządów</connection.organdamageout>
+  <connection.insurgeryout>Podczas_operacji</connection.insurgeryout>
+  <connection.causeofdeathout>Przyczyna_śmierci</connection.causeofdeathout>
+  <connection.bloodphout>pH_krwi</connection.bloodphout>
   <!-- Multipurpose scalpel -->
   <entityname.multiscalpel>Wielofunkcyjny skalpel</entityname.multiscalpel>
   <entitydescription.multiscalpel>Nowatorski skalpel. Jest wyłączony i wymaga aktywacji. W rękach praktyka panel przycisków pozwala aktywować skalpel i przełączać się między operacjami: wykonywaniem nacięć, pobieraniem narządów, zdejmowaniem bandaży lub popełnianiem błędów w sztuce.</entitydescription.multiscalpel>
