@@ -2081,7 +2081,8 @@ public class NTItemsData
 
                 if (!sedated)
                 {
-                    HF.AddAfflictionLimb(infos.target.Human, "intensepain", infos.targetLimb.type, 5f, infos.user.Human);
+                    infos.target.SetSymptomTrue("intensepain", 2, infos.targetLimb.type);
+                    
                     HF.AddAffliction(infos.target.Human, "stun", 0.1f, infos.user.Human);
                 }
 
@@ -2093,7 +2094,7 @@ public class NTItemsData
 
                     if (!sedated)
                     {
-                        HF.AddAfflictionLimb(infos.target.Human, "intensepain", infos.targetLimb.type, 5f, infos.user.Human);
+                        infos.target.SetSymptomTrue("intensepain", 2, infos.targetLimb.type);
                     }
                 }
             }
