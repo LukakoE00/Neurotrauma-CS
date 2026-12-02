@@ -121,6 +121,18 @@ namespace Neurotrauma
         }
 
         /// <summary>
+        /// Shorthand method for lua's wait function
+        /// </summary>
+        /// <param name="method"></param>
+        /// <param name="msDelay"></param>
+        public static void Wait(Action method, int msDelay)
+        {
+            LuaCsSetup.Instance.Timer.Wait((params object[] _) => {
+                method.Invoke();
+            }, msDelay);
+        }
+
+        /// <summary>
         /// Converts our limbtype into a string.
         /// </summary>
         /// <param name="GivenLimbType">LimbType to check.</param>

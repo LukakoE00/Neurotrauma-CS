@@ -315,6 +315,8 @@ public class NTHuman
 
         EventService.Call("Neurotrauma.HumanUpdate.UpdateAfflictions", this, AfflictionsList, deltaTime);
 
+        // Contains the delayed update times for limbs
+        Dictionary<string,int> limbUpdateDelays = new Dictionary<string,int>();
 
         foreach (var kvp in AfflictionsList)
         {
@@ -377,7 +379,23 @@ public class NTHuman
                     / NTHumanUpdate.GetUpdateInterval(AfflictionPriority.HIGH);
             }
 
-            aff.Update(this, affID, limb, affDeltaTime);
+            if (aff.DelayLimbUpdates && aff.LimbSpecific)
+            {
+                if (!limbUpdateDelays.ContainsKey(affID))
+                {
+                    limbUpdateDelays[affID] = 0;
+                }
+                limbUpdateDelays[affID] += 2;
+                HF.Wait(
+                () => {
+                    aff.Update(this, affID, limb, affDeltaTime);
+                }, 2 + limbUpdateDelays[affID]);
+            }
+            else
+            {
+                aff.Update(this, affID, limb, affDeltaTime);
+            }
+
         }
     }
 

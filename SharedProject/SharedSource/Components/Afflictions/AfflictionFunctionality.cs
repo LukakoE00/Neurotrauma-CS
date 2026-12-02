@@ -371,6 +371,14 @@ public class NTAfflictions
             return this;
         }
 
+        /// <summary>
+        /// Default is false
+        /// </summary>
+        public NTAfflictionPrefabBuilder SetDelayLimbUpdates(bool UpdateStatus)
+        {
+            this.Affliction.DelayLimbUpdates = UpdateStatus;
+            return this;
+        }
 
         /// <summary>
         /// DEPRECATED
@@ -459,6 +467,12 @@ public class NTAfflictions
         /// The priority of our affliction, higher intervals mean more updates.
         /// </summary>
         public AfflictionPriority Priority { get; set; } = AfflictionPriority.HIGH;
+
+        /// <summary>
+        /// If true, limb afflictions will be updated over a period of time, rather than all at once. If false all limbs update at once.
+        /// NOTE: If true, other afflictions cannot accurately read the new aff data until AFTER the update, due to the delay.
+        /// </summary>
+        public bool DelayLimbUpdates { get; set; } = false;
 
         /// <summary>
         /// If false, doesnt update on stasis.
