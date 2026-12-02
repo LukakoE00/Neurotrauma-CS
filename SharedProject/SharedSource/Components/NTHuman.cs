@@ -7,6 +7,14 @@ namespace Neurotrauma;
 
 public class NTHuman
 {
+    // How often should we update this human?
+    public enum NTHumanPriority
+    {
+        HIGH,
+        MEDIUM,
+        LOW
+    }
+
     public static Dictionary<Character, NTHuman> NTHumans = new Dictionary<Character, NTHuman>();
 
     // TODO: We might want to get our own ?
@@ -21,6 +29,8 @@ public class NTHuman
     public Character Human {  get; private set; }
 
     public CharacterTags Tags { get; private set; }
+
+    public NTHumanPriority UpdatePriority { get; set; } = NTHumanPriority.HIGH;
 
     public NTHuman(Character Human)
     {

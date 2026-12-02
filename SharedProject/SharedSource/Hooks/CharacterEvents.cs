@@ -43,6 +43,7 @@ public static class CharacterEvents
         LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
         {
             var h = NTHuman.getNTHumanFromCharacter(character) ?? new NTHuman(character);
+            //DynamicOptimizer.OptimizeHuman(h);
 
             if (h.Human.teamID == CharacterTeamType.Team1)
             {
