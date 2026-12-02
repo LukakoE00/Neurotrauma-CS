@@ -2013,7 +2013,7 @@ public class NTAfflictionsToAdd
                 if (C.GetAfflictionStrength(ID) == 100)
                 {
                     C.SetAffliction(ID, 0);
-                    C.SetAffliction("infectedcavity_nt", 0);
+                    C.SetAffliction("infectedcavity", 0);
                 }
             })
             .Build()
