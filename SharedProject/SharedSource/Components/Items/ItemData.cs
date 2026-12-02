@@ -1273,7 +1273,7 @@ public class NTItemsData
         {
             if (HF.GetSkillRequirementMet(infos.user.Human, "medical".ToIdentifier(), 55f))
             {
-                HF.AddAffliction(infos.target.Human, "bloodloss", 20f, infos.user.Human);
+                HF.AddAffliction(infos.target.Human, "bloodloss", -20f, infos.user.Human);
                 HF.AddAffliction(infos.target.Human, "hemotransfusionshock", 100f, infos.user.Human);
                 HF.AddAffliction(infos.target.Human, "psychosis", 30f, infos.user.Human);
                 HF.AddAffliction(infos.target.Human, "bloodpressure", 20f, infos.user.Human);
@@ -1281,7 +1281,7 @@ public class NTItemsData
             }
             else
             {
-                HF.AddAffliction(infos.target.Human, "bloodloss", 15f, infos.user.Human);
+                HF.AddAffliction(infos.target.Human, "bloodloss", -15f, infos.user.Human);
                 HF.AddAffliction(infos.target.Human, "hemotransfusionshock", 100f, infos.user.Human);
                 HF.AddAffliction(infos.target.Human, "psychosis", 30f, infos.user.Human);
                 HF.AddAffliction(infos.target.Human, "bloodpressure", 15f, infos.user.Human);
