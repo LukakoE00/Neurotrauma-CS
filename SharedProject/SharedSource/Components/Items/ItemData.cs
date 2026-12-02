@@ -1025,10 +1025,23 @@ public class NTItemsData
             var targetInventory = infos.target.Human.Inventory;
             if (targetInventory == null) return;
 
+            // Retry it if it doesnt work (singleplayer be damned)
+            void RetryEquip()
+            {
+                LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
+                {
+                    if (infos.item == null || infos.item.Removed) return;
+                    if (HF.GetItemInOuterWear(infos.target.Human) == infos.item) return;
+
+                    targetInventory.TryPutItem(infos.item, 4, true, true, infos.user.Human, true, true);
+                }, 100);
+            }
+
             // Try to put the autopulse directly into the target's outerwear slot
             if (targetInventory.TryPutItem(infos.item, 4, true, true, infos.user.Human, true, true))
             {
                 HF.GiveItem(infos.target.Human, "ntsfx_zipper");
+                RetryEquip();
             }
             else
             {
@@ -1060,6 +1073,7 @@ public class NTItemsData
                 if (targetInventory.TryPutItem(infos.item, 4, true, true, infos.user.Human, true, true))
                 {
                     HF.GiveItem(infos.target.Human, "ntsfx_zipper");
+                    RetryEquip();
                 }
             }
         });
