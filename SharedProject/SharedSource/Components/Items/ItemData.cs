@@ -192,21 +192,49 @@ public class NTItemsData
         {
             case "rarm":
             case "rarmp":
+
+                if (HF.GetCharacterInventorySlot(infos.target.Human, 19) != null)
+                {
+                    HF.DMClient(HF.CharacterToClient(infos.user.Human), "The target's right hand is occupied. Remove the item before reattaching the limb.", null);
+                    return;
+                }
+
                 itemLimbType = LimbType.RightArm;
                 break;
 
             case "larm":
             case "larmp":
+
+                if (HF.GetCharacterInventorySlot(infos.target.Human, 20) != null)
+                {
+                    HF.DMClient(HF.CharacterToClient(infos.user.Human), "The target's left hand is occupied. Remove the item before reattaching the limb.", null);
+                    return;
+                }
+
                 itemLimbType = LimbType.LeftArm;
                 break;
 
             case "rleg":
             case "rlegp":
+
+                if (HF.GetCharacterInventorySlot(infos.target.Human, 21) != null)
+                {
+                    HF.DMClient(HF.CharacterToClient(infos.user.Human), "The target's right leg is occupied. Remove the item before reattaching the limb.", null);
+                    return;
+                }
+
                 itemLimbType = LimbType.RightLeg;
                 break;
 
             case "lleg":
             case "llegp":
+
+                if (HF.GetCharacterInventorySlot(infos.target.Human, 22) != null)
+                {
+                    HF.DMClient(HF.CharacterToClient(infos.user.Human), "The target's left leg is occupied. Remove the item before reattaching the limb.", null);
+                    return;
+                }
+
                 itemLimbType = LimbType.LeftLeg;
                 break;
 

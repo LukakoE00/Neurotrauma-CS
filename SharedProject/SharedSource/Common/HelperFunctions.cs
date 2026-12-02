@@ -2194,6 +2194,41 @@ namespace Neurotrauma
                 return;
             }
 
+            if (IsTraumatic)
+            {
+
+                int? slotIndex = 0;
+
+                // limb type was normalized so we only need to check those; if something else then no prosthetics there
+                switch (GivenLimbType)
+                {
+                    case LimbType.LeftLeg:
+                        slotIndex = 22;
+                        break;
+                    case LimbType.RightLeg:
+                        slotIndex = 21;
+                        break;
+                    case LimbType.LeftArm:
+                        slotIndex = 20;
+                        break;
+                    case LimbType.RightArm:
+                        slotIndex = 19;
+                        break;
+                    default:
+                        slotIndex = null;
+                        break;
+                }
+
+                if (slotIndex != null)
+                {
+                    var item = HF.GetCharacterInventorySlot(TargetCharacter, slotIndex.Value);
+                    if (item != null)
+                    {
+                        item.Drop(TargetCharacter);
+                    }
+                }
+            }
+
             // If the limb is already considered, move on. This prevents 2 different damage types from simultaneously dropping a limb.
             if (LimbIsAmputated(TargetCharacter, GivenLimbType) || !AmputationsToDo.Add((TargetCharacter, GivenLimbType)))
             {
@@ -2210,6 +2245,8 @@ namespace Neurotrauma
             bool dropLimb = !LimbIsAmputated(TargetCharacter, GivenLimbType) && !HasAfflictionLimb(TargetCharacter, "gangrene", GivenLimbType, 15);
 
             if (!AmputateLimb(TargetCharacter, GivenLimbType, UsingCharacter, IsTraumatic) || !dropLimb) return;
+
+
 
             string? itemIdentifier = GivenLimbType switch
             {
