@@ -65,7 +65,6 @@ public static class NTSurgeryTable
         var Targets = args[3] as List<ISerializableEntity>;
         var Position = args[4];
 
-
         // Fetch controller component
         var ControllerComponent = Item.GetComponent<Controller>();
 
@@ -76,9 +75,7 @@ public static class NTSurgeryTable
         }
 
         // Check if anyone is laying on the table
-        // Let me do this like lua, fucking tupid
-        var Sleeper = ControllerComponent.GetType().GetProperty("User");
-        var Target = Sleeper?.GetValue(ControllerComponent) as Barotrauma.Character;
+        var Target = ControllerComponent.User;
 
         // If no one on the table, find the character with the least vitality in the targets
         if (Target == null || !Target.IsHuman)
@@ -89,25 +86,13 @@ public static class NTSurgeryTable
             {
                 foreach (var t in Targets)
                 {
-                    if (t.GetType() == typeof(Barotrauma.Character))
+                    if (t is Character { Name: not null, IsHuman: true } character
+                        && character.Vitality < minVitality)
                     {
-                        var value = t as Barotrauma.Character;
-                        if (value.Name != null && value.IsHuman && value.Vitality < minVitality)
-                        {
-                            minVitality = value.Vitality;
-                            Target = value;
-                        }
+                        minVitality = character.Vitality;
+                        Target = character;
                     }
                 }
-
-                /*foreach (var value in Targets)
-                {
-                    if (value.Name != null && value.IsHuman && value.Vitality < minVitality)
-                    {
-                        minVitality = value.Vitality;
-                        Target = value;
-                    }
-                }*/
             }
         }
 
