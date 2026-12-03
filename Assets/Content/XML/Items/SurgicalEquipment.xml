@@ -457,7 +457,7 @@
         <RepairTool range="200" barrelpos="15,5" combatpriority="10">
             <ParticleEmitter particle="extinguisher" particlespersecond="15" copyentityangle="true" velocitymin="200.0" velocitymax="250.0"/>
             <RequiredSkill identifier="medical" level="40"/>
-            <RequiredItems items="antiseptic, antibloodloss1" type="Contained" msg="Decontaminant Required"/>
+            <RequiredItems items="antiseptic, antibloodloss1" type="Contained" msg="NTDecontaminantRequired"/>
         </RepairTool>
 
         <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="-35,3" containedspritedepth="0.56" ItemRotation="-90" containedstateindicatorstyle="tank">

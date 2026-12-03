@@ -923,6 +923,7 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <!-- Antiseptic sprayer -->
 <entityname.antisepticspray>Antiseptic Sprayer</entityname.antisepticspray>
 <entitydescription.antisepticspray>Applies ‖color:gui.blue‖Antiseptic‖end‖ to combat ‖color:gui.green‖Infected Wounds‖end‖.</entitydescription.antisepticspray>
+<NTDecontaminantRequired>Decontaminant Required</NTDecontaminantRequired>
 
 <!-- Organ procurement scalpel: Liver -->
 <entityname.organscalpel_liver>Organ Procurement Scalpel: Liver</entityname.organscalpel_liver>
