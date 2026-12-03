@@ -2374,7 +2374,10 @@ public class NTAfflictionsToAdd
                     + Math.Clamp(C.GetAfflictionStrengthLimb("bandageddirty", Limb), 0, 1) * 0.25f
                 ) * dT);
 
-                
+                if (Limb == LimbType.Head)
+                {
+                    C.SetAffliction("bleeding_visual_sym",str);
+                }
 
             })
             .Build()
@@ -2926,6 +2929,11 @@ public class NTAfflictionsToAdd
 
                 // Third-degree Burns
                 C.SetAfflictionLimb("thirddegreeburn", Limb, (float)(burn <= 50 ? 0 : Math.Clamp((burn - 50) / 50 * 100, 5, 100)));
+
+                if (Limb == LimbType.Head)
+                {
+                    C.SetAffliction("burn_visual_sym", burn);
+                }
             })
             .Build()
             );
@@ -3734,6 +3742,12 @@ public class NTAfflictionsToAdd
         AfflictionsToAdd.Add(
             builder.New("paleskin")
             .IsSymptom(true)
+            .SetUpdateAction((C, ID, Limb, dT) =>
+            {
+                float str = C.GetAfflictionStrength(ID);
+
+                C.SetAffliction("pale_skin_visual_sym", str);
+            })
             .Build()
             );
 
@@ -3743,6 +3757,12 @@ public class NTAfflictionsToAdd
         AfflictionsToAdd.Add(
             builder.New("lightheadedness")
             .IsSymptom(true)
+            .SetUpdateAction((C, ID, Limb, dT) =>
+            {
+                float str = C.GetAfflictionStrength(ID);
+
+                C.SetAffliction("light_headed_visual_sym", str);
+            })
             .Build()
             );
 
@@ -3867,6 +3887,12 @@ public class NTAfflictionsToAdd
         AfflictionsToAdd.Add(
             builder.New("sweating")
             .IsSymptom(true)
+            .SetUpdateAction((C, ID, Limb, dT) =>
+            {
+                float str = C.GetAfflictionStrength(ID);
+
+                C.SetAffliction("sweating_visual_sym", str);
+            })
             .Build()
             );
 
@@ -3884,6 +3910,12 @@ public class NTAfflictionsToAdd
         // Removes itself when conditions are NOT met. Applied by other afflictions.
         AfflictionsToAdd.Add(builder.New("unconsciousness")
             .IsSymptom(true)
+            .SetUpdateAction((C, ID, Limb, dT) =>
+            {
+                float str = C.GetAfflictionStrength(ID);
+
+                C.SetAffliction("unconsciousness_visual_sym", str);
+            })
             .Build()
             );
 

@@ -302,5 +302,231 @@
 		<AfflictionOverlay texture="%ModDir%\Images\Effects\GibbingSplatter\SplatterEffect_Top2.png" />
 		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
 	</Affliction>
+	  
+	<!-- Bleeding Visual Sym -->
+	<Affliction
+	name=""
+	description=""
+	identifier="bleeding_visual_sym"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\VisualSymptoms\BleedingSym.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+	  
+	<!-- Burn Visual Sym -->
+	<Affliction
+	name=""
+	description=""
+	identifier="burn_visual_sym"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\VisualSymptoms\BurnSym.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Coughing Visual Sym -->
+	<Affliction
+	name=""
+	description=""
+	identifier="coughing_visual_sym"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-20"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\VisualSymptoms\CoughingSym.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Light Headed Visual Sym -->
+	<Affliction
+	name=""
+	description=""
+	identifier="light_headed_visual_sym"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\VisualSymptoms\LightHeadedSym.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Pale Skin Visual Sym -->
+	<Affliction
+	name=""
+	description=""
+	identifier="pale_skin_visual_sym"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\VisualSymptoms\PaleSkinSym.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- Sweating Visual Sym -->
+	<Affliction
+	name=""
+	description=""
+	identifier="sweating_visual_sym"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\VisualSymptoms\SweatingSym.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- unconscious Visual Sym -->
+	<Affliction
+	name=""
+	description=""
+	identifier="unconsciousness_visual_sym"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-5"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\VisualSymptoms\UnconSym.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- vomiting blood Visual Sym -->
+	<Affliction
+	name=""
+	description=""
+	identifier="vomiting_blood_visual_sym"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-20"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\VisualSymptoms\VomitingBloodSym.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
+	<!-- vomiting Visual Sym -->
+	<Affliction
+	name=""
+	description=""
+	identifier="vomiting_visual_sym"
+
+	healableinmedicalclinic="false"
+	targets="human"
+	limbspecific="false"
+	type="effect"
+	isbuff="false"
+	hideiconafterdelay="true"
+	indicatorlimb="Head"
+
+	showinhealthscannerthreshold="999"
+	showiconthreshold="999"
+	AfflictionOverlayAlphaIsLinear="true"
+	maxstrength="100">
+
+		<Effect minstrength="0" maxstrength="100" strengthchange="-20"/>
+
+		<AfflictionOverlay texture="%ModDir%\Images\Effects\VisualSymptoms\VomitingSym.png" />
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,4" sheetelementsize="128,128" origin="0,0"/>
+	</Affliction>
+
   </Afflictions>
 </Override>
