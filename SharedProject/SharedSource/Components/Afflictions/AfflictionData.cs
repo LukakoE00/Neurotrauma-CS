@@ -2734,26 +2734,24 @@ public class NTAfflictionsToAdd
                 // Does not progress in Stasis
                 if (C.GetBoolStat("stasis")) return;
 
-                // OK we gotta determine how much infection the wounds will actually cause
+                // Bandages counter at most 1.5 while ointment does wayy more.
+                float BandageOrOintment = Math.Clamp(C.GetAfflictionStrengthLimb("bandaged", Limb), 0, 1) * 1.5f  + C.GetAfflictionStrengthLimb("ointmented", Limb) * 3f;
+                float InfectIndex = (-C.GetAfflictionStrength("immunity") / 200f - BandageOrOintment) * dT;
+
+                // Dirty bandage over open wounds :skull:
                 float WoundGain =
-                    C.GetAfflictionStrengthLimb("burn", Limb) / 20f
-                    + C.GetAfflictionStrengthLimb("lacerations", Limb) / 40f
-                    + C.GetAfflictionStrengthLimb("bitewounds", Limb) / 30f
-                    + C.GetAfflictionStrengthLimb("gunshotwound", Limb) / 40f
-                    + C.GetAfflictionStrengthLimb("explosiondamage", Limb) / 40f;
+                    C.GetAfflictionStrengthLimb("burn", Limb)
+                    + C.GetAfflictionStrengthLimb("lacerations", Limb)
+                    + C.GetAfflictionStrengthLimb("gunshotwound", Limb)
+                    + C.GetAfflictionStrengthLimb("bitewounds", Limb)
+                    + C.GetAfflictionStrengthLimb("explosiondamage", Limb);
 
-                float BandageOrOintment = Math.Clamp(C.GetAfflictionStrengthLimb("bandaged", Limb), 0, 1) * 1.5f + C.GetAfflictionStrengthLimb("ointmented", Limb) * 3f;
-
-                // Bandages & Ointment *counter* the infection but cannot go heal more than the infection actually gives
-                float ActualIncrease = Math.Min(BandageOrOintment, WoundGain);
-
-                float InfectIndex = (-C.GetAfflictionStrength("immunity") / 200f - ActualIncrease) * dT;
-
-                // Dirty bandage :skull:
                 float DirtyBandage = C.GetAfflictionStrengthLimb("bandageddirty", Limb);
-                if (DirtyBandage > 10)
+
+                // Guess who forgot to do the wound check?
+                if (DirtyBandage > 10 && WoundGain > 5)
                 {
-                    InfectIndex += (DirtyBandage / 20f) * dT;
+                    InfectIndex += (WoundGain / 40f + DirtyBandage / 20f) * dT;
                 }
 
                 InfectIndex /= 5f;
