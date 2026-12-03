@@ -12,7 +12,7 @@ namespace Neurotrauma
     [HarmonyPatch]
     public static class ProstheticSlotPatch
     {
-        private static bool HasBonesSawed(Character character, LimbType GivenLimbType) => HF.HasAfflictionLimb(character, "sawedbones", HF.NormalizeLimbType(GivenLimbType), 100f);
+        private static bool HasBonesSawed(Character character, LimbType GivenLimbType) => character.IsDead || HF.HasAfflictionLimb(character, "sawedbones", HF.NormalizeLimbType(GivenLimbType), 100f);
 
         [HarmonyPatch(typeof(Item), nameof(Item.IsStuckInHandSlot), MethodType.Getter), HarmonyPostfix]
         private static void IsStuckInHandSlot_Postfix(Item __instance, ref bool __result)
