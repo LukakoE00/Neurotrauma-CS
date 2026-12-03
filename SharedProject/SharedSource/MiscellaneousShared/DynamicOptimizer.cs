@@ -5,23 +5,30 @@ namespace Neurotrauma
 {
     /// <summary>
     /// Optimizes the Neurotrauma update loop by identifying humans that are low priority.
+    /// Currently it identifies:
+    /// 1. Far away subs, with bots that do not need critical updates.
+    /// 2. Outpost bots, which can do with minimal updates.
+    /// 
+    /// TODO, currently, updates completely stop when optimized, until the LOW priority is hit. Only problem is that the missing time is not accounted for in the delta time.
+    /// FIX!!!
     /// </summary>
     public static class DynamicOptimizer
     {
-        private static Dictionary<string, Action<NTHuman, Character>> Optimizations = new();
+        private static Dictionary<string, Func<NTHuman, Character, bool>> Optimizations = new();
 
-        public static void AddOptimization(string OptimizationName, Action<NTHuman, Character> Optimization)
+        public static void AddOptimization(string OptimizationName, Func<NTHuman, Character, bool> Optimization)
         {
             Optimizations[OptimizationName] =
             (Human, Character) => 
             {
                 try
                 {
-                    Optimization.Invoke(Human, Character);
+                   return Optimization.Invoke(Human, Character);
                 }
                 catch 
                 {
                     HF.PrintError($"Dynamic Optimizer, Optimization [{OptimizationName}] : Failed to invoke! ");
+                    return false;
                 }
             };
         }
@@ -38,7 +45,8 @@ namespace Neurotrauma
                 // Don't do this on a pvp gamemode, too much too worry about.
                 if (GameMain.GameSession?.GameMode?.preset == GameModePreset.PvP)
                 {
-                    return;
+                    NTC.RemoveTag(Character, "Optimize_Sub");
+                    return false;
                 }
 
                 // Optimize enemies far away in a sub
@@ -57,17 +65,27 @@ namespace Neurotrauma
                     {
                         Human.UpdatePriority = NTHuman.NTHumanPriority.LOW;
                         NTC.SetTag(Character, "Optimize_Sub");
+                        return true;
                     }
                 }
+                NTC.RemoveTag(Character, "Optimize_Sub");
+                return false;
 
             });
 
             AddOptimization("Optimization_Outpost", (Human, Character) => {
 
                 // Outpost check
-                if (Character.IsBot)
+                if (Character.IsBot && Character.SpawnedByOutpostGenerator)
                 {
-
+                    Human.UpdatePriority = NTHuman.NTHumanPriority.LOW;
+                    NTC.SetTag(Character, "Optimize_Outpost");
+                    return true;
+                }
+                else
+                {
+                    NTC.RemoveTag(Character, "Optimize_Outpost");
+                    return false;
                 }
 
             });
@@ -80,18 +98,39 @@ namespace Neurotrauma
 
         public static void OptimizeHuman(NTHuman Human)
         {
-            foreach (KeyValuePair<string,Action<NTHuman,Character>> kvp in Optimizations)
+            bool Optimized = false;
+
+            foreach (KeyValuePair<string, Func<NTHuman, Character, bool>> kvp in Optimizations)
             {
-                kvp.Value.Invoke(Human,Human.Human);
+                bool WasOptimized = kvp.Value.Invoke(Human,Human.Human);
+                if (WasOptimized)
+                {
+                    Optimized = WasOptimized;
+                }
+            }
+
+            if (!Optimized)
+            {
+                Human.UpdatePriority = NTHuman.NTHumanPriority.HIGH;
             }
         }
 
+        // Iterates over all humans and checks if they are valid for optimization.
         public static void OptimizeHumans()
         {
+            int TenSeconds = 1000;
+
+            HF.Wait(OptimizeHumans, TenSeconds);
+
+            // If game paused we just skip
+            if ((!HF.InGame()) || HF.GameIsPaused()) return;
+            if (!NTConfig.Get("NT_identifyLowPriorityHumans",true)) return;
+
             foreach (KeyValuePair<Character,NTHuman> kvp in NTHuman.NTHumans)
             {
                 OptimizeHuman(kvp.Value);
             }
+
         }
 
     }

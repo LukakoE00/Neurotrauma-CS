@@ -91,10 +91,10 @@ public class NTItemsData
         bool targethasantibodyC = targetgroup.Contains('c');
         bool targethasantibodyRh = targettype.Contains("positive");
 
-        bool compatible = (targethasantibodyRh || !packhasantibodyRh)
-                       && (targethasantibodyA || !packhasantibodyA)
-                       && (targethasantibodyB || !packhasantibodyB)
-                       && (targethasantibodyC || !packhasantibodyC);
+        bool compatible = (targethasantibodyRh || (!packhasantibodyRh))
+                       && (targethasantibodyA || (!packhasantibodyA))
+                       && (targethasantibodyB || (!packhasantibodyB))
+                       && (targethasantibodyC || (!packhasantibodyC));
 
         // TODO: give always true to team of bots on enemy submarines for future medic AI logic
 
@@ -503,7 +503,7 @@ public class NTItemsData
                 if (infos.targetLimb.type != LimbType.Torso) return;
 
                 if (!HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99)) return;
-                if (!HF.HasAffliction(infos.target.Human, "liverremoved", 1) && !HF.HasAffliction(infos.target.Human, "liverswap", 1)) return;
+                if ((!HF.HasAffliction(infos.target.Human, "liverremoved", 1)) && (!HF.HasAffliction(infos.target.Human, "liverswap", 1))) return;
 
                 float modifier = HF.GetSurgerySkillRequirementMet(infos.user.Human, 40) ? 0f : -40f;
                 float workcondition = Math.Clamp(infos.item.Condition + modifier, 0f, 100f);
@@ -551,7 +551,7 @@ public class NTItemsData
                 if (infos.targetLimb.type != LimbType.Torso) return;
 
                 if (!HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99)) return;
-                if (!HF.HasAffliction(infos.target.Human, "heartremoved", 1) && !HF.HasAffliction(infos.target.Human, "heartswap", 1)) return;
+                if ((!HF.HasAffliction(infos.target.Human, "heartremoved", 1)) && (!HF.HasAffliction(infos.target.Human, "heartswap", 1))) return;
 
                 float modifier = HF.GetSurgerySkillRequirementMet(infos.user.Human, 40) ? 0f : -40f;
                 float workcondition = Math.Clamp(infos.item.Condition + modifier, 0f, 100f);
@@ -599,7 +599,7 @@ public class NTItemsData
                 if (infos.targetLimb.type != LimbType.Torso) return;
 
                 if (!HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99)) return;
-                if (!HF.HasAffliction(infos.target.Human, "lungremoved", 1) && !HF.HasAffliction(infos.target.Human, "lungswap", 1)) return;
+                if ((!HF.HasAffliction(infos.target.Human, "lungremoved", 1)) && (!HF.HasAffliction(infos.target.Human, "lungswap", 1))) return;
 
                 float modifier = HF.GetSurgerySkillRequirementMet(infos.user.Human, 40) ? 0f : -40f;
                 float workcondition = Math.Clamp(infos.item.Condition + modifier, 0f, 100f);
@@ -651,7 +651,7 @@ public class NTItemsData
                 if (infos.targetLimb.type != LimbType.Torso) return;
 
                 if (!HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99)) return;
-                if (!HF.HasAffliction(infos.target.Human, "kidneyremoved", 1) && !HF.HasAffliction(infos.target.Human, "kidneyswap", 1)) return;
+                if ((!HF.HasAffliction(infos.target.Human, "kidneyremoved", 1)) && (!HF.HasAffliction(infos.target.Human, "kidneyswap", 1))) return;
 
                 float modifier = HF.GetSurgerySkillRequirementMet(infos.user.Human, 40) ? 0f : -40f;
                 float workcondition = Math.Clamp(infos.item.Condition + modifier, 0f, 100f);
@@ -763,7 +763,7 @@ public class NTItemsData
             HF.ApplyAfflictionOverTime(infos.target.Human, "afimmunosuppressant", totalAmount, duration, infos.user.Human);
 
             // Technically, this is different from the XML original; this applies 1 Sepsis instantly, the other had a 50% chance to apply per tick.
-            if (!success && HF.Chance(0.5f))
+            if ((!success) && HF.Chance(0.5f))
             {
                 HF.AddAffliction(infos.target.Human, "sepsis", 1f);
             }
@@ -819,10 +819,10 @@ public class NTItemsData
             }
 
             // Needs to be bandaged, not already in a cast, not during a surgery, and the limb needs to be extremity.
-            if (!HF.HasAfflictionLimb(infos.target.Human, "bandaged", infos.targetLimb.type, (float)0.1)
-            || HF.HasAfflictionLimb(infos.target.Human, "plastercast", infos.targetLimb.type, (float)0.1)
-            || HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, (float)0.1)
-            || !HF.LimbIsExtremity(infos.targetLimb.type))
+            if ((!HF.HasAfflictionLimb(infos.target.Human, "bandaged", infos.targetLimb.type, (float)0.1))
+            || (HF.HasAfflictionLimb(infos.target.Human, "plastercast", infos.targetLimb.type, (float)0.1))
+            || (HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, (float)0.1))
+            || (!HF.LimbIsExtremity(infos.targetLimb.type)))
             {
                 return;
             }
@@ -1719,9 +1719,9 @@ public class NTItemsData
                 if (HF.GetSkillRequirementMet(infos.user.Human, "medical".ToIdentifier(), 20f))
                 {
                     // If Pneumothorax OR Cardiac Tamponade is present, give skill.
-                    if ((HF.HasAffliction(infos.target.Human, "pneumothorax") ||
-                         HF.HasAffliction(infos.target.Human, "tamponade")) &&
-                        !HF.HasAffliction(infos.target.Human, "needlec", 0.1f))
+                    if (((HF.HasAffliction(infos.target.Human, "pneumothorax")) ||
+                         (HF.HasAffliction(infos.target.Human, "tamponade"))) &&
+                        (!HF.HasAffliction(infos.target.Human, "needlec", 0.1f)))
                     {
                         HF.GiveSkillScaled(infos.user.Human, "medical".ToIdentifier(), 4000f);
                     }
@@ -1729,8 +1729,8 @@ public class NTItemsData
                     HF.SetAffliction(infos.target.Human, "needlec", 100f, infos.user.Human, 0);
 
                     // If neither condition is present, cause a pneumothorax.
-                    if (!HF.HasAffliction(infos.target.Human, "pneumothorax") &&
-                        !HF.HasAffliction(infos.target.Human, "tamponade"))
+                    if ((!HF.HasAffliction(infos.target.Human, "pneumothorax")) &&
+                        (!HF.HasAffliction(infos.target.Human, "tamponade")))
                     {
                         HF.AddAffliction(infos.target.Human, "pneumothorax", 1f, infos.user.Human);
                     }
@@ -1751,8 +1751,8 @@ public class NTItemsData
         // Osteosynthesis Implants
         loader.Register("osteosynthesisimplants", infos =>
         {
-            if (!HF.CanPerformSurgeryOn(infos.target.Human) ||
-                !HF.HasAfflictionLimb(infos.target.Human, "drilledbones", infos.targetLimb.type, 99f))
+            if ((!HF.CanPerformSurgeryOn(infos.target.Human)) ||
+                (!HF.HasAfflictionLimb(infos.target.Human, "drilledbones", infos.targetLimb.type, 99f)))
             {
                 return;
             }
@@ -1860,9 +1860,9 @@ public class NTItemsData
         // Spinal Cord Implants
         loader.Register("spinalimplant", infos =>
         {
-            if (!HF.CanPerformSurgeryOn(infos.target.Human) ||
-                !HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f) ||
-                !HF.HasAffliction(infos.target.Human, "spinalcordinjury", 0.1f))
+            if ((!HF.CanPerformSurgeryOn(infos.target.Human)) ||
+                (!HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f)) ||
+                (!HF.HasAffliction(infos.target.Human, "spinalcordinjury", 0.1f)))
             {
                 return;
             }
@@ -1909,7 +1909,7 @@ public class NTItemsData
             // Stasis check
             if (HF.HasAffliction(infos.target.Human, "stasis", 0.1f)) return;
 
-            if (!HF.CanPerformSurgeryOn(infos.target.Human) || HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 1)) return;
+            if ((!HF.CanPerformSurgeryOn(infos.target.Human)) || HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 1)) return;
 
             bool success = HF.GetSurgerySkillRequirementMet(infos.user.Human, 30);
 
@@ -1938,7 +1938,7 @@ public class NTItemsData
 
             if (!HF.CanPerformSurgeryOn(infos.target.Human)) return;
 
-            if (!HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 99) || HF.HasAfflictionLimb(infos.target.Human, "clampedbleeding", infos.targetLimb.type, 1)) return;
+            if ((!HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 99)) || HF.HasAfflictionLimb(infos.target.Human, "clampedbleeding", infos.targetLimb.type, 1)) return;
 
             HF.AddAfflictionLimb(infos.target.Human, "clampedbleeding", infos.targetLimb.type, 1 + HF.GetSurgerySkill(infos.user.Human) / 2, infos.user.Human);
         });
@@ -1951,7 +1951,7 @@ public class NTItemsData
 
             if (!HF.CanPerformSurgeryOn(infos.target.Human)) return;
 
-            if (!HF.HasAfflictionLimb(infos.target.Human, "clampedbleeding", infos.targetLimb.type, 99) || HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 1)) return;
+            if ((!HF.HasAfflictionLimb(infos.target.Human, "clampedbleeding", infos.targetLimb.type, 99)) || HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 1)) return;
 
             if (HF.GetSurgerySkillRequirementMet(infos.user.Human, 30))
             {
@@ -1969,9 +1969,9 @@ public class NTItemsData
             // Stasis check
             if (HF.HasAffliction(infos.target.Human, "stasis", 0.1f)) return;
 
-            if (!HF.CanPerformSurgeryOn(infos.target.Human) ||
-                !HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f) ||
-                HF.HasAfflictionLimb(infos.target.Human, "drilledbones", infos.targetLimb.type, 1f))
+            if ((!HF.CanPerformSurgeryOn(infos.target.Human)) ||
+                (!HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f)) ||
+                (HF.HasAfflictionLimb(infos.target.Human, "drilledbones", infos.targetLimb.type, 1f)))
             {
                 return;
             }
@@ -1999,7 +1999,7 @@ public class NTItemsData
             // Stasis check
             if (HF.HasAffliction(infos.target.Human, "stasis", 0.1f)) return;
 
-            if (!HF.CanPerformSurgeryOn(infos.target.Human) || !HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f))
+            if (!HF.CanPerformSurgeryOn(infos.target.Human) || (!HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99f)))
             {
                 return;
             }

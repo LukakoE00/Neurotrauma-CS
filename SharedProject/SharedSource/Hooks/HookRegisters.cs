@@ -139,6 +139,7 @@ public static class Hooks
     public static object? OnRoundStart(params object[] args)
     {
         NTItemsData.RefreshCondition();
+        DynamicOptimizer.OptimizeHumans();
         return null;
     }
 

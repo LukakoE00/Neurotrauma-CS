@@ -421,6 +421,26 @@ namespace Neurotrauma
             Human.Tags.SetTag("tag", TagIdentifier);
         }
 
+        public static void RemoveTag(NTHuman? Character, string TagIdentifier)
+        {
+            if (Character == null) return;
+            Character.Tags.RemoveTag("tag", TagIdentifier);
+        }
+
+        public static void RemoveTag(Character? Char, string TagIdentifier)
+        {
+            if (Char == null) return;
+            NTHuman? Human = NTHuman.getNTHumanFromCharacter(Char);
+
+            if (Human == null)
+            {
+                HF.PrintError($"Trying to remove tag {TagIdentifier} from an unknwon NTHuman : {Char.Name}");
+                return;
+            }
+
+            Human.Tags.RemoveTag("tag", TagIdentifier);
+        }
+
         public static bool HasTag(NTHuman? Character, string TagIdentifier)
         {
             if (Character == null) return false;

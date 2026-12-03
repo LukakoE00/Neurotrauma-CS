@@ -1381,6 +1381,10 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <ntconfig.entryname.fancygibbing>Fancy Gibbing</ntconfig.entryname.fancygibbing>
 <ntconfig.entrydescription.fancygibbing>Whenever a person dies in some way that will gibb the character (explosion, head blown off or more), a blood splatter will appear on screen. May cause issues with fps on lower end machines.</ntconfig.entrydescription.fancygibbing>
 
+<!-- Dynamic Optimizer -->
+<ntconfig.entryname.smartoptimizer>Optimize Low Priority NPC's</ntconfig.entryname.smartoptimizer>
+<ntconfig.entrydescription.smartoptimizer>Leaving this on will make neurotrauma identify low priority NPC's and reduce how often they update. Can help a slight amount with performance.</ntconfig.entrydescription.smartoptimizer>
+	
 <!-- NPC Consent Required -->
 <ntconfig.entryname.consentrequiredextra>NPCs consent requirement to medical interactions</ntconfig.entryname.consentrequiredextra>
 <ntconfig.entrydescription.consentrequiredextra>Integrated consent required mod.\nIf enabled, NPCs outside of your team or submarine mission will get aggravated by medical interactions.</ntconfig.entrydescription.consentrequiredextra>
@@ -1737,5 +1741,6 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <ntconfig.entryname.reviveexcluded>Excluded Revive Afflictions</ntconfig.entryname.reviveexcluded>
 <ntconfig.style.reviveexcluded>identifier,identifier</ntconfig.style.reviveexcluded>
 <ntconfig.entrydescription.reviveexcluded>Afflictions in this list will ‖color:gui.red‖not‖end‖ be removed when using the Revive command.</ntconfig.entrydescription.reviveexcluded>
+
 
 </infotexts>

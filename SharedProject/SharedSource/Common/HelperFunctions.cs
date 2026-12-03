@@ -891,7 +891,7 @@ namespace Neurotrauma
             int Res = 0;
             foreach (Character Character in Character.CharacterList)
             {
-                if (Character.IsHuman && !Character.IsDead && Character.Info.Job != null)
+                if (Character.IsHuman && (!Character.IsDead) && Character.Info.Job != null)
                 {
                     if (Character.Info.Job.Prefab.Identifier.Value == JobIdentifier) { Res++; }
                 }
@@ -1527,7 +1527,7 @@ namespace Neurotrauma
             if (RealLimb == null) return;
 
             // This Error was in the original but not ported for some reason?
-            if (!AfflictionPrefab.Prefabs.TryGet(AfflictionID, out AfflictionPrefab? Prefab) || Prefab == null || Target == null || Target.CharacterHealth == null)
+            if ((!AfflictionPrefab.Prefabs.TryGet(AfflictionID, out AfflictionPrefab? Prefab)) || Prefab == null || Target == null || Target.CharacterHealth == null)
             {
                 HF.PrintError(string.Format(
                     "Can't apply affliction to character limb\ncharacter = {0}, limbtype = {1}, affliction = {2}, strength = {3}",
@@ -1608,7 +1608,7 @@ namespace Neurotrauma
                 return;
             }
 
-            if (!AfflictionPrefab.Prefabs.TryGet(AfflictionID, out AfflictionPrefab? Prefab) || Prefab == null || Target == null || Target.CharacterHealth == null)
+            if ((!AfflictionPrefab.Prefabs.TryGet(AfflictionID, out AfflictionPrefab? Prefab)) || Prefab == null || Target == null || Target.CharacterHealth == null)
             {
                 return;
             }
@@ -2051,6 +2051,29 @@ namespace Neurotrauma
             return null;
         }
 
+        public static Character ?CharacterFromName(string Name)
+        {
+            foreach (Character character in Character.CharacterList)
+            {
+                if (character.Name == Name)
+                {
+                    return character;
+                }
+            }
+
+            return null;
+        }
+
+        public static NTHuman ?NTHumanFromName(string Name)
+        {
+            Character ?character = CharacterFromName(Name);
+            if (character == null)
+            {
+                return null;
+            }
+            return NTHuman.NTHumans[character];
+        }
+
         /// <summary>
         /// Determines which items should be dynamically removed and which should not.
         /// </summary>
@@ -2242,7 +2265,7 @@ namespace Neurotrauma
             }
 
             // If the limb is already considered, move on. This prevents 2 different damage types from simultaneously dropping a limb.
-            if (LimbIsAmputated(TargetCharacter, GivenLimbType) || !AmputationsToDo.Add((TargetCharacter, GivenLimbType)))
+            if (LimbIsAmputated(TargetCharacter, GivenLimbType) || (!AmputationsToDo.Add((TargetCharacter, GivenLimbType))))
             {
                 return;
             }
@@ -2254,9 +2277,9 @@ namespace Neurotrauma
                 GetItemInHeadWear(TargetCharacter)?.Drop(TargetCharacter, true);
             }
 
-            bool dropLimb = !LimbIsAmputated(TargetCharacter, GivenLimbType) && !HasAfflictionLimb(TargetCharacter, "gangrene", GivenLimbType, 15);
+            bool dropLimb = (!LimbIsAmputated(TargetCharacter, GivenLimbType)) && (!HasAfflictionLimb(TargetCharacter, "gangrene", GivenLimbType, 15));
 
-            if (!AmputateLimb(TargetCharacter, GivenLimbType, UsingCharacter, IsTraumatic) || !dropLimb) return;
+            if ((!AmputateLimb(TargetCharacter, GivenLimbType, UsingCharacter, IsTraumatic)) || !dropLimb) return;
 
 
 

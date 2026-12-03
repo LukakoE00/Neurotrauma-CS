@@ -80,7 +80,7 @@ public class NTAfflictionsToAdd
                 C.AddAffliction(ID, -0.02f * DeltaTime);
 
                 // Effects:   
-                if (strength > 25 && !C.GetBoolStat("stasis"))
+                if (strength > 25 && (!C.GetBoolStat("stasis")))
                 {
                     float excess = Math.Max(strength - 25, 0);
 
@@ -792,7 +792,7 @@ public class NTAfflictionsToAdd
                     }
 
                     // Vomiting
-                    if (!C.HasSymptom("vomiting") && HF.Chance((float)(str - 60) / 40f * 0.07f))
+                    if ((!C.HasSymptom("vomiting")) && HF.Chance((float)(str - 60) / 40f * 0.07f))
                     {
                         C.SetSymptomTrue("vomiting", Rand.Range(3, 11));
                     }
@@ -1182,7 +1182,7 @@ public class NTAfflictionsToAdd
                     C.AddAffliction("huskinfection", -0.075f * dT);
 
                     // Additional reduction if no Husk Infection Resistance
-                    if (!HF.HasAffliction(C.Human, "huskinfectionresistance") || C.GetAfflictionStrength("huskinfectionresistance") <= 0)
+                    if ((!HF.HasAffliction(C.Human, "huskinfectionresistance")) || C.GetAfflictionStrength("huskinfectionresistance") <= 0)
                     {
                         C.AddAffliction("huskinfection", -0.075f * dT);
                     }
@@ -1237,22 +1237,22 @@ public class NTAfflictionsToAdd
                 bool LeftArmLocked = LeftLockItem != null && !Handcuffed;
                 bool RightArmLocked = RightLockItem != null && !Handcuffed;
 
-                if (LeftArmLocked && !C.GetBoolStat("lockleftarm"))
+                if (LeftArmLocked && (!C.GetBoolStat("lockleftarm")))
                 {
                     HF.RemoveItem(LeftLockItem);
                 }
 
-                if (RightArmLocked && !C.GetBoolStat("lockrightarm"))
+                if (RightArmLocked && (!C.GetBoolStat("lockrightarm")))
                 {
                     HF.RemoveItem(RightLockItem);
                 }
 
-                if (!LeftArmLocked && C.GetBoolStat("lockleftarm"))
+                if ((!LeftArmLocked) && C.GetBoolStat("lockleftarm"))
                 {
                     HF.ForceArmLock(C.Human, "LeftArm");
                 }
 
-                if (!RightArmLocked && C.GetBoolStat("lockrightarm"))
+                if ((!RightArmLocked) && C.GetBoolStat("lockrightarm"))
                 {
                     HF.ForceArmLock(C.Human, "RightArm");
                 }
@@ -2112,8 +2112,8 @@ public class NTAfflictionsToAdd
                     // Unconsciousness
                     C.SetSymptomTrue("unconsciousness", 2);
 
-                    // Chest Pain & Abdominal Pain
-                    if (conscious && !C.GetBoolStat("sedated"))
+                    // Chest Pain & Abdominal Pain  
+                    if (conscious && (!C.GetBoolStat("sedated")))
                     {
                         C.SetSymptomTrue("chestpain", 2);
                         C.SetSymptomTrue("abdominalpain", 2);
@@ -2443,14 +2443,14 @@ public class NTAfflictionsToAdd
 
                    bool isMoving = C.Human.AnimController.TargetMovement.LengthSquared() > 0.01f;
 
-                   if (!HasCast && HF.HasAffliction(C.Human, "afadrenaline", 1) && !ShouldNotBleed && isMoving)
+                   if ((!HasCast) && HF.HasAffliction(C.Human, "afadrenaline", 1) && (!ShouldNotBleed) && isMoving)
                    {
                        C.AddAfflictionLimb("bleeding", Limb, 5);
                    }
                }
 
                // Internal Damage if no cast
-               if (!HasCast && !C.GetBoolStat("sedated") && (HF.LimbIsExtremity(Limb) || !HasBandage))
+               if ((!HasCast) && (!C.GetBoolStat("sedated")) && (HF.LimbIsExtremity(Limb) || (!HasBandage)))
                {
                    C.SetSymptomTrue("intensepain", 2, Limb);
                    C.AddAfflictionLimb("internaldamage", Limb, 0.1f * dT);
@@ -3348,7 +3348,7 @@ public class NTAfflictionsToAdd
                     // Headache
                     if (BloodAmount < 50)
                     {
-                        if (IsConscious && !IsSedated)
+                        if (IsConscious && (!IsSedated))
                         {
                             C.SetSymptomTrue("headache", 2);
                         }
@@ -3608,7 +3608,7 @@ public class NTAfflictionsToAdd
                     // Abdominal Pain
                     if (str < 80)
                     {
-                        if (IsConscious && !IsSedated)
+                        if (IsConscious && (!IsSedated))
                         {
                             C.SetSymptomTrue("abdominalpain", 2);
                         }
@@ -3624,7 +3624,7 @@ public class NTAfflictionsToAdd
                             // Chest Pain
                             if (str < 60)
                             {
-                                if (IsConscious && !IsSedated)
+                                if (IsConscious && (!IsSedated))
                                 {
                                     C.SetSymptomTrue("chestpain", 2);
                                 }
@@ -4054,8 +4054,8 @@ public class NTAfflictionsToAdd
 
                 // Readability / 10 ?
                 bool keep = C.GetAfflictionStrength("unconsciousness") <= 0
-                    && !C.Human.IsClimbing
-                    && !(C.GetBoolStat("wheelchaired"))
+                    && (!C.Human.IsClimbing)
+                    && (!(C.GetBoolStat("wheelchaired")))
                     && (C.HasSymptom("forceprone")
                     || (C.GetBoolStat("lockleftleg") && C.GetBoolStat("lockrightleg")));
 
@@ -4165,7 +4165,7 @@ public class NTAfflictionsToAdd
                     else if (case_ < 0.75)
                     {
                         // Headache
-                        if (IsConscious && !C.GetBoolStat("sedated"))
+                        if (IsConscious && (!C.GetBoolStat("sedated")))
                         {
                             C.SetSymptomTrue("headache", (int)(6 + Random.Shared.NextDouble() * 8));
                         }
