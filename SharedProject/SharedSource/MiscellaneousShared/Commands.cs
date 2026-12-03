@@ -54,6 +54,24 @@ namespace Neurotrauma
 
             }));
 
+            DebugConsole.commands.Add(new DebugConsole.Command("RegisterNTHuman", "RegisterNTHuman [character_name]: Registers a given character as an NTHuman.", (string[] args) =>
+            {
+                string CharacterName = args[0];
+
+                HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");
+
+                Character? FetchedCharacter = HF.CharacterFromName(CharacterName);
+
+                if (FetchedCharacter == null)
+                {
+                    HF.PrintUtility("Character didn't exist!\n");
+                }
+
+                NTHuman NewNTHuman = new NTHuman(FetchedCharacter);
+                HF.PrintUtility($"Registered {CharacterName}! \n");
+
+            }));
+
         }
 
     }

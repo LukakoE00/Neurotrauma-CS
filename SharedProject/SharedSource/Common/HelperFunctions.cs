@@ -2164,6 +2164,36 @@ namespace Neurotrauma
             return false;
         }
 
+        /// <summary>
+        /// Registers a new command in the debug console.
+        /// </summary>
+        public static void AddCommand(string CommandName, string Help, Action<string[]> OnExecute, Func<string[][]> GetValidArgs = null, bool IsCheat = false)
+        {
+            DebugConsole.commands.Add(new DebugConsole.Command(
+                CommandName, 
+                Help,
+                OnExecute,
+                GetValidArgs,
+                IsCheat
+                ));
+        }
+
+        /// <summary>
+        /// Registers a new command in the debug console.
+        /// </summary>
+        public static void AddCommand(string CommandName, string Help, LuaCsAction OnExecute, LuaCsAction GetValidArgs = null, bool IsCheat = false)
+        {
+            //Func<string[][]> NewValidateArgs = () => { return ;  };
+
+            //DebugConsole.commands.Add(new DebugConsole.Command(
+                //CommandName,
+                //Help,
+                //(string[] args) => { OnExecute.Invoke(args); },
+                //() => { return GetValidArgs?.Invoke(); },
+                //IsCheat
+                //));
+        }
+
         // ---------------------------------------- NEW AMPUTATION FUNCTIONS ----------------------------------------
 
         /// <summary>
