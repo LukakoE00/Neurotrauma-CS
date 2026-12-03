@@ -15,21 +15,24 @@ namespace Neurotrauma
     {
         private static readonly Random Random = new Random();
 
-        // Lists & Dictionaries
-        // List containing Arm + Leg LimbTypes.
+        // All Extremity LimbTypes
         public static readonly List<LimbType> ArmsLegsToCheck = [LimbType.LeftArm, LimbType.RightArm, LimbType.LeftLeg, LimbType.RightLeg];
 
-        // List containing Leg LimbTypes.
+        // All Leg LimbTypes
         public static readonly List<LimbType> LegsToCheck = [LimbType.LeftLeg, LimbType.RightLeg];
 
-        // List containing Arm LimbTypes.
+        // All Arm LimbTypes
         public static readonly List<LimbType> ArmsToCheck = [LimbType.LeftArm, LimbType.RightArm];
+
+        // All Prosthetic Slots
+        public static readonly List<InvSlotType> ProstheticSlotTypes = [InvSlotType.LeftHandProsthetic, InvSlotType.RightHandProsthetic, InvSlotType.LeftLegProsthetic, InvSlotType.RightLegProsthetic];
 
         // All HealthUI Limbs
         public static readonly List<LimbType> LimbsToCheck = [LimbType.LeftArm, LimbType.RightArm, LimbType.LeftLeg, LimbType.RightLeg, LimbType.Torso, LimbType.Head];
 
         // Temporary Amputation debug print
         private static readonly HashSet<LimbType> AmputatableLimbTypes = new() { LimbType.LeftArm, LimbType.RightArm, LimbType.LeftLeg, LimbType.RightLeg, LimbType.Head};
+
 
         // Limb Dictionaries
         public static readonly Dictionary<LimbType, string> StringLimbsToCheck = new Dictionary<LimbType, string>()
@@ -70,6 +73,26 @@ namespace Neurotrauma
             { LimbType.RightArm, 0 },
             { LimbType.LeftLeg, 0 },
             { LimbType.RightLeg, 0 }
+        };
+
+        // Determine the Prosthetic Inventory Slot from the respective LimbType
+        public static InvSlotType LimbToProstheticSlot(LimbType limb) => limb switch
+        {
+            LimbType.LeftLeg => InvSlotType.LeftLegProsthetic,
+            LimbType.RightLeg => InvSlotType.RightLegProsthetic,
+            LimbType.LeftArm => InvSlotType.LeftHandProsthetic,
+            LimbType.RightArm => InvSlotType.RightHandProsthetic,
+            _ => InvSlotType.None
+        };
+
+        // Determine the LimbType from the respective Prosthetic Inventory Slot
+        public static LimbType ProstheticSlotToLimb(InvSlotType slot) => slot switch
+        {
+            InvSlotType.LeftLegProsthetic => LimbType.LeftLeg,
+            InvSlotType.RightLegProsthetic => LimbType.RightLeg,
+            InvSlotType.LeftHandProsthetic => LimbType.LeftHand,
+            InvSlotType.RightHandProsthetic => LimbType.RightHand,
+            _ => LimbType.None
         };
 
         /// <summary>
@@ -2206,41 +2229,6 @@ namespace Neurotrauma
                 return;
             }
 
-            if (IsTraumatic)
-            {
-
-                int? slotIndex = 0;
-
-                // limb type was normalized so we only need to check those; if something else then no prosthetics there
-                switch (GivenLimbType)
-                {
-                    case LimbType.LeftLeg:
-                        slotIndex = 22;
-                        break;
-                    case LimbType.RightLeg:
-                        slotIndex = 21;
-                        break;
-                    case LimbType.LeftArm:
-                        slotIndex = 20;
-                        break;
-                    case LimbType.RightArm:
-                        slotIndex = 19;
-                        break;
-                    default:
-                        slotIndex = null;
-                        break;
-                }
-
-                if (slotIndex != null)
-                {
-                    var item = HF.GetCharacterInventorySlot(TargetCharacter, slotIndex.Value);
-                    if (item != null)
-                    {
-                        item.Drop(TargetCharacter);
-                    }
-                }
-            }
-
             // If the limb is already considered, move on. This prevents 2 different damage types from simultaneously dropping a limb.
             if (LimbIsAmputated(TargetCharacter, GivenLimbType) || !AmputationsToDo.Add((TargetCharacter, GivenLimbType)))
             {
@@ -2256,9 +2244,20 @@ namespace Neurotrauma
 
             bool dropLimb = !LimbIsAmputated(TargetCharacter, GivenLimbType) && !HasAfflictionLimb(TargetCharacter, "gangrene", GivenLimbType, 15);
 
-            if (!AmputateLimb(TargetCharacter, GivenLimbType, UsingCharacter, IsTraumatic) || !dropLimb) return;
+            // Check whether the limb has an equipped prosthetic.
+            InvSlotType ProstheticSlot = LimbToProstheticSlot(GivenLimbType);
+            var HasProsthetic = ProstheticSlot != InvSlotType.None ? TargetCharacter.Inventory.GetItemInLimbSlot(ProstheticSlot) : null;
 
+            if (!AmputateLimb(TargetCharacter, GivenLimbType, UsingCharacter, IsTraumatic)) return;
 
+            // Drop prosthetic only on traumatic amputation.
+            if (IsTraumatic)
+            {
+                HasProsthetic?.Drop(TargetCharacter, ignoreStuckInHand: true);
+            }
+
+            // Do not generate a limb item if a prosthetic was present or gangrene prevents it.
+            if (HasProsthetic != null || !dropLimb) return;
 
             string? itemIdentifier = GivenLimbType switch
             {

@@ -1088,6 +1088,9 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <!-- Emergency Suit Equip Warning -->
 <!--<emergencysuitequipconfirmation>Equipping this will cause you to go immobile. Are you sure?</emergencysuitequipconfirmation>-->
 
+<!-- Prosthetics HUI Override -->
+<Neurotrauma.Prosthetics.LimbNotSawed>The patient's limb is missing, but has not been ‖color:gui.orange‖surgically prepared‖end‖ for a replacement. Ensure their ‖color:gui.blue‖bones are sawed‖end‖ properly.</Neurotrauma.Prosthetics.LimbNotSawed>
+
 <!-- ================================================= AI Voicelines ================================================= -->
 
 <!-- Fractured Neck -->

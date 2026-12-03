@@ -13,10 +13,6 @@ public partial class Initialization
 
     public partial void InitProjectSpecific()
     {
-
-        // Eyes Compatibility
-        UserData.RegisterType(typeof(ButtonData));
-
         ConfigurationMenu.InitNTConfig();
         DynamicItems.InitDynamicItemsClient();
         ButtonsHUI.InitClient();
