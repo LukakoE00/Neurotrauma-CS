@@ -1363,7 +1363,7 @@ public class NTAfflictionsToAdd
                     // Sweating
                     if (str > 30)
                     {
-                        C.SetSymptomTrue("sweating_nt", 2);
+                        C.SetSymptomTrue("sweating", 2);
 
                         // Nausea
                         if (str > 40)

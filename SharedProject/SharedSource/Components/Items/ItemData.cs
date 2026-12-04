@@ -1509,7 +1509,7 @@ public class NTItemsData
 
         SutureAfflictions["tamponade"] = new ItemsAfflictionInfos("tamponade", 3, infos => {
 
-            if (NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
+            if (!NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
 
             return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });

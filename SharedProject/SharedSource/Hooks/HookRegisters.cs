@@ -2,6 +2,7 @@ using Barotrauma;
 using Barotrauma.Networking;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
+using MoonSharp.Interpreter;
 using System.Reflection;
 using System.Runtime.ConstrainedExecution;
 #pragma warning disable CS0618
@@ -43,7 +44,8 @@ public static class Hooks
     public static object? OnFallDamageReceived(params object[] args)
     {
         NTFallDamage.OnChangeFallDamage((float)args[0], (Character)args[1], (Vector2)args[2], (Vector2)args[3]);
-        return null;
+        // LuaCs only reads a Lua number here, not null or an int.
+        return DynValue.NewNumber(0);
     }
 
     // All functions that should trigger on character creation.

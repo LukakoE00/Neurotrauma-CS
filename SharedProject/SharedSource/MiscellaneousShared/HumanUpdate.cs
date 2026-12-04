@@ -113,15 +113,15 @@ public class NTHumanUpdate
 
         NTHuman? ntHuman = NTHuman.getNTHumanFromCharacter(character);
 
-        if (ntHuman.UpdatePriority == NTHuman.NTHumanPriority.MEDIUM)
-        {
-
-        }
-
         if (ntHuman == null)
         {
             new NTHuman(character);
             return;
+        }
+
+        if (ntHuman.UpdatePriority == NTHuman.NTHumanPriority.MEDIUM)
+        {
+
         }
 
         if (!ntHuman.HasAffliction("luabotomy")) return;

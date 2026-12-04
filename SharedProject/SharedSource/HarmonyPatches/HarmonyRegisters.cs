@@ -34,9 +34,11 @@ public static class HarmonyPatches
 
     // Bleeding Affliction
     [HarmonyPatch(typeof(AfflictionBleeding), "Update", new Type[] { typeof(CharacterHealth), typeof(Limb), typeof(float) }), HarmonyPrefix]
-    private static void BleedingUpdate_Prefix(CharacterHealth characterHealth, Limb targetLimb, float deltaTime)
+    private static bool BleedingUpdate_Prefix(AfflictionBleeding __instance, CharacterHealth characterHealth, Limb targetLimb, float deltaTime)
     {
-        CharacterPatches.Override_BleedingUpdate(characterHealth, targetLimb, deltaTime);
+        bool ntAddsThisBloodLoss = __instance.Identifier == "bleeding"
+            && NTHuman.getNTHumanFromCharacter(characterHealth.Character)?.HasAffliction("luabotomy") == true;
+        return !ntAddsThisBloodLoss || CharacterPatches.Override_BleedingUpdate(characterHealth, targetLimb, deltaTime);
     }
 
     // NPC Speak About Issues
