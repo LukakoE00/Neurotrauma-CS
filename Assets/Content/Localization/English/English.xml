@@ -872,6 +872,21 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <itemmsgmodifytable>[[attack]] Interact</itemmsgmodifytable>
 <operatingtabellabel>Surgery Table Upgrades</operatingtabellabel>  
 
+<!-- /// SIGNALS /// -->
+<connection.aliveout>Alive</connection.aliveout>
+<connection.consciousout>Conscious</connection.consciousout>
+<connection.nameout>Patient_name</connection.nameout>
+<connection.vitalityout>Vitality</connection.vitalityout>
+<connection.heartrateout>Heartrate</connection.heartrateout>
+<connection.breathingrateout>Breathingrate</connection.breathingrateout>
+<connection.bloodpressureout>Bloodpressure</connection.bloodpressureout>
+<connection.bloodoxygenout>Bloodoxygen</connection.bloodoxygenout>
+<connection.neurotraumaout>Neurotrauma</connection.neurotraumaout>
+<connection.organdamageout>Organdamage</connection.organdamageout>
+<connection.insurgeryout>In_surgery</connection.insurgeryout>
+<connection.causeofdeathout>Cause_of_death</connection.causeofdeathout>
+<connection.bloodphout>Blood_pH</connection.bloodphout>
+
 <!-- Multipurpose scalpel -->
 <entityname.multiscalpel>Multipurpose Scalpel</entityname.multiscalpel>
 <entitydescription.multiscalpel>Novelty scalpel. Disabled and needs activation. In the practitioner's hands, a button pad can be utilised to activate the scalpel and switch between between operations: making incisions, extracting organs, removing bandages, or doing malpractice.</entitydescription.multiscalpel>

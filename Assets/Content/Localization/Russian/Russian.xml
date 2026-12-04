@@ -904,6 +904,21 @@
 <itemmsgmodifytable>[[attack]] Взаимодействовать</itemmsgmodifytable>
 <operatingtabellabel>Улучшения операционного стола</operatingtabellabel>  
 
+<!-- /// SIGNALS /// -->
+<connection.aliveout>Жив</connection.aliveout>
+<connection.consciousout>В сознании</connection.consciousout>
+<connection.nameout>Имя_пациента</connection.nameout>
+<connection.vitalityout>Здоровье</connection.vitalityout>
+<connection.heartrateout>Частота_сердцебиения</connection.heartrateout>
+<connection.breathingrateout>Скорость_дыхания</connection.breathingrateout>
+<connection.bloodpressureout>Кровяное_давление</connection.bloodpressureout>
+<connection.bloodoxygenout>Насыщенность_крови_кислородом</connection.bloodoxygenout>
+<connection.neurotraumaout>Нейротравма</connection.neurotraumaout>
+<connection.organdamageout>Урон_органам</connection.organdamageout>
+<connection.insurgeryout>Оперируется</connection.insurgeryout>
+<connection.causeofdeathout>Причина_смерти</connection.causeofdeathout>
+<connection.bloodphout>pH_Крови</connection.bloodphout>
+
 <!-- Multipurpose scalpel -->
 <entityname.multiscalpel>Многофункциональный скальпель</entityname.multiscalpel>
 <entitydescription.multiscalpel>Новинка-скальпель. Отключён и требует активации. В руках практикующего врача панель кнопок может быть использована для активации скальпеля и переключения между операциями: нанесение разрезов, извлечение органов, снятие повязок или врачебная ошибка.</entitydescription.multiscalpel>

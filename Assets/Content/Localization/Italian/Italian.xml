@@ -902,7 +902,22 @@ Può dare sangue a: AB+</entitydescription.ab_positivecard>
 <entityname.operatingtable>Letto Churgico</entityname.operatingtable>
 <entitydescription.operatingtable>Una versione portatile del letto ospedaliero, pensato per essere installato nei sottomarini. Come il letto ospedaliero, ha una ‖color:gui.green‖Ventilazione Artificiale‖end‖. Inoltre, ha prese elettriche per collegare in output i parametri vitali di una persona. Ci sono anche spazi per il ‖color:gui.blue‖Serbatoio Analgesico‖end‖, uno dei ‖color:gui.blue‖Filtri‖end‖ e una ‖color:gui.blue‖Cassa Frigo‖end‖. Per usare il ‖color:gui.blue‖Serbatoio Analgesico‖end‖ e i ‖color:gui.blue‖Filtri‖end‖ su un paziente svenuto, dovranno essere forzati sul letto.</entitydescription.operatingtable>
 <itemmsgmodifytable>[[attack]] Interact</itemmsgmodifytable>
-<operatingtabellabel>Surgery Table Upgrades</operatingtabellabel>  
+<operatingtabellabel>Surgery Table Upgrades</operatingtabellabel>
+
+<!-- /// SIGNALS /// -->
+<connection.aliveout>Alive</connection.aliveout>
+<connection.consciousout>Conscious</connection.consciousout>
+<connection.nameout>Patient_name</connection.nameout>
+<connection.vitalityout>Vitality</connection.vitalityout>
+<connection.heartrateout>Heartrate</connection.heartrateout>
+<connection.breathingrateout>Breathingrate</connection.breathingrateout>
+<connection.bloodpressureout>Bloodpressure</connection.bloodpressureout>
+<connection.bloodoxygenout>Bloodoxygen</connection.bloodoxygenout>
+<connection.neurotraumaout>Neurotrauma</connection.neurotraumaout>
+<connection.organdamageout>Organdamage</connection.organdamageout>
+<connection.insurgeryout>In_surgery</connection.insurgeryout>
+<connection.causeofdeathout>Cause_of_death</connection.causeofdeathout>
+<connection.bloodphout>Blood_pH</connection.bloodphout>
 
 <!-- Multipurpose scalpel -->
 <entityname.multiscalpel>Bisturi Multiuso</entityname.multiscalpel>
