@@ -270,6 +270,23 @@ namespace Neurotrauma
                             Description = TextManager.Get("ntconfig.entrydescription.fancygibbing"),
                         },
 
+                        // TODO: Rename this shit
+                        ["NT_identifyLowPriorityHumans"] = new ConfigEntry
+                        {
+                            Name = TextManager.Get("ntconfig.entryname.smartoptimizer"),
+                            Default = true,
+                            Type = ConfigEntryType.Bool,
+                            Description = TextManager.Get("ntconfig.entrydescription.smartoptimizer"),
+                        },
+
+                        ["NT_visualSymptoms"] = new ConfigEntry
+                        {
+                            Name = TextManager.Get("ntconfig.entryname.visualsymptoms"),
+                            Default = true,
+                            Type = ConfigEntryType.Bool,
+                            Description = TextManager.Get("ntconfig.entrydescription.visualsymptoms"),
+                        },
+
                         ["NTCRE_ConsentRequiredExtra"] = new ConfigEntry
                         {
                             Name = TextManager.Get("ntconfig.entryname.consentrequiredextra"),

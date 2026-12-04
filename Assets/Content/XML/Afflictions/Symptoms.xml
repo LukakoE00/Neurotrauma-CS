@@ -17,7 +17,13 @@
       showiconthreshold="0"
       maxstrength="100">
 
-      <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,0" sheetelementsize="128,128" origin="0,0"/>
+	<PeriodicEffect mininterval="12" maxinterval="16">
+		<StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
+			<LuaHook name="NTCS.setvisualsym" id="coughing_visual_sym" strength="100"/>
+		</StatusEffect>
+	</PeriodicEffect>
+
+		<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,0" sheetelementsize="128,128" origin="0,0"/>
     </Affliction>
 
     <!-- Pale skin. Visible in Health UI. -->
@@ -213,6 +219,7 @@
 
 	        <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
 		        <Affliction identifier="stun" strength="0.1"/>
+				<LuaHook name="NTCS.setvisualsym" id="vomiting_visual_sym" strength="100"/>
 		        <LuaHook name="NT.vomit" />
 	        </StatusEffect>
 
@@ -266,6 +273,7 @@
 
 			<StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
 				<Affliction identifier="stun" strength="0.1"/>
+				<LuaHook name="NTCS.setvisualsym" id="vomiting_blood_visual_sym" strength="100"/>
 				<LuaHook name="NT.vomitblood" />
 			</StatusEffect>
 

@@ -10,9 +10,14 @@ public class NTHuman
     // How often should we update this human?
     public enum NTHumanPriority
     {
-        HIGH,
+        LOW,
         MEDIUM,
-        LOW
+        HIGH
+    }
+
+    public AfflictionPriority UpdatePriorityToAffliction()
+    {
+        return (AfflictionPriority) UpdatePriority;
     }
 
     public static Dictionary<Character, NTHuman> NTHumans = new Dictionary<Character, NTHuman>();

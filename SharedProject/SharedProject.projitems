@@ -23,7 +23,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Config\ConfigData.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Initialization.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Info.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\MiscellaneousShared\DynamicOptimizer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\MiscellaneousShared\Commands.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\MiscellaneousShared\NTHumanOptimizer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\UISurgery\ButtonData.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Unused\Analyzer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Common\HelperFunctions.cs" />

@@ -914,7 +914,7 @@ namespace Neurotrauma
             int Res = 0;
             foreach (Character Character in Character.CharacterList)
             {
-                if (Character.IsHuman && !Character.IsDead && Character.Info.Job != null)
+                if (Character.IsHuman && (!Character.IsDead) && Character.Info.Job != null)
                 {
                     if (Character.Info.Job.Prefab.Identifier.Value == JobIdentifier) { Res++; }
                 }
@@ -1492,6 +1492,33 @@ namespace Neurotrauma
         }
 
         /// <summary>
+        /// Sets the visual symptom on a character.
+        /// </summary>
+        /// <param name="Target">The character to add the affliction to.</param>
+        /// <param name="AfflictionID">The affliction's identifier.</param>
+        /// <param name="Strength">The strength of the affliction.</param>
+        /// <param name="Aggressor">Possible aggressor that caused the affliction.</param>
+        public static void SetVisualSymptom(Character Target, string VisualSymptomID, float Strength)
+        {
+            if (!NTConfig.Get("NT_visualSymptoms", true))
+            {
+                return;
+            }
+
+            SetAffliction(Target, VisualSymptomID, Strength, null);
+        }
+
+        public static void SetVisualSymptom(NTHuman Target, string VisualSymptomID, float Strength)
+        {
+            if (!NTConfig.Get("NT_visualSymptoms", true))
+            {
+                return;
+            }
+
+            SetAffliction(Target.Human, VisualSymptomID, Strength, null);
+        }
+
+        /// <summary>
         /// Adds an affliction to a character with a given strength; adds on top of existing strength.
         /// </summary>
         /// <param name="Target">The character to add the affliction to.</param>
@@ -1550,7 +1577,7 @@ namespace Neurotrauma
             if (RealLimb == null) return;
 
             // This Error was in the original but not ported for some reason?
-            if (!AfflictionPrefab.Prefabs.TryGet(AfflictionID, out AfflictionPrefab? Prefab) || Prefab == null || Target == null || Target.CharacterHealth == null)
+            if ((!AfflictionPrefab.Prefabs.TryGet(AfflictionID, out AfflictionPrefab? Prefab)) || Prefab == null || Target == null || Target.CharacterHealth == null)
             {
                 HF.PrintError(string.Format(
                     "Can't apply affliction to character limb\ncharacter = {0}, limbtype = {1}, affliction = {2}, strength = {3}",
@@ -1631,7 +1658,7 @@ namespace Neurotrauma
                 return;
             }
 
-            if (!AfflictionPrefab.Prefabs.TryGet(AfflictionID, out AfflictionPrefab? Prefab) || Prefab == null || Target == null || Target.CharacterHealth == null)
+            if ((!AfflictionPrefab.Prefabs.TryGet(AfflictionID, out AfflictionPrefab? Prefab)) || Prefab == null || Target == null || Target.CharacterHealth == null)
             {
                 return;
             }
@@ -2074,6 +2101,29 @@ namespace Neurotrauma
             return null;
         }
 
+        public static Character ?CharacterFromName(string Name)
+        {
+            foreach (Character character in Character.CharacterList)
+            {
+                if (character.Name == Name)
+                {
+                    return character;
+                }
+            }
+
+            return null;
+        }
+
+        public static NTHuman ?NTHumanFromName(string Name)
+        {
+            Character ?character = CharacterFromName(Name);
+            if (character == null)
+            {
+                return null;
+            }
+            return NTHuman.NTHumans[character];
+        }
+
         /// <summary>
         /// Determines which items should be dynamically removed and which should not.
         /// </summary>
@@ -2107,6 +2157,17 @@ namespace Neurotrauma
             }
 
             return blockedItems;
+        }
+
+        /// <summary>
+        /// Adds a lua hook to the event service.
+        /// </summary>
+        /// <param name="EventName"></param>
+        /// <param name="Identifier"></param>
+        /// <param name="Callback"></param>
+        public static void AddLuaHook(string EventName, string Identifier, LuaCsFunc Callback)
+        {
+            LuaCsSetup.Instance.EventService.Add(EventName, Identifier, Callback);
         }
 
         // ---------------------------------------- Lua Helper Functions -------------------------------------------------- \\
@@ -2162,6 +2223,36 @@ namespace Neurotrauma
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Registers a new command in the debug console.
+        /// </summary>
+        public static void AddCommand(string CommandName, string Help, Action<string[]> OnExecute, Func<string[][]> GetValidArgs = null, bool IsCheat = false)
+        {
+            DebugConsole.commands.Add(new DebugConsole.Command(
+                CommandName, 
+                Help,
+                OnExecute,
+                GetValidArgs,
+                IsCheat
+                ));
+        }
+
+        /// <summary>
+        /// Registers a new command in the debug console.
+        /// </summary>
+        public static void AddCommand(string CommandName, string Help, LuaCsAction OnExecute, LuaCsAction GetValidArgs = null, bool IsCheat = false)
+        {
+            //Func<string[][]> NewValidateArgs = () => { return ;  };
+
+            //DebugConsole.commands.Add(new DebugConsole.Command(
+                //CommandName,
+                //Help,
+                //(string[] args) => { OnExecute.Invoke(args); },
+                //() => { return GetValidArgs?.Invoke(); },
+                //IsCheat
+                //));
         }
 
         // ---------------------------------------- NEW AMPUTATION FUNCTIONS ----------------------------------------
@@ -2230,7 +2321,7 @@ namespace Neurotrauma
             }
 
             // If the limb is already considered, move on. This prevents 2 different damage types from simultaneously dropping a limb.
-            if (LimbIsAmputated(TargetCharacter, GivenLimbType) || !AmputationsToDo.Add((TargetCharacter, GivenLimbType)))
+            if (LimbIsAmputated(TargetCharacter, GivenLimbType) || (!AmputationsToDo.Add((TargetCharacter, GivenLimbType))))
             {
                 return;
             }
@@ -2242,7 +2333,7 @@ namespace Neurotrauma
                 GetItemInHeadWear(TargetCharacter)?.Drop(TargetCharacter, true);
             }
 
-            bool dropLimb = !LimbIsAmputated(TargetCharacter, GivenLimbType) && !HasAfflictionLimb(TargetCharacter, "gangrene", GivenLimbType, 15);
+            bool dropLimb = (!LimbIsAmputated(TargetCharacter, GivenLimbType)) && (!HasAfflictionLimb(TargetCharacter, "gangrene", GivenLimbType, 15));
 
             // Check whether the limb has an equipped prosthetic.
             InvSlotType ProstheticSlot = LimbToProstheticSlot(GivenLimbType);

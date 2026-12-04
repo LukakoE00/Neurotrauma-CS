@@ -110,7 +110,8 @@ public partial class Initialization : IAssemblyPlugin
         Hooks.Register();
         NTInfo.PrintNTInitInfo();
         DynamicItems.InitDynamicItems(); // Add the DynamicItems hooks
-        DynamicOptimizer.AddOptimizations(); // Add our optimizations
+        NTHumanOptimizer.AddOptimizations(); // Add our optimizations
+        NTCommands.AddCommands();
         OnDamaged.InitializeOnDamagedMethods(); // Add OnDamaged patches
 
         //BotTreatment.InitBotTreatment(); // Bot Treatment code

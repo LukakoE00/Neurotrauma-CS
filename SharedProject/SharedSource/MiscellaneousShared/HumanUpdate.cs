@@ -119,6 +119,12 @@ public class NTHumanUpdate
             return;
         }
 
+        // Don't update if the update priority doesn't allign with our affliction priorities
+        if (!priorities.Contains(ntHuman.UpdatePriorityToAffliction()))
+        {
+            return;
+        }
+
         if (ntHuman.UpdatePriority == NTHuman.NTHumanPriority.MEDIUM)
         {
 
@@ -134,6 +140,11 @@ public class NTHumanUpdate
 
                 float timePassed = (float)NTHumanUpdate.GetUpdateInterval(AfflictionPriority.HIGH);
                 float deltaTime = timePassed / 60f;
+
+                if (ntHuman.UpdatePriority != NTHuman.NTHumanPriority.HIGH)
+                {
+                    deltaTime *= (int)ntHuman.UpdatePriority + 1;
+                }
 
                 ntHuman.PreHook(deltaTime);
                 ntHuman.UpdateStats(deltaTime);
