@@ -20,6 +20,16 @@ public struct NTVariants
     readonly public static string NTAi = "3741432181";
     readonly public static string NTOptimized = "3622155470";
     readonly public static string NTRussianFix = "3531774267";
+    // Old Lua Addons
+    readonly public static string NTLuaEyes = "3294574390";
+    readonly public static string NTLuaNanite = "3592173710";
+    readonly public static string NTLuaLobotomy = "3326291860";
+    readonly public static string NTLuaInfections = "3286567141";
+    readonly public static string NTLuaThermal = "3648890424";
+    readonly public static string NTLuaCyber = "3324062208";
+    readonly public static string NTLuaSurgeryPlus = "3816469440";
+    readonly public static string NTLuaEmergencyMedicine = "3714855563";
+    //readonly public static string NTLuaGrafting = "3714855563";
 }
 
 public struct NTLuaAddonIDs
@@ -114,8 +124,9 @@ public static class NTInfo
 
             // Checking for incompatible mods
 
-            List<String> incompatibleMods = [NTLegacy, NTDev, NTOld, NTLite, NTAi, NTOptimized, NTRussianFix];
-            // List<string> WorkingAddons = ["Eyes","Thermal","Cybernetics","Nanite Integration","Grafting","Lobotomy","Pharmacy","NT Surgery Plus"]; // Addons we can be sure that work. (Presuming you use the patches)
+            List<String> incompatibleMods = [NTLegacy, NTDev, NTOld, NTLite, NTAi, NTOptimized, NTRussianFix, 
+                                            NTLuaCyber, NTLuaEmergencyMedicine, NTLuaEyes, NTLuaInfections, NTLuaLobotomy, 
+                                            NTLuaNanite, NTLuaSurgeryPlus, NTLuaThermal];
             string detectedMods = "";
             string warnedMods = "";
 
@@ -154,7 +165,7 @@ public static class NTInfo
                 HF.PrintError("Incompatible mods detected! This will cause many errors and you should disable them before playing!\n" + detectedMods);
 
                 // Works for MP
-                IReadOnlyList<Client> clients = GameMain.NetworkMember?.ConnectedClients;
+                IReadOnlyList<Client> ?clients = GameMain.NetworkMember?.ConnectedClients;
                 if (clients != null)
                 {
                     foreach (Client client in clients)

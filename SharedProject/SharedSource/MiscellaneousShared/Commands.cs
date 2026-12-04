@@ -10,68 +10,160 @@ namespace Neurotrauma
         // Example commands: https://github.com/FakeFishGames/Barotrauma/blob/f2e2ea89722f4a53345fa8354bdb3d28ffe3689b/Barotrauma/BarotraumaServer/ServerSource/DebugConsole.cs#L969
         public static void AddCommands()
         {
-            DebugConsole.commands.Add(new DebugConsole.Command("PrintNTHumans", "PrintNTHumans: Displays all registered NTHumans.", (string[] args) =>
+            HF.AddCommand("PrintNTHumans", "PrintNTHumans: Displays all registered NTHumans.", (string[] args) =>
             {
                 HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");
                 HF.PrintUtility("Printing all NTHumans: \n");
+                string Result = "";
                 foreach (KeyValuePair<Character,NTHuman> kvp in NTHuman.NTHumans)
                 {
-                    HF.PrintUtility($"NTHuman: Character [{kvp.Key.Name}], Data [{kvp.Value}]");
+                    Result += $"NTHuman: Character [{kvp.Key.Name}], Data [{kvp.Value}]\n";
                 }
+                HF.PrintUtility("\n" + Result);
 
-            }));
+            });
 
-            DebugConsole.commands.Add(new DebugConsole.Command("PrintOptimizedNTHumans", "PrintOptimizedNTHumans: Displays all registered and optimized NTHumans.", (string[] args) =>
+            HF.AddCommand("PrintOptimizedNTHumans", "PrintOptimizedNTHumans: Displays all registered and optimized NTHumans.", (string[] args) =>
             {
                 HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");
                 HF.PrintUtility("Printing all Optimized NTHumans: \n");
+                string Result = "";
                 foreach (KeyValuePair<Character, NTHuman> kvp in NTHuman.NTHumans)
                 {
                     if (kvp.Value.UpdatePriority == NTHuman.NTHumanPriority.HIGH) continue;
-                    HF.PrintUtility($"Optimized NTHuman: Character [{kvp.Key.Name}], Data [{kvp.Value}]");
+                    Result += $"Optimized NTHuman: Character [{kvp.Key.Name}], Data [{kvp.Value}]\n";
+                }
+                HF.PrintUtility("\n" + Result);
+
+            });
+
+            HF.AddCommand("PrintAfflictions", "PrintAfflictions [character_name]: Prints out all afflictions of a given character.", (string[] args) =>
+            {
+                Character ?FetchedCharacter = (args.Length == 0) ? null : DebugConsole.FindMatchingCharacter(args);
+                
+                if (FetchedCharacter == null)
+                {
+                    HF.PrintUtility("Character didn't exist!\n");
+                    return;
                 }
 
-            }));
-
-            DebugConsole.commands.Add(new DebugConsole.Command("PrintAfflictions", "PrintAfflictions [character_name]: Prints out all afflictions of a given character.", (string[] args) =>
-            {
-                string CharacterName = args[0];
+                string CharacterName = FetchedCharacter.Name;
 
                 HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");
 
-                NTHuman ?ntHuman = HF.NTHumanFromName(CharacterName);
+                NTHuman ?ntHuman = NTHuman.getNTHumanFromCharacter(FetchedCharacter);
 
                 if (ntHuman == null)
                 {
-                    HF.PrintUtility("Character didn't exist!\n");
+                    HF.PrintUtility("NTHuman didn't exist!\n");
                 }
 
+                string Result = "";
                 HF.PrintUtility($"Here are all the afflictions on {CharacterName}: \n");
                 foreach (KeyValuePair<Affliction,CharacterHealth.LimbHealth> kvp in ntHuman.Human.CharacterHealth.afflictions)
                 {
-                    HF.PrintUtility($"{kvp.Key.Name}: Strength {kvp.Key.Strength}%");
+                    Result += $"{kvp.Key.Name}: Strength {kvp.Key.Strength}%\n";
                 }
+                HF.PrintUtility("\n" + Result);
 
-            }));
+            });
 
-            DebugConsole.commands.Add(new DebugConsole.Command("RegisterNTHuman", "RegisterNTHuman [character_name]: Registers a given character as an NTHuman.", (string[] args) =>
+            HF.AddCommand("PrintRegisteredAfflictions", "PrintRegisteredAfflictions: Prints out all registered afflictions in the Human Update.", (string[] args) =>
             {
-                string CharacterName = args[0];
-
                 HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");
 
-                Character? FetchedCharacter = HF.CharacterFromName(CharacterName);
+                string Result = "";
+                HF.PrintUtility($"Here are all the registered afflictions: \n");
+                foreach (KeyValuePair<string,NTAfflictions.NTAfflictionPrefab> kvp in NTAfflictions.NTAfflictionsPrefabRegistry)
+                {
+                    Result += $"{kvp.Key}\n";
+                }
+                HF.PrintUtility("\n" + Result);
+
+            });
+
+            HF.AddCommand("PrintRegisteredItems", "PrintRegisteredItems: Prints out all registered items.", (string[] args) =>
+            {
+                HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");
+
+                string Result = "";
+                HF.PrintUtility($"Here are all the registered items: \n");
+                foreach (KeyValuePair<string, string> kvp in NTItems.NTItemsModDefinerRegistry)
+                {
+                    Result += $"Defined by {kvp.Key}: Data {kvp.Value}\n";
+                }
+                HF.PrintUtility("\n" + Result);
+
+            });
+
+            HF.AddCommand("PrintNTMonsters", "PrintNTMonsters: Displays all registered NTMonsters.", (string[] args) =>
+            {
+                HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");
+                HF.PrintUtility("Printing all NTMonsters: \n");
+                string Result = "";
+                foreach (Character character in Character.CharacterList)
+                {
+                    if (character.IsHuman) continue;
+                    Result += $"NTMonster: Character [{character.Name}], Data [{character}]\n";
+                }
+                HF.PrintUtility("\n" + Result);
+
+            });
+
+            HF.AddCommand("RegisterNTHuman", "RegisterNTHuman [character_name]: Registers a given character as an NTHuman.", (string[] args) =>
+            {
+                Character ?FetchedCharacter = (args.Length == 0) ? null : DebugConsole.FindMatchingCharacter(args);
+
+                HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");
 
                 if (FetchedCharacter == null)
                 {
                     HF.PrintUtility("Character didn't exist!\n");
+                    return;
                 }
+
+                string CharacterName = FetchedCharacter.Name;
 
                 NTHuman NewNTHuman = new NTHuman(FetchedCharacter);
                 HF.PrintUtility($"Registered {CharacterName}! \n");
 
-            }));
+            });
 
+            HF.AddCommand("ShowNTHumanTags", "ShowNTHumanTags [character_name]: Prints out all tags on a given NTHuman.", (string[] args) =>
+            {
+
+                Character? FetchedCharacter = (args.Length == 0) ? null : DebugConsole.FindMatchingCharacter(args);
+
+                HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");
+
+                if (FetchedCharacter == null)
+                {
+                    HF.PrintUtility("Character didn't exist!\n");
+                    return;
+                }
+
+                NTHuman? ntHuman = NTHuman.getNTHumanFromCharacter(FetchedCharacter);
+
+                if (ntHuman == null)
+                {
+                    HF.PrintUtility("NTHuman didn't exist!\n");
+                }
+
+                string Result = "";
+                HF.PrintUtility($"Here are all the tags on {FetchedCharacter.Name}: \n");
+                foreach (KeyValuePair<string,float> kvp in ntHuman.Tags.Tags)
+                {
+                    Result += $"Tag: {kvp.Key}: Data {kvp.Value}\n";
+                }
+                HF.PrintUtility("\n" + Result);
+
+            });
+
+            HF.AddCommand("SpawnHumans", "SpawnHumans [amount]: Spawns N amount of humans at the cursor.", (string[] args) =>
+            {
+
+            });
+            
         }
 
     }

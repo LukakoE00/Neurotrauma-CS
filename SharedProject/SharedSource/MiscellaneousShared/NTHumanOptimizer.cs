@@ -12,7 +12,7 @@ namespace Neurotrauma
     /// TODO, currently, updates completely stop when optimized, until the LOW priority is hit. Only problem is that the missing time is not accounted for in the delta time.
     /// FIX!!!
     /// </summary>
-    public static class DynamicOptimizer
+    public static class NTHumanOptimizer
     {
         private static Dictionary<string, Func<NTHuman, Character, bool>> Optimizations = new();
 

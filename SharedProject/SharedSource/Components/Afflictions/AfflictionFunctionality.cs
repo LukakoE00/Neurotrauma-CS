@@ -436,6 +436,9 @@ public class NTAfflictions
         /// </summary>
         public bool Real = true;
 
+        /// <summary>
+        /// If set to true, the affliction will update for every limb on the Human, else will only update the specified limb by XML.
+        /// </summary>
         public bool LimbSpecific = false;
 
         /// <summary>
