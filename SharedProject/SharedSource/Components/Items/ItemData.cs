@@ -1650,14 +1650,8 @@ public class NTItemsData
 
             if (consumeItem)
             {
+                HF.GiveItem(infos.target.Human, "ntsfx_suture");
                 HF.RemoveItem(infos.item);
-            } else
-            {
-                LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
-                {
-                    infos.item.Condition = 100;
-                }, 1000);
-                
             }
         });
 

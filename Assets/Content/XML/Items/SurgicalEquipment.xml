@@ -35,15 +35,7 @@
         <SuitableTreatment type="bleeding" suitability="40"/>
         <SuitableTreatment identifier="surgeryincision" suitability="100"/>
 
-        <MeleeWeapon slots="Any,RightHand,LeftHand" aimpos="5,0" handle1="-5,0" holdangle="10" reload="1.0">
-            <StatusEffect type="OnUse" target="This" Condition="-100.0" disabledeltatime="true"/>
-            <StatusEffect type="OnUse" tags="medical" target="This, Limb">
-                <Sound file="%ModDir%/Sounds/ItemApplication/Consumables/suture.ogg" range="500"/>
-            </StatusEffect>
-			<!--<StatusEffect type="OnBroken" target="This">
-                <Remove/>
-            </StatusEffect> -->
-        </MeleeWeapon>
+        <MeleeWeapon slots="Any,RightHand,LeftHand" aimpos="5,0" handle1="-5,0" holdangle="10" reload="1.0" />
 
         <SkillRequirementHint identifier="medical" level="30"/>
     </Item>
