@@ -902,7 +902,22 @@ Pode doar sangue para: AB+</entitydescription.ab_positivecard>
 <entityname.operatingtable>Mesa Cirúrgica</entityname.operatingtable>
 <entitydescription.operatingtable>Uma versão portátil do leito hospitalar, projetada para instalação em submarinos. Assim como o leito hospitalar, possui ‖color:gui.green‖Ventilação Artificial‖end‖ integrada. Além disso, conta com pinos elétricos que podem transmitir os sinais vitais do paciente. Possui compartimentos embutidos para acoplar um ‖color:gui.blue‖Cilindro de Analgésico‖end‖, um dos ‖color:gui.blue‖Filtros‖end‖ e uma ‖color:gui.blue‖Caixa Refrigerada‖end‖. Para utilizar o ‖color:gui.blue‖Cilindro de Analgésico‖end‖ e os ‖color:gui.blue‖Filtros‖end‖ em um paciente inconsciente, será necessário colocá-lo à força sobre a mesa.</entitydescription.operatingtable>
 <itemmsgmodifytable>[[attack]] Interagir</itemmsgmodifytable>
-<operatingtabellabel>Melhorias da Mesa Cirúrgica</operatingtabellabel>  
+<operatingtabellabel>Melhorias da Mesa Cirúrgica</operatingtabellabel>
+
+<!-- /// SIGNALS /// -->
+<connection.aliveout>Vivo</connection.aliveout>
+<connection.consciousout>Consciente</connection.consciousout>
+<connection.nameout>Nome_do_paciente</connection.nameout>
+<connection.vitalityout>Vitalidade</connection.vitalityout>
+<connection.heartrateout>Frequência_cardíaca</connection.heartrateout>
+<connection.breathingrateout>Taxa_de_respiração</connection.breathingrateout>
+<connection.bloodpressureout>Pressão_sanguínea</connection.bloodpressureout>
+<connection.bloodoxygenout>Oxigênação_no_Sangue</connection.bloodoxygenout>
+<connection.neurotraumaout>Neurotrauma</connection.neurotraumaout>
+<connection.organdamageout>Danos_aos_Órgãos</connection.organdamageout>
+<connection.insurgeryout>Em_cirurgia</connection.insurgeryout>
+<connection.causeofdeathout>Causa_da_morte</connection.causeofdeathout>
+<connection.bloodphout>Blood_pH</connection.bloodphout>
 
 <!-- Multipurpose scalpel -->
 <entityname.multiscalpel>Bisturi Multifuncional</entityname.multiscalpel>

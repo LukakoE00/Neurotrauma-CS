@@ -17,14 +17,16 @@ namespace Neurotrauma
             Wearable wearable = armor.GetComponent<Wearable>();
             if (wearable == null) { return 0; }
 
+            double result = 0;
             foreach (DamageModifier modifier in wearable.DamageModifiers)
             {
                 if (modifier.AfflictionIdentifiers.Contains(type))
                 {
-                    return strength - strength * modifier.DamageMultiplier;
+                    result = strength - strength * modifier.DamageMultiplier;
                 }
             }
-            return 0;
+
+            return result;
         }
 
         public static double GetCalculatedReductionSuit(Item Armor, double Strength, LimbType Limb)
@@ -36,7 +38,7 @@ namespace Neurotrauma
             {
                 Reduction = GetReduction(Strength, Armor);
             }
-            else if (Armor.HasTag("clothing".ToIdentifier()) || Armor.HasTag("smallitem".ToIdentifier()))
+            else if (Armor.HasTag("clothing".ToIdentifier()) && Armor.HasTag("smallitem".ToIdentifier()) && Limb == LimbType.Torso)
             {
                 Reduction = GetReduction(Strength, Armor);
             }
@@ -49,11 +51,11 @@ namespace Neurotrauma
             if (Armor == null) { return 0; }
             double Reduction = 0;
 
-            if (Armor.HasTag("deepdivinglarge".ToIdentifier()) || Armor.HasTag("deepdiving".ToIdentifier()))
+            if (Armor.HasTag("deepdiving".ToIdentifier()) || Armor.HasTag("diving".ToIdentifier()))
             {
                 Reduction = GetReduction(Strength, Armor);
             }
-            else if (Armor.HasTag("clothing".ToIdentifier()) || Armor.HasTag("smallitem".ToIdentifier()))
+            else if (Armor.HasTag("clothing".ToIdentifier()) && Armor.HasTag("smallitem".ToIdentifier()))
             {
                 Reduction = GetReduction(Strength, Armor);
             }
@@ -83,7 +85,7 @@ namespace Neurotrauma
             {
                 Reduction = GetReduction(Strength, Armor, "concussion");
             }
-            else if (Armor.HasTag("clothing".ToIdentifier()) || Armor.HasTag("smallitem".ToIdentifier()))
+            else if (Armor.HasTag("smallitem".ToIdentifier()))
             {
                 Reduction = GetReduction(Strength, Armor, "concussion");
             }
@@ -187,7 +189,7 @@ namespace Neurotrauma
                 strength = Math.Max(
                     strength
                         - GetCalculatedReductionSuit(Armor1, strength, limbtype)
-                        - GetCalculatedReductionHelmet(Armor2, strength, limbtype),
+                        - -GetCalculatedReductionClothes(Armor2, strength, limbtype),
                     0
                 );
             }
@@ -299,6 +301,5 @@ namespace Neurotrauma
                 }
             }
         }
-
     }
 }

@@ -304,6 +304,7 @@ namespace Neurotrauma
                                 "Mudraptor_unarmored",
                                 "Mudraptor_veteran",
                                 "Spineling_giant",
+                                "Mudraptor_cyborg",
                             },
                             Style = TextManager.Get("ntconfig.style.creaturenofalldamage"),
                             Type = ConfigEntryType.String,

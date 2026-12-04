@@ -1509,7 +1509,7 @@ public class NTItemsData
 
         SutureAfflictions["tamponade"] = new ItemsAfflictionInfos("tamponade", 3, infos => {
 
-            if (NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
+            if (!NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
 
             return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
@@ -1650,14 +1650,8 @@ public class NTItemsData
 
             if (consumeItem)
             {
+                HF.GiveItem(infos.target.Human, "ntsfx_suture");
                 HF.RemoveItem(infos.item);
-            } else
-            {
-                LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
-                {
-                    infos.item.Condition = 100;
-                }, 1000);
-                
             }
         });
 

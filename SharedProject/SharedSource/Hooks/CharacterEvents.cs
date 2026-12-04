@@ -61,7 +61,7 @@ public static class CharacterEvents
         if (NTConfig.Get("NT_fancyGibbing", true))
         {
             List<string> gibbReasons = new() { "blunttrauma", "gunshotwound", "deeptissueinjury", "lacerations" };
-            string afflictionDeath = character.CauseOfDeath.Affliction.Identifier.ToString();
+            string afflictionDeath = character.CauseOfDeath.Affliction?.Identifier.ToString() ?? "";
             double maxDistance = 300;
 
             if (gibbReasons.Contains(afflictionDeath)) {
@@ -74,6 +74,6 @@ public static class CharacterEvents
         NTHuman? human = NTHuman.getNTHumanFromCharacter(character);
         if (human == null) { return; }
 
-        NTHuman.RemoveNTHuman(human);
+        NTHuman.MarkDead(human);
     }
 }

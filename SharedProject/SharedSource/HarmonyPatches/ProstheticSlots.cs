@@ -1,0 +1,74 @@
+
+using Barotrauma;
+using Barotrauma.Items.Components;
+using HarmonyLib;
+using System;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+
+namespace Neurotrauma
+{
+    // oaegh
+    [HarmonyPatch]
+    public static class ProstheticSlotPatch
+    {
+        private static bool HasBonesSawed(Character character, LimbType GivenLimbType) => character.IsDead || HF.HasAfflictionLimb(character, "sawedbones", HF.NormalizeLimbType(GivenLimbType), 100f);
+
+        [HarmonyPatch(typeof(Item), nameof(Item.IsStuckInHandSlot), MethodType.Getter), HarmonyPostfix]
+        private static void IsStuckInHandSlot_Postfix(Item __instance, ref bool __result)
+        {
+            if (__result || __instance.ParentInventory is not CharacterInventory inventory || inventory.Owner is not Character character) return;
+
+            foreach (LimbType limb in HF.ArmsLegsToCheck)
+            {
+                if (!inventory.IsInLimbSlot(__instance, HF.LimbToProstheticSlot(limb))) continue;
+                __result = !HasBonesSawed(character, limb);
+                return;
+            }
+        }
+
+        [HarmonyPatch(typeof(CharacterInventory), nameof(CharacterInventory.CanBePutInSlot), new Type[] { typeof(Item), typeof(int), typeof(bool), typeof(bool) }), HarmonyPostfix]
+        private static void CanBePutInSlot_Postfix(CharacterInventory __instance, Item item, int i, bool allowReplacingIntactLimb, ref bool __result)
+        {
+            if (!__result || allowReplacingIntactLimb ||  __instance.Owner is not Character character) return;
+
+            LimbType GivenLimbType = HF.ProstheticSlotToLimb(__instance.SlotTypes[i]);
+
+            if (GivenLimbType != LimbType.None && !HasBonesSawed(character, GivenLimbType))
+            {
+                __result = false;
+            }
+        }
+
+#if CLIENT
+        [HarmonyPatch(typeof(Inventory), nameof(Inventory.DrawSlot)), HarmonyPostfix]
+        private static void DrawSlot_Postfix(SpriteBatch spriteBatch, Inventory inventory, VisualSlot slot, Item item, InvSlotType type)
+        {
+            if (item != null || inventory?.Owner is not Character character) return;
+
+            LimbType GivenLimbType = HF.ProstheticSlotToLimb(type);
+
+            if (GivenLimbType == LimbType.None || character.AnimController.HasIntactLimb(GivenLimbType) || HasBonesSawed(character, GivenLimbType)) return;
+
+            Rectangle rect = slot.Rect;
+            rect.Location += slot.DrawOffset.ToPoint();
+            GUI.DrawRectangle(spriteBatch, rect, Color.Black * 0.65f, isFilled: true);
+        }
+
+        [HarmonyPatch(typeof(Inventory.SlotReference), nameof(Inventory.SlotReference.RefreshTooltip)), HarmonyPostfix]
+        private static void RefreshTooltip_Postfix(Inventory.SlotReference __instance)
+        {
+            if (__instance.Item != null || __instance.ParentInventory is not CharacterInventory inventory || inventory.Owner is not Character character) return;
+
+            InvSlotType ProstheticSlot = inventory.SlotTypes[__instance.SlotIndex];
+            LimbType GivenLimbType = HF.ProstheticSlotToLimb(ProstheticSlot);
+
+            if (GivenLimbType == LimbType.None ||  character.AnimController.HasIntactLimb(GivenLimbType) || HasBonesSawed(character, GivenLimbType)) return;
+
+            RichString tooltip = RichString.ColorizeText(TextManager.Get($"slottype.{ProstheticSlot}"), GUIStyle.TextColorBright);
+            tooltip += '\n' + TextManager.Get("Neurotrauma.Prosthetics.LimbNotSawed");
+            Traverse.Create(__instance).Property(nameof(Inventory.SlotReference.Tooltip)).SetValue(RichString.Rich(tooltip));
+        }
+#endif
+    }
+}

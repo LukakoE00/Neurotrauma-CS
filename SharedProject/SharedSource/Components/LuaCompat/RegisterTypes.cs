@@ -51,6 +51,9 @@ namespace Neurotrauma
 
             // Multiscalpel
             UserData.RegisterType(typeof(NTMultiscalpel));
+
+            // Eyes Compatibility
+            UserData.RegisterType(typeof(ButtonData));
         }
     }
 }

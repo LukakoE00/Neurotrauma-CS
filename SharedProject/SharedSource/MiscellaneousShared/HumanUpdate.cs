@@ -125,6 +125,11 @@ public class NTHumanUpdate
             return;
         }
 
+        if (ntHuman.UpdatePriority == NTHuman.NTHumanPriority.MEDIUM)
+        {
+
+        }
+
         if (!ntHuman.HasAffliction("luabotomy")) return;
 
         // Delay our update to prevent sutters.
