@@ -2376,7 +2376,7 @@ public class NTAfflictionsToAdd
 
                 if (Limb == LimbType.Head)
                 {
-                    C.SetAffliction("bleeding_visual_sym",str);
+                    HF.SetVisualSymptom(C, "bleeding_visual_sym", str);
                 }
 
             })
@@ -2932,7 +2932,7 @@ public class NTAfflictionsToAdd
 
                 if (Limb == LimbType.Head)
                 {
-                    C.SetAffliction("burn_visual_sym", burn);
+                    HF.SetVisualSymptom(C, "burn_visual_sym", burn);
                 }
             })
             .Build()
@@ -3746,7 +3746,7 @@ public class NTAfflictionsToAdd
             {
                 float str = C.GetAfflictionStrength(ID);
 
-                C.SetAffliction("pale_skin_visual_sym", str);
+                HF.SetVisualSymptom(C, "pale_skin_visual_sym", str);
             })
             .Build()
             );
@@ -3761,7 +3761,7 @@ public class NTAfflictionsToAdd
             {
                 float str = C.GetAfflictionStrength(ID);
 
-                C.SetAffliction("light_headed_visual_sym", str);
+                HF.SetVisualSymptom(C, "light_headed_visual_sym", str);
             })
             .Build()
             );
@@ -3891,7 +3891,7 @@ public class NTAfflictionsToAdd
             {
                 float str = C.GetAfflictionStrength(ID);
 
-                C.SetAffliction("sweating_visual_sym", str);
+                HF.SetVisualSymptom(C, "sweating_visual_sym", str);
             })
             .Build()
             );
@@ -3914,7 +3914,7 @@ public class NTAfflictionsToAdd
             {
                 float str = C.GetAfflictionStrength(ID);
 
-                C.SetAffliction("unconsciousness_visual_sym", str);
+                HF.SetVisualSymptom(C, "unconsciousness_visual_sym", str);
             })
             .Build()
             );

@@ -19,7 +19,7 @@
 
 	<PeriodicEffect mininterval="12" maxinterval="16">
 		<StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
-			<Affliction identifier="coughing_visual_sym" strength="100"/>
+			<LuaHook name="NTCS.setvisualsym" id="coughing_visual_sym" strength="100"/>
 		</StatusEffect>
 	</PeriodicEffect>
 
@@ -219,7 +219,7 @@
 
 	        <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
 		        <Affliction identifier="stun" strength="0.1"/>
-				<Affliction identifier="vomiting_visual_sym" strength="100"/>
+				<LuaHook name="NTCS.setvisualsym" id="vomiting_visual_sym" strength="100"/>
 		        <LuaHook name="NT.vomit" />
 	        </StatusEffect>
 
@@ -273,7 +273,7 @@
 
 			<StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
 				<Affliction identifier="stun" strength="0.1"/>
-				<Affliction identifier="vomiting_blood_visual_sym" strength="100"/>
+				<LuaHook name="NTCS.setvisualsym" id="vomiting_blood_visual_sym" strength="100"/>
 				<LuaHook name="NT.vomitblood" />
 			</StatusEffect>
 

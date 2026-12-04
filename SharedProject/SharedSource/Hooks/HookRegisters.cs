@@ -12,24 +12,25 @@ public static class Hooks
 {
     public static void Register()
     {
-        LuaCsSetup.Instance.EventService.Add("think", "NTCS.ThinkUpdate", OnThinkUpdate);
-        LuaCsSetup.Instance.EventService.Add("changeFallDamage", "NTCS.FallDamage", OnFallDamageReceived);
-        LuaCsSetup.Instance.EventService.Add("character.created", "NTCS.CharacterCreated", OnCharacterCreated);
-        LuaCsSetup.Instance.EventService.Add("character.death", "NTCS.CharacterDeath", OnCharacterDeath);
-        LuaCsSetup.Instance.EventService.Add("character.CPRSuccess", "NTCS.CPRSuccess", OnCPRSuccess);
-        LuaCsSetup.Instance.EventService.Add("character.CPRFailed", "NTCS.CPRFailed", OnCPRFailure);
-        LuaCsSetup.Instance.EventService.Add("NTCS.CauseScreams", "NTCS.CauseScreams", OnScreamTriggered);
-        LuaCsSetup.Instance.EventService.Add("NTCS.SpawnMedicalStarterCrate", "NTCS.SpawnMedicalStarterCrate", OnMedStarterCrateSpawn);
-        LuaCsSetup.Instance.EventService.Add("character.giveJobItems", "NTCS.GiveHealthscannerBatteries", OnGiveJobItems);
-        LuaCsSetup.Instance.EventService.Add("NT.multiscalpel.incision", "NTCS.multiscalpel.incision", OnMultiscalpelIncision);
-        LuaCsSetup.Instance.EventService.Add("NT.multiscalpel.bandage", "NTCS.multiscalpel.bandage", OnMultiscalpelBandage);
-        LuaCsSetup.Instance.EventService.Add("NT.multiscalpel.speedflex", "NTCS.multiscalpel.speedflex", OnMultiscalpelSpeedflex);
-        LuaCsSetup.Instance.EventService.Add("OnInsertedIntoBloodAnalyzer", "NTCS.BloodAnalyzer", OnBloodAnalyzer);
-        LuaCsSetup.Instance.EventService.Add("surgerytable.update", "NTCS.SurgeryTable", OnSurgeryTableUpdate);
-        LuaCsSetup.Instance.EventService.Add("roundStart", "NTCS.RoundStartFixItems", OnRoundStart);
-        LuaCsSetup.Instance.EventService.Add("item.created", "NTCS.ItemCreatedFixItems", OnItemCreated);
-        LuaCsSetup.Instance.EventService.Add("NT.RotOrgan", "NTCS.RotOrgan", OnOrganRot);
-        LuaCsSetup.Instance.EventService.Add("NTCS.DragFast", "NTCS.DragFast", OnFastDrag);
+        HF.AddLuaHook("think", "NTCS.ThinkUpdate", OnThinkUpdate);
+        HF.AddLuaHook("changeFallDamage", "NTCS.FallDamage", OnFallDamageReceived);
+        HF.AddLuaHook("character.created", "NTCS.CharacterCreated", OnCharacterCreated);
+        HF.AddLuaHook("character.death", "NTCS.CharacterDeath", OnCharacterDeath);
+        HF.AddLuaHook("character.CPRSuccess", "NTCS.CPRSuccess", OnCPRSuccess);
+        HF.AddLuaHook("character.CPRFailed", "NTCS.CPRFailed", OnCPRFailure);
+        HF.AddLuaHook("NTCS.CauseScreams", "NTCS.CauseScreams", OnScreamTriggered);
+        HF.AddLuaHook("NTCS.SpawnMedicalStarterCrate", "NTCS.SpawnMedicalStarterCrate", OnMedStarterCrateSpawn);
+        HF.AddLuaHook("character.giveJobItems", "NTCS.GiveHealthscannerBatteries", OnGiveJobItems);
+        HF.AddLuaHook("NT.multiscalpel.incision", "NTCS.multiscalpel.incision", OnMultiscalpelIncision);
+        HF.AddLuaHook("NT.multiscalpel.bandage", "NTCS.multiscalpel.bandage", OnMultiscalpelBandage);
+        HF.AddLuaHook("NT.multiscalpel.speedflex", "NTCS.multiscalpel.speedflex", OnMultiscalpelSpeedflex);
+        HF.AddLuaHook("OnInsertedIntoBloodAnalyzer", "NTCS.BloodAnalyzer", OnBloodAnalyzer);
+        HF.AddLuaHook("surgerytable.update", "NTCS.SurgeryTable", OnSurgeryTableUpdate);
+        HF.AddLuaHook("roundStart", "NTCS.RoundStartFixItems", OnRoundStart);
+        HF.AddLuaHook("item.created", "NTCS.ItemCreatedFixItems", OnItemCreated);
+        HF.AddLuaHook("NT.RotOrgan", "NTCS.RotOrgan", OnOrganRot);
+        HF.AddLuaHook("NTCS.DragFast", "NTCS.DragFast", OnFastDrag);
+        HF.AddLuaHook("NTCS.setvisualsym", "NTCS.setvisualsym", SetVisualSym);
     }
 
     // All functions that should trigger every tick.
@@ -154,6 +155,24 @@ public static class Hooks
     public static object? OnOrganRot(params object[] args)
     {
         NTItemsData.RotOrgan(args);
+        return null;
+    }
+
+    public static object? SetVisualSym(params object[] args)
+    {
+        Character ?AffectedCharacter = args[2] as Character;
+        ContentXElement ?element = args[5] as ContentXElement;
+
+        if (element == null || AffectedCharacter == null)
+        {
+            return null;
+        }
+
+        string VisualSymID = element.GetAttributeString("id", "default value");
+        double VisualSymStrength = Convert.ToDouble(element.GetAttributeString("strength", "default value"));
+
+        HF.SetVisualSymptom(AffectedCharacter, VisualSymID, (float)VisualSymStrength);
+
         return null;
     }
 

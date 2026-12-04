@@ -1469,6 +1469,33 @@ namespace Neurotrauma
         }
 
         /// <summary>
+        /// Sets the visual symptom on a character.
+        /// </summary>
+        /// <param name="Target">The character to add the affliction to.</param>
+        /// <param name="AfflictionID">The affliction's identifier.</param>
+        /// <param name="Strength">The strength of the affliction.</param>
+        /// <param name="Aggressor">Possible aggressor that caused the affliction.</param>
+        public static void SetVisualSymptom(Character Target, string VisualSymptomID, float Strength)
+        {
+            if (!NTConfig.Get("NT_visualSymptoms", true))
+            {
+                return;
+            }
+
+            SetAffliction(Target, VisualSymptomID, Strength, null);
+        }
+
+        public static void SetVisualSymptom(NTHuman Target, string VisualSymptomID, float Strength)
+        {
+            if (!NTConfig.Get("NT_visualSymptoms", true))
+            {
+                return;
+            }
+
+            SetAffliction(Target.Human, VisualSymptomID, Strength, null);
+        }
+
+        /// <summary>
         /// Adds an affliction to a character with a given strength; adds on top of existing strength.
         /// </summary>
         /// <param name="Target">The character to add the affliction to.</param>
@@ -2107,6 +2134,17 @@ namespace Neurotrauma
             }
 
             return blockedItems;
+        }
+
+        /// <summary>
+        /// Adds a lua hook to the event service.
+        /// </summary>
+        /// <param name="EventName"></param>
+        /// <param name="Identifier"></param>
+        /// <param name="Callback"></param>
+        public static void AddLuaHook(string EventName, string Identifier, LuaCsFunc Callback)
+        {
+            LuaCsSetup.Instance.EventService.Add(EventName, Identifier, Callback);
         }
 
         // ---------------------------------------- Lua Helper Functions -------------------------------------------------- \\
