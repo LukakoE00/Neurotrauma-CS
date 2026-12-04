@@ -27,7 +27,7 @@ namespace Neurotrauma
                 }
                 catch 
                 {
-                    HF.PrintError($"Dynamic Optimizer, Optimization [{OptimizationName}] : Failed to invoke! ");
+                    HF.PrintError($"NTHuman Optimizer, Optimization [{OptimizationName}] : Failed to invoke optimization! ");
                     return false;
                 }
             };
@@ -39,6 +39,12 @@ namespace Neurotrauma
         public static void AddOptimizations()
         {
             AddOptimization("Optimization_FarAwaySub", (Human, Character) => {
+
+                if (Character == null || Human == null)
+                {
+                    NTC.RemoveTag(Character, "Optimize_Sub");
+                    return false;
+                }
 
                 const double MaxDistance = 1000;
 
@@ -52,9 +58,17 @@ namespace Neurotrauma
                 // Optimize enemies far away in a sub
                 if (Character.IsHostileToPlayerTeam && Character.IsBot)
                 {
+                    if (Character.Submarine == null)
+                    {
+                        NTC.RemoveTag(Character, "Optimize_Sub");
+                        return false;
+                    }
+
                     bool FarEnough = true;
                     foreach (Submarine sub in Submarine.MainSubs)
                     {
+                        if (sub == null) continue;
+
                         if (Abs((Character.Submarine.WorldPosition - sub.WorldPosition).Length()) < MaxDistance)
                         {
                             FarEnough = false;
@@ -68,6 +82,7 @@ namespace Neurotrauma
                         return true;
                     }
                 }
+
                 NTC.RemoveTag(Character, "Optimize_Sub");
                 return false;
 
@@ -118,13 +133,24 @@ namespace Neurotrauma
         // Iterates over all humans and checks if they are valid for optimization.
         public static void OptimizeHumans()
         {
-            int TenSeconds = 1000;
+            int TenSeconds = 10000;
 
             HF.Wait(OptimizeHumans, TenSeconds);
 
             // If game paused we just skip
             if ((!HF.InGame()) || HF.GameIsPaused()) return;
-            if (!NTConfig.Get("NT_identifyLowPriorityHumans",true)) return;
+            
+            if (!NTConfig.Get("NT_identifyLowPriorityHumans", true))
+            {
+                foreach (KeyValuePair<Character, NTHuman> kvp in NTHuman.NTHumans)
+                {
+                    kvp.Value.UpdatePriority = NTHuman.NTHumanPriority.HIGH;
+                    NTC.RemoveTag(kvp.Key, "Optimize_Sub");
+                    NTC.RemoveTag(kvp.Key, "Optimize_Outpost");
+                }
+
+                return;
+            }
 
             foreach (KeyValuePair<Character,NTHuman> kvp in NTHuman.NTHumans)
             {

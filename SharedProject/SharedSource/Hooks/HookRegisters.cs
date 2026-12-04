@@ -4,6 +4,7 @@ using HarmonyLib;
 using Microsoft.Xna.Framework;
 using System.Reflection;
 using System.Runtime.ConstrainedExecution;
+using System.Xml.Linq;
 #pragma warning disable CS0618
 
 namespace Neurotrauma;
@@ -161,7 +162,7 @@ public static class Hooks
     public static object? SetVisualSym(params object[] args)
     {
         Character ?AffectedCharacter = args[2] as Character;
-        ContentXElement ?element = args[5] as ContentXElement;
+        XElement ?element = args[5] as XElement;
 
         if (element == null || AffectedCharacter == null)
         {

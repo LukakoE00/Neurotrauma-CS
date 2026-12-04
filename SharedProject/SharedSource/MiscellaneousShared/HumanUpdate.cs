@@ -120,7 +120,7 @@ public class NTHumanUpdate
         }
 
         // Don't update if the update priority doesn't allign with our affliction priorities
-        if (!priorities.Contains( (AfflictionPriority) ntHuman.UpdatePriority))
+        if (!priorities.Contains(ntHuman.UpdatePriorityToAffliction()))
         {
             return;
         }
