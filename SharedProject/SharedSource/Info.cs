@@ -44,7 +44,7 @@ public struct NTLuaAddonIDs
 public static class NTInfo
 {
     public const string Name = "Neurotrauma C#";
-    public const string Version = "2.0.12";
+    public const string Version = "2.0.15";
     public const int VersionNum = 02000120;
 
     public static bool NTSPEnabled = false;
