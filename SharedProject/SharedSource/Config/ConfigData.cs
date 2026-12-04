@@ -274,7 +274,7 @@ namespace Neurotrauma
                         ["NT_identifyLowPriorityHumans"] = new ConfigEntry
                         {
                             Name = TextManager.Get("ntconfig.entryname.smartoptimizer"),
-                            Default = true,
+                            Default = false,
                             Type = ConfigEntryType.Bool,
                             Description = TextManager.Get("ntconfig.entrydescription.smartoptimizer"),
                         },
@@ -282,7 +282,7 @@ namespace Neurotrauma
                         ["NT_visualSymptoms"] = new ConfigEntry
                         {
                             Name = TextManager.Get("ntconfig.entryname.visualsymptoms"),
-                            Default = true,
+                            Default = false,
                             Type = ConfigEntryType.Bool,
                             Description = TextManager.Get("ntconfig.entrydescription.visualsymptoms"),
                         },
