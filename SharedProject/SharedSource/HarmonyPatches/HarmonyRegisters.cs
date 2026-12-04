@@ -55,6 +55,12 @@ public static class HarmonyPatches
         RevivePatch.Prefix_Revive(__instance, ref removeAfflictions);
     }
 
+    [HarmonyPatch(typeof(Character), nameof(Character.Revive)), HarmonyPostfix]
+    private static void Revive_Postfix(Character __instance)
+    {
+        RevivePatch.Postfix_Revive(__instance);
+    }
+
     // Surgery Table Controller Update
     [HarmonyPatch(typeof(Controller), "Update"), HarmonyPrefix] 
     private static void SurgeryTableController_Update_Prefix(Controller __instance) 

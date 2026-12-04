@@ -38,4 +38,19 @@ public static class RevivePatch
         __instance.Bloodloss = 0f;
         __instance.SetStun(0f, true);
     }
+
+    public static void Postfix_Revive(Character __instance)
+    {
+        if (!__instance.IsHuman) { return; }
+
+        var human = NTHuman.getNTHumanFromCharacter(__instance);
+
+        if (human == null)
+        {
+            new NTHuman(__instance);
+            return;
+        }
+
+        NTHuman.MarkAlive(human);
+    }
 }

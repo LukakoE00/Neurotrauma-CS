@@ -74,6 +74,6 @@ public static class CharacterEvents
         NTHuman? human = NTHuman.getNTHumanFromCharacter(character);
         if (human == null) { return; }
 
-        NTHuman.RemoveNTHuman(human);
+        NTHuman.MarkDead(human);
     }
 }

@@ -16,6 +16,7 @@ public class NTHuman
     }
 
     public static Dictionary<Character, NTHuman> NTHumans = new Dictionary<Character, NTHuman>();
+    public static Dictionary<Character, NTHuman> DeadNTHumans = new Dictionary<Character, NTHuman>();
 
     // TODO: We might want to get our own ?
     private static IEventService EventService = LuaCsSetup.Instance.EventService;
@@ -70,16 +71,27 @@ public class NTHuman
     /// </summary>
     public static NTHuman? getNTHumanFromCharacter(Character Human)
     {
-        if (NTHumans.ContainsKey(Human))
-        {
-            return NTHumans[Human];
-        }
+        if (NTHumans.TryGetValue(Human, out var alive)) return alive;
+        if (DeadNTHumans.TryGetValue(Human, out var dead)) return dead;
+
         return null;
     }
 
-    public static void RemoveNTHuman(NTHuman Human)
+    public static void MarkDead(NTHuman Human)
     {
-        NTHumans.Remove(Human.Human);
+        if (NTHumans.Remove(Human.Human))
+        {
+            DeadNTHumans[Human.Human] = Human;
+            NTC.CharacterSpeedMultipliers.Remove(Human);
+        }
+    }
+
+    public static void MarkAlive(NTHuman Human)
+    {
+        if (DeadNTHumans.Remove(Human.Human))
+        {
+            NTHumans[Human.Human] = Human;
+        }
     }
 
     #region Stats
