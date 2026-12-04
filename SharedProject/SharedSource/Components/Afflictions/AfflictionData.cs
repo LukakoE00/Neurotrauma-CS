@@ -1984,12 +1984,6 @@ public class NTAfflictionsToAdd
                 C.AddAffliction("heartdamage", 0.1f * dT);
                 C.AddAffliction("lungdamage", 0.1f * dT);
 
-                // Reduce Husk Infection
-                if (HF.HasAffliction(C.Human, "huskinfection") && C.GetAfflictionStrength("huskinfection") < 75)
-                {
-                    C.AddAffliction("huskinfection", -0.5f * dT);
-                }
-
                 // Sepsis
                 if (C.GetAfflictionStrength("sepsis") > 0)
                 {
