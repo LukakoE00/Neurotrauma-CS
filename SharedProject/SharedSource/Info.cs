@@ -26,13 +26,15 @@ public struct NTVariants
     readonly public static string NTLuaLobotomy = "3326291860";
     readonly public static string NTLuaInfections = "3286567141";
     readonly public static string NTLuaThermal = "3648890424";
+    readonly public static string NTLuaSymbiote = "3478666406";
     readonly public static string NTLuaCyber = "3324062208";
-    readonly public static string NTLuaSurgeryPlus = "3816469440";
+    readonly public static string NTLuaSurgeryPlus = "3478084070";
     readonly public static string NTLuaEmergencyMedicine = "3714855563";
-    //readonly public static string NTLuaGrafting = "3714855563";
+    readonly public static string NTLuaGrafting = "3534702008";
+    readonly public static string NTLuaPharmacy = "3247838390";
 }
 
-public struct NTLuaAddonIDs
+public struct NTCSAddonIDs
 {
     public static string NTSP = "3816469440";
 }
@@ -138,7 +140,7 @@ public static class NTInfo
                         detectedMods += " - " + item.Name + "\n";
                     }
 
-                    if (item.UgcId.value.ToString() == NTLuaAddonIDs.NTSP)
+                    if (item.UgcId.value.ToString() == NTCSAddonIDs.NTSP)
                     {
                         NTSPEnabled = true;
                     }

@@ -1,3 +1,4 @@
+using Barotrauma;
 using Barotrauma.LuaCs.Compatibility;
 using MonoMod.RuntimeDetour;
 using static Neurotrauma.NTAfflictions;
@@ -572,155 +573,29 @@ public class NTHuman
     {
         private NTHuman Human;
 
-
-        private Dictionary<String, NTSymptomData> HeadAfflictions;
-        private Dictionary<String, NTSymptomData> TorsoAfflictions;
-        private Dictionary<String, NTSymptomData> RightArmAfflictions;
-        private Dictionary<String, NTSymptomData> LeftArmAfflictions;
-        private Dictionary<String, NTSymptomData> RightLegAfflictions;
-        private Dictionary<String, NTSymptomData> LeftLegAfflictions;
-        private Dictionary<String, NTSymptomData> NonLimbSpecificAfflictions;
-
-        public NTSymptomsStorage(NTHuman Human)
-        {
-            this.Human = Human;
-
-            this.HeadAfflictions = new Dictionary<String, NTSymptomData>();
-            this.TorsoAfflictions = new Dictionary<String, NTSymptomData>();
-            this.RightArmAfflictions = new Dictionary<String, NTSymptomData>();
-            this.LeftArmAfflictions = new Dictionary<String, NTSymptomData>();
-            this.RightLegAfflictions = new Dictionary<String, NTSymptomData>();
-            this.LeftLegAfflictions = new Dictionary<String, NTSymptomData>();
-            this.NonLimbSpecificAfflictions = new Dictionary<String, NTSymptomData>();
-        }
-
-        /// <summary>
-        /// Returns the Dict containing every symptoms on this limb. Use LimbType.None for the non limb specific Dict.
-        /// </summary>
-        public Dictionary<String, NTSymptomData> getDictFromLimb(LimbType limb)
-        {
-            switch(limb)
-            {
-                case LimbType.Head: return this.HeadAfflictions;
-                case LimbType.Torso: return this.TorsoAfflictions;
-                case LimbType.RightArm: return this.RightArmAfflictions;
-                case LimbType.LeftArm: return this.LeftArmAfflictions;
-                case LimbType.RightLeg: return this.RightLegAfflictions;
-                case LimbType.LeftLeg: return this.LeftLegAfflictions;
-                default: return this.NonLimbSpecificAfflictions;
-            }
-
-        }
+        Dictionary<string,Symptom> HeadSymptoms = new() { };
+        Dictionary<string, Symptom> TorsoSymptoms = new() { };
+        Dictionary<string, Symptom> LeftArmSymptoms = new() { };
+        Dictionary<string, Symptom> RightArmSymptoms = new() { };
+        Dictionary<string, Symptom> LeftLegSymptoms = new() { };
+        Dictionary<string, Symptom> RightLegSymptoms = new() { };
+        private Dictionary<LimbType, Dictionary<string, Symptom>> Symptoms = new() {};
 
         public void AddSymptom(NTAfflictionPrefab Aff, int Duration, LimbType limb)
         {
-            Dictionary<String, NTSymptomData> l = this.getDictFromLimb(limb);
+            Symptoms[LimbType.Head] = HeadSymptoms;
+            AfflictionPrefab.Prefabs.TryGet(Aff.ID, out AfflictionPrefab? Prefab);
 
-            foreach (var e in l)
-            {
-                String ID = e.Key;
-                NTSymptomData Symptom = e.Value;
-
-                // If the symptom is already present, we set the duration as the highest between the new duration and the one already set.
-                if (ID == Aff.ID)
-                {
-                    Symptom.Duration = Symptom.Duration > Duration ? Symptom.Duration : Duration;
-                    return;
-                }
-            }
-
-            NTSymptomData d = new NTSymptomData(Aff, Duration, Aff.LimbSpecific ? limb : LimbType.None);
-
-            l.Add(Aff.ID, d);
-
-            if (Aff.Real == false)
+            if (Prefab == null)
             {
                 return;
             }
 
-            if (Aff.LimbSpecific)
-            {
-                this.Human.SetAfflictionLimb(Aff.ID, limb, (float)Aff.MaxStrength);
-            }
-            else
-            {
-                this.Human.SetAffliction(Aff.ID, (float) Aff.MaxStrength);
-            }
+            Symptom NewSymptom = new(Prefab,100f,Duration);
 
-        }
+            Human.Human.CharacterHealth.AddAffliction(NewSymptom,false);
 
-        public void RemoveSymptom(NTAfflictionPrefab Aff, LimbType limb)
-        {
-            if (this.HasSymptom(Aff, limb))
-            {
-                Dictionary<String, NTSymptomData> l = this.getDictFromLimb(limb);
-
-                l.Remove(Aff.ID);
-
-                if (Aff.Real == false)
-                {
-                    return;
-                }
-
-                if (Aff.LimbSpecific)
-                {
-                    this.Human.SetAfflictionLimb(Aff.ID, limb, 0);
-                }
-                else
-                {
-                    this.Human.SetAffliction(Aff.ID, 0);
-                }
-            }
-
-        }
-
-        public bool HasSymptom(NTAfflictionPrefab Aff, LimbType limb)
-        {
-            Dictionary<String, NTSymptomData> l = this.getDictFromLimb(limb);
-
-            return l.ContainsKey(Aff.ID);
-        }
-
-        /// <summary>
-        /// This counts down the duration of every symptoms and remove the ones where duration reaches 0.
-        /// </summary>
-        private void TickAfflictions(Dictionary<String, NTSymptomData> Afflictions, LimbType? Limb)
-        {
-            foreach (var Item in Afflictions.ToList())
-            {
-                Item.Value.Duration--;
-
-                if (Item.Value.Duration <= 0)
-                {
-                    var Affliction = Item.Value.Affliction;
-
-                    if (Affliction.Real)
-                    {
-                        if (Limb.HasValue)
-                        {
-                            this.Human.SetAfflictionLimb(Affliction.ID, Limb.Value, 0);
-                        }
-                        else
-                        {
-                            this.Human.SetAffliction(Affliction.ID, 0);
-                        }   
-                    }
-
-                    // because bread removes better than key
-                    Afflictions.Remove(Item.Key);
-                }
-            }
-        }
-
-        public void UpdateSymptoms()
-        {
-            TickAfflictions(HeadAfflictions, LimbType.Head);
-            TickAfflictions(TorsoAfflictions, LimbType.Torso);
-            TickAfflictions(RightArmAfflictions, LimbType.RightArm);
-            TickAfflictions(LeftArmAfflictions, LimbType.LeftArm);
-            TickAfflictions(RightLegAfflictions, LimbType.RightLeg);
-            TickAfflictions(LeftLegAfflictions, LimbType.LeftLeg);
-            TickAfflictions(NonLimbSpecificAfflictions, null);
+            Symptoms[limb]
         }
     }
 
