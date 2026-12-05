@@ -144,28 +144,28 @@
     <!-- A- -->
     <StatusEffect type="OnDeconstructed" target="Character" ConditionalComparison="and" >
       <Conditional bloodloss="lt 30" />
-      <Conditional a_positive="gt 0" />
+      <Conditional a_negative="gt 0" />
       <SpawnItem identifiers="bloodpacka_negative" spawnposition="ThisInventory" count="1" probability="1" />
     </StatusEffect>
 
     <!-- A+ -->
     <StatusEffect type="OnDeconstructed" target="Character" ConditionalComparison="and" >
       <Conditional bloodloss="lt 30" />
-      <Conditional a_negative="gt 0" />
+      <Conditional a_positive="gt 0" />
       <SpawnItem identifiers="bloodpacka_positive" spawnposition="ThisInventory" count="1" probability="1" />
     </StatusEffect>
 
     <!-- B- -->
     <StatusEffect type="OnDeconstructed" target="Character" ConditionalComparison="and" >
       <Conditional bloodloss="lt 30" />
-      <Conditional b_positive="gt 0" />
+      <Conditional b_negative="gt 0" />
       <SpawnItem identifiers="bloodpackb_negative" spawnposition="ThisInventory" count="1" probability="1" />
     </StatusEffect>
 
     <!-- B+ -->
     <StatusEffect type="OnDeconstructed" target="Character" ConditionalComparison="and" >
       <Conditional bloodloss="lt 30" />
-      <Conditional b_negative="gt 0" />
+      <Conditional b_positive="gt 0" />
       <SpawnItem identifiers="bloodpackb_positive" spawnposition="ThisInventory" count="1" probability="1" />
     </StatusEffect>
 
