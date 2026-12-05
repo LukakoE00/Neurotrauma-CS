@@ -124,9 +124,7 @@ public static class NTInfo
 
             // Checking for incompatible mods
 
-            List<String> incompatibleMods = [NTLegacy, NTDev, NTOld, NTLite, NTAi, NTOptimized, NTRussianFix, 
-                                            NTLuaCyber, NTLuaEmergencyMedicine, NTLuaEyes, NTLuaInfections, NTLuaLobotomy, 
-                                            NTLuaNanite, NTLuaSurgeryPlus, NTLuaThermal];
+            List<String> incompatibleMods = [NTLegacy, NTDev, NTOld, NTLite, NTAi, NTOptimized, NTRussianFix];
             string detectedMods = "";
             string warnedMods = "";
 
