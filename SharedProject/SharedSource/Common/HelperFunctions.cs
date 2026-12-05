@@ -596,6 +596,17 @@ namespace Neurotrauma
 #endif
         }
 
+        // Thank god, worse mode of all time
+        public static bool InSubEditor()
+        {
+#if SERVER
+            return false;
+#endif
+#if CLIENT
+            return SubEditorScreen.IsSubEditor();
+#endif
+        }
+
         /// <summary>
         /// Gives an item to a character at a specific condition.
         /// </summary>
