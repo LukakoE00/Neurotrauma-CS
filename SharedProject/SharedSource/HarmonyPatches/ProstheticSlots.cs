@@ -27,10 +27,18 @@ namespace Neurotrauma
             }
         }
 
+        [ThreadStatic] private static bool restoringInventory;
+
+        [HarmonyPatch(typeof(Character), nameof(Character.SpawnInventoryItems)), HarmonyPrefix]
+        private static void SpawnInventoryItems_Prefix() => restoringInventory = true;
+
+        [HarmonyPatch(typeof(Character), nameof(Character.SpawnInventoryItems)), HarmonyFinalizer]
+        private static void SpawnInventoryItems_Finalizer() => restoringInventory = false;
+
         [HarmonyPatch(typeof(CharacterInventory), nameof(CharacterInventory.CanBePutInSlot), new Type[] { typeof(Item), typeof(int), typeof(bool), typeof(bool) }), HarmonyPostfix]
         private static void CanBePutInSlot_Postfix(CharacterInventory __instance, Item item, int i, bool allowReplacingIntactLimb, ref bool __result)
         {
-            if (!__result || allowReplacingIntactLimb ||  __instance.Owner is not Character character) return;
+            if (!__result || allowReplacingIntactLimb || restoringInventory || __instance.Owner is not Character character) return;
 
             LimbType GivenLimbType = HF.ProstheticSlotToLimb(__instance.SlotTypes[i]);
 

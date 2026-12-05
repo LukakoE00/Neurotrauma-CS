@@ -1247,12 +1247,12 @@ public class NTAfflictionsToAdd
                     HF.RemoveItem(RightLockItem);
                 }
 
-                if ((!LeftArmLocked) && C.GetBoolStat("lockleftarm"))
+                if ((!LeftArmLocked) && C.GetBoolStat("lockleftarm") && (!HF.LimbIsAmputated(C.Human, LimbType.LeftArm)))
                 {
                     HF.ForceArmLock(C.Human, "LeftArm");
                 }
 
-                if ((!RightArmLocked) && C.GetBoolStat("lockrightarm"))
+                if ((!RightArmLocked) && C.GetBoolStat("lockrightarm") && (!HF.LimbIsAmputated(C.Human, LimbType.RightArm)))
                 {
                     HF.ForceArmLock(C.Human, "RightArm");
                 }
