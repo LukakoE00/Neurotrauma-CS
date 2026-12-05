@@ -1086,7 +1086,76 @@
             <SkillRequirementHint identifier="medical" level="55" />
         </Item>
 
-        <!-- Methamphetamine -->
+		<!-- Antibiotics, Adrenaline -->
+		<Item name="" identifier="antibiotics" category="Medical" maxstacksize="32" maxstacksizecharacterinventory="8" Tags="smallitem,chem,medical,syringe" description="" cargocontaineridentifier="mediccrate" scale="0.5" useinhealthinterface="true" RequireAimToUse="True">
+			<Upgrade gameversion="0.10.0.0" scale="0.5" />
+			<PreferredContainer secondary="abandonedmedcab,piratemedcab,wreckmedcab" minamount="1" maxamount="2" spawnprobability="0.5" />
+			<PreferredContainer primary="medfabcab" secondary="medcontainer" />
+			<PreferredContainer primary="medcab" minamount="8" maxamount="12" />
+			<Price baseprice="60">
+				<Price storeidentifier="merchantoutpost" minavailable="6" />
+				<Price storeidentifier="merchantcity" multiplier="0.9" minavailable="12" />
+				<Price storeidentifier="merchantresearch" multiplier="0.9" minavailable="10" />
+				<Price storeidentifier="merchantmilitary" sold="false" multiplier="1.1" />
+				<Price storeidentifier="merchantmine" sold="false" multiplier="1.1" />
+				<Price storeidentifier="merchantmedical" multiplier="0.9" minavailable="10" />
+				<Price storeidentifier="merchanthusk" minavailable="0" maxavailable="2" />
+			</Price>
+			<Fabricate suitablefabricators="vendingmachine" requiredtime="1" requiredmoney="60" fabricationlimitmin="5" fabricationlimitmax="10" />
+			<InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="576,704,64,64" origin="0.5,0.5" />
+			<Sprite texture="Content/Items/Medical/Medicines.png" sourcerect="263,142,36,68" depth="0.6" origin="0.5,0.5" />
+			<SuitableTreatment identifier="damage" suitability="-33" />
+			<SuitableTreatment identifier="huskinfection" suitability="30" />
+			<SuitableTreatment identifier="sepsis" suitability="50" />
+			<!-- Prevent bot overusing -->
+			<SuitableTreatment identifier="afantibiotics" suitability="-100" />
+			<Body width="35" height="65" density="10.2" waterdragcoefficient="1" />
+			<MeleeWeapon canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="0,0" holdangle="220" reload="1.0" msg="ItemMsgPickUpSelect" HitOnlyCharacters="true">
+				<RequiredSkill identifier="medical" level="25" />
+				<StatusEffect type="OnSuccess" target="This" Condition="-100.0" setvalue="true" />
+				<StatusEffect type="OnFailure" target="This" Condition="-100.0" setvalue="true" />
+				<StatusEffect statuseffecttags="medical" multiplyafflictionsbymaxvitality="true" type="OnSuccess" target="UseTarget" duration="10.0">
+					<Affliction identifier="afantibiotics" amount="5" />
+					<Affliction identifier="bloodpressure" amount="2" />
+				</StatusEffect>
+				<StatusEffect type="OnSuccess" target="UseTarget" disabledeltatime="true">
+					<Affliction identifier="huskinfectionresistance" amount="600" />
+				</StatusEffect>
+				<StatusEffect statuseffecttags="medical" multiplyafflictionsbymaxvitality="true" type="OnFailure" target="UseTarget" duration="10.0">
+					<Affliction identifier="afantibiotics" amount="3" />
+					<Affliction identifier="bloodpressure" amount="2" />
+				</StatusEffect>
+				<StatusEffect type="OnFailure" target="UseTarget" disabledeltatime="true">
+					<Affliction identifier="huskinfectionresistance" amount="300" />
+				</StatusEffect>
+				<StatusEffect type="OnSuccess" target="UseTarget">
+					<Conditional entitytype="eq Character" />
+					<Sound file="Content/Items/Medical/Syringe.ogg" range="500" />
+				</StatusEffect>
+				<StatusEffect type="OnFailure" target="UseTarget">
+					<Conditional entitytype="eq Character" />
+					<Sound file="Content/Items/Medical/Syringe.ogg" range="500" />
+				</StatusEffect>
+				<StatusEffect type="OnImpact" target="UseTarget" multiplyafflictionsbymaxvitality="true" AllowWhenBroken="true">
+					<Affliction identifier="stun" amount="0.1" />
+				</StatusEffect>
+				<StatusEffect statuseffecttags="medical" type="OnSuccess" target="UseTarget" duration="5">
+					<Affliction identifier="drunkweakness" amount="10" />
+				</StatusEffect>
+				<StatusEffect statuseffecttags="medical" type="OnFailure" target="UseTarget" duration="5">
+					<Affliction identifier="drunkweakness" amount="20" />
+				</StatusEffect>
+				<StatusEffect type="OnBroken" target="This">
+					<Remove />
+				</StatusEffect>
+			</MeleeWeapon>
+
+			<Projectile characterusable="false" launchimpulse="18.0" sticktocharacters="true" launchrotation="-90" inheritstatuseffectsfrom="MeleeWeapon" inheritrequiredskillsfrom="MeleeWeapon" />
+			<SkillRequirementHint identifier="medical" level="25" />
+		</Item>
+
+
+		<!-- Methamphetamine -->
         <Item name="" identifier="meth" category="Medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe" description="" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True">
             <Upgrade gameversion="0.10.0.0" scale="0.5" />
             <PreferredContainer primary="medcab" />
