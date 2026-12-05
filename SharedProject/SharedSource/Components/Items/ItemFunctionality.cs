@@ -230,6 +230,12 @@ public class NTItems
         {
             if (NTItemsRegistry.TryGetValue(ItemID, out var function))
             {
+                // TODO: Make this only for certain items, as this will prevent the use of items but xml items still get consumed.
+                if (infos.targetLimb == null || infos.target == null)
+                {
+                    return;
+                }
+
                 function.Invoke(infos);
             }
         }

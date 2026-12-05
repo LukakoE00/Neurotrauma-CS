@@ -34,7 +34,8 @@ namespace Neurotrauma
 
             LimbType GivenLimbType = HF.ProstheticSlotToLimb(__instance.SlotTypes[i]);
 
-            if (GivenLimbType != LimbType.None && !HasBonesSawed(character, GivenLimbType))
+            // TODO: use a better way for determining if the limb needs to drop, using Limb == null? May cause more errors due to confusing invalid limbs as "amputated"
+            if (GivenLimbType != LimbType.None && (!HasBonesSawed(character, GivenLimbType) && character.AnimController.GetLimb(GivenLimbType) == null))
             {
                 __result = false;
             }

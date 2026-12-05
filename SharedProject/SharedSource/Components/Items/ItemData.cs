@@ -1550,6 +1550,12 @@ public class NTItemsData
         loader.Register("suture", infos =>
         {
 
+            // Temp fix for sutures in prosthetic menu
+            if (infos.targetLimb == null)
+            {
+                return;
+            }
+
             // Base NT has no stasis check ?
             if (!HF.GetSurgerySkillRequirementMet(infos.user.Human, 30))
             {
