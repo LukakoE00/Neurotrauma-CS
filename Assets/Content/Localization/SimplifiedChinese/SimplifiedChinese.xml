@@ -244,7 +244,7 @@
 <afflictiondescription.needlec>胸腔内带气阀的气胸针正在阻止‖color:gui.red‖气胸‖end‖恶化。但对健康患者使用气胸针会导致‖color:gui.red‖气胸‖end‖；需要使用‖color:gui.blue‖引流‖end‖，在‖color:gui.orange‖开胸/闭合手术‖end‖中才能治愈。</afflictiondescription.needlec>
 
 <!-- Analgesia -->
-<afflictionname.analgesia>痛觉缺失</afflictionname.analgesia>
+<afflictionname.analgesia>止痛</afflictionname.analgesia>
 <afflictiondescription.analgesia>无痛状态会抑制某些症状，并使手术成为可能。在高水平时，会提升‖color:gui.green‖伤害抗性和眩晕抗性‖end‖，同时稳定你的瞄准。</afflictiondescription.analgesia>
 
 <!-- Anesthesia -->
@@ -326,7 +326,7 @@
 
 <!-- Hypoventilation -->
 <afflictionname.hypoventilation>通气不足</afflictionname.hypoventilation>
-<afflictiondescription.hypoventilation>患者呼吸频率慢得惊人。会逐渐加重可能致命的‖color:gui.red‖酸中毒‖end‖，使用‖color:gui.blue‖手术台‖end‖进行‖color:gui.green‖人工通气‖end‖可以预防。通常由‖color:gui.green‖痛觉缺失‖end‖引起。严重的‖color:gui.red‖酸中毒‖end‖会导致‖color:gui.red‖颤动‖end‖。</afflictiondescription.hypoventilation>
+<afflictiondescription.hypoventilation>患者呼吸频率慢得惊人。会逐渐加重可能致命的‖color:gui.red‖酸中毒‖end‖，使用‖color:gui.blue‖手术台‖end‖进行‖color:gui.green‖人工通气‖end‖可以预防。通常由‖color:gui.green‖止痛‖end‖引起。严重的‖color:gui.red‖酸中毒‖end‖会导致‖color:gui.red‖颤动‖end‖。</afflictiondescription.hypoventilation>
 
 <!-- Shortness of Breath -->
 <afflictionname.shortnessofbreath>呼吸困难</afflictionname.shortnessofbreath>
@@ -386,7 +386,7 @@
 
 <!-- Traumatic Shock -->
 <afflictionname.traumaticshock>创伤性休克</afflictionname.traumaticshock>
-<afflictiondescription.traumaticshock>通常发生在不安全的手术条件下，会导致可能致命的‖color:gui.red‖低血压‖end‖。要进行安全手术，患者必须处于‖color:gui.green‖痛觉缺失‖end‖状态并位于任意‖color:gui.blue‖床‖end‖附近，或处于‖color:gui.red‖失去意识‖end‖状态。</afflictiondescription.traumaticshock>
+<afflictiondescription.traumaticshock>通常发生在不安全的手术条件下，会导致可能致命的‖color:gui.red‖低血压‖end‖。要进行安全手术，患者必须处于‖color:gui.green‖止痛‖end‖状态并位于任意‖color:gui.blue‖床‖end‖附近，或处于‖color:gui.red‖失去意识‖end‖状态。</afflictiondescription.traumaticshock>
 
 <!-- Cavity Cleaning -->
 <afflictionname.caviclean>清创中</afflictionname.caviclean>
@@ -779,7 +779,7 @@
 
 <!-- Analgesic Tank -->
 <entityname.analgesictank>镇痛气瓶</entityname.analgesictank>
-<entitydescription.analgesictank>可安装在‖color:gui.blue‖手术台‖end‖上的镇痛气瓶，为躺下的患者提供足以进行手术的痛觉缺失。也可用于‖color:gui.blue‖简易呼吸器‖end‖，但会造成额外的‖color:gui.red‖药物成瘾‖end‖。</entitydescription.analgesictank>
+<entitydescription.analgesictank>可安装在‖color:gui.blue‖手术台‖end‖上的镇痛气瓶，为躺下的患者提供足以进行手术的止痛。也可用于‖color:gui.blue‖简易呼吸器‖end‖，但会造成额外的‖color:gui.red‖药物成瘾‖end‖。</entitydescription.analgesictank>
 
 <!-- Dialysis Filter -->
 <entityname.dialyzer>透析滤器</entityname.dialyzer>
@@ -982,10 +982,10 @@
 <entitydescription.antidama1>强效‖color:gui.blue‖阿片类‖end‖‖color:gui.green‖镇痛药‖end‖，但过度使用会导致‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖。失败时效果较差，且‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖风险更高。</entitydescription.antidama1>
 
 <!-- Fentanyl -->
-<entitydescription.antidama2>药效极强的‖color:gui.blue‖阿片类‖end‖‖color:gui.green‖镇痛药‖end‖，但过度使用会导致‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖。痛觉缺失不仅能阻止‖color:gui.green‖疼痛‖end‖，还能减少‖color:gui.green‖所受伤害‖end‖并提高‖color:gui.green‖抗击晕能力‖end‖。失败时效果较差，且‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖风险更高。</entitydescription.antidama2>
+<entitydescription.antidama2>药效极强的‖color:gui.blue‖阿片类‖end‖‖color:gui.green‖镇痛药‖end‖，但过度使用会导致‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖。止痛不仅能阻止‖color:gui.green‖疼痛‖end‖，还能减少‖color:gui.green‖所受伤害‖end‖并提高‖color:gui.green‖抗击晕能力‖end‖。失败时效果较差，且‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖风险更高。</entitydescription.antidama2>
 
 <!-- Naloxone -->
-<entitydescription.antinarc>一种阿片类拮抗剂，用于治疗阿片类药物‖color:gui.green‖戒断反应‖end‖和‖color:gui.green‖过量‖end‖。此外，还会减轻‖color:gui.green‖痛觉缺失‖end‖。失败时效果较差，并可能导致短暂‖color:gui.red‖昏迷‖end‖。</entitydescription.antinarc>
+<entitydescription.antinarc>一种阿片类拮抗剂，用于治疗阿片类药物‖color:gui.green‖戒断反应‖end‖和‖color:gui.green‖过量‖end‖。此外，还会削弱‖color:gui.green‖止痛‖end‖效果。失败时效果较差，并可能导致短暂‖color:gui.red‖昏迷‖end‖。</entitydescription.antinarc>
 
 <!-- Broad-Spectrum Antibiotics -->
 <entitydescription.antibiotics>一种对多种细菌有效的抗生素，可有效治疗‖color:gui.green‖脓毒症‖end‖，对‖color:gui.green‖尸变感染‖end‖也有一定疗效。但其广谱特性会造成‖color:gui.red‖器官损伤‖end‖。可作为多种医疗合剂的原料。失败时效果较差。</entitydescription.antibiotics>
