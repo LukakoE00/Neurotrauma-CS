@@ -1086,6 +1086,8 @@
             <SkillRequirementHint identifier="medical" level="55" />
         </Item>
 
+		
+		<!-- !!!!WE ARE KEEPING THE HUSK REDUCTION, RIGHT IN HERE!!!!! -->
 		<!-- Antibiotics, Adrenaline -->
 		<Item name="" identifier="antibiotics" category="Medical" maxstacksize="32" maxstacksizecharacterinventory="8" Tags="smallitem,chem,medical,syringe" description="" cargocontaineridentifier="mediccrate" scale="0.5" useinhealthinterface="true" RequireAimToUse="True">
 			<Upgrade gameversion="0.10.0.0" scale="0.5" />
@@ -1114,6 +1116,10 @@
 				<RequiredSkill identifier="medical" level="25" />
 				<StatusEffect type="OnSuccess" target="This" Condition="-100.0" setvalue="true" />
 				<StatusEffect type="OnFailure" target="This" Condition="-100.0" setvalue="true" />
+				<StatusEffect statuseffecttags="medical" type="OnSuccess" target="UseTarget" duration="60.0">
+					<Conditional huskinfection="lt 75.0" />
+					<ReduceAffliction identifier="huskinfection" amount="0.5" />
+				</StatusEffect>
 				<StatusEffect statuseffecttags="medical" multiplyafflictionsbymaxvitality="true" type="OnSuccess" target="UseTarget" duration="10.0">
 					<Affliction identifier="afantibiotics" amount="5" />
 					<Affliction identifier="bloodpressure" amount="2" />
@@ -1124,6 +1130,10 @@
 				<StatusEffect statuseffecttags="medical" multiplyafflictionsbymaxvitality="true" type="OnFailure" target="UseTarget" duration="10.0">
 					<Affliction identifier="afantibiotics" amount="3" />
 					<Affliction identifier="bloodpressure" amount="2" />
+				</StatusEffect>
+				<StatusEffect statuseffecttags="medical" type="OnFailure" target="UseTarget" duration="60.0">
+					<Conditional huskinfection="lt 75.0" />
+					<ReduceAffliction identifier="huskinfection" amount="0.25" />
 				</StatusEffect>
 				<StatusEffect type="OnFailure" target="UseTarget" disabledeltatime="true">
 					<Affliction identifier="huskinfectionresistance" amount="300" />
@@ -1153,7 +1163,6 @@
 			<Projectile characterusable="false" launchimpulse="18.0" sticktocharacters="true" launchrotation="-90" inheritstatuseffectsfrom="MeleeWeapon" inheritrequiredskillsfrom="MeleeWeapon" />
 			<SkillRequirementHint identifier="medical" level="25" />
 		</Item>
-
 
 		<!-- Methamphetamine -->
         <Item name="" identifier="meth" category="Medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe" description="" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True">
