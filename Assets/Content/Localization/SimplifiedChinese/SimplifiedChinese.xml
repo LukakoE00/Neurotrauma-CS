@@ -1618,10 +1618,10 @@
 <ntconfig.entryname.itemprice_analgesictank>镇痛气瓶</ntconfig.entryname.itemprice_analgesictank>
 
 <!-- Toxin Filter -->
-<ntconfig.entryname.itemprice_toxfilter>毒素滤罐</ntconfig.entryname.itemprice_toxfilter>
+<ntconfig.entryname.itemprice_toxfilter>毒素过滤器</ntconfig.entryname.itemprice_toxfilter>
 
 <!-- Dialyzer -->
-<ntconfig.entryname.itemprice_dialyzer>透析滤罐</ntconfig.entryname.itemprice_dialyzer>
+<ntconfig.entryname.itemprice_dialyzer>透析器</ntconfig.entryname.itemprice_dialyzer>
 
 <!-- =================== Other Medicine Items Price Multipliers =================== -->
 <ntconfig.entryname.header6>其他药品价格倍率</ntconfig.entryname.header6>
