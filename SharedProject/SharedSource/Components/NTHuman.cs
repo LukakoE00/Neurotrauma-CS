@@ -558,6 +558,15 @@ public class NTHuman
     }
 
     /// <summary>
+    /// Returns every active symptoms
+    /// </summary>
+    public IEnumerable<NTSymptomData> GetAllSymptoms()
+    {
+        LimbType[] limbs = { LimbType.None, LimbType.Head, LimbType.Torso, LimbType.RightArm, LimbType.LeftArm, LimbType.RightLeg, LimbType.LeftLeg };
+        return limbs.SelectMany(l => this.Symptoms.getDictFromLimb(l).Values);
+    }
+
+    /// <summary>
     /// This counts down the duration of every symptoms and remove the ones where duration reaches 0.
     /// </summary>
     public void UpdateSymptoms()
