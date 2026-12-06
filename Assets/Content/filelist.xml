@@ -49,5 +49,8 @@
     <Talents file="%ModDir%/XML/Talents/Talents.xml"/>
 
     <!-- Dependencies -->
+	<!-- LuaCsPlugin | Forced Dependency-->
     <Dependency identifier="luacsplugin" names="LuaCsPlugin" ids="2559634234" isoptional="false" />
+	<!-- 32x Stacks | Optional Dependency-->
+	<Dependency identifier="32stacks" names="32x Stacks" ids="2683570256" isoptional="true" order="above" />
 </contentpackage>

@@ -1412,6 +1412,10 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <ntconfig.entryname.consentrequiredextra>NPCs consent requirement to medical interactions</ntconfig.entryname.consentrequiredextra>
 <ntconfig.entrydescription.consentrequiredextra>Integrated consent required mod.\nIf enabled, NPCs outside of your team or submarine mission will get aggravated by medical interactions.</ntconfig.entrydescription.consentrequiredextra>
 
+<!-- Neurotrauma items override if 32x stacks is present-->
+<ntconfig.entryname.enableneurotrauma32xstackscompatibility>Enable 32x stacks compatibility for neurotrauma items</ntconfig.entryname.enableneurotrauma32xstackscompatibility>
+<ntconfig.entrydescription.enableneurotrauma32xstackscompatibility>Allows Neurotrauma items to stack up to 32 in character inventories.</ntconfig.entrydescription.enableneurotrauma32xstackscompatibility>
+
 <!-- Excluded creatures that abuse the fall damage mechanic -->
 <ntconfig.entryname.creaturenofalldamage>Excluded creatures that abuse the fall damage mechanic</ntconfig.entryname.creaturenofalldamage>
 <ntconfig.style.creaturenofalldamage>SpeciesName,SpeciesName</ntconfig.style.creaturenofalldamage>

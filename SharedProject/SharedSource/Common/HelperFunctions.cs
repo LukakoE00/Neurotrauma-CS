@@ -2044,20 +2044,23 @@ namespace Neurotrauma
 
         // ---------------------------------------- Client Related Helper Functions -------------------------------------------------- \\
 
-        public static bool IsWorkshopPackageEnabledByID(ContentPackage Package, string DesiredPackageIdentifier)
+        /// <summary>
+        /// Determines whether an enabled Workshop package matches the specified package identifier.
+        /// </summary>
+        /// <param name="DesiredPackageIdentifier">The identifier of the Workshop package to find.</param>
+        /// <returns><see langword="true"/> when an enabled Workshop package has the specified identifier; otherwise, <see
+        /// langword="false"/>.</returns>
+        public static bool IsWorkshopPackageEnabledByID(string DesiredPackageIdentifier)
         {
-            if (Package == null)
+            //rewrote this a bit, so you can just pass an ID without needing to loop through every package manually from where you are calling
+            var packages = ContentPackageManager.EnabledPackages.All;
+            foreach (var package in packages)
             {
-                return false;
+                if (package.UgcId.TryUnwrap(out var ugcId) && ugcId.ToString() == DesiredPackageIdentifier)
+                {
+                    return true;
+                }
             }
-
-            string CurrentPackageID = Package.UgcId.ToString();
-
-            if (CurrentPackageID == DesiredPackageIdentifier)
-            {
-                return true;
-            }
-
             return false;
         }
 
