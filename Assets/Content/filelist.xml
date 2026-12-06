@@ -11,6 +11,7 @@
 	<Text file="%ModDir%/Localization/Russian/Russian.xml" />
 	<Text file="%ModDir%/Localization/Italian/Italian.xml" />
 	<Text file="%ModDir%/Localization/Polish/Polish.xml" />
+	<Text file="%ModDir%/Localization/French/French.xml" />
     <!-- Afflictions -->
     <Afflictions file="%ModDir%/XML/Afflictions/AnyBodypart.xml" />
     <Afflictions file="%ModDir%/XML/Afflictions/Blood.xml" />

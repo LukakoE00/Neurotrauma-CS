@@ -1765,5 +1765,9 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <ntconfig.style.reviveexcluded>identifier,identifier</ntconfig.style.reviveexcluded>
 <ntconfig.entrydescription.reviveexcluded>Afflictions in this list will ‖color:gui.red‖not‖end‖ be removed when using the Revive command.</ntconfig.entrydescription.reviveexcluded>
 
-
+<!-- ================== HEALTH SCANNER TEXTS =================-->
+<!-- message to translators: make sure your keep the spaces if they are present at the start and/or end of the text below-->
+<ntscan.text1>Affliction readout for </ntscan.text1>
+<ntscan.text2> on limb </ntscan.text2>
+<ntscan.nothing>No afflictions! Good work!</ntscan.nothing>
 </infotexts>
