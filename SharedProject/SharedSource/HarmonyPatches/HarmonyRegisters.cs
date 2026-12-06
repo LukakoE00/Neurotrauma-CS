@@ -5,10 +5,10 @@ using Barotrauma.Items.Components;
 public static class HarmonyPatches
 {
     // ApplyDamage
-    [HarmonyPatch(typeof(CharacterHealth), "ApplyDamage", new Type[] { typeof(Limb), typeof(AttackResult), typeof(bool), typeof(bool) }), HarmonyPrefix] 
-    private static void ApplyDamage_Prefix(CharacterHealth __instance, Limb hitLimb, AttackResult attackResult, bool allowStacking, bool recalculateVitality) 
-    { 
-        OnDamaged.Override_ApplyDamage(__instance, hitLimb, attackResult, allowStacking, recalculateVitality); 
+    [HarmonyPatch(typeof(CharacterHealth), "ApplyDamage", new Type[] { typeof(Limb), typeof(AttackResult), typeof(bool), typeof(bool) }), HarmonyPrefix]
+    private static void ApplyDamage_Prefix(CharacterHealth __instance, Limb hitLimb, AttackResult attackResult, bool allowStacking, bool recalculateVitality)
+    {
+        OnDamaged.Override_ApplyDamage(__instance, hitLimb, attackResult, allowStacking, recalculateVitality);
     }
 
     // DamageLimb
@@ -62,23 +62,23 @@ public static class HarmonyPatches
     }
 
     // Surgery Table Controller Update
-    [HarmonyPatch(typeof(Controller), "Update"), HarmonyPrefix] 
-    private static void SurgeryTableController_Update_Prefix(Controller __instance) 
-    { 
-        NTSurgeryTable.SurgeryTableControllerOverride.Prefix_Update(__instance); 
+    [HarmonyPatch(typeof(Controller), "Update"), HarmonyPrefix]
+    private static void SurgeryTableController_Update_Prefix(Controller __instance)
+    {
+        NTSurgeryTable.SurgeryTableControllerOverride.Prefix_Update(__instance);
     }
 
-    [HarmonyPatch(typeof(Controller), "Update"), HarmonyPostfix] 
-    private static void SurgeryTableController_Update_Postfix() 
-    { 
-        NTSurgeryTable.SurgeryTableControllerOverride.Postfix_Update(); 
+    [HarmonyPatch(typeof(Controller), "Update"), HarmonyPostfix]
+    private static void SurgeryTableController_Update_Postfix()
+    {
+        NTSurgeryTable.SurgeryTableControllerOverride.Postfix_Update();
     }
 
     // Surgery Table Character Selection
-    [HarmonyPatch(typeof(Character), "SelectedCharacter", MethodType.Setter), HarmonyPrefix] 
-    private static bool SurgeryTable_SetSelectedCharacter_Prefix(Character __instance, Character value) 
-    { 
-        return NTSurgeryTable.SurgeryTableControllerOverride.Prefix_SetSelectedCharacter(__instance, value); 
+    [HarmonyPatch(typeof(Character), "SelectedCharacter", MethodType.Setter), HarmonyPrefix]
+    private static bool SurgeryTable_SetSelectedCharacter_Prefix(Character __instance, Character value)
+    {
+        return NTSurgeryTable.SurgeryTableControllerOverride.Prefix_SetSelectedCharacter(__instance, value);
     }
 
     // Adjust Aim wobble
