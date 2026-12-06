@@ -1193,18 +1193,13 @@ public class NTItemsData
             if (userLang == null) userLang = new LanguageIdentifier("English".ToIdentifier());
 
             // Print readout of afflictions
+            string baseColorTag = $"‖color:{baseColor.R},{baseColor.G},{baseColor.B}‖";
             string startReadout =
-                $"‖color:{baseColor.R},{baseColor.G},{baseColor.B}‖" +
-                HF.GetText("ntscan.text1",(LanguageIdentifier) userLang) +
-                "‖color:end‖" +
-                $"‖color:{nameColor.R},{nameColor.G},{nameColor.B}‖" +
-                infos.target.Human.Name +
-                "‖color:end‖" +
-                $"‖color:{baseColor.R},{baseColor.G},{baseColor.B}‖" +
-                HF.GetText("ntscan.text2", (LanguageIdentifier)userLang) +
-                HF.LimbToString(limbType) +
-                ":\n" +
-                "‖color:end‖";
+                baseColorTag +
+                HF.GetText("ntscan.header", (LanguageIdentifier)userLang)
+                    .Replace("[limb]", HF.LimbToString(limbType) ?? "")
+                    .Replace("[name]", $"‖color:end‖‖color:{nameColor.R},{nameColor.G},{nameColor.B}‖{infos.target.Human.Name}‖color:end‖{baseColorTag}") +
+                "\n‖color:end‖";
 
             var afflictionList = infos.target.Human.CharacterHealth.GetAllAfflictions();
             int afflictionsDisplayed = 0;

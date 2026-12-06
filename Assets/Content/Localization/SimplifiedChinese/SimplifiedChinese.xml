@@ -1765,5 +1765,8 @@
 <ntconfig.style.reviveexcluded>identifier,identifier</ntconfig.style.reviveexcluded>
 <ntconfig.entrydescription.reviveexcluded>使用 revive 命令复活时，此列表中的病症‖color:gui.red‖不会‖end‖被移除。</ntconfig.entrydescription.reviveexcluded>
 
-
+<!-- ================== HEALTH SCANNER TEXTS =================-->
+<!-- message to translators: keep the [name] and [limb] placeholders untranslated; you may reorder them freely-->
+<ntscan.header>正在扫描患者 [name] 的 [limb]：</ntscan.header>
+<ntscan.nothing>一切正常！干得好！</ntscan.nothing>
 </infotexts>
