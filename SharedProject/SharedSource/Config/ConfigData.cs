@@ -197,6 +197,17 @@ namespace Neurotrauma
                             Resettable = true,
                         },
 
+                        ["NT_healthscannerRadiationMultiplier"] = new ConfigEntry
+                        {
+                            Name = TextManager.Get("ntconfig.entryname.healthscannerradiationmultiplier"),
+                            Description = TextManager.Get("ntconfig.entrydescription.healthscannerradiationmultiplier"),
+                            Default = 1f,
+                            Range = new float[] { 0, 10 },
+                            Type = ConfigEntryType.Float,
+                            Group = true,
+                            Resettable = true,
+                        },
+
                         ["NT_cl_DoHUIButtons"] = new ConfigEntry
                         {
                             Name = TextManager.Get("ntconfig.entryname.DoHUIButtons"),

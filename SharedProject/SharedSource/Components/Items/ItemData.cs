@@ -1185,19 +1185,23 @@ public class NTItemsData
             HF.GiveItem(infos.target.Human, "ntsfx_selfscan");
             Battery.Condition -= 5;
 
-            HF.AddAffliction(infos.target.Human, "radiationsickness", 1, infos.user.Human);
-            HF.AddAffliction(infos.user.Human, "radiationsickness", (float)0.6, infos.user.Human);
+            HF.AddAffliction(infos.target.Human, "radiationsickness", 1 * NTConfig.Get("NT_healthscannerRadiationMultiplier", 1f), infos.user.Human);
+            HF.AddAffliction(infos.user.Human, "radiationsickness", 0.6f * NTConfig.Get("NT_healthscannerRadiationMultiplier", 1f), infos.user.Human);
+
+            LanguageIdentifier? userLang = HF.CharacterToClient(infos.user.Human)?.Language;
+
+            if (userLang == null) userLang = new LanguageIdentifier("English".ToIdentifier());
 
             // Print readout of afflictions
             string startReadout =
                 $"‖color:{baseColor.R},{baseColor.G},{baseColor.B}‖" +
-                "Affliction readout for " +
+                HF.GetText("ntscan.text1",(LanguageIdentifier) userLang) +
                 "‖color:end‖" +
                 $"‖color:{nameColor.R},{nameColor.G},{nameColor.B}‖" +
                 infos.target.Human.Name +
                 "‖color:end‖" +
                 $"‖color:{baseColor.R},{baseColor.G},{baseColor.B}‖" +
-                " on limb " +
+                HF.GetText("ntscan.text2", (LanguageIdentifier)userLang) +
                 HF.LimbToString(limbType) +
                 ":\n" +
                 "‖color:end‖";
@@ -1230,7 +1234,7 @@ public class NTItemsData
 
                     if (!isIgnored)
                     {
-                        string name = prefab.Name.Value;
+                        string name = HF.GetText($"afflictionname.{prefab.Identifier.Value}", (LanguageIdentifier) userLang);
                         string entry = $"\n{name}: {strength}%";
 
                         // Check which category the affliction should be in
@@ -1288,7 +1292,7 @@ public class NTItemsData
             // Add a message in case there is nothing to display
             if (afflictionsDisplayed <= 0)
             {
-                lowStrengthReadout += "\nNo afflictions! Good work!";
+                lowStrengthReadout += $"\n{HF.GetText("ntscan.nothing", (LanguageIdentifier)userLang)}" ;
             }
 
             LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
