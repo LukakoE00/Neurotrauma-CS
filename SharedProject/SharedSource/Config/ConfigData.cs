@@ -306,6 +306,14 @@ namespace Neurotrauma
                             Description = TextManager.Get("ntconfig.entrydescription.consentrequiredextra"),
                         },
 
+                        ["NT_EnableNeurotrauma32xStacksCompatibility"] = new ConfigEntry
+                        {
+                            Name = TextManager.Get("ntconfig.entryname.enableneurotrauma32xstackscompatibility"),
+                            Default = true,
+                            Type = ConfigEntryType.Bool,
+                            Description = TextManager.Get("ntconfig.entrydescription.enableneurotrauma32xstackscompatibility"),
+                        },
+
                         ["NT_creatureNoFallDamage"] = new ConfigEntry
                         {
                             Name = TextManager.Get("ntconfig.entryname.creaturenofalldamage"),
