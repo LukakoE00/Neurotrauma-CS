@@ -1185,8 +1185,8 @@ public class NTItemsData
             HF.GiveItem(infos.target.Human, "ntsfx_selfscan");
             Battery.Condition -= 5;
 
-            HF.AddAffliction(infos.target.Human, "radiationsickness", 1, infos.user.Human);
-            HF.AddAffliction(infos.user.Human, "radiationsickness", (float)0.6, infos.user.Human);
+            HF.AddAffliction(infos.target.Human, "radiationsickness", 1 * NTConfig.Get("NT_healthscannerRadiationMultiplier", 1f), infos.user.Human);
+            HF.AddAffliction(infos.user.Human, "radiationsickness", 0.6f * NTConfig.Get("NT_healthscannerRadiationMultiplier", 1f), infos.user.Human);
 
             // Print readout of afflictions
             string startReadout =
