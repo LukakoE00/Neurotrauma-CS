@@ -1,0 +1,1769 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Simplified Chinese" nowhitespace="true" translatedname="中文(简体)">
+<!-- ================================================= ORIGINAL SKELETON ================================================= -->
+
+<!-- Sample Client Setting --><!--
+<MyModName.SampleSettingClient.DisplayName>Sample Client Setting</MyModName.SampleSettingClient.DisplayName>
+<MyModName.SampleSettingClient.DisplayCategory>Sample</MyModName.SampleSettingClient.DisplayCategory>
+<MyModName.SampleSettingClient.Tooltip>Sample tooltip!</MyModName.SampleSettingClient.Tooltip>
+
+--><!-- Sample Server Setting --><!--
+<MyModName.SampleSettingServer.DisplayName>Sample Server Setting</MyModName.SampleSettingServer.DisplayName>
+<MyModName.SampleSettingServer.DisplayCategory>Sample</MyModName.SampleSettingServer.DisplayCategory>
+<MyModName.SampleSettingServer.Tooltip>Sample tooltip!</MyModName.SampleSettingServer.Tooltip>
+
+--><!-- Sample Shared Setting --><!--
+<MyModName.SampleSettingShared.DisplayName>Sample Shared Setting</MyModName.SampleSettingShared.DisplayName>
+<MyModName.SampleSettingShared.DisplayCategory>Sample</MyModName.SampleSettingShared.DisplayCategory>
+<MyModName.SampleSettingShared.Tooltip>Sample tooltip!</MyModName.SampleSettingShared.Tooltip>-->
+	
+
+<!-- ================================================= COLOUR CODING ================================================= -->
+<!-- Blue: Used for Items. -->
+<!-- Green: Beneficial; Effect or Affliction. -->
+<!-- Red: Detrimental; Effect or Affliction. -->
+<!-- Orange: Surgical Procedures -->
+
+<!-- ================================================= AFFLICTIONS ================================================= -->
+<!-- TEMPLATE -->
+
+<!-- <afflictionname.organdamage>AfflictionName</afflictionname.organdamage> -->
+<!-- <afflictiondescription.organdamage>AfflictionDescription</afflictiondescription.organdamage> -->
+<!-- <afflictioncauseofdeath.organdamage>CauseOfDeathOther</afflictioncauseofdeath.organdamage> -->
+<!-- <afflictioncauseofdeathself.organdamage>CauseOfDeathSelf</afflictioncauseofdeathself.organdamage> -->
+
+<!-- ================================================= Any Bodypart ================================================= -->
+<!-- Bandaged -->
+<afflictionname.bandaged>已包扎</afflictionname.bandaged>
+<afflictiondescription.bandaged>保护肢体免受轻微‖color:gui.red‖感染‖end‖，稳定‖color:gui.red‖脱臼‖end‖及手臂‖color:gui.red‖骨折‖end‖，并加速轻微开放性伤口的再生。但会‖color:gui.red‖略微降低‖end‖移动速度。</afflictiondescription.bandaged>
+
+<!-- Dirty Bandage -->
+<afflictionname.bandageddirty>脏绷带</afflictionname.bandageddirty>
+<afflictiondescription.bandageddirty>‖color:gui.blue‖绷带‖end‖已过于肮脏，应拆除或更换，否则会诱发‖color:gui.red‖感染‖end‖。它仍能稳定‖color:gui.red‖脱臼‖end‖和手臂‖color:gui.red‖骨折‖end‖。</afflictiondescription.bandageddirty>
+
+<!-- Iced -->
+<afflictionname.iced>已冷敷</afflictionname.iced>
+<afflictiondescription.iced>在该肢体上敷用‖color:gui.blue‖凝胶冷敷包‖end‖大幅加快了‖color:gui.red‖钝器伤‖end‖的自然愈合速度，并会随时间缓解‖color:gui.red‖内出血‖end‖。但会‖color:gui.red‖略微降低‖end‖移动速度，并加重‖color:gui.red‖感染‖end‖。</afflictiondescription.iced>
+
+<!-- Ointmented -->
+<afflictionname.ointmented>抗生素软膏</afflictionname.ointmented>
+<afflictiondescription.ointmented>一层抗生素凝胶保护并清洁伤口，抵御一切细菌。此处很难发生‖color:gui.red‖感染‖end‖。</afflictiondescription.ointmented>
+
+<!-- Infected Wound-->
+<afflictionname.infectedwound>伤口感染</afflictionname.infectedwound>
+
+<!-- Foreign Body -->
+<afflictionname.foreignbody>异物</afflictionname.foreignbody>
+
+<!-- First-Degree Burn -->
+<afflictionname.firstdegreeburn>一度烧伤</afflictionname.firstdegreeburn>
+<afflictiondescription.firstdegreeburn>患处发红，触碰时疼痛，严重时可能出现‖color:gui.red‖感染‖end‖。必要时可使用‖color:gui.blue‖绷带‖end‖、‖color:gui.blue‖抗生素凝胶‖end‖或‖color:gui.blue‖抗生素软膏‖end‖治疗烧伤。</afflictiondescription.firstdegreeburn>
+
+<!-- Second-Degree Burn-->
+<afflictionname.seconddegreeburn>二度烧伤</afflictionname.seconddegreeburn>
+<afflictiondescription.seconddegreeburn>患处布满剧痛的水疱。‖color:gui.red‖感染‖end‖几率很高，可能发展为危及生命的‖color:gui.red‖脓毒症‖end‖。可使用‖color:gui.blue‖绷带‖end‖、‖color:gui.blue‖抗生素凝胶‖end‖或‖color:gui.blue‖抗生素软膏‖end‖治疗烧伤。</afflictiondescription.seconddegreeburn>
+
+<!-- Third-Degree Burn-->
+<afflictionname.thirddegreeburn>三度烧伤</afflictionname.thirddegreeburn>
+<afflictiondescription.thirddegreeburn>患处皮肤如皮革般僵硬，已完全失去知觉。‖color:gui.red‖感染‖end‖几乎立即发生，因此‖color:gui.red‖脓毒症‖end‖发作迅速。‖color:gui.blue‖抗生素凝胶‖end‖是最快的治疗手段，也可在‖color:gui.orange‖切开/缝合手术‖end‖中使用‖color:gui.blue‖可塑人造皮肤‖end‖完全替换皮肤。</afflictiondescription.thirddegreeburn>
+
+<!-- ================================================= Blood ================================================= -->
+
+<!-- Blood Pressure -->
+<afflictionname.bloodpressure>血压</afflictionname.bloodpressure>
+
+<!-- Hypoxemia -->
+<afflictionname.hypoxemia>低氧血症</afflictionname.hypoxemia>
+
+<!-- Alkalosis -->
+<afflictionname.alkalosis>碱中毒</afflictionname.alkalosis>
+
+<!-- Acidosis -->
+<afflictionname.acidosis>酸中毒</afflictionname.acidosis>
+
+<!-- Sepsis -->
+<afflictionname.sepsis>脓毒症</afflictionname.sepsis>
+
+<!-- Immunity -->
+<afflictionname.immunity>免疫力</afflictionname.immunity>
+
+<!-- Hemotransfusion Shock -->
+<afflictionname.hemotransfusionshock>输血性休克</afflictionname.hemotransfusionshock>
+
+<!-- ================================================= Bones ================================================= -->
+
+<!-- Bone Damage-->
+<afflictionname.bonedamage>骨损伤</afflictionname.bonedamage>
+
+<!-- Bone Death -->
+<afflictionname.bonedeath>骨坏死</afflictionname.bonedeath>
+
+<!-- Stimulated Bone Growth -->
+<afflictionname.stimulatedbonegrowth>骨生长刺激</afflictionname.stimulatedbonegrowth>
+<afflictiondescription.stimulatedbonegrowth>骨骼再生正在加速。要治愈‖color:gui.red‖骨坏死‖end‖，每个部位都需要有此状态。</afflictiondescription.stimulatedbonegrowth>
+
+<!-- Fractured Extremity -->
+<afflictionname.fracturedextremity>肢体骨折</afflictionname.fracturedextremity>
+<afflictiondescription.fracturedextremity>该肢体已骨折，会造成‖color:gui.red‖疼痛‖end‖，直到为肢体打上‖color:gui.blue‖石膏‖end‖或通过手术修复。</afflictiondescription.fracturedextremity>
+
+<!-- Dislocation -->
+<afflictionname.dislocation>脱臼</afflictionname.dislocation>
+<afflictiondescription.dislocation>该肢体的骨骼发生错位，造成‖color:gui.red‖疼痛‖end‖并使活动困难。‖color:gui.blue‖绷带‖end‖可恢复该肢体的功能，而复位骨骼必须使用‖color:gui.blue‖扳手‖end‖。</afflictiondescription.dislocation>
+
+<!-- Fractured Ribs -->
+<afflictionname.fracturedribs>肋骨骨折</afflictionname.fracturedribs>
+<afflictiondescription.fracturedribs>一根或多根肋骨已断裂，若不为躯干‖color:gui.green‖包扎‖end‖，结构不稳定可能导致‖color:gui.red‖气胸‖end‖。必须通过‖color:gui.orange‖接骨手术‖end‖修复肋骨。</afflictiondescription.fracturedribs>
+
+<!-- Fractured Skull -->
+<afflictionname.fracturedskull>颅骨骨折</afflictionname.fracturedskull>
+<afflictiondescription.fracturedskull>颅骨已断裂，结构不稳定会阻止‖color:gui.red‖神经创伤‖end‖自然减轻。必须通过‖color:gui.orange‖接骨手术‖end‖修复颅骨。</afflictiondescription.fracturedskull>
+
+<!-- Fractured Neck -->
+<afflictionname.fracturedneck>颈部骨折</afflictionname.fracturedneck>
+<afflictiondescription.fracturedneck>颈部已断裂，若不‖color:gui.green‖包扎‖end‖，结构不稳定会导致‖color:gui.red‖脊髓损伤‖end‖。必须通过‖color:gui.orange‖接骨手术‖end‖修复颈部。</afflictiondescription.fracturedneck>
+
+<!-- ================================================= Brain ================================================= -->
+
+<!-- Stroke -->
+<afflictionname.stroke>中风</afflictionname.stroke>
+
+<!-- Seizure -->
+<afflictionname.seizure>癫痫发作</afflictionname.seizure>
+<afflictiondescription.seizure>患者正在经历全身性癫痫发作。通常由严重的‖color:gui.red‖酸中毒‖end‖、‖color:gui.red‖碱中毒‖end‖、‖color:gui.red‖中风‖end‖、‖color:gui.red‖阿片类药物过量‖end‖或‖color:gui.red‖辐射病‖end‖引起。</afflictiondescription.seizure>
+
+<!-- Coma -->
+<afflictionname.coma>昏迷</afflictionname.coma>
+
+<!-- Neurotrauma -->
+<afflictionname.neurotrauma>神经创伤</afflictionname.neurotrauma>
+<afflictioncauseofdeath.neurotrauma>死于神经创伤</afflictioncauseofdeath.neurotrauma>
+<afflictioncauseofdeathself.neurotrauma>你死于神经创伤。</afflictioncauseofdeathself.neurotrauma>
+
+<!-- Brain Removed -->
+<afflictionname.brainremoved>大脑已摘除</afflictionname.brainremoved>
+<afflictiondescription.brainremoved>大脑已通过手术摘除。</afflictiondescription.brainremoved>
+<afflictioncauseofdeath.brainremoved>因缺失大脑而死亡</afflictioncauseofdeath.brainremoved>
+<afflictioncauseofdeathself.brainremoved>你的大脑被摘除了。</afflictioncauseofdeathself.brainremoved>
+
+<!-- Brain Swap -->
+<afflictionname.brainswap>大脑替换中</afflictionname.brainswap>
+<afflictiondescription.brainswap>原有大脑已通过手术处理，准备移植新大脑。</afflictiondescription.brainswap>
+<afflictioncauseofdeath.brainswap>因缺失大脑而死亡</afflictioncauseofdeath.brainswap>
+<afflictioncauseofdeathself.brainswap>你的大脑正处于替换过程中。</afflictioncauseofdeathself.brainswap>
+
+<!-- ================================================= Extremities ================================================= -->
+
+<!-- Plaster Cast -->
+<afflictionname.plastercast>石膏</afflictionname.plastercast>
+<afflictiondescription.plastercast>缓慢治愈四肢的‖color:gui.red‖骨折‖end‖，但存在期间会‖color:gui.red‖降低‖end‖移动速度。可使用‖color:gui.blue‖创伤剪‖end‖拆除。</afflictiondescription.plastercast>
+
+<!-- Tourniqueted -->
+<afflictionname.tourniqueted>已上止血带</afflictionname.tourniqueted>
+<afflictiondescription.tourniqueted>动脉‖color:gui.red‖出血‖end‖已被止住，但肢体的血流量严重减少——若不及时拆除，将发生‖color:gui.red‖坏疽‖end‖。</afflictiondescription.tourniqueted>
+
+<!-- Arterial Bleeding -->
+<afflictionname.arterialcut>动脉出血</afflictionname.arterialcut>
+<afflictiondescription.arterialcut>动脉受损，正在造成严重‖color:gui.red‖失血‖end‖，请尽快上‖color:gui.blue‖止血带‖end‖！</afflictiondescription.arterialcut>
+
+<!-- Gangrene -->
+<afflictionname.gangrene>坏疽</afflictionname.gangrene>
+<afflictiondescription.gangrene>肢体已萎缩发黑。超过15%后该肢体无法挽救，‖color:gui.red‖必须‖end‖‖color:gui.orange‖截肢‖end‖。</afflictiondescription.gangrene>
+
+<!-- ================================================= Functionality ================================================= -->
+
+<!-- Luabotomy -->
+<afflictionname.luabotomy>Lua未运行</afflictionname.luabotomy>
+<afflictiondescription.luabotomy>Lua未运行。这意味着Neurotrauma以及其他依赖Lua的模组都无法工作。请阅读你打算使用的模组的创意工坊页面。</afflictiondescription.luabotomy>
+
+<!-- Mod Conflict -->
+<afflictionname.modconflict>模组冲突</afflictionname.modconflict>
+<afflictiondescription.modconflict>存在模组冲突。另一个模组正在覆盖Neurotrauma所修改的部分相同物品，某些功能可能无法正常运作。请调整你的模组加载顺序。</afflictiondescription.modconflict>
+
+<!-- Traumatic Shock Immunity -->
+<afflictionname.tshocktimeout>创伤性休克免疫</afflictionname.tshocktimeout>
+<afflictiondescription.tshocktimeout>患者此前无人照看，短时间内不会察觉自己的身体已被切开。</afflictiondescription.tshocktimeout>
+
+<!-- ================================================= Head ================================================= -->
+
+<!-- Spinal Cord Injury -->
+<afflictionname.spinalcordinjury>脊髓损伤</afflictionname.spinalcordinjury>
+<afflictiondescription.spinalcordinjury>‖color:gui.red‖颈部骨折‖end‖损伤了脊髓，导致‖color:gui.red‖全身瘫痪‖end‖，并使患者处于‖color:gui.green‖止痛‖end‖状态，但不会使其‖color:gui.red‖失去意识‖end‖。必须使用‖color:gui.blue‖脊髓植入物‖end‖进行手术修复。</afflictiondescription.spinalcordinjury>
+<afflictioncauseofdeath.spinalcordinjury>死于瘫痪</afflictioncauseofdeath.spinalcordinjury>
+<afflictioncauseofdeathself.spinalcordinjury>你死于瘫痪。</afflictioncauseofdeathself.spinalcordinjury>
+
+<!-- Carotid Artery Bleeding -->
+<afflictionname.carotidarterialcut>颈动脉出血</afflictionname.carotidarterialcut>
+<afflictiondescription.carotidarterialcut>动脉受损，正在造成严重‖color:gui.red‖失血‖end‖。颈动脉无法使用止血带，必须通过手术修复！</afflictiondescription.carotidarterialcut>
+
+<!-- ================================================= Heart ================================================= -->
+
+<!-- Increased Heartrate -->
+<afflictionname.increasedheartrate>心率加快</afflictionname.increasedheartrate>
+<afflictiondescription.increasedheartrate>患者心率异常偏高。若该状态持续加重，说明可能正在发生致命的‖color:gui.red‖室颤‖end‖；通常由‖color:gui.red‖低血压‖end‖或‖color:gui.red‖低氧血症‖end‖引起。</afflictiondescription.increasedheartrate>
+
+<!-- Irregular heartbeat -->
+<afflictionname.fibrillation>心律不齐</afflictionname.fibrillation>
+<afflictiondescription.fibrillation>患者心跳异常；这可能是正在发生致命的‖color:gui.red‖室颤‖end‖的征兆；通常由‖color:gui.red‖低血压‖end‖或‖color:gui.red‖低氧血症‖end‖引起。 </afflictiondescription.fibrillation>
+
+<!-- Increased Heartrate -->
+<afflictionname.cardiacarrest>心脏骤停</afflictionname.cardiacarrest>
+<afflictiondescription.cardiacarrest>患者心脏停止跳动。使‖color:gui.red‖血压‖end‖无法恢复正常，若不加治疗将导致‖color:gui.red‖昏迷‖end‖。这是‖color:gui.red‖室颤‖end‖的最终结果，也可由‖color:gui.red‖低氧血症‖end‖引起。必须使用‖color:gui.blue‖除颤器‖end‖、‖color:gui.blue‖肾上腺素‖end‖或‖color:gui.blue‖自动心肺复苏机‖end‖重新启动心脏。</afflictiondescription.cardiacarrest>
+
+<!-- Cardiac tamponade -->
+<afflictionname.tamponade>心脏压塞</afflictionname.tamponade>
+
+<!-- Heart attack -->
+<afflictionname.heartattack>心梗</afflictionname.heartattack>
+
+<!-- Heart damage -->
+<afflictionname.heartdamage>心脏损伤</afflictionname.heartdamage>
+
+<!-- Heart failure -->
+<afflictionname.heartfailure>心衰</afflictionname.heartfailure>
+
+<!-- Heart Removed -->
+<afflictionname.heartremoved>心脏已摘除</afflictionname.heartremoved>
+<afflictiondescription.heartremoved>心脏已通过手术摘除。</afflictiondescription.heartremoved>
+<afflictioncauseofdeath.heartremoved>因缺失心脏而死亡</afflictioncauseofdeath.heartremoved>
+<afflictioncauseofdeathself.heartremoved>你的心脏被摘除了。</afflictioncauseofdeathself.heartremoved>
+
+<!-- Heart Swap -->
+<afflictionname.heartswap>心脏替换中</afflictionname.heartswap>
+<afflictiondescription.heartswap>原有心脏已通过手术处理，准备移植新心脏。</afflictiondescription.heartswap>
+<afflictioncauseofdeath.heartswap>因缺失心脏而死亡</afflictioncauseofdeath.heartswap>
+<afflictioncauseofdeathself.heartswap>你的心脏正处于替换过程中。</afflictioncauseofdeathself.heartswap>
+
+<!-- ================================================= Item Derived ================================================= -->
+
+<!-- Skin Ointment -->
+<afflictionname.skinointmented>再生软膏</afflictionname.skinointmented>
+<afflictiondescription.skinointmented>一层再生凝胶可加速烧伤和钝器伤的愈合过程。</afflictiondescription.skinointmented>
+
+<!-- Needle -->
+<afflictionname.needlec>气胸针</afflictionname.needlec>
+<afflictiondescription.needlec>胸腔内带气阀的气胸针正在阻止‖color:gui.red‖气胸‖end‖恶化。但对健康患者使用气胸针会导致‖color:gui.red‖气胸‖end‖，需在‖color:gui.orange‖切开/缝合手术‖end‖中使用‖color:gui.blue‖引流管‖end‖才能治愈。</afflictiondescription.needlec>
+
+<!-- Analgesia -->
+<afflictionname.analgesia>止痛</afflictionname.analgesia>
+<afflictiondescription.analgesia>无痛状态会抑制某些症状，并使手术成为可能。程度较高时，会提升‖color:gui.green‖伤害抗性和眩晕抗性‖end‖，同时稳定你的瞄准。</afflictiondescription.analgesia>
+
+<!-- Anesthesia -->
+<afflictionname.anesthesia>麻醉</afflictionname.anesthesia>
+<afflictiondescription.anesthesia>受控的‖color:gui.red‖失去意识‖end‖，可能由药物引起。此时对该患者进行手术是安全的。</afflictiondescription.anesthesia>
+
+<!-- Adrenaline -->
+<afflictionname.afadrenaline>肾上腺素</afflictionname.afadrenaline>
+
+<!-- Anti-clot -->
+<afflictionname.afstreptokinase>溶栓剂</afflictionname.afstreptokinase>
+
+<!-- Thiamine -->
+<afflictionname.afthiamine>硫胺素</afflictionname.afthiamine>
+
+<!-- Blood pressure reducers -->
+<afflictionname.afpressuredrug>降压药</afflictionname.afpressuredrug>
+
+<!-- Saline -->
+<afflictionname.afsaline>生理盐水</afflictionname.afsaline>
+
+<!-- Ringer's solution -->
+<afflictionname.afringerssolution>林格氏液</afflictionname.afringerssolution>
+
+<!-- Mannitol -->
+<afflictionname.afmannitol>甘露醇</afflictionname.afmannitol>
+
+<!-- Antibiotics -->
+<afflictionname.afantibiotics>抗生素</afflictionname.afantibiotics>
+
+<!-- Anaesthetics -->
+<afflictionname.afanaesthetic>麻醉剂</afflictionname.afanaesthetic>
+
+<!-- Opioids -->
+<afflictionname.afopioid>阿片类药物</afflictionname.afopioid>
+
+<!-- Immunosuppressants -->
+<afflictionname.afimmunosuppressant>免疫抑制剂</afflictionname.afimmunosuppressant>
+
+<!-- Laying down on a Surgery Table -->
+<afflictionname.laytable>卧床休息</afflictionname.laytable>
+<afflictiondescription.laytable>卧床休息可额外加快多种病症的恢复。</afflictiondescription.laytable>
+
+<!-- ================================================= Kidneys ================================================= -->
+
+<!-- Kidney Damage -->
+<afflictionname.kidneydamage>肾损伤</afflictionname.kidneydamage>
+
+<!-- Kidneys Removed -->
+<afflictionname.kidneyremoved>肾脏已摘除</afflictionname.kidneyremoved>
+<afflictiondescription.kidneyremoved>肾脏已通过手术摘除。</afflictiondescription.kidneyremoved>
+
+<!-- Replacing Kidneys -->
+<afflictionname.kidneyswap>肾脏替换中</afflictionname.kidneyswap>
+<afflictiondescription.kidneyswap>原有肾脏已通过手术处理，准备移植新肾脏。</afflictiondescription.kidneyswap>
+
+<!-- ================================================= Liver ================================================= -->
+
+<!-- Liver Damage -->
+<afflictionname.liverdamage>肝损伤</afflictionname.liverdamage>
+
+<!-- Liver Removed -->
+<afflictionname.liverremoved>肝脏已摘除</afflictionname.liverremoved>
+<afflictiondescription.liverremoved>肝脏已通过手术摘除。</afflictiondescription.liverremoved>
+
+<!-- Replacing Liver -->
+<afflictionname.liverswap>肝脏替换中</afflictionname.liverswap>
+<afflictiondescription.liverswap>原有肝脏已通过手术处理，准备移植新肝脏。</afflictiondescription.liverswap>
+
+<!-- ================================================= Lungs ================================================= -->
+
+<!-- Respiratory Arrest -->
+<afflictionname.respiratoryarrest>呼吸骤停</afflictionname.respiratoryarrest>
+<afflictiondescription.respiratoryarrest>患者停止呼吸。这是一种致命状态，会阻止血液氧合。通常由‖color:gui.red‖低氧血症‖end‖、‖color:gui.red‖神经创伤‖end‖或‖color:gui.red‖阿片类药物过量‖end‖引起。使用‖color:gui.blue‖手术台‖end‖进行‖color:gui.green‖人工通气‖end‖可以抵消该病症的不良影响。</afflictiondescription.respiratoryarrest>
+
+<!-- Hyperventilation -->
+<afflictionname.hyperventilation>过度通气</afflictionname.hyperventilation>
+<afflictiondescription.hyperventilation>患者呼吸频率快得惊人。这会逐渐加重非致命的‖color:gui.red‖碱中毒‖end‖，通常由‖color:gui.red‖低血压‖end‖、‖color:gui.red‖低氧血症‖end‖或‖color:gui.red‖气胸‖end‖引起。</afflictiondescription.hyperventilation>
+
+<!-- Hypoventilation -->
+<afflictionname.hypoventilation>通气不足</afflictionname.hypoventilation>
+<afflictiondescription.hypoventilation>患者呼吸频率慢得惊人。这会逐渐加重可能致命的‖color:gui.red‖酸中毒‖end‖，使用‖color:gui.blue‖手术台‖end‖进行‖color:gui.green‖人工通气‖end‖可以预防。通常由‖color:gui.green‖止痛‖end‖状态引起。严重的‖color:gui.red‖酸中毒‖end‖会导致‖color:gui.red‖室颤‖end‖。</afflictiondescription.hypoventilation>
+
+<!-- Shortness of Breath -->
+<afflictionname.shortnessofbreath>呼吸困难</afflictionname.shortnessofbreath>
+<afflictiondescription.shortnessofbreath>患者呼吸费力且短浅，通常由‖color:gui.red‖心脏压塞‖end‖、‖color:gui.red‖气胸‖end‖或‖color:gui.red‖低氧血症‖end‖引起。</afflictiondescription.shortnessofbreath>
+
+<!-- Pneumothorax -->
+<afflictionname.pneumothorax>气胸</afflictionname.pneumothorax>
+
+<!-- Lung Damage -->
+<afflictionname.lungdamage>肺损伤</afflictionname.lungdamage>
+
+<!-- Lungs Removed -->
+<afflictionname.lungremoved>肺已摘除</afflictionname.lungremoved>
+<afflictiondescription.lungremoved>双肺已通过手术摘除。</afflictiondescription.lungremoved>
+<afflictioncauseofdeath.lungswap>因缺失肺而死亡</afflictioncauseofdeath.lungswap>
+<afflictioncauseofdeathself.lungswap>你的肺被摘除了。</afflictioncauseofdeathself.lungswap>
+
+<!-- Lungs Swap-->
+<afflictionname.lungswap>肺替换中</afflictionname.lungswap>
+<afflictiondescription.lungswap>原有双肺已通过手术处理，准备移植新肺。</afflictiondescription.lungswap>
+<afflictioncauseofdeath.lungswap>因缺失肺而死亡</afflictioncauseofdeath.lungswap>
+<afflictioncauseofdeathself.lungswap>你的肺正处于替换过程中。</afflictioncauseofdeathself.lungswap>
+
+<!-- ================================================= Surgical ================================================= -->
+
+<!-- Surgery Incision -->
+<afflictionname.surgeryincision>手术切口</afflictionname.surgeryincision>
+<afflictiondescription.surgeryincision>已用‖color:gui.blue‖手术刀‖end‖划开切口。</afflictiondescription.surgeryincision>
+
+<!-- Clamped Bleeding -->
+<afflictionname.clampedbleeding>已夹闭出血</afflictionname.clampedbleeding>
+<afflictiondescription.clampedbleeding>切口造成的出血已用‖color:gui.blue‖止血钳‖end‖止住。</afflictiondescription.clampedbleeding>
+
+<!-- Retracted Skin-->
+<afflictionname.retractedskin>皮肤已牵开</afflictionname.retractedskin>
+<afflictiondescription.retractedskin>皮肤正被一组‖color:gui.blue‖皮肤牵开器‖end‖撑开。</afflictiondescription.retractedskin>
+
+<!-- Drilled Bones -->
+<afflictionname.drilledbones>骨骼已钻孔</afflictionname.drilledbones>
+<afflictiondescription.drilledbones>已使用‖color:gui.blue‖手术钻‖end‖为骨科手术处理好骨骼。</afflictiondescription.drilledbones>
+
+<!-- Stitched Incision -->
+<afflictionname.suturedi>已缝合切口</afflictionname.suturedi>
+<afflictiondescription.suturedi>已用‖color:gui.blue‖缝合线‖end‖缝合切口。</afflictiondescription.suturedi>
+
+<!-- Bones Sawed-->
+<afflictionname.sawedbones>骨骼已锯开</afflictionname.sawedbones>
+<afflictiondescription.sawedbones>已用‖color:gui.blue‖手术锯‖end‖锯断骨头。</afflictiondescription.sawedbones>
+
+<!-- Ballooned Aorta -->
+<afflictionname.balloonedaorta>主动脉球囊阻断</afflictionname.balloonedaorta>
+<afflictiondescription.balloonedaorta>主动脉已停止出血，但流向四肢和器官的血流也中断了。</afflictiondescription.balloonedaorta>
+
+<!-- Stitched Wound -->
+<afflictionname.suturedw>已缝合伤口</afflictionname.suturedw>
+<afflictiondescription.suturedw>已用‖color:gui.blue‖缝合线‖end‖缝合伤口。</afflictiondescription.suturedw>
+
+<!-- Traumatic Shock -->
+<afflictionname.traumaticshock>创伤性休克</afflictionname.traumaticshock>
+<afflictiondescription.traumaticshock>通常发生在不安全的手术条件下，会导致可能致命的‖color:gui.red‖低血压‖end‖。要进行安全手术，患者必须处于‖color:gui.green‖止痛‖end‖状态并位于任意‖color:gui.blue‖床‖end‖附近，或处于‖color:gui.red‖失去意识‖end‖状态。</afflictiondescription.traumaticshock>
+
+<!-- Cavity Cleaning -->
+<afflictionname.caviclean>腹腔冲洗中</afflictionname.caviclean>
+<afflictiondescription.caviclean>正在用加压生理盐水冲洗腹腔，清除感染。</afflictiondescription.caviclean>
+
+<!-- ================================================= Symptoms ================================================= -->
+
+<!-- Cough -->
+<afflictionname.cough>咳嗽</afflictionname.cough>
+<afflictiondescription.cough>患者阵发性咳嗽。通常由‖color:gui.red‖心脏压塞‖end‖、‖color:gui.red‖肺损伤‖end‖或‖color:gui.red‖心脏损伤‖end‖引起。</afflictiondescription.cough>
+
+<!-- Pale Skin -->
+<afflictionname.paleskin>皮肤苍白</afflictionname.paleskin>
+<afflictiondescription.paleskin>患者皮肤苍白。通常由‖color:gui.red‖低氧血症‖end‖或‖color:gui.red‖失血‖end‖引起。</afflictiondescription.paleskin>
+
+<!-- Lightheadedness -->
+<afflictionname.lightheadedness>头晕</afflictionname.lightheadedness>
+<afflictiondescription.lightheadedness>患者感到头晕。通常由‖color:gui.red‖低血压‖end‖引起。</afflictiondescription.lightheadedness>
+
+<!-- Blurred Vision -->
+<afflictionname.blurredvision>视线模糊</afflictionname.blurredvision>
+<afflictiondescription.blurredvision>患者视线模糊。通常由‖color:gui.red‖低血压‖end‖或‖color:gui.red‖脑震荡‖end‖引起。</afflictiondescription.blurredvision>
+
+<!-- Confusion -->
+<afflictionname.confusion>意识模糊</afflictionname.confusion>
+<afflictiondescription.confusion>患者似乎定向力障碍、神志不清。通常由‖color:gui.red‖低氧血症‖end‖、‖color:gui.red‖酸中毒‖end‖或‖color:gui.red‖脑震荡‖end‖引起。</afflictiondescription.confusion>
+
+<!-- Headache -->
+<afflictionname.headache>头痛</afflictionname.headache>
+<afflictiondescription.headache>患者感到头痛。通常由‖color:gui.red‖低氧血症‖end‖、‖color:gui.red‖颅骨骨折‖end‖、‖color:gui.red‖酸中毒‖end‖、‖color:gui.red‖脑震荡‖end‖或‖color:gui.red‖中风‖end‖引起。</afflictiondescription.headache>
+
+<!-- Leg Swelling -->
+<afflictionname.legswelling>腿部肿胀</afflictionname.legswelling>
+<afflictiondescription.legswelling>患者双腿肿胀。通常由‖color:gui.red‖肝损伤‖end‖、‖color:gui.red‖肾损伤‖end‖或严重的‖color:gui.red‖心脏损伤‖end‖引起。</afflictiondescription.legswelling>
+
+<!-- Weakness -->
+<afflictionname.weakness>乏力</afflictionname.weakness>
+<afflictiondescription.weakness>患者四肢无力。通常由‖color:gui.red‖心脏压塞‖end‖、‖color:gui.red‖失血‖end‖或‖color:gui.red‖酸中毒‖end‖引起。</afflictiondescription.weakness>
+
+<!-- Wheezing -->
+<afflictionname.wheezing>喘鸣</afflictionname.wheezing>
+<afflictiondescription.wheezing>患者呼吸时发出高音调的声音。通常由‖color:gui.red‖输血性休克‖end‖引起。</afflictiondescription.wheezing>
+
+<!-- Vomiting -->
+<afflictionname.vomiting>呕吐</afflictionname.vomiting>
+<afflictiondescription.vomiting>患者阵发性呕吐。通常由‖color:gui.red‖肾损伤‖end‖、饮酒或‖color:gui.red‖输血性休克‖end‖引起。呕吐会导致‖color:gui.red‖碱中毒‖end‖。</afflictiondescription.vomiting>
+<afflictioncauseofdeath.vomiting>被呕吐物噎死</afflictioncauseofdeath.vomiting>
+<afflictioncauseofdeathself.vomiting>你被自己的呕吐物噎死了。</afflictioncauseofdeathself.vomiting>
+
+<!-- Vomiting Blood -->
+<afflictionname.vomitingblood>呕血</afflictionname.vomitingblood>
+<afflictiondescription.vomitingblood>患者阵发性呕血。通常由严重的‖color:gui.red‖内出血‖end‖或‖color:gui.red‖肝损伤‖end‖引起。</afflictiondescription.vomitingblood>
+
+<!-- Fever -->
+<afflictionname.fever>发热</afflictionname.fever>
+<afflictiondescription.fever>患者体温升高。通常由‖color:gui.red‖脓毒症‖end‖或‖color:gui.red‖腹腔感染‖end‖引起。</afflictiondescription.fever>
+
+<!-- Abdominal Discomfort -->
+<afflictionname.abdominaldiscomfort>腹部不适</afflictionname.abdominaldiscomfort>
+<afflictiondescription.abdominaldiscomfort>患者感到腹部不适。通常由‖color:gui.red‖肝损伤‖end‖引起。</afflictiondescription.abdominaldiscomfort>
+
+<!-- Bloating -->
+<afflictionname.bloating>腹胀</afflictionname.bloating>
+<afflictiondescription.bloating>患者腹部胀气。通常由‖color:gui.red‖肝损伤‖end‖引起。</afflictiondescription.bloating>
+
+<!-- Jaundice -->
+<afflictionname.jaundice>黄疸</afflictionname.jaundice>
+<afflictiondescription.jaundice>患者的皮肤呈病态的黄色。通常由严重的‖color:gui.red‖肝损伤‖end‖引起。</afflictiondescription.jaundice>
+
+<!-- Sweating -->
+<afflictionname.sweating>出汗</afflictionname.sweating>
+<afflictiondescription.sweating>患者大量出汗。通常由‖color:gui.red‖心梗‖end‖或‖color:gui.red‖药物戒断‖end‖引起。</afflictiondescription.sweating>
+
+<!-- Palpitations -->
+<afflictionname.palpitations>心悸</afflictionname.palpitations>
+<afflictiondescription.palpitations>患者感到心悸。通常由‖color:gui.red‖碱中毒‖end‖引起。</afflictiondescription.palpitations>
+
+<!-- Unconsciousness -->
+<afflictionname.unconsciousness>失去意识</afflictionname.unconsciousness>
+<afflictiondescription.unconsciousness>患者已失去意识。通常由严重的身体创伤、‖color:gui.red‖低氧血症‖end‖、‖color:gui.red‖神经创伤‖end‖、‖color:gui.red‖主动脉破裂‖end‖或‖color:gui.red‖阿片类药物过量‖end‖引起。</afflictiondescription.unconsciousness>
+
+<!-- Inflammation -->
+<afflictionname.inflammation>炎症</afflictionname.inflammation>
+<afflictiondescription.inflammation>该区域红肿发热。通常由‖color:gui.red‖感染‖end‖或‖color:gui.red‖异物‖end‖引起。</afflictiondescription.inflammation>
+
+<!-- Spasms -->
+<afflictionname.spasm>痉挛</afflictionname.spasm>
+<afflictiondescription.spasm>患者无法控制肢体的不规则抽动。通常由严重的‖color:gui.red‖酸中毒‖end‖、‖color:gui.red‖碱中毒‖end‖、‖color:gui.red‖中风‖end‖、‖color:gui.red‖阿片类药物过量‖end‖或‖color:gui.red‖辐射病‖end‖引起。</afflictiondescription.spasm>
+
+<!-- Craving -->
+<afflictionname.craving>药瘾发作</afflictionname.craving>
+<afflictiondescription.craving>对药物的渴求，由‖color:gui.red‖戒断反应‖end‖引起。</afflictiondescription.craving>
+
+<!-- Nausea -->
+<afflictionname.nausea_nt>恶心</afflictionname.nausea_nt>
+<afflictiondescription.nausea_nt>皮肤湿冷，患者感到恶心。通常由‖color:gui.red‖肾损伤‖end‖、‖color:gui.red‖脑震荡‖end‖、‖color:gui.red‖药物戒断‖end‖或‖color:gui.red‖输血性休克‖end‖引起。呕吐会导致‖color:gui.red‖碱中毒‖end‖。</afflictiondescription.nausea_nt>
+
+<!-- On Fire -->
+<afflictionname.onfire>着火了！</afflictionname.onfire>
+<afflictiondescription.onfire>患者正被活活烧死！快拿灭火器！</afflictiondescription.onfire>
+
+<!-- Chest Pain -->
+<afflictionname.chestpain>胸痛</afflictionname.chestpain>
+<afflictiondescription.chestpain>患者胸部出现尖锐的刺痛。通常由‖color:gui.red‖输血性休克‖end‖或‖color:gui.red‖肋骨骨折‖end‖引起。</afflictiondescription.chestpain>
+
+<!-- Abdominal Pain -->
+<afflictionname.abdominalpain>腹痛</afflictionname.abdominalpain>
+<afflictiondescription.abdominalpain>患者腹部持续疼痛。通常由‖color:gui.red‖输血性休克‖end‖引起。</afflictiondescription.abdominalpain>
+
+<!-- Vomiting -->
+<afflictionname.intensepain>剧痛</afflictionname.intensepain>
+<afflictiondescription.intensepain>患者患处剧烈疼痛。通常由‖color:gui.red‖脱臼‖end‖或‖color:gui.red‖骨折‖end‖引起。</afflictiondescription.intensepain>
+
+<!-- ================================================= Torso ================================================= -->
+
+<!-- Internal Bleeding -->
+<afflictionname.internalbleeding>内出血</afflictionname.internalbleeding>
+
+<!-- Aortic Rupture -->
+<afflictionname.aorticrupture>主动脉破裂</afflictionname.aorticrupture>
+
+<!-- Infected Stomach Cavity -->
+<afflictionname.infectedcavity>腹腔感染</afflictionname.infectedcavity>
+
+<!-- ================================================= Invisible Afflictions ================================================= -->
+<afflictionname.safesurgery>安全手术</afflictionname.safesurgery>
+<afflictionname.artificialventilation>人工通气</afflictionname.artificialventilation>
+
+<!-- ================================================= ITEMS ================================================= -->
+
+<!-- ================================================= Blood Stuff ================================================= -->
+
+<!-- Hematology Analyzer -->
+<entityname.bloodanalyzer>血液分析仪</entityname.bloodanalyzer>
+<entitydescription.bloodanalyzer>用于显示患者血型和免疫力的工具。此外还能显示患者是否有‖color:gui.red‖失血‖end‖、‖color:gui.red‖脓毒症‖end‖、‖color:gui.red‖酸中毒‖end‖、‖color:gui.red‖碱中毒‖end‖，以及血液中含有的药物。插入‖color:gui.blue‖空白血型卡‖end‖后，会将患者的血型打印到其身份卡上。插入‖color:gui.blue‖血袋‖end‖后，会显示其中已有的‖color:gui.red‖脓毒症‖end‖、‖color:gui.red‖酸中毒‖end‖或‖color:gui.red‖碱中毒‖end‖。分析仪需要少量‖color:gui.red‖血液‖end‖才能打印血型卡。</entitydescription.bloodanalyzer>
+
+<!-- Blank Donor Card -->
+<entityname.bloodcollector>空白血型卡</entityname.bloodcollector>
+<entitydescription.bloodcollector>空白的血型卡，供‖color:gui.blue‖血液分析仪‖end‖印制患者血型。</entitydescription.bloodcollector>
+
+<!-- Empty Blood Pack -->
+<entityname.emptybloodpack>空血袋</entityname.emptybloodpack>
+<entitydescription.emptybloodpack>用于采血的空血袋。若献血者有‖color:gui.red‖酸中毒‖end‖、‖color:gui.red‖碱中毒‖end‖或‖color:gui.red‖脓毒症‖end‖，采出的血液会保留少量相应病症。只要患者健康，从其身上采集一袋血是安全的。失败时，会抽取‖color:gui.red‖可能致命‖end‖的血量。</entitydescription.emptybloodpack>
+
+<!-- Blood Pack O+ -->
+<entityname.bloodpacko_positive>血袋 O+</entityname.bloodpacko_positive>
+<entitydescription.bloodpacko_positive>可输给：O+、A+、B+、AB+</entitydescription.bloodpacko_positive>
+
+<!-- Blood Pack O- -->
+<entityname.antibloodloss2>血袋 O-</entityname.antibloodloss2>
+<entitydescription.antibloodloss2>可用于任何患者的血袋。</entitydescription.antibloodloss2>
+
+<!-- Blood Pack A+ -->
+<entityname.bloodpacka_positive>血袋 A+</entityname.bloodpacka_positive>
+<entitydescription.bloodpacka_positive>可输给：A+、AB+</entitydescription.bloodpacka_positive>
+
+<!-- Blood Pack A- -->
+<entityname.bloodpacka_negative>血袋 A-</entityname.bloodpacka_negative>
+<entitydescription.bloodpacka_negative>可输给：A-、A+、AB-、AB+</entitydescription.bloodpacka_negative>
+
+<!-- Blood Pack B+ -->
+<entityname.bloodpackb_positive>血袋 B+</entityname.bloodpackb_positive>
+<entitydescription.bloodpackb_positive>可输给：B+、AB+</entitydescription.bloodpackb_positive>
+
+<!-- Blood Pack B- -->
+<entityname.bloodpackb_negative>血袋 B-</entityname.bloodpackb_negative>
+<entitydescription.bloodpackb_negative>可输给：B-、B+、AB-、AB+</entitydescription.bloodpackb_negative>
+
+<!-- Blood Pack AB+ -->
+<entityname.bloodpackab_positive>血袋 AB+</entityname.bloodpackab_positive>
+<entitydescription.bloodpackab_positive>可输给：AB+</entitydescription.bloodpackab_positive>
+
+<!-- Blood Pack AB- -->
+<entityname.bloodpackab_negative>血袋 AB-</entityname.bloodpackab_negative>
+<entitydescription.bloodpackab_negative>可输给：AB-、AB+</entitydescription.bloodpackab_negative>
+
+<!-- Donor card O- -->
+<entityname.o_negativecard>血型卡 O-</entityname.o_negativecard>
+<entitydescription.o_negativecard>可接受血液：O-
+可供血给：所有血型</entitydescription.o_negativecard>
+
+<!-- Donor card O+ -->
+<entityname.o_positivecard>血型卡 O+</entityname.o_positivecard>
+<entitydescription.o_positivecard>可接受血液：O-、O+
+可供血给：O+、A+、B+、AB+</entitydescription.o_positivecard>
+
+<!-- Donor card A- -->
+<entityname.a_negativecard>血型卡 A-</entityname.a_negativecard>
+<entitydescription.a_negativecard>可接受血液：O-、A-
+可供血给：A-、A+、AB-、AB+</entitydescription.a_negativecard>
+
+<!-- Donor card A+ -->
+<entityname.a_positivecard>血型卡 A+</entityname.a_positivecard>
+<entitydescription.a_positivecard>可接受血液：O-、O+、A-、A+
+可供血给：A+、AB+</entitydescription.a_positivecard>
+
+<!-- Donor card B- -->
+<entityname.b_negativecard>血型卡 B-</entityname.b_negativecard>
+<entitydescription.b_negativecard>可接受血液：O-、B-
+可供血给：B-、B+、AB-、AB+</entitydescription.b_negativecard>
+
+<!-- Donor card B+ -->
+<entityname.b_positivecard>血型卡 B+</entityname.b_positivecard>
+<entitydescription.b_positivecard>可接受血液：O-、O+、B-、B+
+可供血给：B+、AB+</entitydescription.b_positivecard>
+
+<!-- Donor card AB- -->
+<entityname.ab_negativecard>血型卡 AB-</entityname.ab_negativecard>
+<entitydescription.ab_negativecard>可接受血液：O-、A-、B-、AB-
+可供血给：AB-、AB+</entitydescription.ab_negativecard>
+
+<!-- Donor card AB+ -->
+<entityname.ab_positivecard>血型卡 AB+</entityname.ab_positivecard>
+<entitydescription.ab_positivecard>可接受血液：所有血型
+可供血给：AB+</entitydescription.ab_positivecard>
+
+<!-- ================================================= Bodyparts ================================================= -->
+
+<!-- Right Arm -->
+<entityname.rarm>右臂</entityname.rarm>
+<entitydescription.rarm>一条断下的右臂。在‖color:gui.orange‖锯开骨骼‖end‖后可通过手术重新接上。断肢若不冷藏会逐渐腐烂，但移植时肢体的状况无关紧要。骨头富含‖color:gui.blue‖钙‖end‖，是宠物的美味零食。</entitydescription.rarm>
+
+<!-- Left Arm -->
+<entityname.larm>左臂</entityname.larm>
+<entitydescription.larm>一条断下的左臂。在‖color:gui.orange‖锯开骨骼‖end‖后可通过手术重新接上。断肢若不冷藏会逐渐腐烂，但移植时肢体的状况无关紧要。骨头富含‖color:gui.blue‖钙‖end‖，是宠物的美味零食。</entitydescription.larm>
+
+<!-- Right Leg -->
+<entityname.rleg>右腿</entityname.rleg>
+<entitydescription.rleg>一条断下的右腿。在‖color:gui.orange‖锯开骨骼‖end‖后可通过手术重新接上。断肢若不冷藏会逐渐腐烂，但移植时肢体的状况无关紧要。骨头富含‖color:gui.blue‖钙‖end‖，是宠物的美味零食。</entitydescription.rleg>
+
+<!-- Left Leg -->
+<entityname.lleg>左腿</entityname.lleg>
+<entitydescription.lleg>一条断下的左腿。在‖color:gui.orange‖锯开骨骼‖end‖后可通过手术重新接上。断肢若不冷藏会逐渐腐烂，但移植时肢体的状况无关紧要。骨头富含‖color:gui.blue‖钙‖end‖，是宠物的美味零食。</entitydescription.lleg>
+
+<!-- Severed Head -->
+<entityname.headta>头颅残骸</entityname.headta>
+<entitydescription.headta>被炸飞的人类头颅残骸。面部血肉模糊，无法辨认，若不冷藏会逐渐腐烂。骨头富含‖color:gui.blue‖钙‖end‖，是宠物的美味零食。不，这个不能移植，想都别想。</entitydescription.headta>
+  
+<!-- Amputated Head -->
+<entityname.headsa>截下的头颅</entityname.headsa>
+<entitydescription.headsa>装在袋中的截下头颅，若不冷藏会逐渐腐烂。骨头富含‖color:gui.blue‖钙‖end‖，是宠物的美味零食。不，这个不能移植，想都别想。</entitydescription.headsa>
+  
+<!-- Right Arm Prosthesis -->
+<entityname.rarmp>右臂仿生义肢</entityname.rarmp>
+<entitydescription.rarmp>一条仿生右臂。可用于治疗截肢，会变成生物手臂。在‖color:gui.orange‖锯开骨骼‖end‖后可安装。</entitydescription.rarmp>
+  
+<!-- Left Arm Prosthesis -->
+<entityname.larmp>左臂仿生义肢</entityname.larmp>
+<entitydescription.larmp>一条仿生左臂。可用于治疗截肢，会变成生物手臂。在‖color:gui.orange‖锯开骨骼‖end‖后可安装。</entitydescription.larmp>
+  
+<!-- Right Leg Prosthesis -->
+<entityname.rlegp>右腿仿生义肢</entityname.rlegp>
+<entitydescription.rlegp>一条仿生右腿。可用于治疗截肢，会变成生物腿。在‖color:gui.orange‖锯开骨骼‖end‖后可安装。</entitydescription.rlegp>
+  
+<!-- Left Leg Prosthesis -->
+<entityname.llegp>左腿仿生义肢</entityname.llegp>
+<entitydescription.llegp>一条仿生左腿。可用于治疗截肢，会变成生物腿。在‖color:gui.orange‖锯开骨骼‖end‖后可安装。</entitydescription.llegp>
+  
+<!-- Liver Transplant Item -->
+<entityname.livertransplant>肝移植</entityname.livertransplant>
+<entitydescription.livertransplant>一颗人类肝脏。移植器官时，必须先摘除旧器官再放入新器官。体外的器官若不冷藏会很快腐烂。这也是宠物的美味零食。</entitydescription.livertransplant>
+<entityname.livertransplant_q1>肝移植</entityname.livertransplant_q1>
+<entitydescription.livertransplant_q1>一颗人类肝脏。移植器官时，必须先摘除旧器官再放入新器官。体外的器官若不冷藏会很快腐烂。这也是宠物的美味零食。</entitydescription.livertransplant_q1>
+<entityname.livertransplant_q2>肝移植</entityname.livertransplant_q2>
+<entityname.livertransplant_q3>肝移植</entityname.livertransplant_q3>
+<entityname.livertransplant_q4>肝移植</entityname.livertransplant_q4>
+<entityname.livertransplant_q5>肝移植</entityname.livertransplant_q5>
+  
+<!-- Lungs Transplant Item -->
+<entityname.lungtransplant>肺移植</entityname.lungtransplant>
+<entitydescription.lungtransplant>一对人类肺。移植器官时，必须先摘除旧器官再放入新器官。体外的器官若不冷藏会很快腐烂。这也是宠物的美味零食。</entitydescription.lungtransplant>
+<entityname.lungtransplant_q1>肺移植</entityname.lungtransplant_q1>
+<entitydescription.lungtransplant_q1>一对人类肺。移植器官时，必须先摘除旧器官再放入新器官。体外的器官若不冷藏会很快腐烂。这也是宠物的美味零食。</entitydescription.lungtransplant_q1>
+<entityname.lungtransplant_q2>肺移植</entityname.lungtransplant_q2>
+<entityname.lungtransplant_q3>肺移植</entityname.lungtransplant_q3>
+<entityname.lungtransplant_q4>肺移植</entityname.lungtransplant_q4>
+<entityname.lungtransplant_q5>肺移植</entityname.lungtransplant_q5>
+  
+<!-- Kidney Transplant Item -->
+<entityname.kidneytransplant>肾移植</entityname.kidneytransplant>
+<entitydescription.kidneytransplant>一颗人类肾脏。移植器官时，必须先摘除旧器官再放入新器官。体外的器官若不冷藏会很快腐烂。这也是宠物的美味零食。</entitydescription.kidneytransplant>
+<entityname.kidneytransplant_q1>肾移植</entityname.kidneytransplant_q1>
+<entitydescription.kidneytransplant_q1>一颗人类肾脏。移植器官时，必须先摘除旧器官再放入新器官。体外的器官若不冷藏会很快腐烂。这也是宠物的美味零食。</entitydescription.kidneytransplant_q1>
+<entityname.kidneytransplant_q2>肾移植</entityname.kidneytransplant_q2>
+<entityname.kidneytransplant_q3>肾移植</entityname.kidneytransplant_q3>
+<entityname.kidneytransplant_q4>肾移植</entityname.kidneytransplant_q4>
+<entityname.kidneytransplant_q5>肾移植</entityname.kidneytransplant_q5>
+  
+<!-- Heart Transplant Item -->
+<entityname.hearttransplant>心脏移植</entityname.hearttransplant>
+<entitydescription.hearttransplant>一颗人类心脏。移植器官时，必须先摘除旧器官再放入新器官。体外的器官若不冷藏会很快腐烂。这也是宠物的美味零食。</entitydescription.hearttransplant>
+<entityname.hearttransplant_q1>心脏移植</entityname.hearttransplant_q1>
+<entitydescription.hearttransplant_q1>一颗人类心脏。移植器官时，必须先摘除旧器官再放入新器官。体外的器官若不冷藏会很快腐烂。这也是宠物的美味零食。</entitydescription.hearttransplant_q1>
+<entityname.hearttransplant_q2>心脏移植</entityname.hearttransplant_q2>
+<entityname.hearttransplant_q3>心脏移植</entityname.hearttransplant_q3>
+<entityname.hearttransplant_q4>心脏移植</entityname.hearttransplant_q4>
+<entityname.hearttransplant_q5>心脏移植</entityname.hearttransplant_q5>
+  
+<!-- Brain Transplant Item -->
+<entityname.braintransplant>脑移植</entityname.braintransplant>
+<entitydescription.braintransplant>一颗人类大脑。移植器官时，必须先摘除旧器官再放入新器官。大脑即使冷藏也会腐烂，且极其脆弱，同样是宠物的美味零食。</entitydescription.braintransplant>
+
+<!-- Arm Locks -->
+<entityname.armlock>手臂失能</entityname.armlock>
+<entitydescription.armlock>这条手臂已无法使用！\n可能是由于‖color:gui.red‖脱臼‖end‖、‖color:gui.red‖骨折‖end‖或‖color:gui.red‖截肢‖end‖。</entitydescription.armlock>
+
+<!-- ================================================= Consumables ================================================= -->
+  
+<!-- Mannitol -->
+<entityname.mannitol>甘露醇</entityname.mannitol>
+<entitydescription.mannitol>一种糖醇，用于治疗大量‖color:gui.green‖神经创伤‖end‖并使其增长速度减半。但只有在患者血压不低于70%且血氧含量正常时，才能起到治疗作用。此外，它会导致‖color:gui.red‖心脏损伤‖end‖和‖color:gui.red‖肾损伤‖end‖。失败时效果较差，并会造成更多‖color:gui.red‖心脏损伤‖end‖和‖color:gui.red‖肾损伤‖end‖。</entitydescription.mannitol>
+  
+<!-- Streptokinase -->
+<entityname.streptokinase>链激酶</entityname.streptokinase>
+<entitydescription.streptokinase>一种溶解血栓的酶，可用于治疗‖color:gui.green‖心梗‖end‖。但如果使用者血压超过150%，会增加‖color:gui.red‖中风‖end‖几率。此外，它还可用于治疗‖color:gui.green‖输血性休克‖end‖。</entitydescription.streptokinase>
+  
+<!-- Azathioprine -->
+<entityname.immunosuppressant>硫唑嘌呤</entityname.immunosuppressant>
+<entitydescription.immunosuppressant>一种会降低患者‖color:gui.green‖免疫力‖end‖的免疫抑制剂。可用于预防‖color:gui.green‖器官排斥‖end‖，或在‖color:gui.green‖输注不相容血型‖end‖时避免引发免疫反应。但免疫力降低会使患者更容易发生‖color:gui.red‖脓毒症‖end‖。若移植的器官很快衰竭，说明它已被免疫系统排斥。失败时会导致‖color:gui.red‖脓毒症‖end‖。</entitydescription.immunosuppressant>
+  
+<!-- Thiamine -->
+<entityname.thiamine>硫胺素</entityname.thiamine>
+<entitydescription.thiamine>又称维生素B1。这种药片可小幅促进‖color:gui.green‖器官再生‖end‖。失败时效果较差。</entitydescription.thiamine>
+  
+<!-- Antibiotic ointment -->
+<entityname.ointment>抗生素软膏</entityname.ointment>
+<entitydescription.ointment>一种消毒凝胶，有助于对抗‖color:gui.green‖伤口感染‖end‖并缓解轻度‖color:gui.green‖烧伤‖end‖。失败时效果较差。</entitydescription.ointment>
+
+<!-- Tourniquet -->
+<entityname.tourniquet>止血带</entityname.tourniquet>
+<entitydescription.tourniquet>一种用于防止‖color:gui.green‖动脉出血导致失血‖end‖的物品。不能用于‖color:gui.red‖颈动脉‖end‖。已上止血带的肢体会随时间发生‖color:gui.red‖坏疽‖end‖，止血带会在手术中被移除。失败时会造成‖color:gui.red‖钝器伤‖end‖。</entitydescription.tourniquet>
+  
+<!-- Drainage -->
+<entityname.drainage>引流管</entityname.drainage>
+<entitydescription.drainage>通过排出空气和液体来治疗‖color:gui.green‖气胸‖end‖和‖color:gui.green‖心脏压塞‖end‖。可在‖color:gui.orange‖皮肤牵开‖end‖后使用。</entitydescription.drainage>
+  
+<!-- Needle -->
+<entityname.needle>气胸针</entityname.needle>
+<entitydescription.needle>一种专用针头，用于释放积聚的空气和液体压力，是‖color:gui.green‖气胸‖end‖和‖color:gui.green‖心脏压塞‖end‖的急救手段。如果患者原本没有气胸，反而会‖color:gui.red‖造成气胸‖end‖。失败时会造成‖color:gui.red‖器官损伤‖end‖和‖color:gui.red‖出血‖end‖。</entitydescription.needle>
+  
+<!-- Ringer's solution -->
+<entityname.ringerssolution>林格氏液</entityname.ringerssolution>
+<entitydescription.ringerssolution>一种等渗溶液，用于提升‖color:gui.green‖血压‖end‖，同时会导致‖color:gui.green‖碱中毒‖end‖。失败时持续时间较短。</entitydescription.ringerssolution>
+  
+<!-- Propofol -->
+<entityname.propofol>丙泊酚</entityname.propofol>
+<entitydescription.propofol>一种全身‖color:gui.green‖麻醉剂‖end‖。起效需要一段时间，且持续时间不长。被麻醉的患者处于‖color:gui.red‖失去意识‖end‖状态，手术操作不会使其产生‖color:gui.green‖创伤性休克‖end‖。使用可能伴随多种非致命的‖color:gui.red‖副作用‖end‖。</entitydescription.propofol>
+  
+<!-- Gypsum -->
+<entityname.gypsum>石膏粉</entityname.gypsum>
+<entitydescription.gypsum>一种可制成石膏的粉末，用于固定‖color:gui.green‖肢体骨折‖end‖使其愈合。需在‖color:gui.blue‖包扎‖end‖肢体后使用。失败时会被消耗但不会形成石膏。</entitydescription.gypsum>
+  
+<!-- Gel coolant pack -->
+<entityname.gelipack>凝胶冷敷包</entityname.gelipack>
+<entitydescription.gelipack>一包冷凝胶，可大幅加快‖color:gui.green‖钝器伤‖end‖的自然愈合速度，并随时间治疗‖color:gui.green‖内出血‖end‖。对‖color:gui.red‖其他类型的伤势‖end‖无效，且会加重‖color:gui.red‖感染‖end‖。若伤势超出自然愈合阈值，加快自然愈合的效果将失效。最多可使用三次，不冷藏会逐渐失效；冷藏时其状态会随时间恢复。失败时冷敷持续时间较短。</entitydescription.gelipack>
+
+<!-- ================================================= Other Equipment ================================================= -->
+
+<!-- Manual defibrillator -->
+<entityname.defibrillator>手动除颤器</entityname.defibrillator>
+<entitydescription.defibrillator>一种利用电池供电的工具，用于治疗‖color:gui.green‖心脏骤停‖end‖或纠正‖color:gui.green‖室颤‖end‖。治疗心脏骤停时，若医疗技能低于80，请改用‖color:gui.blue‖自动体外除颤器‖end‖。治疗室颤时，若医疗技能低于100，请改用‖color:gui.blue‖自动体外除颤器‖end‖。失败时会导致‖color:gui.red‖心脏骤停‖end‖。</entitydescription.defibrillator>
+
+<!-- Automated external defibrillator / AED -->
+<entityname.aed>自动体外除颤器</entityname.aed>
+<entitydescription.aed>自动体外除颤器利用电池供电，有小几率治愈‖color:gui.green‖心脏骤停‖end‖，并必定能纠正‖color:gui.green‖室颤‖end‖。治疗心脏骤停时，若医疗技能高于80，请改用‖color:gui.blue‖手动除颤器‖end‖。</entitydescription.aed>
+
+<!-- Ambu bag -->
+<entityname.bvm>简易呼吸器</entityname.bvm>
+<entitydescription.bvm>配合氧气罐使用时可治疗‖color:gui.green‖氧气不足‖end‖；若装入氧矿罐，还可额外治疗‖color:gui.green‖呼吸骤停‖end‖。</entitydescription.bvm>
+
+<!-- AutoPulse -->
+<entityname.autocpr>自动心肺复苏机</entityname.autocpr>
+<entitydescription.autocpr>占用患者外衣栏位的机器。随时间推移可治愈‖color:gui.green‖心脏骤停‖end‖和‖color:gui.green‖室颤‖end‖。穿戴自动心肺复苏机还会额外提高‖color:gui.green‖血压‖end‖，紧急情况下可能派上用场。不再需要时记得将其摘下！也可通过健康界面穿戴，并对躯干使用‖color:gui.blue‖扳手‖end‖来脱下。</entitydescription.autocpr>
+
+<!-- Trauma shears -->
+<entityname.traumashears>创伤剪</entityname.traumashears>
+<entitydescription.traumashears>用于拆除‖color:gui.green‖绷带‖end‖或‖color:gui.green‖石膏‖end‖的工具。失败时会造成‖color:gui.red‖出血‖end‖和‖color:gui.red‖撕裂伤‖end‖。</entitydescription.traumashears>
+
+<!-- Wheelchair -->
+<entityname.nt_wheelchair>轮椅</entityname.nt_wheelchair>
+	<entitydescription.nt_wheelchair>占用患者外衣栏位的工具。允许使用手臂移动，使腿部受伤时也能更好地行动。</entitydescription.nt_wheelchair>
+
+<!-- Blue Shark -->
+<entityname.blahaj>鲨鲨</entityname.blahaj>
+<entitydescription.blahaj>可爱的毛绒玩具，每次用它击打患者都会轻微减轻‖color:gui.green‖精神病‖end‖。</entitydescription.blahaj>
+
+<!-- Lizard Doggo -->
+<entityname.lizarddoggo>蜥蜴狗狗</entityname.lizarddoggo>
+<entitydescription.lizarddoggo>可爱的毛绒玩具，每次用它击打患者都会轻微减轻‖color:gui.green‖精神病‖end‖。千万不要喂它放射性废料！</entitydescription.lizarddoggo>
+
+<!-- Analgesic Tank -->
+<entityname.analgesictank>镇痛气瓶</entityname.analgesictank>
+<entitydescription.analgesictank>可安装在‖color:gui.blue‖手术台‖end‖上的镇痛气瓶，可给躺在手术台上的患者止痛，以便进行手术。也可装在‖color:gui.blue‖简易呼吸器‖end‖中，但会造成额外的‖color:gui.red‖药物成瘾‖end‖。</entitydescription.analgesictank>
+
+<!-- Dialysis Filter -->
+<entityname.dialyzer>透析滤器</entityname.dialyzer>
+<entitydescription.dialyzer>可安装在‖color:gui.blue‖手术台‖end‖上的滤器，用于减轻躺下患者的‖color:gui.green‖碱中毒‖end‖和‖color:gui.green‖酸中毒‖end‖。发挥作用时有小几率引发‖color:gui.red‖脓毒症‖end‖。</entitydescription.dialyzer>
+
+<!-- Toxin Filter -->
+<entityname.toxfilter>毒素滤器</entityname.toxfilter>
+<entitydescription.toxfilter>可安装在‖color:gui.blue‖手术台‖end‖上的滤器，用于清除躺下患者体内的‖color:gui.green‖毒素‖end‖。虽然比解毒剂慢，但可治疗所有原版毒素。清除毒素有小几率引发‖color:gui.red‖脓毒症‖end‖。</entitydescription.toxfilter>
+
+<!-- Health scanner -->
+<entityname.healthscanner>健康扫描仪</entityname.healthscanner>
+<entitydescription.healthscanner>一种由电池供电、用于显示病症的工具。可对准某人进行全身扫描，也可在健康界面中对特定部位使用，以显示该部位的病症。使用扫描仪会造成少量‖color:gui.red‖辐射病‖end‖。不会显示血型、‖color:gui.red‖脓毒症‖end‖、‖color:gui.green‖免疫力‖end‖、‖color:gui.red‖酸中毒‖end‖、‖color:gui.red‖碱中毒‖end‖或药物；这些信息需要使用‖color:gui.blue‖血液分析仪‖end‖查看。</entitydescription.healthscanner>
+
+<!-- Medical container -->
+<entityname.medtoolbox>医疗容器</entityname.medtoolbox>
+<entitydescription.medtoolbox>可存放药品和医疗器械</entitydescription.medtoolbox>
+  
+<!-- Surgery toolbox -->
+<entityname.surgerytoolbox>手术工具箱</entityname.surgerytoolbox>
+<entitydescription.surgerytoolbox>可存放手术所需的各种小件物品</entitydescription.surgerytoolbox>
+  
+<!-- Surgery toolbox (Kit) -->
+<entityname.surgerytoolboxset>手术工具箱</entityname.surgerytoolboxset>
+<entitydescription.surgerytoolboxset>可存放手术所需的各种小件物品</entitydescription.surgerytoolboxset>
+<displayname.surgeryset>[itemname]（套装）</displayname.surgeryset>
+<displayname.surgerysetscalpel>[itemname]（套装，器官摘取手术刀）</displayname.surgerysetscalpel>
+  
+<!-- Refrigerated crate -->
+<entityname.organcrate>冷藏箱</entityname.organcrate>
+<entitydescription.organcrate>用于存放珍贵的可移植器官和肢体的箱子。器官放在外面会迅速腐烂，肢体则腐烂较慢。冷藏的器官状态高于90%或肢体状态高于95%时会回复状态。</entitydescription.organcrate>
+  
+<!-- Medical starter crate -->
+<entityname.medstartercrate>医疗初始补给箱</entityname.medstartercrate>
+<entitydescription.medstartercrate>获得后，该箱子会生成急救和手术必需品。</entitydescription.medstartercrate>
+  
+<!-- Refrigerated container -->
+<entityname.organtoolbox>冷藏容器</entityname.organtoolbox>
+<entitydescription.organtoolbox>用于存放珍贵的可移植器官和肢体的容器。器官放在外面会迅速腐烂，肢体则腐烂较慢。冷藏的器官状态高于90%或肢体状态高于95%时会回复状态。</entitydescription.organtoolbox>
+  
+<!-- Body bag -->
+<entityname.bodybag>裹尸袋</entityname.bodybag>
+<entitydescription.bodybag>占用患者或尸体外衣栏位的袋子。可让其被‖color:gui.green‖全速拖行‖end‖，但活人无法透过袋子呼吸，会导致‖color:gui.red‖氧气不足‖end‖。</entitydescription.bodybag>
+  
+<!-- Stasis bag -->
+<entityname.stasisbag>停滞袋</entityname.stasisbag>
+<entitydescription.stasisbag>占用患者外衣栏位的袋子，可抵御最深7,000米的水压。穿戴会导致‖color:gui.red‖心脏骤停‖end‖、‖color:gui.red‖呼吸骤停‖end‖、‖color:gui.red‖失去意识‖end‖并‖color:gui.red‖无法进行手术‖end‖，但穿戴期间会‖color:gui.green‖暂停病症的进展‖end‖。穿戴时，袋子每四秒损耗1%。</entitydescription.stasisbag>
+<stasisbagequipconfirmation>你会失去意识。确定要穿上停滞袋吗？</stasisbagequipconfirmation>
+
+<!-- ================================================= Surgical Equipment ================================================= -->
+   
+<!-- Scalpel -->
+<entityname.advscalpel>手术刀</entityname.advscalpel>
+<entitydescription.advscalpel>手术中用于做‖color:gui.orange‖手术切口‖end‖的工具。切口是所有手术的第一步，但除非之后使用‖color:gui.blue‖止血钳‖end‖，否则会造成‖color:gui.red‖失血‖end‖。此外，只有在患者感觉不到疼痛时才能切开，手术中恢复痛觉的患者会陷入‖color:gui.red‖创伤性休克‖end‖。失败时会造成‖color:gui.red‖出血‖end‖和‖color:gui.red‖撕裂伤‖end‖。</entitydescription.advscalpel>
+  
+<!-- Hemostat -->
+<entityname.advhemostat>止血钳</entityname.advhemostat>
+<entitydescription.advhemostat>手术中用于‖color:gui.orange‖夹闭血管‖end‖的工具。是大多数手术的第二步，在‖color:gui.orange‖手术切口‖end‖之后进行。</entitydescription.advhemostat>
+  
+<!-- Skin retractors -->
+<entityname.advretractors>皮肤牵开器</entityname.advretractors>
+<entitydescription.advretractors>手术中用于‖color:gui.orange‖牵开皮肤‖end‖的工具。牵开皮肤是大多数手术的第三步，但若患者清醒，且既没有躺在床上，也不在‖color:gui.blue‖手术台‖end‖或病床附近，则会造成‖color:gui.red‖创伤性休克‖end‖。在‖color:gui.orange‖止血钳夹闭‖end‖之后使用。失败时会造成‖color:gui.red‖内脏损伤‖end‖。</entitydescription.advretractors>
+  
+<!-- Tweezers -->
+<entityname.tweezers>镊子</entityname.tweezers>
+<entitydescription.tweezers>可用于清除多余组织的小工具。在‖color:gui.orange‖皮肤牵开‖end‖后，镊子可用于取出部分‖color:gui.green‖异物‖end‖，或将‖color:gui.green‖钝器伤‖end‖和‖color:gui.green‖内脏损伤‖end‖转化为可‖color:gui.blue‖缝合‖end‖的‖color:gui.red‖撕裂伤‖end‖。‖color:gui.green‖异物‖end‖也可通过开放的枪伤或深层组织损伤取出，但会造成轻微的‖color:gui.red‖创伤性休克‖end‖。失败时会造成‖color:gui.red‖内脏损伤‖end‖。</entitydescription.tweezers>
+  
+<!-- Surgical saw -->
+<entityname.surgerysaw>手术锯</entityname.surgerysaw>
+<entitydescription.surgerysaw>用于‖color:gui.orange‖锯开骨骼‖end‖的工具。在‖color:gui.orange‖皮肤牵开‖end‖后，可锯开骨骼以摘除现有肢体或安装新肢体。坏疽超过15%时必须更换肢体。失败时会造成‖color:gui.red‖出血‖end‖、‖color:gui.red‖内脏损伤‖end‖和‖color:gui.red‖撕裂伤‖end‖。</entitydescription.surgerysaw>
+  
+<!-- Suture -->
+<entityname.suture>缝合线</entityname.suture>
+<entitydescription.suture>用于完成手术的可降解缝合线。使用时可在任意步骤结束手术。此外，还可用于‖color:gui.orange‖缝合‖end‖‖color:gui.green‖开放性伤口‖end‖，并大幅减少外部‖color:gui.green‖出血‖end‖。失败时会造成‖color:gui.red‖内脏损伤‖end‖。</entitydescription.suture>
+  
+<!-- Surgical drill -->
+<entityname.surgicaldrill>手术钻</entityname.surgicaldrill>
+<entitydescription.surgicaldrill>手术中用于‖color:gui.orange‖骨骼钻孔‖end‖的工具。在‖color:gui.orange‖皮肤牵开‖end‖后，可对骨骼钻孔以进行可修复骨折的‖color:gui.orange‖接骨手术‖end‖。失败时会造成‖color:gui.red‖出血‖end‖和‖color:gui.red‖内脏损伤‖end‖。</entitydescription.surgicaldrill>
+  
+<!-- Osteosynthesis implants -->
+<entityname.osteosynthesisimplants>接骨植入物</entityname.osteosynthesisimplants>
+<entitydescription.osteosynthesisimplants>用于修复骨折的钛制植入物。可在‖color:gui.orange‖骨骼钻孔‖end‖后安装。若发生全身骨坏死，必须对所有部位进行‖color:gui.orange‖接骨手术‖end‖。失败时会造成‖color:gui.red‖出血‖end‖和‖color:gui.red‖内脏损伤‖end‖。</entitydescription.osteosynthesisimplants>
+  
+<!-- Spinal cord implants -->
+<entityname.spinalimplant>脊髓植入物</entityname.spinalimplant>
+<entitydescription.spinalimplant>用于修复脊髓损伤的钛制植入物。可在‖color:gui.orange‖皮肤牵开‖end‖后安装。但若颈部骨折未通过‖color:gui.orange‖接骨手术‖end‖修复，脊髓将再次受伤。失败时会造成‖color:gui.red‖出血‖end‖和‖color:gui.red‖内脏损伤‖end‖。</entitydescription.spinalimplant>
+  
+<!-- Surgery table -->
+<entityname.operatingtable>手术台</entityname.operatingtable>
+<entitydescription.operatingtable>病床的便携版本，用于安装在潜艇上。与病床一样自带‖color:gui.green‖人工通气‖end‖。此外还装有可输出患者生命体征的电路接口。内置槽位，可放置一个‖color:gui.blue‖镇痛气瓶‖end‖、一个‖color:gui.blue‖滤器‖end‖和一个‖color:gui.blue‖冷藏箱‖end‖。若要对昏迷患者使用‖color:gui.blue‖镇痛气瓶‖end‖和‖color:gui.blue‖滤器‖end‖，必须强制将其放上手术台。</entitydescription.operatingtable>
+<itemmsgmodifytable>[[attack]] 交互</itemmsgmodifytable>
+<operatingtabellabel>手术台升级</operatingtabellabel>  
+
+<!-- /// SIGNALS /// -->
+<connection.aliveout>存活</connection.aliveout>
+<connection.consciousout>清醒</connection.consciousout>
+<connection.nameout>患者姓名</connection.nameout>
+<connection.vitalityout>生命值</connection.vitalityout>
+<connection.heartrateout>心率</connection.heartrateout>
+<connection.breathingrateout>呼吸频率</connection.breathingrateout>
+<connection.bloodpressureout>血压</connection.bloodpressureout>
+<connection.bloodoxygenout>血氧</connection.bloodoxygenout>
+<connection.neurotraumaout>神经创伤</connection.neurotraumaout>
+<connection.organdamageout>器官损伤</connection.organdamageout>
+<connection.insurgeryout>手术中</connection.insurgeryout>
+<connection.causeofdeathout>死因</connection.causeofdeathout>
+<connection.bloodphout>血液pH值</connection.bloodphout>
+
+<!-- Multipurpose scalpel -->
+<entityname.multiscalpel>多用途手术刀</entityname.multiscalpel>
+<entitydescription.multiscalpel>一把新奇的手术刀。默认处于停用状态，需要激活。握在手中时，可通过按键面板激活手术刀并在各种操作间切换：做切口、摘取器官、拆除绷带，或者制造医疗事故。</entitydescription.multiscalpel>
+<multiscalpel.incision>当前模式：手术切口</multiscalpel.incision>
+<multiscalpel.kidneys>当前模式：摘取肾脏</multiscalpel.kidneys>
+<multiscalpel.liver>当前模式：摘取肝脏</multiscalpel.liver>
+<multiscalpel.lungs>当前模式：摘取肺</multiscalpel.lungs>
+<multiscalpel.heart>当前模式：摘取心脏</multiscalpel.heart>
+<multiscalpel.brain>当前模式：摘取大脑</multiscalpel.brain>
+<multiscalpel.bandage>当前模式：拆除绷带和石膏 / 医疗事故</multiscalpel.bandage>
+<multiscalpel.speedflex>模式：自适应器官摘取。在‖color:gui.orange‖皮肤牵开‖end‖后，对相应肢体使用即可摘取以下‖color:gui.blue‖器官‖end‖。若要摘取‖color:gui.blue‖器官‖end‖而不移植新的，请对相应肢体使用两次。装备在手中可切换模式。
+- 头部：‖color:gui.blue‖大脑‖end‖
+- 左臂：‖color:gui.blue‖肾脏‖end‖
+- 躯干：‖color:gui.blue‖肝脏‖end‖
+- 右臂：‖color:gui.blue‖心脏‖end‖
+- 左腿：‖color:gui.blue‖肺‖end‖</multiscalpel.speedflex>
+
+<multiscalpel.btn.incision>切口</multiscalpel.btn.incision>
+<multiscalpel.btn.kidneys>肾脏</multiscalpel.btn.kidneys>
+<multiscalpel.btn.liver>肝脏</multiscalpel.btn.liver>
+<multiscalpel.btn.lungs>肺</multiscalpel.btn.lungs>
+<multiscalpel.btn.heart>心脏</multiscalpel.btn.heart>
+<multiscalpel.btn.brain>大脑</multiscalpel.btn.brain>
+<multiscalpel.btn.bandage>绷带、石膏、医疗事故</multiscalpel.btn.bandage>
+<multiscalpel.btn.speedflex>自适应器官摘取</multiscalpel.btn.speedflex>
+
+<!-- Surgery Kit -->
+<entityname.surgerykit>手术包</entityname.surgerykit>
+<entitydescription.surgerykit>内含医生所需全部基础手术器械的工具包，还留有一些空间可存放其他物品。\n\n‖color:gui.blue‖可在健康界面中使用所有Neurotrauma基础工具。‖end‖</entitydescription.surgerykit>
+
+	<!-- ================================================= Toggleable ================================================= -->
+
+<!-- Sodium nitroprusside -->
+<entityname.pressuremeds>硝普钠</entityname.pressuremeds>
+<entitydescription.pressuremeds>用于降低‖color:gui.green‖血压‖end‖的药物。失败时效果较差。</entitydescription.pressuremeds>
+
+<!-- Endovascular balloon -->
+<entityname.endovascballoon>血管内球囊</entityname.endovascballoon>
+<entitydescription.endovascballoon>置入破裂主动脉的球囊。可防止破裂造成的‖color:gui.green‖失血‖end‖，但堵塞会随时间推移导致‖color:gui.red‖坏疽‖end‖。可在‖color:gui.orange‖手术刀切口‖end‖后安装。</entitydescription.endovascballoon>
+  
+<!-- Medical stent -->
+<entityname.medstent>医用支架</entityname.medstent>
+<entitydescription.medstent>可置入主动脉以修复破裂的支架。必须在‖color:gui.blue‖血管内球囊‖end‖之后使用。</entitydescription.medstent>
+
+<!-- Antiseptic -->
+<entityname.antiseptic>消毒剂</entityname.antiseptic>
+<entitydescription.antiseptic>供‖color:gui.blue‖消毒喷雾器‖end‖使用，可有效治疗‖color:gui.green‖伤口感染‖end‖。</entitydescription.antiseptic>
+  
+<!-- Antiseptic sprayer -->
+<entityname.antisepticspray>消毒喷雾器</entityname.antisepticspray>
+<entitydescription.antisepticspray>喷洒‖color:gui.blue‖消毒剂‖end‖以对抗‖color:gui.green‖伤口感染‖end‖。</entitydescription.antisepticspray>
+<NTDecontaminantRequired>需要装入消毒剂或生理盐水</NTDecontaminantRequired>
+
+<!-- Organ procurement scalpel: Liver -->
+<entityname.organscalpel_liver>器官摘取手术刀：肝脏</entityname.organscalpel_liver>
+<entitydescription.organscalpel_liver>专用于摘除肝脏的手术刀。</entitydescription.organscalpel_liver>
+  
+<!-- Organ procurement scalpel: Kidneys -->
+<entityname.organscalpel_kidneys>器官摘取手术刀：肾脏</entityname.organscalpel_kidneys>
+<entitydescription.organscalpel_kidneys>专用于摘除肾脏的手术刀。</entitydescription.organscalpel_kidneys>
+  
+<!-- Organ procurement scalpel: Lungs -->
+<entityname.organscalpel_lungs>器官摘取手术刀：肺</entityname.organscalpel_lungs>
+<entitydescription.organscalpel_lungs>专用于摘除肺的手术刀。</entitydescription.organscalpel_lungs>
+  
+<!-- Organ procurement scalpel: Heart -->
+<entityname.organscalpel_heart>器官摘取手术刀：心脏</entityname.organscalpel_heart>
+<entitydescription.organscalpel_heart>专用于摘除心脏的手术刀。</entitydescription.organscalpel_heart>
+  
+<!-- Organ procurement scalpel: Brain -->
+<entityname.organscalpel_brain>器官摘取手术刀：大脑</entityname.organscalpel_brain>
+<entitydescription.organscalpel_brain>专用于摘除大脑的手术刀。</entitydescription.organscalpel_brain>
+
+<!-- ================================================= Vanilla Overrides ================================================= -->
+<!-- 99% of this is by the goat ThousandFields. -->
+
+<!-- Alien Blood -->
+<entitydescription.alienblood>从木卫二生物体内提取的血液。与人类血液‖color:gui.red‖不相容‖end‖。</entitydescription.alienblood>
+
+<!-- Saline -->
+<entitydescription.antibloodloss1>氯化钠输液，用于提升‖color:gui.green‖血压‖end‖，同时会导致‖color:gui.green‖酸中毒‖end‖。失败时持续时间较短。</entitydescription.antibloodloss1>
+
+<!-- Bandages -->
+<entitydescription.antibleeding1>基础绷带，可用于治疗‖color:gui.green‖出血‖end‖，并促进‖color:gui.green‖轻度烧伤‖end‖和‖color:gui.green‖伤口‖end‖的自然愈合。此外，包扎后可稳定‖color:gui.green‖骨折‖end‖和‖color:gui.green‖脱臼‖end‖。若伤势超出自然愈合阈值，加快自然愈合的效果将失效。失败时效果较差。稳定作用可防止：\n- 手臂骨折达到100%\n- 颈部骨折造成脊髓损伤和内脏损伤\n- 肋骨骨折引发气胸\n- 脱臼造成内脏损伤\n- 手臂脱臼导致锁死\n- 并恢复脱臼腿部的功能</entitydescription.antibleeding1>
+
+<!-- Plastiseal -->
+<entitydescription.antibleeding2>一种具有止血特性的合成皮肤，能有效封住‖color:gui.green‖出血‖end‖，对‖color:gui.green‖轻度烧伤‖end‖有良好疗效，同时促进‖color:gui.green‖伤口‖end‖的自然愈合。此外，可稳定‖color:gui.green‖骨折‖end‖和‖color:gui.green‖脱臼‖end‖。最后，在‖color:gui.orange‖皮肤牵开‖end‖后使用可治疗‖color:gui.green‖三度烧伤‖end‖。失败时效果较差。</entitydescription.antibleeding2>
+
+<!-- Opium -->
+<entitydescription.opium>一种由水生罂粟提取的相对温和的‖color:gui.blue‖阿片类‖end‖‖color:gui.green‖镇痛药‖end‖。最常用于制造吗啡和芬太尼。失败时效果较差，且‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖风险更高。</entitydescription.opium>
+
+<!-- Morphine -->
+<entitydescription.antidama1>强效‖color:gui.blue‖阿片类‖end‖‖color:gui.green‖镇痛药‖end‖，但过度使用会导致‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖。失败时效果较差，且‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖风险更高。</entitydescription.antidama1>
+
+<!-- Fentanyl -->
+<entitydescription.antidama2>药效极强的‖color:gui.blue‖阿片类‖end‖‖color:gui.green‖镇痛药‖end‖，但过度使用会导致‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖。止痛不仅能阻止‖color:gui.green‖疼痛‖end‖，还能减少‖color:gui.green‖所受伤害‖end‖并提高‖color:gui.green‖眩晕抗性‖end‖。失败时效果较差，且‖color:gui.red‖成瘾‖end‖和‖color:gui.red‖过量‖end‖风险更高。</entitydescription.antidama2>
+
+<!-- Naloxone -->
+<entitydescription.antinarc>一种阿片类拮抗剂，用于治疗阿片类药物‖color:gui.green‖戒断反应‖end‖和‖color:gui.green‖过量‖end‖。此外，还会削弱‖color:gui.green‖止痛‖end‖效果。失败时效果较差，并可能导致短暂‖color:gui.red‖昏迷‖end‖。</entitydescription.antinarc>
+
+<!-- Broad-Spectrum Antibiotics -->
+<entitydescription.antibiotics>一种对多种细菌有效的抗生素，可有效治疗‖color:gui.green‖脓毒症‖end‖，对‖color:gui.green‖画皮感染‖end‖也有一定疗效。但其广谱特性会造成‖color:gui.red‖器官损伤‖end‖。可作为多种医疗合剂的原料。失败时效果较差。</entitydescription.antibiotics>
+
+<!-- Adrenaline -->
+<entitydescription.adrenaline>一种天然激素。短时间内可升高患者‖color:gui.green‖血压‖end‖、提高‖color:gui.green‖近战伤害‖end‖、使‖color:gui.green‖室颤增速‖end‖减半、阻止‖color:gui.green‖疼痛‖end‖，并防止‖color:gui.green‖骨折‖end‖和‖color:gui.green‖脱臼‖end‖造成的肢体锁死与减速。使用时还可治愈‖color:gui.green‖心脏骤停‖end‖、解除‖color:gui.green‖眩晕‖end‖，并短暂减轻后续受到的‖color:gui.green‖眩晕‖end‖。</entitydescription.adrenaline>
+
+<!-- Captain's Pipe -->
+<entitydescription.captainspipe>在海面风暴肆虐时用来安抚神经。不过对肺部不太友好。</entitydescription.captainspipe>
+
+<!-- Cigar -->
+<entitydescription.cigar>潜艇兵的生活令人精神紧绷，或许这支精心制作的雪茄能帮你稍稍缓解神经。不过对肺部不太友好。</entitydescription.cigar>
+
+<!-- Liquid Oxygenite -->
+<entitydescription.liquidoxygenite>一管‖color:gui.red‖不稳定‖end‖的氧矿注射剂，可在短时间内强行‖color:gui.green‖为血液供氧‖end‖。但其毒性会造成轻微‖color:gui.red‖器官损伤‖end‖。失败时供氧仅‖color:gui.red‖转瞬即逝‖end‖，且‖color:gui.red‖器官会受到进一步伤害‖end‖。低氧血症会损害大脑和器官，是战斗负伤致死的主要原因。</entitydescription.liquidoxygenite>
+
+<!-- Deusizine -->
+<entitydescription.deusizine>一种可提高‖color:gui.green‖肌肉耐力‖end‖的兴奋剂，可用于治疗‖color:gui.green‖内脏损伤‖end‖、‖color:gui.green‖缺氧‖end‖和‖color:gui.green‖失血‖end‖。失败时效果较差。</entitydescription.deusizine>
+
+<!-- Antibiotic Glue -->
+<entitydescription.antibleeding3>一种具有止血特性的抗生素凝胶。几乎能立即封住‖color:gui.green‖出血‖end‖伤口，并防止其‖color:gui.green‖感染‖end‖。对‖color:gui.green‖烧伤‖end‖同样有效。失败时可能在血液中产生‖color:gui.red‖游走血栓‖end‖。</entitydescription.antibleeding3>
+
+<!-- Methamphetamine -->
+<entitydescription.meth>一种强效神经系统兴奋剂，可暂时提高使用者的‖color:gui.green‖肌肉速度‖end‖。但它会让人‖color:gui.red‖上瘾‖end‖，轻微损伤‖color:gui.red‖器官‖end‖，并造成一定‖color:gui.red‖神经创伤‖end‖。失败时效果较差，更容易‖color:gui.red‖上瘾‖end‖，并造成更多‖color:gui.red‖伤害‖end‖。</entitydescription.meth>
+
+<!-- Anabolic Steroids -->
+<entitydescription.steroids>暂时提高‖color:gui.green‖肌肉力量‖end‖和‖color:gui.green‖耐力‖end‖。会让人上瘾。失败时效果较差，且更容易‖color:gui.red‖上瘾‖end‖。</entitydescription.steroids>
+
+<!-- Hyperzine -->
+<entitydescription.hyperzine>一种药效极强的肌肉兴奋剂，专为分秒必争的时刻准备。提高‖color:gui.green‖肌肉力量‖end‖、‖color:gui.green‖耐力‖end‖和‖color:gui.green‖速度‖end‖，并降低‖color:gui.green‖眩晕‖end‖易感性。它会让人‖color:gui.red‖上瘾‖end‖，并造成少量‖color:gui.red‖神经创伤‖end‖。失败时更容易‖color:gui.red‖上瘾‖end‖，并造成更多‖color:gui.red‖脑损伤‖end‖。</entitydescription.hyperzine>
+
+<!-- Haloperidol -->
+<entitydescription.antipsychosis>一种强效‖color:gui.green‖抗精神病‖end‖药物，可有效治疗‖color:gui.green‖酒精戒断‖end‖。失败时效果较差。</entitydescription.antipsychosis>
+
+<!-- Anaparalyzant -->
+<entitydescription.antiparalysis>‖color:gui.green‖麻痹‖end‖的解药，并会提前结束‖color:gui.green‖麻醉‖end‖。过量使用可能导致‖color:gui.red‖精神病‖end‖。失败时效果较差，且更容易导致‖color:gui.red‖精神病‖end‖。</entitydescription.antiparalysis>
+
+<!-- Tonic Liquid -->
+<entitydescription.tonicliquid>一种医用溶液，对‖color:gui.green‖内脏损伤‖end‖有轻微疗效，但更常用于‖color:gui.green‖延长‖end‖血液中药物和增强体能药物的作用时间。</entitydescription.tonicliquid>
+
+<!-- Nitroglycerin -->
+<entitydescription.nitroglycerin>一种极不稳定的液体，受热或受到物理冲击时可能爆炸。给患者使用后会造成血管扩张，并降低‖color:gui.green‖血压‖end‖。</entitydescription.nitroglycerin>
+
+<!-- Pomegrenade Extract -->
+<entitydescription.pomegrenadeextract>浓缩爆弹石榴汁。具有轻微的‖color:gui.green‖伤口愈合‖end‖特性，对‖color:gui.green‖已缝合伤口‖end‖同样有效。失败时效果较差。</entitydescription.pomegrenadeextract>
+
+<!-- Combat Stimulant -->
+<entitydescription.combatstimulantsyringe>一种高度先进的兴奋剂，可使使用者迅速从‖color:gui.green‖伤害‖end‖、‖color:gui.green‖烧伤‖end‖和‖color:gui.green‖失血‖end‖中恢复。此外，使用者的‖color:gui.green‖外部‖end‖出血和‖color:gui.green‖内出血‖end‖会迅速凝固。它会让人‖color:gui.red‖上瘾‖end‖。失败时更容易‖color:gui.red‖上瘾‖end‖。</entitydescription.combatstimulantsyringe>
+
+<!-- Ethanol -->
+<entitydescription.ethanol>医用酒精，用作制造各种药物的原料。不建议值班时饮用，酗酒对肝脏有害。</entitydescription.ethanol>
+
+<!-- Rum -->
+<entitydescription.rum>用迅猛龙杀手或爆弹石榴汁酿造的上等烈酒。一些纯粹主义者坚称真正的朗姆酒由甘蔗制成，但在木卫二可找不到那玩意儿。其烈度足以杀伤早期‖color:gui.green‖画皮感染‖end‖，但酗酒对肝脏有害。</entitydescription.rum>
+
+<!-- Diving Knife -->
+<entitydescription.divingknife>刺、戳、割、砍。也可用来拆除旧‖color:gui.green‖绷带‖end‖。失败时会造成‖color:gui.red‖撕裂伤‖end‖和‖color:gui.red‖出血‖end‖。</entitydescription.divingknife>
+
+<!-- Raptor Bane Extract -->
+<entitydescription.raptorbaneextract>浓缩迅猛龙杀手汁液。对人类有轻微毒性，对泥偶迅猛龙则是灾难性的剧毒。会引起人类呕吐，因此是治疗‖color:gui.green‖酸中毒‖end‖的不错选择。失败时不会引起呕吐。</entitydescription.raptorbaneextract>
+
+<!-- Protein Bar -->
+<entitydescription.proteinbar>可能含有微量方铅矿。可治疗部分外部‖color:gui.green‖伤害‖end‖和‖color:gui.green‖烧伤‖end‖。</entitydescription.proteinbar>
+
+<!-- Stabilozine -->
+<entitydescription.stabilozine>用作制造各种药物的原料。单独使用可减缓‖color:gui.green‖毒素‖end‖和‖color:gui.green‖辐射病‖end‖的影响。失败时效果较差。</entitydescription.stabilozine>
+
+<!-- Hallucinogenic Bufotoxin -->
+<entitydescription.hallucinogenicbufotoxin>某些木卫二物种分泌的致幻毒素。紧急情况下可作为‖color:gui.green‖抗麻痹剂‖end‖使用。</entitydescription.hallucinogenicbufotoxin>
+
+<!-- Cyanide -->
+<entitydescription.cyanide>一种剧毒化学品，足量服用后会迅速致死。可作为清除‖color:gui.green‖画皮感染‖end‖的高风险手段。</entitydescription.cyanide>
+
+<!-- Europabrew -->
+<entitydescription.europabrew>一种双刃剑式的化学酿剂。它能激活免疫系统，对‖color:gui.green‖毒素‖end‖起到中等程度的清除作用，但同时会显著削弱目标，使其更容易受到各类‖color:gui.red‖伤害‖end‖、‖color:gui.red‖烧伤‖end‖和‖color:gui.red‖画皮感染‖end‖的影响。</entitydescription.europabrew>
+
+<!-- Sufforin -->
+<entitydescription.sufforin>一种隐蔽的神经毒素，早期无法察觉。会导致视力丧失，最终致死。可作为清除‖color:gui.green‖画皮感染‖end‖的高风险手段。</entitydescription.sufforin>
+
+<!-- Antirad -->
+<entitydescription.antirad>减缓辐射造成的细胞退化。失败时效果较差。</entitydescription.antirad>
+
+<!-- Calyxanide -->
+<entitydescription.calyxanide>一种用于治疗‖color:gui.green‖画皮感染‖end‖的抗寄生虫药物。失败时效果较差。</entitydescription.calyxanide>
+
+<!-- Extinguisher -->
+<entitydescription.extinguisher>手持式二氧化碳灭火器。也可以给着火的人灭火。</entitydescription.extinguisher>
+
+<!-- Diving Suit -->
+<entitydescription.divingsuit>常压潜水服，能够承受木卫二地壳下的巨大压力。仅在4,000米深度以内提供足够防护，超过此深度需要使用深渊潜水服或战斗潜水服。这类真空密封的服装能轻易扑灭火焰。</entitydescription.divingsuit>
+
+<!-- Repair Pack -->
+<entitydescription.repairpack>一种临时拼凑的多功能工具，可快速修复机械和电气故障。与‖color:gui.blue‖扳手‖end‖一样，也可用于复位‖color:gui.green‖脱臼‖end‖。失败时会导致‖color:gui.red‖骨折‖end‖。</entitydescription.repairpack>
+
+<!-- Wrench -->
+<entitydescription.wrench>可用于机械维修。也可用于复位‖color:gui.green‖脱臼‖end‖，若患者感觉不到疼痛，所需技能仅为一半。但复位失败会导致‖color:gui.red‖骨折‖end‖。</entitydescription.wrench>
+
+<!-- Syringe Gun -->
+<entitydescription.syringegun>发射装有药物或毒物的注射囊。似乎与‖color:gui.blue‖阿片类药物‖end‖不兼容。</entitydescription.syringegun>
+
+<!-- Advanced Syringe Gun -->
+<entitydescription.advancedsyringegun>发射装有药物或毒物的注射囊。容量更大，并集成健康扫描仪。似乎与‖color:gui.blue‖阿片类药物‖end‖不兼容。</entitydescription.advancedsyringegun>
+
+<!-- ================================================= Unused ================================================= -->
+
+<!-- Emergency Suit -->
+<!--<entityname.emergencysuit>Emergency suit</entityname.emergencysuit>
+<entitydescription.emergencysuit>Makes it relatively safe for using a defibrillator and performing all kinds of surgeries. Stops movement, but has a battery slot to power artificial ventilation.</entitydescription.emergencysuit>-->
+
+<!-- Regenerative ointment -->
+<entityname.skinaid>再生软膏</entityname.skinaid>
+<entitydescription.skinaid>一种强效再生凝胶，可促进体表大多数创伤的自然愈合。</entitydescription.skinaid>
+
+<!-- ================================================= Miscellaneous Translations ================================================= -->
+
+<!-- Emergency Suit Equip Warning -->
+<!--<emergencysuitequipconfirmation>Equipping this will cause you to go immobile. Are you sure?</emergencysuitequipconfirmation>-->
+
+<!-- Prosthetics HUI Override -->
+<Neurotrauma.Prosthetics.LimbNotSawed>患者的肢体缺失，但尚未通过‖color:gui.orange‖手术‖end‖为安装替换件做好准备。请确保已正确‖color:gui.blue‖锯开骨骼‖end‖。</Neurotrauma.Prosthetics.LimbNotSawed>
+
+<!-- ================================================= AI Voicelines ================================================= -->
+
+<!-- Fractured Neck -->
+<npcdialogsym.fracturedneck_1>我的脖子好像断了！</npcdialogsym.fracturedneck_1>
+<npcdialogsym.fracturedneck_2>我的脖子刚才咔嚓一声巨响！</npcdialogsym.fracturedneck_2>
+
+<!-- Carotid Arterial Bleeding -->
+<npcdialogsym.carotidarterialcut_1>血从我的脖子上喷出来了！</npcdialogsym.carotidarterialcut_1>
+<npcdialogsym.carotidarterialcut_2>我的脖子在大出血！</npcdialogsym.carotidarterialcut_2>
+
+<!-- Arterial Bleeding -->
+<npcdialogsym.arterialcut_1>我有只肢体在狂喷血！</npcdialogsym.arterialcut_1>
+<npcdialogsym.arterialcut_2>我有只肢体在大出血！</npcdialogsym.arterialcut_2>
+
+<!-- Vomiting Blood -->
+<npcdialogsym.vomitingblood_1>我在呕血！</npcdialogsym.vomitingblood_1>
+<npcdialogsym.vomitingblood_2>我刚吐血了！</npcdialogsym.vomitingblood_2>
+<npcdialogsym.vomitingblood_3>我吐出来的东西带血！</npcdialogsym.vomitingblood_3>
+
+<!-- Pale Skin -->
+<npcdialogsym.paleskin_1>我的脸色在发白！</npcdialogsym.paleskin_1>
+<npcdialogsym.paleskin_2>我好冷，皮肤也变色了！</npcdialogsym.paleskin_2>
+
+<!-- Confusion -->
+<npcdialogsym.confusion_1>我有点迷糊……</npcdialogsym.confusion_1>
+<npcdialogsym.confusion_2>我好混乱……这是怎么了？</npcdialogsym.confusion_2>
+<npcdialogsym.confusion_3>我脑子发懵……</npcdialogsym.confusion_3>
+
+<!-- Lightheadedness -->
+<npcdialogsym.lightheadedness_1>我头好晕……</npcdialogsym.lightheadedness_1>
+<npcdialogsym.lightheadedness_2>周围的一切都在转……</npcdialogsym.lightheadedness_2>
+<npcdialogsym.lightheadedness_3>我晕乎乎的……</npcdialogsym.lightheadedness_3>
+
+<!-- Abdominal Pain -->
+<npcdialogsym.abdominalpain_1>我肚子疼得厉害！</npcdialogsym.abdominalpain_1>
+<npcdialogsym.abdominalpain_2>我肚子里有东西疼得要命！</npcdialogsym.abdominalpain_2>
+<npcdialogsym.abdominalpain_3>我腹部好痛！</npcdialogsym.abdominalpain_3>
+
+<!-- Inflammation -->
+<npcdialogsym.inflammation_1>我有处伤口烫得厉害！</npcdialogsym.inflammation_1>
+<npcdialogsym.inflammation_2>我有处伤口肿起来了！</npcdialogsym.inflammation_2>
+<npcdialogsym.inflammation_3>我有处伤口红得吓人！</npcdialogsym.inflammation_3>
+
+<!-- Gangrene -->
+<npcdialogsym.gangrene_1>我有只肢体在发黑！</npcdialogsym.gangrene_1>
+<npcdialogsym.gangrene_2>我有只肢体没知觉了！</npcdialogsym.gangrene_2>
+<npcdialogsym.gangrene_3>我有只肢体好像烂掉了！</npcdialogsym.gangrene_3>
+
+<!-- Fever -->
+<npcdialogsym.fever_1>我浑身像烧起来了一样！</npcdialogsym.fever_1>
+<npcdialogsym.fever_2>我在发烧！</npcdialogsym.fever_2>
+<npcdialogsym.fever_3>我觉得发热，却一直发抖！</npcdialogsym.fever_3>
+
+<!-- Headache -->
+<npcdialogsym.headache_1>我头痛欲裂！</npcdialogsym.headache_1>
+<npcdialogsym.headache_2>我头疼死了！</npcdialogsym.headache_2>
+<npcdialogsym.headache_3>谁有布洛芬吗？我头痛。</npcdialogsym.headache_3>
+<npcdialogsym.headache_4>我头一跳一跳地疼！</npcdialogsym.headache_4>
+
+<!-- Blurred Vision -->
+<npcdialogsym.blurredvision_1>眼前一片模糊！</npcdialogsym.blurredvision_1>
+<npcdialogsym.blurredvision_2>我什么都看不清！</npcdialogsym.blurredvision_2>
+<npcdialogsym.blurredvision_3>我再也看不清了！</npcdialogsym.blurredvision_3>
+
+<!-- Fractured Ribs -->
+<npcdialogsym.fracturedribs_1>我好像断了几根肋骨！</npcdialogsym.fracturedribs_1>
+<npcdialogsym.fracturedribs_2>我胸口咔嚓响了一声！</npcdialogsym.fracturedribs_2>
+<npcdialogsym.fracturedribs_3>我一呼吸肋骨就疼！</npcdialogsym.fracturedribs_3>
+
+<!-- Fractured Skull -->
+<npcdialogsym.fracturedskull_1>我的头骨咔嚓响了一声！</npcdialogsym.fracturedskull_1>
+<npcdialogsym.fracturedskull_2>我的头有问题！</npcdialogsym.fracturedskull_2>
+<npcdialogsym.fracturedskull_3>我的头骨好像裂了！</npcdialogsym.fracturedskull_3>
+
+<!-- Fractured Extremity -->
+<npcdialogsym.fracturedextremity_1>我好像有只肢体骨折了！</npcdialogsym.fracturedextremity_1>
+<npcdialogsym.fracturedextremity_2>我有只肢体咔嚓响了一声！</npcdialogsym.fracturedextremity_2>
+<npcdialogsym.fracturedextremity_3>我有只肢体不听使唤了！</npcdialogsym.fracturedextremity_3>
+
+<!-- Dislocation -->
+<npcdialogsym.dislocation_1>我好像有只肢体脱臼了！</npcdialogsym.dislocation_1>
+<npcdialogsym.dislocation_2>我有只肢体从关节里脱出来了！</npcdialogsym.dislocation_2>
+<npcdialogsym.dislocation_3>我有只肢体不听使唤了！</npcdialogsym.dislocation_3>
+
+<!-- Chest Pain -->
+<npcdialogsym.chestpain_1>我胸口好痛！</npcdialogsym.chestpain_1>
+<npcdialogsym.chestpain_2>我胸口压得好痛！</npcdialogsym.chestpain_2>
+<npcdialogsym.chestpain_3>我胸口闷闷地疼！</npcdialogsym.chestpain_3>
+
+<!-- Weakness -->
+<npcdialogsym.weakness_1>我好没力气……</npcdialogsym.weakness_1>
+<npcdialogsym.weakness_2>我的肌肉好像不听使唤了……</npcdialogsym.weakness_2>
+
+<!-- Sweating -->
+<npcdialogsym.sweating_1>我汗如雨下！</npcdialogsym.sweating_1>
+<npcdialogsym.sweating_2>我浑身都被汗湿透了！</npcdialogsym.sweating_2>
+<npcdialogsym.sweating_3>我汗流不止！</npcdialogsym.sweating_3>
+
+<!-- Shortness of Breath -->
+<npcdialogsym.shortnessofbreath_1>我喘不上气！</npcdialogsym.shortnessofbreath_1>
+<npcdialogsym.shortnessofbreath_2>我感觉快窒息了！</npcdialogsym.shortnessofbreath_2>
+<npcdialogsym.shortnessofbreath_3>我的呼吸不对劲！</npcdialogsym.shortnessofbreath_3>
+
+<!-- Bloating -->
+<npcdialogsym.bloating_1>我肚子好胀！</npcdialogsym.bloating_1>
+<npcdialogsym.bloating_2>我的肚子肿起来了！</npcdialogsym.bloating_2>
+
+<!-- Leg Swelling -->
+<npcdialogsym.legswelling_1>我的腿在肿！</npcdialogsym.legswelling_1>
+<npcdialogsym.legswelling_2>我的腿比平时粗了一大圈！</npcdialogsym.legswelling_2>
+
+<!-- Craving -->
+<npcdialogsym.craving_1>我真的需要来一针……</npcdialogsym.craving_1>
+<npcdialogsym.craving_2>我需要提提神……</npcdialogsym.craving_2>
+
+<!-- Palpitations -->
+<npcdialogsym.palpitations_1>我的心跳好快！</npcdialogsym.palpitations_1>
+<npcdialogsym.palpitations_2>我的心跳比平时快多了！</npcdialogsym.palpitations_2>
+<npcdialogsym.palpitations_3>我的心脏在狂跳！</npcdialogsym.palpitations_3>
+
+<!-- ================================================= HUI Button Translations ================================================= -->
+<!-- Surgery Tools Button -->
+<nt_huibutton_surgerytools>手术工具</nt_huibutton_surgerytools>
+
+<!-- Scalpel Button -->
+<nt_huibutton_enabled_scalpel>对当前选中的肢体使用手术刀。\n所需医疗技能：‖color:gui.green‖30‖end‖</nt_huibutton_enabled_scalpel>
+
+<!-- Hemostat Button -->
+<nt_huibutton_enabled_hemostat>对当前选中的肢体使用止血钳。\n所需医疗技能：‖color:gui.green‖无‖end‖</nt_huibutton_enabled_hemostat>
+
+<!-- Skin Retractors Button -->
+<nt_huibutton_enabled_skinretractors>对当前选中的肢体使用皮肤牵开器。\n所需医疗技能：‖color:gui.green‖30‖end‖</nt_huibutton_enabled_skinretractors>
+
+<!-- Surgical Drill Button -->
+<nt_huibutton_enabled_surgicaldrill>对当前选中的肢体使用手术钻。\n所需医疗技能：‖color:gui.green‖45‖end‖</nt_huibutton_enabled_surgicaldrill>
+
+<!-- Surgery Saw Button -->
+<nt_huibutton_enabled_surgerysaw>对当前选中的肢体使用手术锯。\n所需医疗技能：‖color:gui.green‖50‖end‖</nt_huibutton_enabled_surgerysaw>
+
+<!-- Tweezers Button -->
+<nt_huibutton_enabled_tweezers>对当前选中的肢体使用镊子。\n所需医疗技能：‖color:gui.green‖30‖end‖</nt_huibutton_enabled_tweezers>
+
+<!-- Trauma Shears Button -->
+<nt_huibutton_enabled_traumashears>对当前选中的肢体使用创伤剪。\n所需医疗技能：‖color:gui.green‖10‖end‖</nt_huibutton_enabled_traumashears>
+
+<!-- Organ Scalpel Button -->
+<nt_huibutton_enabled_organscalpel>根据当前选中的肢体，替换或摘除躯干或头部的指定器官。</nt_huibutton_enabled_organscalpel>
+
+<!-- Disabled Tooltip for Surgery Kit Dependencies -->
+<nt_huibutton_disabled_surgerykit>物品栏中需要有手术包！</nt_huibutton_disabled_surgerykit>
+
+<!-- ================================================= Config Options ================================================= -->
+<!-- Pause Menu Button -->
+<ntconfig.header.pausemenu>Neurotrauma 设置</ntconfig.header.pausemenu>
+
+<!-- Save Preset -->
+<ntconfig.tooltip.savepresetbutton>使用当前选中的设置创建新预设。</ntconfig.tooltip.savepresetbutton>
+<ntconfig.header.savepreset>创建新预设</ntconfig.header.savepreset>
+
+<!-- Load Preset -->
+<ntconfig.tooltip.loadpresetbutton>加载已有预设并据此更改设置。</ntconfig.tooltip.loadpresetbutton>
+<ntconfig.header.loadpreset>加载已有预设</ntconfig.header.loadpreset>
+
+<!-- Button Row-->
+<ntconfig.button.saveexit>将设置保存为预设并退出</ntconfig.button.saveexit>
+<ntconfig.button.discardexit>放弃更改并退出</ntconfig.button.discardexit>
+<ntconfig.button.resetexit>将设置重置为默认并退出</ntconfig.button.resetexit>
+
+<ntconfig.resetconfirm.header>重置 Neurotrauma 设置</ntconfig.resetconfirm.header>
+<ntconfig.resetconfirm.body>确定要将 Neurotrauma 设置重置为默认值吗？</ntconfig.resetconfirm.body>
+<ntconfig.resetconfirm.yes>是</ntconfig.resetconfirm.yes>
+<ntconfig.resetconfirm.no>否</ntconfig.resetconfirm.no>
+
+<!-- Default Pages -->
+<ntconfig.defaultpage.prices>调整物品价格</ntconfig.defaultpage.prices>
+<ntconfig.defaultpage.itemchanges>调整物品</ntconfig.defaultpage.itemchanges>
+<ntconfig.defaultpage.afflictionchanges>调整病症</ntconfig.defaultpage.afflictionchanges>
+<ntconfig.defaultpage.experimental>实验性</ntconfig.defaultpage.experimental>
+
+<!-- Default Warning -->
+<ntconfig.body.defaultwarning>服务器设置只能由主机或获得授权的客户端更改。</ntconfig.body.defaultwarning>
+
+<!-- Reset Button-->
+<ntconfig.tooltip.resetbutton>重置为默认</ntconfig.tooltip.resetbutton>
+
+<!-- Credits -->
+<ntconfig.header.credits>制作人员</ntconfig.header.credits>
+
+<!-- =================== Default Config Content =================== -->
+<!-- Dislocation chance multiplier -->
+<ntconfig.entryname.dislocationchance>脱臼几率倍率</ntconfig.entryname.dislocationchance>
+<ntconfig.entrydescription.dislocationchance>‖color:gui.green‖将此值设为 0 可禁用脱臼。‖end‖\n\n调整脱臼发生的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.dislocationchance>
+
+<!-- Fracture chance multiplier -->
+<ntconfig.entryname.fracturechance>骨折几率倍率</ntconfig.entryname.fracturechance>
+<ntconfig.entrydescription.fracturechance>‖color:gui.green‖将此值设为 0 可禁用骨折。‖end‖\n\n调整骨折发生的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.fracturechance>
+
+<!-- Pneumothorax chance multiplier -->
+<ntconfig.entryname.pneumothoraxchance>气胸几率倍率</ntconfig.entryname.pneumothoraxchance>
+<ntconfig.entrydescription.pneumothoraxchance>‖color:gui.green‖将此值设为 0 可禁用气胸。‖end‖\n\n调整气胸发生的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.pneumothoraxchance>
+
+<!-- Tamponade chance multiplier -->
+<ntconfig.entryname.tamponadechance>心脏压塞几率倍率</ntconfig.entryname.tamponadechance>
+<ntconfig.entrydescription.tamponadechance>‖color:gui.green‖将此值设为 0 可禁用心脏压塞。‖end‖\n\n调整心脏压塞发生的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.tamponadechance>
+
+<!-- Heart attack chance multiplier -->
+<ntconfig.entryname.heartattackchance>心梗几率倍率</ntconfig.entryname.heartattackchance>
+<ntconfig.entrydescription.heartattackchance>‖color:gui.green‖将此值设为 0 可禁用心梗。‖end‖\n\n调整心梗发生的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.heartattackchance>
+
+<!-- Stroke chance multiplier -->
+<ntconfig.entryname.strokechance>中风几率倍率</ntconfig.entryname.strokechance>
+<ntconfig.entrydescription.strokechance>‖color:gui.green‖将此值设为 0 可禁用中风。‖end‖\n\n调整中风发生的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.strokechance>
+
+<!-- Infection rate multiplier -->
+<ntconfig.entryname.infectionrate>感染速率倍率</ntconfig.entryname.infectionrate>
+<ntconfig.entrydescription.infectionrate>‖color:gui.green‖将此值设为 0 可禁用伤口感染。‖end‖\n\n调整伤口感染发生的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.infectionrate>
+
+<!-- Sepsis rate multiplier -->
+<ntconfig.entryname.sepsisrate>脓毒症速率倍率</ntconfig.entryname.sepsisrate>
+<ntconfig.entrydescription.sepsisrate>‖color:gui.green‖将此值设为 0 可禁用脓毒症。‖end‖\n\n调整脓毒症发生的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.sepsisrate>
+
+<!-- CPR fracture chance multiplier -->
+<ntconfig.entryname.cprfracturechance>心肺复苏致骨折几率倍率</ntconfig.entryname.cprfracturechance>
+<ntconfig.entrydescription.cprfracturechance>‖color:gui.green‖将此值设为 0 可禁用心肺复苏造成的骨折。‖end‖\n\n调整心肺复苏造成骨折的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.cprfracturechance>
+
+<!-- Traumatic amputation chance multiplier -->
+<ntconfig.entryname.traumaticamputationchance>创伤性截肢几率倍率</ntconfig.entryname.traumaticamputationchance>
+<ntconfig.entrydescription.traumaticamputationchance>‖color:gui.green‖将此值设为 0 可禁用创伤性截肢。‖end‖\n\n调整创伤性截肢发生的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.traumaticamputationchance>
+
+<!-- Neurotrauma gain rate -->
+<ntconfig.entryname.neurotraumagain>神经创伤增长速率</ntconfig.entryname.neurotraumagain>
+<ntconfig.entrydescription.neurotraumagain>调整神经创伤的变化速率。倍率为 0.5 时速率降低 50%，调高至 1.5 则速率提高 50%。</ntconfig.entrydescription.neurotraumagain>
+
+<!-- Organ damage gain rate -->
+<ntconfig.entryname.organdamagegain>器官损伤增长速率</ntconfig.entryname.organdamagegain>
+<ntconfig.entrydescription.organdamagegain>调整各器官专属损伤的变化速率。倍率为 0.5 时速率降低 50%，调高至 1.5 则速率提高 50%。</ntconfig.entrydescription.organdamagegain>
+
+<!-- Fibrillation gain rate -->
+<ntconfig.entryname.fibrillationspeed>室颤增长速率</ntconfig.entryname.fibrillationspeed>
+<ntconfig.entrydescription.fibrillationspeed>调整室颤的变化速率。倍率为 0.5 时速率降低 50%，调高至 1.5 则速率提高 50%。</ntconfig.entrydescription.fibrillationspeed>
+
+<!-- Gangrene gain rate -->
+<ntconfig.entryname.gangrenespeed>坏疽增长速率</ntconfig.entryname.gangrenespeed>
+<ntconfig.entrydescription.gangrenespeed>调整坏疽的变化速率。倍率为 0.5 时速率降低 50%，调高至 1.5 则速率提高 50%。</ntconfig.entrydescription.gangrenespeed>
+
+<!-- Maximum fall damage multiplier -->
+<ntconfig.entryname.falldamageceiling>最大跌落伤害倍率</ntconfig.entryname.falldamageceiling>
+<ntconfig.entrydescription.falldamageceiling>‖color:gui.green‖将此值设为 0 可禁用跌落伤害。‖end‖\n\n调整跌落伤害的最大伤害量。倍率为 0.5 时伤害量降低 50%，调高至 1.5 则伤害量提高 50%。</ntconfig.entrydescription.falldamageceiling>
+
+<!-- Falldamage multiplier -->
+<ntconfig.entryname.falldamage>跌落伤害倍率</ntconfig.entryname.falldamage>
+<ntconfig.entrydescription.falldamage>‖color:gui.green‖将此值设为 0 可禁用跌落伤害。‖end‖\n\n调整所受跌落伤害的伤害量。倍率为 0.5 时伤害量降低 50%，调高至 1.5 则伤害量提高 50%。</ntconfig.entrydescription.falldamage>
+
+<!-- Falldamage serious injury chance multiplier -->
+<ntconfig.entryname.falldamageseriousinjurychance>跌落伤害严重损伤几率倍率</ntconfig.entryname.falldamageseriousinjurychance>
+<ntconfig.entrydescription.falldamageseriousinjurychance>‖color:gui.green‖将此值设为 0 可使跌落伤害只造成轻微伤害。‖end‖\n\n调整跌落伤害造成严重损伤的几率。倍率为 0.5 时几率降低 50%，调高至 1.5 则几率提高 50%。</ntconfig.entrydescription.falldamageseriousinjurychance>
+
+<!-- Clientside: Show HUI Buttons -->
+<ntconfig.entryname.DoHUIButtons>显示 Neurotrauma 工具按钮</ntconfig.entryname.DoHUIButtons>
+<ntconfig.entrydescription.DoHUIButtons>‖color:gui.green‖客户端选项。‖end‖\n\n在健康界面上添加额外的覆盖层，点击即可使用图中的物品。如果你不打算使用，或觉得它们很烦人，可以关闭此项。</ntconfig.entrydescription.DoHUIButtons>
+
+<!-- Deterministic Blood Types -->
+<ntconfig.entryname.DoDeterministicBloodTypes>固定血型</ntconfig.entryname.DoDeterministicBloodTypes>
+<ntconfig.entrydescription.DoDeterministicBloodTypes>启用后，你的血型将根据角色名称计算，而不是随机生成。这意味着你在多次重生之间会保持相同的血型，且无法重新随机。</ntconfig.entrydescription.DoDeterministicBloodTypes>
+
+<!-- Character calculations -->
+<ntconfig.entryname.calculations>Neurotrauma 模组功能</ntconfig.entryname.calculations>
+<ntconfig.entrydescription.calculations>‖color:gui.red‖关闭此项会导致模组无法正常工作。‖end‖\n\n停用模组的更新计算。除非你遇到严重的不同步或卡顿，否则不应这样做——此时停用 NT 计算或许能让游戏重新变得可玩。</ntconfig.entrydescription.calculations>
+
+<!-- Vanilla skill check formula -->
+<ntconfig.entryname.vanillaskillcheck>原版技能检定公式</ntconfig.entryname.vanillaskillcheck>
+<ntconfig.entrydescription.vanillaskillcheck>使用原版技能检定公式，而不是修改过的 Neurotrauma 公式。实际变化：技能 / 所需技能（NTCS）变为 100 - (所需技能 - 技能) / 100（原版）。</ntconfig.entrydescription.vanillaskillcheck>
+
+<!-- Disable bot treatment algorithms -->
+<ntconfig.entryname.disablebotalgorithms>禁用机器人治疗算法</ntconfig.entryname.disablebotalgorithms>
+<ntconfig.entrydescription.disablebotalgorithms>阻止机器人治疗病症。\n建议启用，因为机器人目前的技术很烂。</ntconfig.entrydescription.disablebotalgorithms>
+
+<!-- Screams -->
+<ntconfig.entryname.screams>惨叫</ntconfig.entryname.screams>
+<ntconfig.entrydescription.screams>启用后，角色在剧痛时可能会惨叫。</ntconfig.entrydescription.screams>
+
+<!-- Organ rejection -->
+<ntconfig.entryname.organrejection>器官排斥</ntconfig.entryname.organrejection>
+<ntconfig.entrydescription.organrejection>启用后，移植的器官有一定几率被排斥。\n\n移植时患者的免疫力越高，排斥几率越高。</ntconfig.entrydescription.organrejection>
+
+<!-- Fractures remove casts -->
+<ntconfig.entryname.fracturesremovecasts>骨折时移除石膏</ntconfig.entryname.fracturesremovecasts>
+<ntconfig.entrydescription.fracturesremovecasts>启用后，若伤害会使已打石膏的肢体骨折，则会改为移除石膏并使该肢体再次骨折。</ntconfig.entrydescription.fracturesremovecasts>
+
+<!-- Fancy Gibbing -->
+<ntconfig.entryname.fancygibbing>华丽碎尸效果</ntconfig.entryname.fancygibbing>
+<ntconfig.entrydescription.fancygibbing>当有人以会导致身体碎裂的方式死亡时（爆炸、头部被炸飞等），屏幕上会出现血液飞溅效果。在低配置设备上可能导致帧数下降。</ntconfig.entrydescription.fancygibbing>
+
+<!-- Dynamic Optimizer -->
+<ntconfig.entryname.smartoptimizer>优化低优先级 NPC</ntconfig.entryname.smartoptimizer>
+<ntconfig.entrydescription.smartoptimizer>开启后，Neurotrauma 会识别低优先级 NPC 并降低其更新频率。可小幅提升性能。</ntconfig.entrydescription.smartoptimizer>
+
+<!-- Visual Symptoms -->
+<ntconfig.entryname.visualsymptoms>启用视觉症状</ntconfig.entryname.visualsymptoms>
+<ntconfig.entrydescription.visualsymptoms>视觉症状是指在出现某些症状时屏幕上显示的效果（例如咳嗽、呕吐、出血、出汗等）。</ntconfig.entrydescription.visualsymptoms>
+
+<!-- NPC Consent Required -->
+<ntconfig.entryname.consentrequiredextra>需要 NPC 同意医疗行为</ntconfig.entryname.consentrequiredextra>
+<ntconfig.entrydescription.consentrequiredextra>集成的同意要求模组。\n启用后，不属于你的队伍或潜艇任务的 NPC 会对医疗行为感到愤怒。</ntconfig.entrydescription.consentrequiredextra>
+
+<!-- Excluded creatures that abuse the fall damage mechanic -->
+<ntconfig.entryname.creaturenofalldamage>排除滥用跌落伤害机制的生物</ntconfig.entryname.creaturenofalldamage>
+<ntconfig.style.creaturenofalldamage>SpeciesName,SpeciesName</ntconfig.style.creaturenofalldamage>
+<ntconfig.entrydescription.creaturenofalldamage>某些生物会以导致伤害过高的方式滥用跌落伤害计算；此列表中的生物造成的伤害会被降低，以抵消这一问题。\n\n你可以添加或移除生物来自定义此列表。使用调试命令 `nt_listcreatures` 可列出你要调整的生物的 SpeciesName。\n\n如发现其他滥用跌落伤害的生物，请反馈到 Discord 服务器，以改进此默认列表。</ntconfig.entrydescription.creaturenofalldamage>
+
+<!-- =================== Scanner Settings =================== -->
+<ntconfig.entryname.header2>扫描仪设置</ntconfig.entryname.header2>
+
+<!-- Colored Scanner -->
+<ntconfig.entryname.enablecoloredscanner>彩色扫描仪</ntconfig.entryname.enablecoloredscanner>
+<ntconfig.entrydescription.enablecoloredscanner>启用健康扫描仪的彩色文字消息。</ntconfig.entrydescription.enablecoloredscanner>
+
+<!-- Low-Medium Text Threshold -->
+<ntconfig.entryname.lowmedthreshold>低→中 严重度阈值</ntconfig.entryname.lowmedthreshold>
+<ntconfig.entrydescription.lowmedthreshold>严重度超过此值时，扫描仪文字由“低”颜色变为“中”颜色。</ntconfig.entrydescription.lowmedthreshold>
+
+<!-- Medium-High Text Threshold -->
+<ntconfig.entryname.medhighthreshold>中→高 严重度阈值</ntconfig.entryname.medhighthreshold>
+<ntconfig.entrydescription.medhighthreshold>严重度超过此值时，扫描仪文字由“中”颜色变为“高”颜色。</ntconfig.entrydescription.medhighthreshold>
+
+<!-- Base Text Color -->
+<ntconfig.entryname.basecolor>基础文字颜色</ntconfig.entryname.basecolor>
+<ntconfig.style.basecolor>R,G,B</ntconfig.style.basecolor>
+<ntconfig.entrydescription.basecolor>扫描仪文字颜色。</ntconfig.entrydescription.basecolor>
+
+<!-- Name Text Color -->
+<ntconfig.entryname.namecolor>名称文字颜色</ntconfig.entryname.namecolor>
+<ntconfig.style.namecolor>R,G,B</ntconfig.style.namecolor>
+<ntconfig.entrydescription.namecolor>扫描仪中玩家名称的文字颜色。</ntconfig.entrydescription.namecolor>
+
+<!-- Low Priority Color -->
+<ntconfig.entryname.lowcolor>低优先级颜色</ntconfig.entryname.lowcolor>
+<ntconfig.style.lowcolor>R,G,B</ntconfig.style.lowcolor>
+<ntconfig.entrydescription.lowcolor>严重度较低的病症的扫描仪文字颜色。</ntconfig.entrydescription.lowcolor>
+
+<!-- Medium Priority Color -->
+<ntconfig.entryname.medcolor>中优先级颜色</ntconfig.entryname.medcolor>
+<ntconfig.style.medcolor>R,G,B</ntconfig.style.medcolor>
+<ntconfig.entrydescription.medcolor>严重度中等的病症的扫描仪文字颜色。</ntconfig.entrydescription.medcolor>
+
+<!-- High Priority Color -->
+<ntconfig.entryname.highcolor>高优先级颜色</ntconfig.entryname.highcolor>
+<ntconfig.style.highcolor>R,G,B</ntconfig.style.highcolor>
+<ntconfig.entrydescription.highcolor>严重度较高的病症的扫描仪文字颜色。</ntconfig.entrydescription.highcolor>
+
+<!-- Vital Priority Color -->
+<ntconfig.entryname.vitalcolor>危急优先级颜色</ntconfig.entryname.vitalcolor>
+<ntconfig.style.vitalcolor>R,G,B</ntconfig.style.vitalcolor>
+<ntconfig.entrydescription.vitalcolor>危急病症（动脉出血、创伤性截肢）的扫描仪文字颜色。</ntconfig.entrydescription.vitalcolor>
+
+<!-- Removed Organ Color -->
+<ntconfig.entryname.removalcolor>已摘除器官颜色</ntconfig.entryname.removalcolor>
+<ntconfig.style.removalcolor>R,G,B</ntconfig.style.removalcolor>
+<ntconfig.entrydescription.removalcolor>已摘除器官（心脏已摘除、腿部截肢）的扫描仪文字颜色。</ntconfig.entrydescription.removalcolor>
+
+<!-- Custom Category Color -->
+<ntconfig.entryname.customcolor>自定义类别颜色</ntconfig.entryname.customcolor>
+<ntconfig.style.customcolor>R,G,B</ntconfig.style.customcolor>
+<ntconfig.entrydescription.customcolor>自定义类别的扫描仪文字颜色。</ntconfig.entrydescription.customcolor>
+
+<!-- Included Vital Afflictions -->
+<ntconfig.entryname.vitalcategory>包含的危急病症</ntconfig.entryname.vitalcategory>
+<ntconfig.style.vitalcategory>identifier,identifier</ntconfig.style.vitalcategory>
+<ntconfig.entrydescription.vitalcategory>你可以添加或移除病症来自定义此列表。</ntconfig.entrydescription.vitalcategory>
+
+<!-- Included Removal Affictions -->
+<ntconfig.entryname.removalcategory>包含的器官摘除类病症</ntconfig.entryname.removalcategory>
+<ntconfig.style.removalcategory>identifier,identifier</ntconfig.style.removalcategory>
+<ntconfig.entrydescription.removalcategory>你可以添加或移除病症来自定义此列表。</ntconfig.entrydescription.removalcategory>
+
+<!-- Custom Affliction Category -->
+<ntconfig.entryname.customcategory>自定义病症类别</ntconfig.entryname.customcategory>
+<ntconfig.style.customcategory>identifier,identifier</ntconfig.style.customcategory>
+<ntconfig.entrydescription.customcategory>你可以添加或移除病症来自定义此列表。</ntconfig.entrydescription.customcategory>
+
+<!-- Ignored Afflictions -->
+<ntconfig.entryname.ignoredcategory>忽略的病症</ntconfig.entryname.ignoredcategory>
+<ntconfig.style.ignoredcategory>identifier,identifier</ntconfig.style.ignoredcategory>
+<ntconfig.entrydescription.ignoredcategory>添加到此类别的病症将被健康扫描仪忽略。</ntconfig.entrydescription.ignoredcategory>
+
+<ntconfigname_debugmode>调试模式</ntconfigname_debugmode>
+<ntconfigdescription_debugmode>更多日志！适用于调试或附加模组开发。</ntconfigdescription_debugmode>
+	
+<!-- =================== Common Item Price Multipliers =================== -->
+<ntconfig.entryname.header3>常见物品价格倍率</ntconfig.entryname.header3>
+<!-- Morphine -->
+<ntconfig.entryname.itemprice_antidama1>吗啡</ntconfig.entryname.itemprice_antidama1>
+
+<!-- Gypsum -->
+<ntconfig.entryname.itemprice_gypsum>石膏粉</ntconfig.entryname.itemprice_gypsum>
+
+<!-- Suture -->
+<ntconfig.entryname.itemprice_suture>缝合线</ntconfig.entryname.itemprice_suture>
+
+<!-- Tourniquet -->
+<ntconfig.entryname.itemprice_tourniquet>止血带</ntconfig.entryname.itemprice_tourniquet>
+
+<!-- Needle -->
+<ntconfig.entryname.itemprice_needle>气胸针</ntconfig.entryname.itemprice_needle>
+
+<!-- Drainage -->
+<ntconfig.entryname.itemprice_drainage>引流管</ntconfig.entryname.itemprice_drainage>
+
+<!-- Gel Coolant Pack -->
+<ntconfig.entryname.itemprice_gelipack>凝胶冷敷包</ntconfig.entryname.itemprice_gelipack>
+
+<!-- Antibiotic Ointment -->
+<ntconfig.entryname.itemprice_ointment>抗生素软膏</ntconfig.entryname.itemprice_ointment>
+
+<!-- Bandage -->
+<ntconfig.entryname.itemprice_antibleeding1>绷带</ntconfig.entryname.itemprice_antibleeding1>
+
+<!-- Plastiseal -->
+<ntconfig.entryname.itemprice_antibleeding2>可塑人造皮肤</ntconfig.entryname.itemprice_antibleeding2>
+
+<!-- Blood Packs -->
+<ntconfig.entryname.itemprice_bloodpacks>血袋</ntconfig.entryname.itemprice_bloodpacks>
+
+<!-- Empty Blood Pack -->
+<ntconfig.entryname.itemprice_emptybloodpack>空血袋</ntconfig.entryname.itemprice_emptybloodpack>
+
+<!-- Osteosynthesis Implants -->
+<ntconfig.entryname.itemprice_osteosynthesisimplants>接骨植入物</ntconfig.entryname.itemprice_osteosynthesisimplants>
+
+<!-- Spinal Cord Implants -->
+<ntconfig.entryname.itemprice_spinalimplant>脊髓植入物</ntconfig.entryname.itemprice_spinalimplant>
+
+<!-- =================== Bodypart Price Multipliers =================== -->
+<ntconfig.entryname.header4>身体部位价格倍率</ntconfig.entryname.header4>
+
+<!-- Arms -->
+<ntconfig.entryname.itemprice_arms>手臂</ntconfig.entryname.itemprice_arms>
+
+<!-- Legs -->
+<ntconfig.entryname.itemprice_legs>腿部</ntconfig.entryname.itemprice_legs>
+
+<!-- Bionic Arms -->
+<ntconfig.entryname.itemprice_bionicarms>仿生手臂</ntconfig.entryname.itemprice_bionicarms>
+
+<!-- Bionic Legs -->
+<ntconfig.entryname.itemprice_bioniclegs>仿生腿</ntconfig.entryname.itemprice_bioniclegs>
+
+<!-- Liver Transplant -->
+<ntconfig.entryname.itemprice_livertransplant>肝移植</ntconfig.entryname.itemprice_livertransplant>
+
+<!-- Lung Transplant -->
+<ntconfig.entryname.itemprice_lungtransplant>肺移植</ntconfig.entryname.itemprice_lungtransplant>
+
+<!-- Kidney Transplant -->
+<ntconfig.entryname.itemprice_kidneytransplant>肾移植</ntconfig.entryname.itemprice_kidneytransplant>
+
+<!-- Heart Transplant -->
+<ntconfig.entryname.itemprice_hearttransplant>心脏移植</ntconfig.entryname.itemprice_hearttransplant>
+
+<!-- =================== Gear Price Multipliers =================== -->
+<ntconfig.entryname.header5>装备价格倍率</ntconfig.entryname.header5>
+
+<!-- Health Scanner -->
+<ntconfig.entryname.itemprice_healthscanner>健康扫描仪</ntconfig.entryname.itemprice_healthscanner>
+
+<!-- Hematology Analyzer -->
+<ntconfig.entryname.itemprice_bloodanalyzer>血液分析仪</ntconfig.entryname.itemprice_bloodanalyzer>
+
+<!-- Manual Defibrillator -->
+<ntconfig.entryname.itemprice_defibrillator>手动除颤器</ntconfig.entryname.itemprice_defibrillator>
+
+<!-- Automated External Defibrillator -->
+<ntconfig.entryname.itemprice_aed>自动体外除颤器</ntconfig.entryname.itemprice_aed>
+
+<!-- BVM -->
+<ntconfig.entryname.itemprice_bvm>简易呼吸器</ntconfig.entryname.itemprice_bvm>
+
+<!-- AutoPulse -->
+<ntconfig.entryname.itemprice_autocpr>自动心肺复苏机</ntconfig.entryname.itemprice_autocpr>
+
+<!-- Refrigerated Crate -->
+<ntconfig.entryname.itemprice_organcrate>冷藏箱</ntconfig.entryname.itemprice_organcrate>
+
+<!-- Refrigerated Container -->
+<ntconfig.entryname.itemprice_organtoolbox>冷藏容器</ntconfig.entryname.itemprice_organtoolbox>
+
+<!-- Medical Container -->
+<ntconfig.entryname.itemprice_medtoolbox>医疗容器</ntconfig.entryname.itemprice_medtoolbox>
+
+<!-- Surgery Toolbox -->
+<ntconfig.entryname.itemprice_surgerytoolbox>手术工具箱</ntconfig.entryname.itemprice_surgerytoolbox>
+
+<!-- Surgery Toolbox (Kit) -->
+<ntconfig.entryname.itemprice_surgerytoolboxset>手术工具箱（套装）</ntconfig.entryname.itemprice_surgerytoolboxset>
+
+<!-- Medical Starter Crate -->
+<ntconfig.entryname.itemprice_medstartercrate>医疗初始补给箱</ntconfig.entryname.itemprice_medstartercrate>
+
+<!-- Bodybag -->
+<ntconfig.entryname.itemprice_bodybag>裹尸袋</ntconfig.entryname.itemprice_bodybag>
+
+<!-- Stasis Bag -->
+<ntconfig.entryname.itemprice_stasisbag>停滞袋</ntconfig.entryname.itemprice_stasisbag>
+
+<!-- Wheelchair -->
+<ntconfig.entryname.itemprice_wheelchair>轮椅</ntconfig.entryname.itemprice_wheelchair>
+
+<!-- Analgesic Tank -->
+<ntconfig.entryname.itemprice_analgesictank>镇痛气瓶</ntconfig.entryname.itemprice_analgesictank>
+
+<!-- Toxin Filter -->
+<ntconfig.entryname.itemprice_toxfilter>毒素过滤器</ntconfig.entryname.itemprice_toxfilter>
+
+<!-- Dialyzer -->
+<ntconfig.entryname.itemprice_dialyzer>透析器</ntconfig.entryname.itemprice_dialyzer>
+
+<!-- =================== Other Medicine Items Price Multipliers =================== -->
+<ntconfig.entryname.header6>其他药品价格倍率</ntconfig.entryname.header6>
+
+<!-- Saline -->
+<ntconfig.entryname.itemprice_antibloodloss1>生理盐水</ntconfig.entryname.itemprice_antibloodloss1>
+
+<!-- Opium -->
+<ntconfig.entryname.itemprice_opium>药用鸦片</ntconfig.entryname.itemprice_opium>
+
+<!-- Fentanyl -->
+<ntconfig.entryname.itemprice_antidama2>芬太尼</ntconfig.entryname.itemprice_antidama2>
+
+<!-- Ringer's Solution -->
+<ntconfig.entryname.itemprice_ringerssolution>林格氏液</ntconfig.entryname.itemprice_ringerssolution>
+
+<!-- Mannitol -->
+<ntconfig.entryname.itemprice_mannitol>甘露醇</ntconfig.entryname.itemprice_mannitol>
+
+<!-- Azathioprine -->
+<ntconfig.entryname.itemprice_immunosuppressant>硫唑嘌呤</ntconfig.entryname.itemprice_immunosuppressant>
+
+<!-- Thiamine -->
+<ntconfig.entryname.itemprice_thiamine>硫胺素</ntconfig.entryname.itemprice_thiamine>
+
+<!-- Streptokinase -->
+<ntconfig.entryname.itemprice_streptokinase>链激酶</ntconfig.entryname.itemprice_streptokinase>
+
+<!-- Naloxone -->
+<ntconfig.entryname.itemprice_antinarc>纳洛酮</ntconfig.entryname.itemprice_antinarc>
+
+<!-- Broad-Spectrum Antibiotics -->
+<ntconfig.entryname.itemprice_antibiotics>广谱抗生素</ntconfig.entryname.itemprice_antibiotics>
+
+<!-- Adrenaline -->
+<ntconfig.entryname.itemprice_adrenaline>肾上腺素</ntconfig.entryname.itemprice_adrenaline>
+
+<!-- Liquid Oxygenite -->
+<ntconfig.entryname.itemprice_liquidoxygenite>液态氧矿</ntconfig.entryname.itemprice_liquidoxygenite>
+
+<!-- Deusizine -->
+<ntconfig.entryname.itemprice_deusizine>神效剂</ntconfig.entryname.itemprice_deusizine>
+
+<!-- Antibiotic Glue -->
+<ntconfig.entryname.itemprice_antibleeding3>抗生素凝胶</ntconfig.entryname.itemprice_antibleeding3>
+
+<!-- Methamphetamine -->
+<ntconfig.entryname.itemprice_meth>兴奋粉剂</ntconfig.entryname.itemprice_meth>
+
+<!-- Hyperzine -->
+<ntconfig.entryname.itemprice_hyperzine>加速粉剂</ntconfig.entryname.itemprice_hyperzine>
+
+<!-- Haloperidol -->
+<ntconfig.entryname.itemprice_antipsychosis>氟哌啶醇</ntconfig.entryname.itemprice_antipsychosis>
+
+<!-- Anaparalyzant -->
+<ntconfig.entryname.itemprice_antiparalysis>麻痹治愈剂</ntconfig.entryname.itemprice_antiparalysis>
+
+<!-- Nitroglycerin -->
+<ntconfig.entryname.itemprice_nitroglycerin>硝化甘油</ntconfig.entryname.itemprice_nitroglycerin>
+
+<!-- =================== Surgical Tools Price Multipliers =================== -->
+<ntconfig.entryname.header7>手术工具价格倍率</ntconfig.entryname.header7>
+
+<!-- Hemostat -->
+<ntconfig.entryname.itemprice_advhemostat>止血钳</ntconfig.entryname.itemprice_advhemostat>
+
+<!-- Retractors -->
+<ntconfig.entryname.itemprice_advretractors>皮肤牵开器</ntconfig.entryname.itemprice_advretractors>
+
+<!-- Surgical Drill -->
+<ntconfig.entryname.itemprice_surgicaldrill>手术钻</ntconfig.entryname.itemprice_surgicaldrill>
+
+<!-- Surgical Saw -->
+<ntconfig.entryname.itemprice_surgerysaw>手术锯</ntconfig.entryname.itemprice_surgerysaw>
+
+<!-- Tweezers -->
+<ntconfig.entryname.itemprice_tweezers>镊子</ntconfig.entryname.itemprice_tweezers>
+
+<!-- Trauma Shears -->
+<ntconfig.entryname.itemprice_traumashears>创伤剪</ntconfig.entryname.itemprice_traumashears>
+
+<!-- Multipurpose Scalpel -->
+<ntconfig.entryname.itemprice_advscalpel>多用途手术刀</ntconfig.entryname.itemprice_advscalpel>
+
+<!-- =================== Item Changes ===================-->
+<ntconfig.entryname.header8>调整物品功能</ntconfig.entryname.header8>
+
+<!-- Osteosynthesis Implant Uses -->
+<ntconfig.entryname.osteoimplants_uses>接骨植入物使用次数</ntconfig.entryname.osteoimplants_uses>
+
+<!-- Spinal Cord Implant Uses -->
+<ntconfig.entryname.spinalimplants_uses>脊髓植入物使用次数</ntconfig.entryname.spinalimplants_uses>
+
+<!-- Enable Sodium Nitroprusside -->
+<ntconfig.entryname.donitroprusside>启用硝普钠</ntconfig.entryname.donitroprusside>
+<ntconfig.entrydescription.donitroprusside>此设置可随时更改。\n\n‖color:gui.green‖启用：‖end‖可以找到/购买/制作硝普钠。\n\n‖color:gui.red‖禁用：‖end‖无法找到/购买/制作硝普钠。</ntconfig.entrydescription.donitroprusside>
+
+<!-- Enable Organ Scalpels -->
+<ntconfig.entryname.doorganscalpels>启用器官摘取手术刀</ntconfig.entryname.doorganscalpels>
+<ntconfig.entrydescription.doorganscalpels>此设置可随时更改。\n\n‖color:gui.green‖启用：‖end‖可以找到/购买/制作器官摘取手术刀。\n\n‖color:gui.red‖禁用：‖end‖无法找到/购买/制作器官摘取手术刀。\n\n多用途手术刀不受此设置影响。</ntconfig.entrydescription.doorganscalpels>
+
+<!-- Enable Additional Surgery Table Healing -->
+<ntconfig.entryname.surgerytablehealsmore>手术台额外治疗</ntconfig.entryname.surgerytablehealsmore>
+<ntconfig.entrydescription.surgerytablehealsmore>此设置可随时更改。\n\n躺在手术台上时，手术台会额外治疗 Neurotrauma 的器官损伤。</ntconfig.entrydescription.surgerytablehealsmore>
+
+
+<!-- =================== Affliction Changes =================== -->
+<ntconfig.entryname.afflictionchanges>调整病症功能</ntconfig.entryname.afflictionchanges>
+
+<!-- Hardmode Aortic Rupture -->
+<ntconfig.entryname.hardmodeaorticrupture>主动脉破裂困难模式</ntconfig.entryname.hardmodeaorticrupture>
+<ntconfig.entrydescription.hardmodeaorticrupture>此设置可随时更改。\n\n‖color:gui.green‖启用：‖end‖主动脉破裂现在需要医用支架和血管内球囊才能治愈；同时这些物品可被找到/购买/制作。\n\n‖color:gui.red‖禁用：‖end‖主动脉破裂只需切开/缝合手术即可治愈；同时医用支架和血管内球囊无法被找到/购买/制作。</ntconfig.entrydescription.hardmodeaorticrupture>
+
+<!-- Open Close Tamponade -->
+<ntconfig.entryname.openclosetamponade>切开/缝合手术治疗心脏压塞</ntconfig.entryname.openclosetamponade>
+<ntconfig.entrydescription.openclosetamponade>此设置可随时更改。\n\n‖color:gui.green‖启用：‖end‖心脏压塞只需切开/缝合手术即可治愈。\n\n‖color:gui.red‖禁用：‖end‖心脏压塞只能在切开/缝合手术中通过引流管治愈。</ntconfig.entrydescription.openclosetamponade>
+
+<!-- Additional Matriarch Genes Healing -->
+<ntconfig.entryname.extramatriarchhealing>锤头煞母皇基因额外治疗</ntconfig.entryname.extramatriarchhealing>
+<ntconfig.entrydescription.extramatriarchhealing>此设置可随时更改。\n\n使锤头煞母皇基因可治疗 Neurotrauma 的器官损伤，效果随基因强度提升。</ntconfig.entrydescription.extramatriarchhealing>
+
+<!-- =================== EXPERIMENTAL =================== -->
+
+<ntconfigname_header9>实验性设置</ntconfigname_header9>
+
+<ntconfigname_description1>以下设置定义每个更新周期之间的时间（单位为刻，每秒60刻）。病症按“重要程度”分为不同的优先级。修改这些数值可能导致意外行为，请仅在你清楚自己在做什么时才修改！</ntconfigname_description1>
+<ntconfigname_description2></ntconfigname_description2>
+
+<ntconfigname_updateinterval_high>更新间隔（高优先级病症）</ntconfigname_updateinterval_high>
+<ntconfigname_updateinterval_medium>更新间隔（中优先级病症）</ntconfigname_updateinterval_medium>
+<ntconfigname_updateinterval_low>更新间隔（低优先级病症）</ntconfigname_updateinterval_low>
+<ntconfigname_updateinterval_monster>更新间隔（怪物）</ntconfigname_updateinterval_monster>
+
+<ntconfigdescription_updateinterval_high></ntconfigdescription_updateinterval_high>
+<ntconfigdescription_updateinterval_medium></ntconfigdescription_updateinterval_medium>
+<ntconfigdescription_updateinterval_low></ntconfigdescription_updateinterval_low>
+<ntconfigdescription_updateinterval_monster></ntconfigdescription_updateinterval_monster>
+
+<ntconfig.entryname.reviveexcluded>复活时保留的病症</ntconfig.entryname.reviveexcluded>
+<ntconfig.style.reviveexcluded>identifier,identifier</ntconfig.style.reviveexcluded>
+<ntconfig.entrydescription.reviveexcluded>使用 revive 命令复活时，此列表中的病症‖color:gui.red‖不会‖end‖被移除。</ntconfig.entrydescription.reviveexcluded>
+
+
+</infotexts>
