@@ -101,4 +101,5 @@ public static class HarmonyPatches
     {
         BurningPatch.Postfix_ApplyStatusEffects(__instance, actionType, deltaTime);
     }
+
 }

@@ -1,7 +1,62 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Override>
   <Afflictions>
-    <!-- As a rule of thumb, Symptoms visible in the Health UI aren't visible on the Scanner to reduce clutter. -->
+
+	  <Symptadadomadada
+  name="Test Sympatom"
+  description=""
+  identifier="test_syamptom"
+      
+  healableinmedicalclinic="false"
+  limbspecific="false"
+  indicatorlimb="Head"
+  iconcolors="255,90,0,255;255,90,0,255"
+      
+  showinhealthscannerthreshold="999"
+  showiconthreshold="0"
+  maxstrength="100">
+
+		  <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,0" sheetelementsize="128,128" origin="0,0"/>
+	  </Symptadadomadada>
+
+	  <!-- As a rule of thumb, Symptoms visible in the Health UI aren't visible on the Scanner to reduce clutter. -->
+	<!-- Cough. Visible in Health UI. -->
+	<Symptom
+	name="Test Symptom"
+	description=""
+	identifier="test_symptom"
+      
+	healableinmedicalclinic="false"
+	limbspecific="false"
+	indicatorlimb="Head"
+	iconcolors="255,90,0,255;255,90,0,255"
+      
+	showinhealthscannerthreshold="999"
+	showiconthreshold="0"
+	maxstrength="100">
+		
+	<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,0" sheetelementsize="128,128" origin="0,0"/>
+	</Symptom>
+
+	  <Symptom
+      name="Test Symptom2"
+      description=""
+      identifier="test_symptom2"
+      
+      healableinmedicalclinic="false"
+      limbspecific="false"
+      indicatorlimb="Head"
+      iconcolors="255,90,0,255;255,90,0,255"
+      
+      showinhealthscannerthreshold="999"
+      showiconthreshold="0"
+      maxstrength="100">
+
+		  <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,0" sheetelementsize="128,128" origin="0,0"/>
+	  </Symptom>
+
+
+	  <!-- As a rule of thumb, Symptoms visible in the Health UI aren't visible on the Scanner to reduce clutter. -->
     <!-- Cough. Visible in Health UI. -->
     <Affliction
       name=""
@@ -10,7 +65,7 @@
       
       healableinmedicalclinic="false"
       limbspecific="false"
-      indicatorlimb="Head"
+      indicatorlimb="Head" 
       iconcolors="255,90,0,255;255,90,0,255"
       
       showinhealthscannerthreshold="999"

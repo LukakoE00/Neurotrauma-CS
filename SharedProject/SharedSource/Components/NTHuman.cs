@@ -32,7 +32,6 @@ public class NTHuman
 
     public Dictionary<String, int> AffDelay {  get; private set; }
 
-    private NTSymptomsStorage Symptoms;
     public Character Human {  get; private set; }
 
     public CharacterTags Tags { get; private set; }
@@ -42,7 +41,6 @@ public class NTHuman
     public NTHuman(Character Human)
     {
         this.Human = Human;
-        this.Symptoms = new NTSymptomsStorage(this);
 
         this.AffDelay = new Dictionary<String, int>();
 
@@ -50,6 +48,8 @@ public class NTHuman
         this.FloatStats = new Dictionary<String, float>();
 
         this.Tags = new CharacterTags();
+
+        _InitalizeSymptomList();
 
         NTHumans.Add(Human, this);
 
@@ -339,7 +339,7 @@ public class NTHuman
     /// <param name="AfflictionsList">The list of affliction IDs with their target LimbType</param>
     public void UpdateAfflictions(List<KeyValuePair<string, LimbType>> AfflictionsList, float deltaTime)
     {
-        this.UpdateSymptoms();
+        TickSymptoms();
 
         EventService.Call("Neurotrauma.HumanUpdate.UpdateAfflictions", this, AfflictionsList, deltaTime);
 
@@ -470,7 +470,7 @@ public class NTHuman
             return;
         }
 
-        this.SetSymptomTrue(aff, Duration, Limb);
+        SetSymptomTrue(aff, Duration, Limb);
     }
 
     /// <summary>
@@ -490,7 +490,7 @@ public class NTHuman
             return;
         }
 
-        this.Symptoms.AddSymptom(Affliction, Duration, Limb);
+        _AddSymptom(Affliction, Duration, Limb);
     }
 
     /// <summary>
@@ -506,7 +506,7 @@ public class NTHuman
             return;
         }
 
-        this.SetSymptomFalse(aff, Limb);
+        SetSymptomFalse(aff, Limb);
     }
 
     /// <summary>
@@ -520,16 +520,17 @@ public class NTHuman
             return;
         }
 
-        this.Symptoms.RemoveSymptom(Affliction, Limb);
-
+        if (!LimbSymptomStorage.ContainsKey(Limb)) return;
+        if (LimbSymptomStorage[Limb].ContainsKey(Affliction.ID)) { return; }
+        LimbSymptomStorage[Limb].Remove(Affliction.ID);
+        SymptomList.Remove(Affliction);
     }
 
     /// <summary>
     /// Checks if a symptom is present. The LimbType is only relevant if the affliction is limbspecific.
     /// </summary>
-    public bool HasSymptom(String AfflictionID, LimbType Limb = LimbType.None)
+    public bool HasSymptom(string AfflictionID, LimbType Limb = LimbType.None)
     {
-
         NTAfflictionPrefab? aff = Initialization.NTAfflLoader.Get(AfflictionID);
 
         if (aff == null)
@@ -554,50 +555,74 @@ public class NTHuman
 
         if (Affliction.LimbSpecific == false) Limb = LimbType.None;
 
-        return this.Symptoms.HasSymptom(Affliction, Limb);
+        if (!LimbSymptomStorage.ContainsKey(Limb)) return false;
+
+        return LimbSymptomStorage[Limb].ContainsKey(Affliction.ID);
 
     }
+
+    private Dictionary<NTAfflictionPrefab, Symptom> SymptomList = new Dictionary<NTAfflictionPrefab, Symptom>();
+    private Dictionary<LimbType, Dictionary<string, NTAfflictionPrefab>> LimbSymptomStorage = new() {};
+    private Dictionary<string, NTAfflictionPrefab> HeadSymptomStorage = new() { };
+    private Dictionary<string, NTAfflictionPrefab> TorsoSymptomStorage = new() { };
+    private Dictionary<string, NTAfflictionPrefab> LeftArmSymptomStorage = new() { };
+    private Dictionary<string, NTAfflictionPrefab> RightArmSymptomStorage = new() { };
+    private Dictionary<string, NTAfflictionPrefab> LeftLegSymptomStorage = new() { };
+    private Dictionary<string, NTAfflictionPrefab> RightLegSymptomStorage = new() { };
+
 
     /// <summary>
     /// This counts down the duration of every symptoms and remove the ones where duration reaches 0.
     /// </summary>
-    public void UpdateSymptoms()
+    public void TickSymptoms()
     {
-        EventService.Call("Neurotrauma.HumanUpdate.UpdateSymptoms", this);
-        this.Symptoms.UpdateSymptoms();
-    }
-
-
-    // TODO: find a better name and maybe make a better system but this will have to do for now
-    private class NTSymptomsStorage
-    {
-        private NTHuman Human;
-
-        Dictionary<string,Symptom> HeadSymptoms = new() { };
-        Dictionary<string, Symptom> TorsoSymptoms = new() { };
-        Dictionary<string, Symptom> LeftArmSymptoms = new() { };
-        Dictionary<string, Symptom> RightArmSymptoms = new() { };
-        Dictionary<string, Symptom> LeftLegSymptoms = new() { };
-        Dictionary<string, Symptom> RightLegSymptoms = new() { };
-        private Dictionary<LimbType, Dictionary<string, Symptom>> Symptoms = new() {};
-
-        public void AddSymptom(NTAfflictionPrefab Aff, int Duration, LimbType limb)
+        foreach (KeyValuePair<NTAfflictionPrefab, Symptom> kvp in SymptomList)
         {
-            Symptoms[LimbType.Head] = HeadSymptoms;
-            AfflictionPrefab.Prefabs.TryGet(Aff.ID, out AfflictionPrefab? Prefab);
-
-            if (Prefab == null)
-            {
-                return;
-            }
-
-            Symptom NewSymptom = new(Prefab,100f,Duration);
-
-            Human.Human.CharacterHealth.AddAffliction(NewSymptom,false);
-
-            Symptoms[limb]
+            kvp.Value?.Tick();
         }
     }
+
+    private void _InitalizeSymptomList()
+    {
+        LimbSymptomStorage = new() {{ LimbType.Head,    HeadSymptomStorage },    { LimbType.Torso, TorsoSymptomStorage }, 
+                                    { LimbType.LeftArm, LeftArmSymptomStorage }, { LimbType.RightArm, RightArmSymptomStorage }, 
+                                    { LimbType.LeftLeg, LeftLegSymptomStorage }, { LimbType.RightLeg, RightLegSymptomStorage } };
+    }
+
+    /// <summary>
+    /// Adds a Symptom Affliction to the character
+    /// </summary>
+    /// <param name="Aff"></param>
+    /// <param name="Duration"></param>
+    /// <param name="limb"></param>
+    private void _AddSymptom(NTAfflictionPrefab Aff, int Duration, LimbType limb)
+    {
+
+        AfflictionPrefab.Prefabs.TryGet(Aff.ID, out AfflictionPrefab? Prefab);
+
+        if (Prefab == null)
+        {
+            return;
+        }
+
+        Symptom NewSymptom = new(Prefab, 100f, Duration);
+        Limb CharacterLimb = HF.GetCharacterLimb(Human, limb);
+
+        if (!LimbSymptomStorage.ContainsKey(limb)) return;
+
+        if (CharacterLimb == null)
+        {
+            return;
+        }
+
+        Human.CharacterHealth.ApplyAffliction(CharacterLimb, NewSymptom);
+
+        SymptomList[Aff] = NewSymptom;
+        LimbSymptomStorage[limb][Aff.ID] = Aff;
+
+    }
+
+
 
     #endregion
 

@@ -10,8 +10,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\AssemblySettings.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Afflictions\Symptom.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)sharedsource\components\afflictions\Amputations.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Afflictions\Symptom\SymptomPrefab.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Afflictions\Symptom\Symptom.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Afflictions\Amputations.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Config\ConfigNetworking.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Config\ConfigPresets.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)sharedsource\harmonypatches\HarmonyRegisters.cs" />
