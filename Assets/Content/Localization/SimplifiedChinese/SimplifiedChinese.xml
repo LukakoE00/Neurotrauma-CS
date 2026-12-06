@@ -1767,6 +1767,6 @@
 
 <!-- ================== HEALTH SCANNER TEXTS =================-->
 <!-- message to translators: keep the [name] and [limb] placeholders untranslated; you may reorder them freely-->
-<ntscan.header>正在扫描患者 [name] 的 [limb]：</ntscan.header>
+<ntscan.header>[name] 的 [limb] 状态读数：</ntscan.header>
 <ntscan.nothing>一切正常！干得好！</ntscan.nothing>
 </infotexts>
