@@ -1,5 +1,6 @@
-using Neurotrauma;
+using Barotrauma;
 using Barotrauma.Items.Components;
+using Neurotrauma;
 
 [HarmonyPatch]
 public static class HarmonyPatches
@@ -100,6 +101,24 @@ public static class HarmonyPatches
     private static void ApplyStatusEffects_Postfix(Character __instance, ActionType actionType, float deltaTime)
     {
         BurningPatch.Postfix_ApplyStatusEffects(__instance, actionType, deltaTime);
+    }
+
+
+    // Knees on the ground hands in the air patch (symptom)
+    [HarmonyPatch(typeof(CharacterHealth), "ApplyAffliction", new Type[] { typeof(Limb), typeof(Affliction) , typeof(bool), typeof(bool) , typeof(bool) }), HarmonyPrefix]
+    private static bool ConvertAfflictionToSymptom_PreFix(CharacterHealth __instance, Limb targetLimb, Affliction affliction, bool allowStacking = true, bool ignoreUnkillability = false, bool recalculateVitality = true)
+    {
+
+        if ((!(affliction is Symptom)) && affliction.Prefab.AfflictionType == "nt_symptom")
+        {
+            HF.Print($"Aff Type of {affliction}: {affliction.Prefab.AfflictionType}");
+
+            Symptom ReplacementSym = new(affliction.Prefab, affliction.Strength, 2);
+            __instance.ApplyAffliction(targetLimb, ReplacementSym, allowStacking, ignoreUnkillability, recalculateVitality);
+
+            return false; // Prevent execution
+        }
+        return true;
     }
 
 }

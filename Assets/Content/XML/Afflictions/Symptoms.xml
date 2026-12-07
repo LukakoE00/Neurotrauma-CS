@@ -2,61 +2,7 @@
 <Override>
   <Afflictions>
 
-	  <Symptadadomadada
-  name="Test Sympatom"
-  description=""
-  identifier="test_syamptom"
-      
-  healableinmedicalclinic="false"
-  limbspecific="false"
-  indicatorlimb="Head"
-  iconcolors="255,90,0,255;255,90,0,255"
-      
-  showinhealthscannerthreshold="999"
-  showiconthreshold="0"
-  maxstrength="100">
-
-		  <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,0" sheetelementsize="128,128" origin="0,0"/>
-	  </Symptadadomadada>
-
-	  <!-- As a rule of thumb, Symptoms visible in the Health UI aren't visible on the Scanner to reduce clutter. -->
-	<!-- Cough. Visible in Health UI. -->
-	<Symptom
-	name="Test Symptom"
-	description=""
-	identifier="test_symptom"
-      
-	healableinmedicalclinic="false"
-	limbspecific="false"
-	indicatorlimb="Head"
-	iconcolors="255,90,0,255;255,90,0,255"
-      
-	showinhealthscannerthreshold="999"
-	showiconthreshold="0"
-	maxstrength="100">
-		
-	<icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,0" sheetelementsize="128,128" origin="0,0"/>
-	</Symptom>
-
-	  <Symptom
-      name="Test Symptom2"
-      description=""
-      identifier="test_symptom2"
-      
-      healableinmedicalclinic="false"
-      limbspecific="false"
-      indicatorlimb="Head"
-      iconcolors="255,90,0,255;255,90,0,255"
-      
-      showinhealthscannerthreshold="999"
-      showiconthreshold="0"
-      maxstrength="100">
-
-		  <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,0" sheetelementsize="128,128" origin="0,0"/>
-	  </Symptom>
-
-
-	  <!-- As a rule of thumb, Symptoms visible in the Health UI aren't visible on the Scanner to reduce clutter. -->
+	<!-- As a rule of thumb, Symptoms visible in the Health UI aren't visible on the Scanner to reduce clutter. -->
     <!-- Cough. Visible in Health UI. -->
     <Affliction
       name=""
@@ -65,6 +11,7 @@
       
       healableinmedicalclinic="false"
       limbspecific="false"
+	  type="nt_symptom"
       indicatorlimb="Head" 
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -89,6 +36,7 @@
       
       healableinmedicalclinic="false"
       limbspecific="false"
+	  type="nt_symptom"
       indicatorlimb="Torso"
       iconcolors="200,195,195,255;200,195,195,255"
       
@@ -111,7 +59,8 @@
       identifier="lightheadedness"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" 
+	  type="nt_symptom"
       indicatorlimb="Head"
       grainburst="3"
       iconcolors="255,90,0,255;255,90,0,255"
@@ -130,7 +79,7 @@
       identifier="blurredvision"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Head"
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -148,7 +97,7 @@
       identifier="confusion"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Head"
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -166,7 +115,7 @@
       identifier="headache"
 
       healableinmedicalclinic="false"
-      type="pain"
+      type="nt_symptom"
       limbspecific="false"
       indicatorlimb="Head"
       grainburst="3"
@@ -186,7 +135,7 @@
       identifier="legswelling"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="RightLeg"
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -204,7 +153,7 @@
       identifier="weakness"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="RightArm"
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -227,7 +176,7 @@
       identifier="wheezing"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Torso"
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -245,7 +194,7 @@
       identifier="vomiting"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       treatmentthreshold="1000"
       karmachangeonapplied="-0.1"
       iconcolors="255,90,0,255;255,90,0,255"
@@ -299,7 +248,7 @@
       identifier="vomitingblood"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       treatmentthreshold="1000"
       karmachangeonapplied="-0.1"
       damageoverlayalpha="0"
@@ -353,7 +302,7 @@
       identifier="fever"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Torso"
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -371,7 +320,7 @@
       identifier="abdominaldiscomfort"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Torso"
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -389,7 +338,7 @@
       identifier="bloating"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Torso"
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -407,7 +356,7 @@
       identifier="jaundice"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Torso"
       iconcolors="195,195,60,255;195,195,60,255"
       
@@ -426,7 +375,7 @@
       identifier="sweating"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Torso"
       iconcolors="255,90,0,255;255,90,0,255"
 
@@ -446,7 +395,7 @@
       identifier="palpitations"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Torso"
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -464,7 +413,7 @@
       identifier="unconsciousness"
       
       healableinmedicalclinic="false"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Head"
 
       showinhealthscannerthreshold="999"
@@ -525,7 +474,7 @@
       
       healableinmedicalclinic="false"
       targets="human"
-      limbspecific="false"
+      limbspecific="false" type="nt_symptom"
       indicatorlimb="Head"
       iconcolors="255,90,0,255;255,90,0,255"
       
@@ -543,7 +492,7 @@
         identifier="nausea_nt"
         
         healableinmedicalclinic="false"
-        limbspecific="false"
+        limbspecific="false" type="nt_symptom"
         treatmentthreshold="1000"
         karmachangeonapplied="-0.1"
         iconcolors="255,90,0,255;255,90,0,255"
@@ -567,7 +516,7 @@
       identifier="chestpain"
 
       healableinmedicalclinic="false"
-      type="pain"
+      type="nt_symptom"
       targets="human"
       limbspecific="false"
       iconcolors="255,90,0,255;255,90,0,255"
@@ -586,7 +535,7 @@
       identifier="abdominalpain"
 
       healableinmedicalclinic="false"
-      type="pain"
+      type="nt_symptom"
       targets="human"
       limbspecific="false"
       iconcolors="255,90,0,255;255,90,0,255"
@@ -630,7 +579,7 @@
 	identifier="triggersym_respiratoryarrest"
 
 	healableinmedicalclinic="false"
-	type="triggersym"
+	type="nt_symptom"
 	targets="human"
 	limbspecific="false"
 	iconcolors="255,90,0,255;255,90,0,255"
@@ -648,7 +597,7 @@
 	identifier="triggersym_seizure"
 
 	healableinmedicalclinic="false"
-	type="triggersym"
+	type="nt_symptom"
 	targets="human"
 	limbspecific="false"
 	iconcolors="255,90,0,255;255,90,0,255"
@@ -666,7 +615,7 @@
 	identifier="triggersym_stroke"
 
 	healableinmedicalclinic="false"
-	type="triggersym"
+	type="nt_symptom"
 	targets="human"
 	limbspecific="false"
 	iconcolors="255,90,0,255;255,90,0,255"
@@ -684,7 +633,7 @@
 	identifier="triggersym_coma"
 
 	healableinmedicalclinic="false"
-	type="triggersym"
+	type="nt_symptom"
 	targets="human"
 	limbspecific="false"
 	iconcolors="255,90,0,255;255,90,0,255"
@@ -702,7 +651,7 @@
 	identifier="triggersym_cardiacarrest"
 
 	healableinmedicalclinic="false"
-	type="triggersym"
+	type="nt_symptom"
 	targets="human"
 	limbspecific="false"
 	iconcolors="255,90,0,255;255,90,0,255"

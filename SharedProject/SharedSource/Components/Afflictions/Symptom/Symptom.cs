@@ -7,7 +7,7 @@ namespace Neurotrauma;
 public partial class Symptom : Affliction
 {
 
-    public readonly SymptomPrefab ?SymPrefab;
+    public readonly AfflictionPrefab? SymPrefab;
     private Character character;
     private NTHuman ?ntHuman;
 
@@ -26,9 +26,9 @@ public partial class Symptom : Affliction
 
     public Symptom(AfflictionPrefab prefab, float strength, float symptomDuration) : base(prefab, strength)
     {
-        HF.Print("Symptom test!");
+        HF.Print($"Symptom test! {prefab.Name}");
 
-        SymPrefab = prefab as SymptomPrefab;
+        SymPrefab = prefab;
         SymptomDuration = symptomDuration;
 
         if (SymPrefab == null)
