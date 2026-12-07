@@ -281,6 +281,7 @@ public class NTItemsData
             "afringerssolution",
             "afpressuredrug",
             "afopioid",
+            "afmannitol",
             "afanaesthetic"
         ]);
 
@@ -1193,18 +1194,13 @@ public class NTItemsData
             if (userLang == null) userLang = new LanguageIdentifier("English".ToIdentifier());
 
             // Print readout of afflictions
+            string baseColorTag = $"‖color:{baseColor.R},{baseColor.G},{baseColor.B}‖";
             string startReadout =
-                $"‖color:{baseColor.R},{baseColor.G},{baseColor.B}‖" +
-                HF.GetText("ntscan.text1",(LanguageIdentifier) userLang) +
-                "‖color:end‖" +
-                $"‖color:{nameColor.R},{nameColor.G},{nameColor.B}‖" +
-                infos.target.Human.Name +
-                "‖color:end‖" +
-                $"‖color:{baseColor.R},{baseColor.G},{baseColor.B}‖" +
-                HF.GetText("ntscan.text2", (LanguageIdentifier)userLang) +
-                HF.LimbToString(limbType) +
-                ":\n" +
-                "‖color:end‖";
+                baseColorTag +
+                HF.GetText("ntscan.header", (LanguageIdentifier)userLang)
+                    .Replace("[limb]", HF.LimbToString(limbType) ?? "")
+                    .Replace("[name]", $"‖color:end‖‖color:{nameColor.R},{nameColor.G},{nameColor.B}‖{infos.target.Human.Name}‖color:end‖{baseColorTag}") +
+                "\n‖color:end‖";
 
             var afflictionList = infos.target.Human.CharacterHealth.GetAllAfflictions();
             int afflictionsDisplayed = 0;
@@ -1593,23 +1589,6 @@ public class NTItemsData
             HF.AddAfflictionLimb(infos.target.Human, "suturedw", infos.targetLimb.type, (float)healeddamage, infos.user.Human);
 
             HF.GiveSkillScaled(infos.user.Human, "medical".ToIdentifier(), (float)healeddamage * 100);
-
-            
-
-            // A slight delay is needed for the Surgery afflictions to clear themselves.
-            if (HF.HasAfflictionLimb(infos.target.Human, "sawedbones", infos.targetLimb.type, 100))
-            {
-                if (!infos.target.Human.IsHuman)
-                {
-                    HF.AddAffliction(infos.target.Human, "sawedbones", -200, infos.user.Human);
-                    return;
-                }
-
-                LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
-                {
-                    HF.AmputateLimbAndGenerateItem(infos.user.Human, infos.targetLimb.type, infos.target.Human);
-                }, 1);
-            }
 
             HF.AddAffliction(infos.target.Human, "tshocktimeout", -100, infos.user.Human);
 
@@ -2012,6 +1991,12 @@ public class NTItemsData
             {
                 if (infos.targetLimb.type != LimbType.Torso)
                 {
+                    if (HF.HasAfflictionLimb(infos.target.Human, "sawedbones", infos.targetLimb.type, 100f) && !(HF.LimbIsAmputated(infos.target.Human, infos.targetLimb.type)))
+                    {
+                        HF.AmputateLimbAndGenerateItem(infos.user.Human, infos.targetLimb.type, infos.target.Human);
+                        return;
+                    }
+
                     HF.AddAfflictionLimb(infos.target.Human, "sawedbones", infos.targetLimb.type, 1f + HF.GetSurgerySkill(infos.user.Human) / 2f, infos.user.Human);
                 }
             }

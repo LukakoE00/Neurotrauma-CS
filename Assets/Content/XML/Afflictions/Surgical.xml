@@ -266,10 +266,10 @@
     description=""
     identifier="caviclean"
       
-    healableinmedicalclinic="true"
+    healableinmedicalclinic="false"
     isbuff="true"
     limbspecific="true"
-      iconcolors="84,211,211,255;84,211,211,255"
+    iconcolors="84,211,211,255;84,211,211,255"
       
     showinhealthscannerthreshold="999"
     showiconthreshold="0"

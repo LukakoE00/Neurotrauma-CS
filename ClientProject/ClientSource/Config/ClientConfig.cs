@@ -440,14 +440,18 @@ namespace Neurotrauma
                 var ResetCell = new GUILayoutGroup(new RectTransform(new Vector2(ResetWidth, 0.6f), Row.RectTransform), isHorizontal: true);
                 var SpacerCell = new GUILayoutGroup(new RectTransform(new Vector2(ResetWidth, 0.6f), Row.RectTransform), isHorizontal: true);
 
+                float Min = entry.Range?.Length > 0 ? entry.Range[0] : 0f;
+                float Max = entry.Range?.Length > 1 ? entry.Range[1] : 100f;
+
                 var Label = entry.Name;
 
                 if (entry.Type == ConfigEntryType.Float && entry.Range != null && entry.Range.Length >= 2)
                 {
-                    Label += $" ({entry.Range[0]} - {entry.Range[1]})";
+                    Label += $" ({Min} - {Max})";
                 }
 
-                float DefaultValue = (float)entry.Default;
+                float DefaultValue = Convert.ToSingle(entry.Default);
+                float CurrentValue = Math.Clamp(Convert.ToSingle(entry.Value ?? entry.Default), Min, Max);
 
                 var LabelBlock = new GUITextBlock(new RectTransform(new Vector2(1f, 0.6f), TextCell.RectTransform), Label)
                 {
@@ -461,14 +465,16 @@ namespace Neurotrauma
 
                 var Scalar = new GUINumberInput(new RectTransform(new Vector2(1f, 0.6f), ScalarCell.RectTransform), NumberType.Float)
                 {
-                    MinValueFloat = entry.Range[0],
-                    MaxValueFloat = entry.Range[1],
-                    FloatValue = (float)entry.Value,
+                    MinValueFloat = Min,
+                    MaxValueFloat = Max,
                     ValueStep = 0.1f,
                     Enabled = !EntryLocked
                 };
 
-                GUIComponents.ApplyDefaultColour(LabelBlock, (float)entry.Value == DefaultValue);
+                Scalar.FloatValue = CurrentValue > Min ? Min : Max;
+                Scalar.FloatValue = CurrentValue;
+
+                GUIComponents.ApplyDefaultColour(LabelBlock, CurrentValue == DefaultValue);
 
                 Scalar.OnValueChanged += input =>
                 {
@@ -482,7 +488,10 @@ namespace Neurotrauma
                 {
                     var ResetButton = GUIComponents.CreateResetButton(ResetCell.RectTransform, () =>
                     {
-                        Scalar.FloatValue = DefaultValue;
+                        float ResetTarget = Math.Clamp(DefaultValue, Min, Max);
+
+                        Scalar.FloatValue = ResetTarget > Min ? Min : Max;
+                        Scalar.FloatValue = ResetTarget;
                         NTConfig.Set(key, DefaultValue);
 
                         GUIComponents.ApplyDefaultColour(LabelBlock, true);
@@ -793,7 +802,12 @@ namespace Neurotrauma
                 {
                     string StyleSuffix = entry.Style.IsNullOrWhiteSpace() ? string.Empty : $" ({entry.Style})";
 
-                    var Label = new GUITextBlock(new RectTransform(new Vector2(1f, 0.05f), PageListBox.Content.RectTransform), $"{entry.Name}{StyleSuffix}")
+                    var LabelRow = new GUILayoutGroup(new RectTransform(new Vector2(1f, 0.05f), PageListBox.Content.RectTransform), isHorizontal: true)
+                    {
+                        RelativeSpacing = 0.01f
+                    };
+
+                    var Label = new GUITextBlock(new RectTransform(new Vector2(0.9f, 1f), LabelRow.RectTransform), $"{entry.Name}{StyleSuffix}")
                     {
                         CanBeFocused = false,
                         TextAlignment = Alignment.Center,
@@ -831,7 +845,9 @@ namespace Neurotrauma
 
                     if (entry.Resettable)
                     {
-                        var ResetButton = GUIComponents.CreateResetButton(Input.RectTransform, () =>
+                        var ResetCell = new GUILayoutGroup(new RectTransform(new Vector2(1f, 1f), LabelRow.RectTransform, scaleBasis: ScaleBasis.BothHeight));
+
+                        var ResetButton = GUIComponents.CreateResetButton(ResetCell.RectTransform, () =>
                         {
                             GUIComponents.ResetStringValue(Identifier, entry, Input);
                             GUIComponents.ApplyDefaultColour(Label, true);
