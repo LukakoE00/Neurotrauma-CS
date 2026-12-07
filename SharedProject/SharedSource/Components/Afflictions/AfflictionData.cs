@@ -2446,7 +2446,12 @@ public class NTAfflictionsToAdd
                // Internal Damage if no cast
                if ((!HasCast) && (!C.GetBoolStat("sedated")) && (HF.LimbIsExtremity(Limb) || (!HasBandage)))
                {
-                   C.SetSymptomTrue("intensepain", 2, Limb);
+                   // No pain if unconscious
+                   if (C.GetAfflictionStrength("unconsciousness") <= 0)
+                   {
+                       C.SetSymptomTrue("intensepain", 2, Limb);
+                   }
+
                    C.AddAfflictionLimb("internaldamage", Limb, 0.1f * dT);
                }
            })
