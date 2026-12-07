@@ -281,6 +281,7 @@ public class NTItemsData
             "afringerssolution",
             "afpressuredrug",
             "afopioid",
+            "afmannitol",
             "afanaesthetic"
         ]);
 
