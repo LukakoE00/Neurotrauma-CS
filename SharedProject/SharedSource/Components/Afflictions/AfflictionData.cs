@@ -2345,7 +2345,7 @@ public class NTAfflictionsToAdd
         // Not constant; gets applied by other sources.
         // Type: Limb Specific, Basegame Override
         // Caused By: Damage, failed skill checks.
-        // Effects: Blood Loss (Hardcoded?)
+        // Effects: Blood Loss
         AfflictionsToAdd.Add(
             builder.New("bleeding")
             .IsLimbSpecific(true)
@@ -2354,6 +2354,11 @@ public class NTAfflictionsToAdd
                 float str = C.GetAfflictionStrengthLimb(ID, Limb);
 
                 if (!(str > 0)) return;
+
+                if (str > 80)
+                {
+                    HF.ArteryCutLimb(C.Human, Limb);
+                }
 
                 if (!C.HasAfflictionLimb("tourniqueted", Limb))
                 {
@@ -2804,7 +2809,7 @@ public class NTAfflictionsToAdd
                 float ForeignBodyAbove20 = str >= 20 ? str : 0;
                 float ForeignBodyCutChance = (float) Math.Pow(ForeignBodyAbove20 / 100, 6) * 0.5f;
 
-                if (C.GetAfflictionStrengthLimb("bleeding", Limb) > 80 || HF.Chance(ForeignBodyCutChance))
+                if (HF.Chance(ForeignBodyCutChance))
                 {
                     HF.ArteryCutLimb(C.Human, Limb);
                 }
