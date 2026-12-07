@@ -1050,7 +1050,7 @@ public class NTAfflictionsToAdd
 
                 // Effects:
                 // Reduce Cardiac Arrest
-                C.AddAffliction("cardiacarrest", -2f * dT * multiplier);
+                C.AddAffliction("cardiacarrest", -20f * dT * multiplier);
 
                 // Reduce Fibrillation
                 C.AddAffliction("fibrillation", -1f * dT * multiplier);
