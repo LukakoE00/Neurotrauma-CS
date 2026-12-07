@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<infotexts language="Italian" nowhitespace="false" translatedname="Italiano">
+	<!-- Because baro is a bitch, it "randomizes" the files(mods) loaded, so sometimes descriptions can end up being vanilla, -->
+	<!-- and sometimes end up being from NTCS. This happens if another mod also overrides basic items (such as 32x stacks) -->
+	<!-- this is to specifically show baro where to look for descriptions so it won't have a stroke trying to decide between NTCS and Vanilla descriptions -->
+	
+	<!-- Blood Pack O- -->
+	<entityname.ntcs_antibloodloss2>Sacca di Sangue O-</entityname.ntcs_antibloodloss2>
+	<entitydescription.ntcs_antibloodloss2>Una sacca di sangue che si può usare su qualunque paziente.</entitydescription.ntcs_antibloodloss2>
+
+	<!-- Alien Blood -->
+	<entitydescription.ntcs_alienblood>Sangue estratto da una forma di vita Europana. È ‖color:gui.red‖incompatibile‖end‖ col sangue umano.</entitydescription.ntcs_alienblood>
+
+	<!-- Saline -->
+	<entitydescription.ntcs_antibloodloss1>Un'infuso di sodio e cloro usato per aumentare la ‖color:gui.green‖Pressione Sanguigna‖end‖, e inoltre causa ‖color:gui.green‖Acidosis‖end‖. Se fallisce, dura di meno.</entitydescription.ntcs_antibloodloss1>
+
+	<!-- Bandages -->
+	<entitydescription.ntcs_antibleeding1>Bende basilari, utili per trattare il ‖color:gui.green‖sanguinamento‖end‖, e aumentarela rigenerazione naturale delle ‖color:gui.green‖Scottature‖end‖ e delle ‖color:gui.green‖ferite‖end‖. Inoltre, essere fasciato stabilizza le ‖color:gui.green‖Fratture‖end‖ e ‖color:gui.green‖Dislocazioni‖end‖. Gli effetti che aumentano la rigenerazione naturale delle ferite non funzioneranno se la ferita è oltre una certa soglia. Se fallisce, è meno efficace. La stabilizzazione preveiene: \n- Le braccia fratturate dal raggiungere il 100% \n- Fratture al collo di causare danni alla spina dorsale e interni \n- Le costole fratturate dal provocare pneumotorace \n- Le dislocazioni dal causare danni interni \n- Impedisce alle braccia dislocate di bloccarsi \n- E permette l'uso delle gambe dislocate</entitydescription.ntcs_antibleeding1>
+
+	<!-- Plastiseal -->
+	<entitydescription.ntcs_antibleeding2>Una benda adesiva con proprietà emostatiche in grado di chiudere ferite ‖color:gui.green‖sanguinanti‖end‖ efficacemente, ed è efficace anche a trattare le ‖color:gui.green‖Scottature‖end‖ Mentre aumenta la rigenerazione naturale delle ‖color:gui.green‖Ferite‖end‖. Inoltre, stabilizza le ‖color:gui.green‖Fratture‖end‖ e ‖color:gui.green‖Dislocazioni‖end‖. In fine, si possono usare per trattare le ‖color:gui.green‖Ustioni di III Grado‖end‖ quando si usa dopo aver ‖color:gui.orange‖Aperto la Pelle‖end‖. Se fallisce, è meno efficace.</entitydescription.ntcs_antibleeding2>
+
+	<!-- Opium -->
+	<entitydescription.ntcs_opium>Un ‖color:gui.blue‖Oppiaceo‖end‖ abbastanza debole che dà ‖color:gui.green‖Analgesia‖end‖ ottenuto dai papaveri acquatici. Di solito usato per creare Morfina e Fentanyl. Se fallisce, è meno efficace e ha una probabilità maggiore di causare ‖color:gui.red‖Dipendenza‖end‖ e ‖color:gui.red‖Overdose‖end‖.</entitydescription.ntcs_opium>
+
+	<!-- Morphine -->
+	<entitydescription.ntcs_antidama1>Un ‖color:gui.blue‖Oppiaceo‖end‖ potente che dà ‖color:gui.green‖Analgesia‖end‖, usarlo troppo causerà ‖color:gui.red‖Dipendenza‖end‖ e ‖color:gui.red‖Overdose‖end‖. Se fallisce, è meno efficace e ha una probabilità maggiore di causare ‖color:gui.red‖Dipendenza‖end‖ e ‖color:gui.red‖Overdose‖end‖.</entitydescription.ntcs_antidama1>
+
+	<!-- Fentanyl -->
+	<entitydescription.ntcs_antidama2>Un ‖color:gui.blue‖Oppiaceo‖end‖ potentissimo che dà ‖color:gui.green‖Analgesia‖end‖, usarlo troppo causerà ‖color:gui.red‖Dipendenza‖end‖ e ‖color:gui.red‖Overdose‖end‖. L'analgesia non solo preverrà il ‖color:gui.green‖dolore‖end‖, ma ridurrà anche il ‖color:gui.green‖danno ricevuto‖end‖ e aumenta la ‖color:gui.green‖resistenza allo stordimento‖end‖. Se fallisce, è meno efficace e ha una probabilità maggiore di causare ‖color:gui.red‖Dipendenza‖end‖ e ‖color:gui.red‖Overdose‖end‖.</entitydescription.ntcs_antidama2>
+
+	<!-- Naloxone -->
+	<entitydescription.ntcs_antinarc>Una droga per curare l'‖color:gui.green‖Overdose‖end‖ e la ‖color:gui.green‖Dipendenza‖end‖ da oppiacei. Inoltre, riduce l'‖color:gui.green‖Analgesia‖end‖. Se fallisce, è meno efficace e potrebbe causare un piccolo ‖color:gui.red‖Coma‖end‖.</entitydescription.ntcs_antinarc>
+
+	<!-- Broad-Spectrum Antibiotics -->
+	<entitydescription.ntcs_antibiotics>Un antibiotico che agisce su un ampio spettro di batteri, rendendolo efficace contro il ‖color:gui.green‖Sepsi‖end‖ e in parte, contro l'‖color:gui.green‖Infezione dell'Husk‖end‖. Però, per sua natura causa ‖color:gui.red‖Danno agli Organi‖end‖. Usato come ingrediente in molti composti medici. Se fallisce, è meno efficace.</entitydescription.ntcs_antibiotics>
+
+	<!-- Adrenaline -->
+	<entitydescription.ntcs_adrenaline>Un ormone naturale. Per un po', alzerà la ‖color:gui.green‖Pressione Sanguigna‖end‖ del paziente, aumkenta il ‖color:gui.green‖Danno Ravvicinato‖end‖, dimezza la ‖color:gui.green‖Fibrillazione‖end‖, previene il ‖color:gui.green‖Dolore‖end‖, e previene il blocco degli arti e il rallentamento dalle ‖color:gui.green‖Fratture‖end‖ e ‖color:gui.green‖Dislocazioni‖end‖. Usandola, curerà l'‖color:gui.green‖Arresto Cardiaco‖end‖, rimuove lo ‖color:gui.green‖Stordimento‖end‖, e riduce per poco gli ‖color:gui.green‖Stordimenti futuri‖end‖.</entitydescription.ntcs_adrenaline>
+	
+	<!-- Liquid Oxygenite -->
+	<entitydescription.ntcs_liquidoxygenite>Una siringa di ossigenite ‖color:gui.red‖volatile‖end‖ che può essere iniettata, ‖color:gui.green‖ossigenando il sangue‖end‖ forzatamente per un breve lasso di tempo. Però, la sua tossicità causa un po' di ‖color:gui.red‖Danno agli Organi‖end‖. Se fallisce, l'ossigenazione è ‖color:gui.red‖momentaria‖end‖ e gli ‖color:gui.red‖organi vengono danneggiati di più‖end‖. L'ipossiemia danneggia il cervello e gli organi, ed è la principale causa di morde in combattimento.</entitydescription.ntcs_liquidoxygenite>
+
+	<!-- Deusizine -->
+	<entitydescription.ntcs_deusizine>Uno steroide che aumenta la ‖color:gui.green‖resistenza muscolare‖end‖ e si può usare per trattare il ‖color:gui.green‖Danno Interno‖end‖, la ‖color:gui.green‖Deprivazione di Ossigeno‖end‖, e la ‖color:gui.green‖Mancanza di Sangue‖end‖. Se fallisce, è meno efficace.</entitydescription.ntcs_deusizine>
+
+	<!-- Antibiotic Glue -->
+	<entitydescription.ntcs_antibleeding3>Una colla antibatterica co proprietà emostatiche. Sigilla le ferite ‖color:gui.green‖Sanguinanti‖end‖ quasi immediatamente e previene la comparsa di ‖color:gui.green‖Infezioni‖end‖. È efficace anche contro le ‖color:gui.green‖Ustioni‖end‖. Se fallisce, può causare ‖color:gui.red‖coaguli‖end‖ nel sangue.</entitydescription.ntcs_antibleeding3>
+
+	<!-- Methamphetamine -->
+	<entitydescription.ntcs_meth>Uno steroide potente, che aumenta temporaneamente la ‖color:gui.green‖velocità muscolare‖end‖. Però, causa ‖color:gui.red‖dipendenza‖end‖, danneggia leggermente gli ‖color:gui.red‖Organi‖end‖, e causerà un po' di ‖color:gui.red‖Neurotrauma‖end‖. Se fallisce, è meno efficace, causa più ‖color:gui.red‖dipendenza‖end‖, e farà più ‖color:gui.red‖danno‖end‖.</entitydescription.ntcs_meth>
+
+	<!-- Anabolic Steroids -->
+	<entitydescription.ntcs_steroids>Aumenta temporaneamente la ‖color:gui.green‖forza muscolare‖end‖ e la ‖color:gui.green‖resistenza‖end‖. Causa dipendenza. Se fallisce, è meno efficace e causa più ‖color:gui.red‖dipendenza‖end‖.</entitydescription.ntcs_steroids>
+
+	<!-- Hyperzine -->
+	<entitydescription.ntcs_hyperzine>Uno steroide estremamente potente per quesi momenti in cui devi essere veloce. Aumenta la ‖color:gui.green‖forza muscolare‖end‖, la ‖color:gui.green‖resistenza‖end‖, e la ‖color:gui.green‖velocità‖end‖, e riduce la ‖color:gui.green‖suscettibilità allo stordimento‖end‖. Causa ‖color:gui.red‖dipendenza‖end‖ e un po' di ‖color:gui.red‖Neurotrauma‖end‖. Se fallisce, causa più ‖color:gui.red‖Dipendenza‖end‖ e fa più ‖color:gui.red‖danni al cervello‖end‖.</entitydescription.ntcs_hyperzine>
+
+	<!-- Haloperidol -->
+	<entitydescription.ntcs_antipsychosis>Una droga ‖color:gui.green‖antipsicotica‖end‖ forte, efficace contro l'‖color:gui.green‖Astinenza da Alcol‖end‖. Se fallisce, è meno efficace.</entitydescription.ntcs_antipsychosis>
+
+	<!-- Anaparalyzant -->
+	<entitydescription.ntcs_antiparalysis>Una cura per la ‖color:gui.green‖Paralisi‖end‖ e finisce prematuramente l'‖color:gui.green‖Anestesia‖end‖. L'uso eccessivo può causare ‖color:gui.red‖Psicosi‖end‖. Se fallisce, è meno efficace e causa più ‖color:gui.red‖Psicosi‖end‖.</entitydescription.ntcs_antiparalysis>
+
+	<!-- Tonic Liquid -->
+	<entitydescription.ntcs_tonicliquid>Una soluzione medica è più o meno efficace contro il ‖color:gui.green‖Danno Interno‖end‖, ma è più comunemente usato per ‖color:gui.green‖aumentare la durata‖end‖ degli steroidi.</entitydescription.ntcs_tonicliquid>
+
+	<!-- Nitroglycerin -->
+	<entitydescription.ntcs_nitroglycerin>Un liquido molto instabile che potrebbe esplodere se esposto al fuoco o impatti. Quando usata su un paziente, causerà una dilatazione dei vasi sanguigni che riduce la ‖color:gui.green‖Pressione Sanguigna‖end‖.</entitydescription.ntcs_nitroglycerin>
+
+	<!-- Pomegrenade Extract -->
+	<entitydescription.ntcs_pomegrenadeextract>Succo concentrato di pomogranata. Ha l'abilità di ‖color:gui.green‖curare le ferite‖end‖ leggermente, anche quelle ‖color:gui.green‖Suturate‖end‖. Se fallisce, è meno efficace.</entitydescription.ntcs_pomegrenadeextract>
+
+	<!-- Combat Stimulant -->
+	<entitydescription.ntcs_combatstimulantsyringe>Uno stimolante avanzato che cura velocemente i ‖color:gui.green‖Danni‖end‖, ‖color:gui.green‖Ustioni‖end‖, e la ‖color:gui.green‖Mancanza di Sangue‖end‖. Inoltre, l'utilizzatore coagulerà velocemente i ‖color:gui.green‖Sanguinamenti Interni‖end‖ ed ‖color:gui.green‖Esterni‖end‖. Causa ‖color:gui.red‖DIpendenza‖end‖. Se fallisce, causa più ‖color:gui.red‖Dipendenza‖end‖.</entitydescription.ntcs_combatstimulantsyringe>
+
+	<!-- Ethanol -->
+	<entitydescription.ntcs_ethanol>Alcol medico usato come ingrediente nella fabbricazione di varie medicine. Berlo durante il turno non è consigliato, e fa male al fegato.</entitydescription.ntcs_ethanol>
+
+	<!-- Rum -->
+	<entitydescription.ntcs_rum>Un liquore raffinato fatto col fragello dei raptor e succo di pomogranata. Alcuni ultras insistono che il vero rum sia fatto con le canne da zucchero, ma buona fortuna a trovarne su Europa. La sua potenza è sufficiente a danneggiare un'‖color:gui.green‖Infezione da Husk‖end‖ prematura, ma fa male al fegato.</entitydescription.ntcs_rum>
+
+	<!-- Raptor Bane Extract -->
+	<entitydescription.ntcs_raptorbaneextract>Succo di flagello di raptor concentrato. Leggermente tossico per gli umani, fortemente tossico per i mudraptors. Fa vomitare agli umani, rendendolo efficace contro l'‖color:gui.green‖Acidosi‖end‖. Se fallisce, non fa vomitare.</entitydescription.ntcs_raptorbaneextract>
+
+	<!-- Protein Bar -->
+	<entitydescription.ntcs_proteinbar>Potrebbe contenere tracce di galena. Cura un po' di ‖color:gui.green‖Danni‖end‖ esterni e di ‖color:gui.green‖Ustioni‖end‖.</entitydescription.ntcs_proteinbar>
+
+	<!-- Stabilozine -->
+	<entitydescription.ntcs_stabilozine>Usata come ingrediente per varie medicine. Da sola, può essere usata per rallentare gli effetti dei ‖color:gui.green‖veleni‖end‖ e la ‖color:gui.green‖Malattia da Radiazioni‖end‖. Se fallisce, è meno efficace.</entitydescription.ntcs_stabilozine>
+
+	<!-- Hallucinogenic Bufotoxin -->
+	<entitydescription.ntcs_hallucinogenicbufotoxin>Tossine allucinogene secretate da alcune specie Europane. Si usa come un ‖color:gui.green‖Anti Paralizzante‖end‖ al volo.</entitydescription.ntcs_hallucinogenicbufotoxin>
+
+	<!-- Cyanide -->
+	<entitydescription.ntcs_cyanide>Un composto tossicissimo che causa una morte veloce appena una dose sufficiente viene somministrata. Si può usare come una soluzione rischiosa per eliminare un'‖color:gui.green‖Infezione da Husk‖end‖.</entitydescription.ntcs_cyanide>
+
+	<!-- Europabrew -->
+	<entitydescription.ntcs_europabrew>Un composto a doppio taglio. Anche se attiva il sistema immunitario per trattare i ‖color:gui.green‖veleni‖end‖, indebolisce moltissimo il paziente, rendendolo più suscettibile ad ogni tipo di ‖color:gui.red‖Danno‖end‖, ‖color:gui.red‖Ustioni‖end‖, e ‖color:gui.red‖Infezione da Husk‖end‖.</entitydescription.ntcs_europabrew>
+
+	<!-- Sufforin -->
+	<entitydescription.ntcs_sufforin>Una neurotossina furtiva, non riconoscibile nei primi stadi. Causa la perdita della vista e, infine, la morte. Si può usare come un metodo rischioso per eliminare un'‖color:gui.green‖Infezione da Husk‖end‖.</entitydescription.ntcs_sufforin>
+
+	<!-- Antirad -->
+	<entitydescription.ntcs_antirad>Rallenta la degradazione cellulare causata dalle radiazioni. Se fallisce, è meno efficace.</entitydescription.ntcs_antirad>
+
+	<!-- Calyxanide -->
+	<entitydescription.ntcs_calyxanide>Una medicina antiparassitaria usata per curare l'‖color:gui.green‖Infezione da Husk‖end‖. Se fallisce, è meno efficace.</entitydescription.ntcs_calyxanide>
+
+</infotexts>

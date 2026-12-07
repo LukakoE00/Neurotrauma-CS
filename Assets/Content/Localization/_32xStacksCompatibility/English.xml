@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+	<!-- Because baro is a bitch, it "randomizes" the files(mods) loaded, so sometimes descriptions can end up being vanilla, -->
+	<!-- and sometimes end up being from NTCS. This happens if another mod also overrides basic items (such as 32x stacks) -->
+	<!-- this is to specifically show baro where to look for descriptions so it won't have a stroke trying to decide between NTCS and Vanilla descriptions -->
+
+	<!-- Blood Pack O- -->
+	<entityname.ntcs_antibloodloss2>Blood Pack O-</entityname.ntcs_antibloodloss2>
+	<entitydescription.ntcs_antibloodloss2>A blood pack that can be used on any patient.</entitydescription.ntcs_antibloodloss2>
+
+	<!-- Alien blood-->
+	<entitydescription.ntcs_alienblood>Blood extracted from a Europan lifeform. It is ‖color:gui.red‖incompatible‖end‖ with human blood.</entitydescription.ntcs_alienblood>
+
+	<!-- Saline -->
+	<entitydescription.ntcs_antibloodloss1>A sodium chloride infusion used to increase ‖color:gui.green‖Blood Pressure‖end‖, and additionally causes ‖color:gui.green‖Acidosis‖end‖. On failure, it has less duration.</entitydescription.ntcs_antibloodloss1>
+
+	<!-- Bandages -->
+	<entitydescription.ntcs_antibleeding1>Basic bandages, useful in the treatment of ‖color:gui.green‖Bleeding‖end‖, and increases the natural healing of ‖color:gui.green‖minor Burns‖end‖ and ‖color:gui.green‖wounds‖end‖. Additionally, being bandaged stabilizes ‖color:gui.green‖Fractures‖end‖ and ‖color:gui.green‖Dislocations‖end‖. Effects which increase the speed of natural healing do not work if the injury is beyond its natural healing threshold. On failure, it is less effective. Stabilization prevents: \n- Arm fractures from reaching 100% \n- Neck fractures from causing spinal injury and internal damage \n- Rib fractures from causing pneumothorax \n- Dislocations from causing internal damage \n- Arm dislocations from locking \n- And restores the function of dislocated legs</entitydescription.ntcs_antibleeding1>
+
+	<!-- Plastiseal -->
+	<entitydescription.ntcs_antibleeding2>A synthetic skin with hemostatic properties able to effectively seal ‖color:gui.green‖bleeds‖end‖, and is a good treatment against ‖color:gui.green‖minor Burns‖end‖ while increasing the natural healing of ‖color:gui.green‖Wounds‖end‖. Additionally, stabilizes ‖color:gui.green‖Fractures‖end‖ and ‖color:gui.green‖Dislocations‖end‖. Finally, they can be used to treat ‖color:gui.green‖Third-degree Burns‖end‖ when used after ‖color:gui.orange‖Skin Retraction‖end‖. On failure, it is less effective.</entitydescription.ntcs_antibleeding2>
+
+	<!-- Opium -->
+	<entitydescription.ntcs_opium>A relatively mild ‖color:gui.blue‖Opioid‖end‖ ‖color:gui.green‖Analgesic‖end‖ obtained from aquatic poppy. Most commonly used to manufacture Morphine and Fentanyl. On failure, it is less effective and there is a greater risk of ‖color:gui.red‖Addiction‖end‖ and ‖color:gui.red‖Overdose‖end‖.</entitydescription.ntcs_opium>
+
+	<!-- Morphine -->
+	<entitydescription.ntcs_antidama1>A powerful ‖color:gui.blue‖Opioid‖end‖ ‖color:gui.green‖Analgesic‖end‖, but overuse will cause ‖color:gui.red‖Addiction‖end‖ and ‖color:gui.red‖Overdose‖end‖. On failure, it is less effective and there is a greater risk of ‖color:gui.red‖Addiction‖end‖ and ‖color:gui.red‖Overdose‖end‖.</entitydescription.ntcs_antidama1>
+
+	<!-- Fentanyl -->
+	<entitydescription.ntcs_antidama2>A very potent ‖color:gui.blue‖Opioid‖end‖ ‖color:gui.green‖Analgesic‖end‖, but overuse will cause ‖color:gui.red‖Addiction‖end‖ and ‖color:gui.red‖Overdose‖end‖. Analgesia will not only prevent ‖color:gui.green‖pain‖end‖, but will also reduce ‖color:gui.green‖damage taken‖end‖ and increase ‖color:gui.green‖stun resistance‖end‖. On failure, it is less effective and there is a greater risk of ‖color:gui.red‖addiction‖end‖ and ‖color:gui.red‖overdose‖end‖.</entitydescription.ntcs_antidama2>
+
+	<!-- Naloxone -->
+	<entitydescription.ntcs_antinarc>An opioid antagonist for the treatment of opiate ‖color:gui.green‖Withdrawal‖end‖ and ‖color:gui.green‖Overdose‖end‖. Additionally, it will reduce ‖color:gui.green‖Analgesia‖end‖. On failure, it is less effective and may cause a short ‖color:gui.red‖Coma‖end‖.</entitydescription.ntcs_antinarc>
+
+	<!-- Broad-Spectrum Antibiotics -->
+	<entitydescription.ntcs_antibiotics>An antibiotic that acts against a wide range bacteria, making it an effective treatment for ‖color:gui.green‖Sepsis‖end‖ and to a lesser extent, ‖color:gui.green‖Husk Infection‖end‖. However, its broad nature causes ‖color:gui.red‖Organ Damage‖end‖. Used as an ingredient in multiple medical compounds. On failure, it is less effective.</entitydescription.ntcs_antibiotics>
+
+	<!-- Adrenaline -->
+	<entitydescription.ntcs_adrenaline>A naturally occurring hormone. For a short amount of time, it will raise the patient's ‖color:gui.green‖Blood Pressure‖end‖, increase ‖color:gui.green‖Melee Damage‖end‖, halve ‖color:gui.green‖Fibrillation Rate‖end‖, prevent ‖color:gui.green‖Pain‖end‖, and prevent the limb locking and slowdowns from ‖color:gui.green‖Fractures‖end‖ and ‖color:gui.green‖Dislocations‖end‖. Upon use, it will also cure ‖color:gui.green‖Cardiac Arrest‖end‖, remove ‖color:gui.green‖Stun‖end‖, and briefly reduce ‖color:gui.green‖incoming Stuns‖end‖.</entitydescription.ntcs_adrenaline>
+
+	<!-- Liquid Oxygenite -->
+	<entitydescription.ntcs_liquidoxygenite>A ‖color:gui.red‖volatile‖end‖ syringe of oxygenite that can be injected, forcefully ‖color:gui.green‖oxygenating the blood‖end‖ for a short period of time. However, its toxicity causes slight ‖color:gui.red‖Organ Damage‖end‖. On failure, oxygenation is ‖color:gui.red‖momentary‖end‖ and ‖color:gui.red‖organs are further harmed‖end‖. Hypoxemia damages the brain and organs, and is the main cause of death resulting from combat injuries.</entitydescription.ntcs_liquidoxygenite>
+
+	<!-- Deusizine -->
+	<entitydescription.ntcs_deusizine>A stimulant that increases ‖color:gui.green‖muscular endurance‖end‖ and can be used in the treatment of ‖color:gui.green‖Internal Damage‖end‖, ‖color:gui.green‖Oxygen Deprivation‖end‖, and ‖color:gui.green‖Blood Loss‖end‖. On failure, it is less effective.</entitydescription.ntcs_deusizine>
+
+	<!-- Antibiotic Glue -->
+	<entitydescription.ntcs_antibleeding3>An antibiotic glue with hemostatic properties. Seals ‖color:gui.green‖Bleeding‖end‖ wounds almost immediately and prevents them from getting ‖color:gui.green‖Infected‖end‖. Also effective against ‖color:gui.green‖Burns‖end‖. On failure, it may cause ‖color:gui.red‖mobile clots‖end‖ in the bloodstream.</entitydescription.ntcs_antibleeding3>
+
+	<!-- Methamphetamine -->
+	<entitydescription.ntcs_meth>A potent nervous system stimulant, temporarily boosting the user's ‖color:gui.green‖muscular speed‖end‖. However, it is ‖color:gui.red‖addictive‖end‖, slightly damages ‖color:gui.red‖Organs‖end‖, and will cause some ‖color:gui.red‖Neurotrauma‖end‖. On failure, it is less effective, more ‖color:gui.red‖addicting‖end‖, and will cause increased ‖color:gui.red‖damage‖end‖.</entitydescription.ntcs_meth>
+
+	<!-- Anabolic Steroids -->
+	<entitydescription.ntcs_steroids>Temporarily boosts ‖color:gui.green‖muscular strength‖end‖ and ‖color:gui.green‖endurance‖end‖. It is addictive. On failure, it is less effective and more ‖color:gui.red‖addicting‖end‖.</entitydescription.ntcs_steroids>
+
+	<!-- Hyperzine -->
+	<entitydescription.ntcs_hyperzine>An extremely potent muscle stimulant for those moments when you gotta go fast. Boosts ‖color:gui.green‖muscular strength‖end‖, ‖color:gui.green‖endurance‖end‖, and ‖color:gui.green‖speed‖end‖, and reduces ‖color:gui.green‖stun susceptibility‖end‖. It is ‖color:gui.red‖addictive‖end‖ and causes a small amount of ‖color:gui.red‖Neurotrauma‖end‖. On failure, it is more ‖color:gui.red‖addictive‖end‖ and causes more ‖color:gui.red‖brain damage‖end‖.</entitydescription.ntcs_hyperzine>
+
+	<!-- Haloperidol -->
+	<entitydescription.ntcs_antipsychosis>A strong ‖color:gui.green‖antipsychotic‖end‖ drug, effective against treatment of ‖color:gui.green‖Alcohol Withdrawal‖end‖. On failure, it is less effective.</entitydescription.ntcs_antipsychosis>
+
+	<!-- Anaparalyzant -->
+	<entitydescription.ntcs_antiparalysis>A cure for ‖color:gui.green‖Paralysis‖end‖ and prematurely ends ‖color:gui.green‖Anesthesia‖end‖. Excessive use may cause ‖color:gui.red‖Psychosis‖end‖. On failure, it is less effective and causes more ‖color:gui.red‖Psychosis‖end‖.</entitydescription.ntcs_antiparalysis>
+
+	<!-- Tonic Liquid -->
+	<entitydescription.ntcs_tonicliquid>A medical solution that's mildly effective as a treatment for ‖color:gui.green‖Internal Damage‖end‖, but is more commonly used to ‖color:gui.green‖increase the duration‖end‖ of bloodstream and performance-enhancing drugs.</entitydescription.ntcs_tonicliquid>
+
+	<!-- Nitroglycerin -->
+	<entitydescription.ntcs_nitroglycerin>A highly unstable liquid that may explode when subjected to heat or physical shock. When administered to a patient, it will cause vasodilation and decrease ‖color:gui.green‖Blood Pressure‖end‖.</entitydescription.ntcs_nitroglycerin>
+
+	<!-- Pomegrenade Extract -->
+	<entitydescription.ntcs_pomegrenadeextract>Concentrated pomegrenade juice. It offers minor ‖color:gui.green‖wound-healing‖end‖ properties, including that of ‖color:gui.green‖Sutured Wounds‖end‖. On failure, it is less effective.</entitydescription.ntcs_pomegrenadeextract>
+
+	<!-- Combat Stimulant -->
+	<entitydescription.ntcs_combatstimulantsyringe>A highly advanced stimulant that makes the user rapidly recover from ‖color:gui.green‖Damage‖end‖, ‖color:gui.green‖Burns‖end‖, and ‖color:gui.green‖Blood Loss‖end‖. In addition, the user will rapidly coagulate ‖color:gui.green‖external‖end‖ and ‖color:gui.green‖Internal Bleeding‖end‖. It is ‖color:gui.red‖addictive‖end‖. On failure, it is more ‖color:gui.red‖addicting‖end‖.</entitydescription.ntcs_combatstimulantsyringe>
+
+	<!-- Ethanol -->
+	<entitydescription.ntcs_ethanol>Medical alcohol used as an ingredient in the manufacture of various medicines. Drinking while on duty is not advised, and binge-drinking is hard on the liver.</entitydescription.ntcs_ethanol>
+
+	<!-- Rum -->
+	<entitydescription.ntcs_rum>A fine liquor made from raptor bane or pomegrenade juice. Some purists insist real rum is made from sugarcane, but good luck finding any of that on Europa. Its potency is sufficient to damage early ‖color:gui.green‖Husk Infections‖end‖, but binge-drinking is hard on the liver.</entitydescription.ntcs_rum>
+
+	<!-- Raptor Bane Extract -->
+	<entitydescription.ntcs_raptorbaneextract>Concentrated raptorbane juice. Mildly toxic for humans, catastrophically toxic for mudraptors. It will induce vomiting in humans, making it a decent treatment for ‖color:gui.green‖Acidosis‖end‖. On failure, it does not induce vomiting.</entitydescription.ntcs_raptorbaneextract>
+
+	<!-- Protein Bar -->
+	<entitydescription.ntcs_proteinbar>May contain traces of galena. Treats some external ‖color:gui.green‖Damage‖end‖ and ‖color:gui.green‖Burns‖end‖.</entitydescription.ntcs_proteinbar>
+
+	<!-- Stabilozine -->
+	<entitydescription.ntcs_stabilozine>Used as an ingredient in the manufacture of various medicines. On its own, can be used to slow down the effects of ‖color:gui.green‖poisons‖end‖ and ‖color:gui.green‖Radiation Sickness‖end‖. On failure, it is less effective.</entitydescription.ntcs_stabilozine>
+
+	<!-- Hallucinogenic Bufotoxin -->
+	<entitydescription.ntcs_hallucinogenicbufotoxin>Hallucinogenic toxin secreted by some Europan species. Serves as an ‖color:gui.green‖Anti-Paralysant‖end‖ in a pinch.</entitydescription.ntcs_hallucinogenicbufotoxin>
+
+	<!-- Cyanide -->
+	<entitydescription.ntcs_cyanide>A highly toxic chemical that causes a rapid death once a sufficiently large dose has been administered. Can be used as a risky method for eliminating ‖color:gui.green‖Husk Infections‖end‖.</entitydescription.ntcs_cyanide>
+
+	<!-- Europabrew -->
+	<entitydescription.ntcs_europabrew>A double-edged chemical brew. While it activates the immune system to moderately treat ‖color:gui.green‖poisons‖end‖, it also significantly weakens the target, making them more susceptible to all ‖color:gui.red‖Damage‖end‖, ‖color:gui.red‖Burns‖end‖, and ‖color:gui.red‖Husk Infection‖end‖.</entitydescription.ntcs_europabrew>
+
+	<!-- Sufforin -->
+	<entitydescription.ntcs_sufforin>A stealthy neurotoxin, undetectable in early stages. Causes a loss of vision and, ultimately, death. Can be used as a risky method for eliminating ‖color:gui.green‖Husk Infections‖end‖.</entitydescription.ntcs_sufforin>
+
+	<!-- Antirad -->
+	<entitydescription.ntcs_antirad>Slows down cellular degradation caused by radiation. On failure, it is less effective.</entitydescription.ntcs_antirad>
+
+	<!-- Calyxanide -->
+	<entitydescription.ntcs_calyxanide>An antiparasitic drug used in the treatment of ‖color:gui.green‖Husk Infections‖end‖. On failure, it is less effective.</entitydescription.ntcs_calyxanide>
+</infotexts>

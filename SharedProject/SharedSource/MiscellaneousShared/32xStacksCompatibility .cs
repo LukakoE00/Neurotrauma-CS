@@ -146,7 +146,7 @@ public static class _32xStacksCompatibility
     private static readonly (string Name, string Identifier, bool followMaxStackSize)[] ItemsToOverrideNTCSInfections =
     {
     #region NTCS Infections items override
-    DefineItem("Ampicillin", "ampicillin"), 
+    DefineItem("Ampicillin", "ampicillin"),
     DefineItem("Augmentin", "augmentin"),
     DefineItem("Vancomycin", "vancomycin"),
     DefineItem("Gentamicin", "gentamicin"),
@@ -214,6 +214,7 @@ public static class _32xStacksCompatibility
     private static readonly List<(string Name, string Identifier, bool followMaxStackSize)> ItemsToOverrideCustomAddons = new();
     private static bool hasRegistered;
     private static List<(string Identifier, int characterMaxStackSize, int maxStackSize)> RegisteredItems = new();
+    private static List<(string Identifier, string OriginalDescription, string NewDescription)> RegisteredDescriptionOverrides = new();
     public static (string Name, string Identifier, bool followMaxStackSize) DefineItem(string Name, string Identifier, bool followMaxStackSize = true)
     {
         // used for cases where item preferably should be 32x but MaxStackSize stops it from happening
@@ -242,7 +243,7 @@ public static class _32xStacksCompatibility
     {
         bool OverrideNeurotraumaItems = CanOverrideNeurotraumaItems();
         //check if 32x stacks is enabled
-        if (!Is32xStacksEnabled()) return; 
+        if (!Is32xStacksEnabled()) return;
         HF.PrintUtility("Found 32x Stacks package, overriding items");
         hasRegistered = true;
 
@@ -258,42 +259,51 @@ public static class _32xStacksCompatibility
 
         // Base NTCS and 32x Stacks are present?
         OverrideItems(ItemsToOverrideBase);
-        if (OverrideNeurotraumaItems) { 
+        if (OverrideNeurotraumaItems)
+        {
             OverrideItems(ItemsToOverrideNTCS);
             OverrideItems(ItemsToOverrideCustomAddons);
         }
         // NTCS thermal is present?
-        if (IsNTCSThermalEnabled && OverrideNeurotraumaItems) {
+        if (IsNTCSThermalEnabled && OverrideNeurotraumaItems)
+        {
             OverrideItems(ItemsToOverrideNTCSThermal);
         }
         // NTCS grafting is present?
-        if (IsNTCSGraftingEnabled && OverrideNeurotraumaItems) {
+        if (IsNTCSGraftingEnabled && OverrideNeurotraumaItems)
+        {
             OverrideItems(ItemsToOverrideNTCSGrafting);
         }
         // NTCS Nanite Integration is present?
-        if (IsNTCSNaniteIntegrationEnabled && OverrideNeurotraumaItems) {
+        if (IsNTCSNaniteIntegrationEnabled && OverrideNeurotraumaItems)
+        {
             OverrideItems(ItemsToOverrideNTCSNaniteIntegration);
         }
         // NTCS Eyes is present?
-        if (IsNTCSEyesEnabled && OverrideNeurotraumaItems) {
+        if (IsNTCSEyesEnabled && OverrideNeurotraumaItems)
+        {
             OverrideItems(ItemsToOverrideNTCSEyes);
         }
         // NTCS Infections is present?
-        if (IsNTCSInfectionsEnabled && OverrideNeurotraumaItems) {
+        if (IsNTCSInfectionsEnabled && OverrideNeurotraumaItems)
+        {
             OverrideItems(ItemsToOverrideNTCSInfections);
         }
         // NTCS Surgery Plus is present?
-        if (IsNTCSSurgeryPlusEnabled && OverrideNeurotraumaItems) {
+        if (IsNTCSSurgeryPlusEnabled && OverrideNeurotraumaItems)
+        {
             OverrideItems(ItemsToOverrideNTCSSurgeryPlus);
         }
         // NTCS Cybernetics is present?
-        if (IsNTCSCyberneticsEnabled && OverrideNeurotraumaItems) {
+        if (IsNTCSCyberneticsEnabled && OverrideNeurotraumaItems)
+        {
             OverrideItems(ItemsToOverrideNTCSCybernetics);
         }
         // NTCS Pharmacy present
-        if (IsNTCSPharmacyEnabled && OverrideNeurotraumaItems) {
+        if (IsNTCSPharmacyEnabled && OverrideNeurotraumaItems)
+        {
             OverrideItems(ItemsToOverrideNTCSPharmacy);
-        } 
+        }
     }
     [MoonSharpHidden]
     public static void ClientUnregister()
@@ -351,9 +361,9 @@ public static class _32xStacksCompatibility
             }
             RegisteredItems.Add((entry.Identifier, prefab.maxStackSizeCharacterInventory, prefab.maxStackSize));
             SetCharacterStackLimit(prefab, entry.followMaxStackSize);
+            ApplyDescription(prefab);
         }
     }
-
     private static void SetCharacterStackLimit(ItemPrefab prefab, bool followMaxStackSize)
     {
         // since this is pretty prone for breaking, add extensive error checking
@@ -371,9 +381,9 @@ public static class _32xStacksCompatibility
             );
 
         if (characterMaxSizeProperty == null || maxSizeProperty == null)
-        { 
+        {
             HF.PrintError($"32x Stacks compatibility: character stack properties were not found for {prefab.Identifier.Value}\n" +
-                $"(characterMaxStackSize = {characterMaxSizeProperty?.ToString() ??  "null"})\n" +
+                $"(characterMaxStackSize = {characterMaxSizeProperty?.ToString() ?? "null"})\n" +
                 $"(maxStackSize = {maxSizeProperty?.ToString() ?? "null"})\n" +
                 $"Please report");
             return;
@@ -388,7 +398,7 @@ public static class _32xStacksCompatibility
                 $"(characterMaxSizePropertySetter = {characterMaxSizePropertySetter?.ToString() ?? "null"})\n" +
                 $"(maxSizePropertySetter = {maxSizePropertySetter?.ToString() ?? "null"})\n" +
                 $"Please report");
-            return; 
+            return;
         }
 
         object? characterMaxSizePropertyPreviousValue = characterMaxSizeProperty.GetValue(prefab);
@@ -396,7 +406,8 @@ public static class _32xStacksCompatibility
         if (followMaxStackSize)
         {
             characterMaxSizePropertySetter.Invoke(prefab, new object[] { Math.Min(prefab.maxStackSize, 32) });
-        } else
+        }
+        else
         {
             maxSizePropertySetter.Invoke(prefab, new object[] { 32 });
             characterMaxSizePropertySetter.Invoke(prefab, new object[] { 32 });
@@ -410,4 +421,36 @@ public static class _32xStacksCompatibility
                 $"| max stack limit {maxSizePropertyPreviousValue} -> {maxSizePropertyCurrentValue}");
         }
     }
+    public static void ApplyDescription(ItemPrefab prefab)
+    {
+        //fuck you baro, i WILL get those descriptions
+        if (prefab == null) return;
+
+        PropertyInfo? descriptionProperty = typeof(MapEntityPrefab)
+            .GetProperty(
+                nameof(MapEntityPrefab.Description),
+                BindingFlags.Instance | BindingFlags.Public
+            );
+
+        if (descriptionProperty == null) return;
+
+        MethodInfo? descriptionSetter = descriptionProperty.GetSetMethod(nonPublic: true);
+        if (descriptionSetter == null) return;
+
+        string tag = $"entitydescription.ntcs_{prefab.Identifier.Value}";
+        if (!TextManager.ContainsTag(tag))
+        {
+            HF.Print($"32x Stacks compatibility: missing description tag: {tag}");
+            return;
+        }
+        if (!TextManager.ContainsTag(tag)) return;
+        LocalizedString description = TextManager.Get(tag);
+        
+        HF.Print($"32x Stacks compatibility: found description tag: {tag} | result: {description.Value}");
+        
+        if (description.IsNullOrEmpty()) return;
+
+        descriptionSetter.Invoke(prefab, new object[] { description });
+    }
 }
+
