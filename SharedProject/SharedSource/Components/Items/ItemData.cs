@@ -1590,23 +1590,6 @@ public class NTItemsData
 
             HF.GiveSkillScaled(infos.user.Human, "medical".ToIdentifier(), (float)healeddamage * 100);
 
-            
-
-            // A slight delay is needed for the Surgery afflictions to clear themselves.
-            if (HF.HasAfflictionLimb(infos.target.Human, "sawedbones", infos.targetLimb.type, 100))
-            {
-                if (!infos.target.Human.IsHuman)
-                {
-                    HF.AddAffliction(infos.target.Human, "sawedbones", -200, infos.user.Human);
-                    return;
-                }
-
-                LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
-                {
-                    HF.AmputateLimbAndGenerateItem(infos.user.Human, infos.targetLimb.type, infos.target.Human);
-                }, 1);
-            }
-
             HF.AddAffliction(infos.target.Human, "tshocktimeout", -100, infos.user.Human);
 
             List<NTItems.ItemsAfflictionInfos> affToheal = new();
@@ -2008,6 +1991,12 @@ public class NTItemsData
             {
                 if (infos.targetLimb.type != LimbType.Torso)
                 {
+                    if (HF.HasAfflictionLimb(infos.target.Human, "sawedbones", infos.targetLimb.type, 100f) && !(HF.LimbIsAmputated(infos.target.Human, infos.targetLimb.type)))
+                    {
+                        HF.AmputateLimbAndGenerateItem(infos.user.Human, infos.targetLimb.type, infos.target.Human);
+                        return;
+                    }
+
                     HF.AddAfflictionLimb(infos.target.Human, "sawedbones", infos.targetLimb.type, 1f + HF.GetSurgerySkill(infos.user.Human) / 2f, infos.user.Human);
                 }
             }
