@@ -278,6 +278,17 @@ public class NTHuman
             // Only fetch afflictions whose priority is part of this cycle
             if (!priorities.Contains(NTPrefab.Priority)) continue;
 
+            if (NTPrefab.Symptom)
+            {
+
+                LimbType l = NTPrefab.LimbSpecific ? HF.NormalizeLimbType(this.Human.CharacterHealth.GetAfflictionLimb(aff).type) : LimbType.None;
+
+                if (!this.HasSymptom(NTPrefab, l))
+                {
+                    this.SetSymptomTrue(NTPrefab, 2, l);
+                }
+            }
+
             if (aff.Prefab.LimbSpecific)
             {
                 r.Add(new KeyValuePair<string, LimbType>(
@@ -727,8 +738,8 @@ public class NTHuman
             TickAfflictions(TorsoAfflictions, LimbType.Torso);
             TickAfflictions(RightArmAfflictions, LimbType.RightArm);
             TickAfflictions(LeftArmAfflictions, LimbType.LeftArm);
-            TickAfflictions(RightLegAfflictions, LimbType.RightLeg);
-            TickAfflictions(LeftLegAfflictions, LimbType.LeftLeg);
+            TickAfflictions(RightLegAfflictions, LimbType.RightThigh);
+            TickAfflictions(LeftLegAfflictions, LimbType.LeftThigh);
             TickAfflictions(NonLimbSpecificAfflictions, null);
         }
     }
