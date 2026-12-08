@@ -16,7 +16,7 @@
 <MyModName.SampleSettingShared.DisplayName>Sample Shared Setting</MyModName.SampleSettingShared.DisplayName>
 <MyModName.SampleSettingShared.DisplayCategory>Sample</MyModName.SampleSettingShared.DisplayCategory>
 <MyModName.SampleSettingShared.Tooltip>Sample tooltip!</MyModName.SampleSettingShared.Tooltip>-->
-	
+
 
 <!-- ================================================= COLOUR CODING ================================================= -->
 <!-- Blue: Used for Items. -->
@@ -150,7 +150,7 @@
 <afflictiondescription.brainswap>Старый мозг был хирургически подготовлен для новой трансплантации.</afflictiondescription.brainswap>
 <afflictioncauseofdeath.brainswap>Умер из-за отсутствия мозга</afflictioncauseofdeath.brainswap>
 <afflictioncauseofdeathself.brainswap>Ваш мозг был в процессе замены.</afflictioncauseofdeathself.brainswap>
- 
+
 <!-- ================================================= Extremities ================================================= -->
 
 <!-- Plaster Cast -->
@@ -493,8 +493,8 @@
 <afflictiondescription.sweating>Пациент чрезмерно потеет. Обычно вызывается ‖color:gui.red‖Сердечным приступом‖end‖ или ‖color:gui.red‖Наркотической ломкой‖end‖.</afflictiondescription.sweating>
 
 <!-- Palpitations -->
-<afflictionname.palpitations>Учащённое сердцебиение</afflictionname.palpitations>
-<afflictiondescription.palpitations>Пациент испытывает учащённое сердцебиение. Обычно вызывается ‖color:gui.red‖Алкалозом‖end‖.</afflictiondescription.palpitations>
+<afflictionname.palpitations>Сердцебиение</afflictionname.palpitations>
+<afflictiondescription.palpitations>Пациент испытывает трепетание в груди. Обычно вызывается ‖color:gui.red‖Алкалозом‖end‖.</afflictiondescription.palpitations>
 
 <!-- Unconsciousness -->
 <afflictionname.unconsciousness>Потеря сознания</afflictionname.unconsciousness>
@@ -562,121 +562,121 @@
 <!-- Empty Blood Pack -->
 <entityname.emptybloodpack>Пустой пакет крови</entityname.emptybloodpack>
 <entitydescription.emptybloodpack>Пустой пакет для забора крови. Забранная кровь сохранит небольшое количество ‖color:gui.red‖Ацидоза‖end‖, ‖color:gui.red‖Алкалоза‖end‖ или ‖color:gui.red‖Сепсиса‖end‖ донора, если они у него были. Безопасно брать один пакет крови у пациента, при условии, что он здоров. При неудаче будет взято ‖color:gui.red‖потенциально смертельное‖end‖ количество крови.</entitydescription.emptybloodpack>
-  
+
 <!-- Blood Pack O+ -->
 <entityname.bloodpacko_positive>Пакет крови O+</entityname.bloodpacko_positive>
 <entitydescription.bloodpacko_positive>Можно вводить: O+, A+, B+, AB+</entitydescription.bloodpacko_positive>
-  
+
 <!-- Blood Pack O- -->
 <entityname.antibloodloss2>Пакет крови O-</entityname.antibloodloss2>
 <entitydescription.antibloodloss2>Пакет крови, который можно использовать на любом пациенте.</entitydescription.antibloodloss2>
-  
+
 <!-- Blood Pack A+ -->
 <entityname.bloodpacka_positive>Пакет крови A+</entityname.bloodpacka_positive>
 <entitydescription.bloodpacka_positive>Можно вводить: A+, AB+</entitydescription.bloodpacka_positive>
-  
+
 <!-- Blood Pack A- -->
 <entityname.bloodpacka_negative>Пакет крови A-</entityname.bloodpacka_negative>
 <entitydescription.bloodpacka_negative>Можно вводить: A-, A+, AB-, AB+</entitydescription.bloodpacka_negative>
-  
+
 <!-- Blood Pack B+ -->
 <entityname.bloodpackb_positive>Пакет крови B+</entityname.bloodpackb_positive>
 <entitydescription.bloodpackb_positive>Можно вводить: B+, AB+</entitydescription.bloodpackb_positive>
-  
+
 <!-- Blood Pack B- -->
 <entityname.bloodpackb_negative>Пакет крови B-</entityname.bloodpackb_negative>
 <entitydescription.bloodpackb_negative>Можно вводить: B-, B+, AB-, AB+</entitydescription.bloodpackb_negative>
-  
+
 <!-- Blood Pack AB+ -->
 <entityname.bloodpackab_positive>Пакет крови AB+</entityname.bloodpackab_positive>
 <entitydescription.bloodpackab_positive>Можно вводить: AB+</entitydescription.bloodpackab_positive>
-  
+
 <!-- Blood Pack AB- -->
 <entityname.bloodpackab_negative>Пакет крови AB-</entityname.bloodpackab_negative>
 <entitydescription.bloodpackab_negative>Можно вводить: AB-, AB+</entitydescription.bloodpackab_negative>
-  
+
 <!-- Donor card O- -->
 <entityname.o_negativecard>Донорская карта O-</entityname.o_negativecard>
 <entitydescription.o_negativecard>Можно брать кровь у: O-
 Можно давать кровь: всем</entitydescription.o_negativecard>
-  
+
 <!-- Donor card O+ -->
 <entityname.o_positivecard>Донорская карта O+</entityname.o_positivecard>
 <entitydescription.o_positivecard>Можно брать кровь у: O-, O+
 Можно давать кровь: O+, A+, B+, AB+</entitydescription.o_positivecard>
-  
+
 <!-- Donor card A- -->
 <entityname.a_negativecard>Донорская карта A-</entityname.a_negativecard>
 <entitydescription.a_negativecard>Можно брать кровь у: O-, A-
 Можно давать кровь: A-, A+, AB-, AB+</entitydescription.a_negativecard>
-  
+
 <!-- Donor card A+ -->
 <entityname.a_positivecard>Донорская карта A+</entityname.a_positivecard>
 <entitydescription.a_positivecard>Можно брать кровь у: O-, O+, A-, A+
 Можно давать кровь: A+, AB+</entitydescription.a_positivecard>
-  
+
 <!-- Donor card B- -->
 <entityname.b_negativecard>Донорская карта B-</entityname.b_negativecard>
 <entitydescription.b_negativecard>Можно брать кровь у: O-, B-
 Можно давать кровь: B-, B+, AB-, AB+</entitydescription.b_negativecard>
-  
+
 <!-- Donor card B+ -->
 <entityname.b_positivecard>Донорская карта B+</entityname.b_positivecard>
 <entitydescription.b_positivecard>Можно брать кровь у: O-, O+, B-, B+
 Можно давать кровь: B+, AB+</entitydescription.b_positivecard>
-  
+
 <!-- Donor card AB- -->
 <entityname.ab_negativecard>Донорская карта AB-</entityname.ab_negativecard>
 <entitydescription.ab_negativecard>Можно брать кровь у: O-, A-, B-, AB-
 Можно давать кровь: AB-, AB+</entitydescription.ab_negativecard>
-  
+
 <!-- Donor card AB+ -->
 <entityname.ab_positivecard>Донорская карта AB+</entityname.ab_positivecard>
 <entitydescription.ab_positivecard>Можно брать кровь у: всех
 Можно давать кровь: AB+</entitydescription.ab_positivecard>
 
 <!-- ================================================= Bodyparts ================================================= -->
-  
+
 <!-- Right Arm -->
 <entityname.rarm>Правая рука</entityname.rarm>
 <entitydescription.rarm>Отрезанная правая рука. Может быть хирургически прикреплена после ‖color:gui.orange‖Распиливания костей‖end‖. Отрезанные конечности будут медленно разлагаться, если не хранить их в холодильнике, хотя состояние конечности не имеет значения для трансплантации. Кости богаты ‖color:gui.blue‖Кальцием‖end‖ и являются вкусным лакомством для питомцев.</entitydescription.rarm>
-  
+
 <!-- Left Arm -->
 <entityname.larm>Левая рука</entityname.larm>
 <entitydescription.larm>Отрезанная левая рука. Может быть хирургически прикреплена после ‖color:gui.orange‖Распиливания костей‖end‖. Отрезанные конечности будут медленно разлагаться, если не хранить их в холодильнике, хотя состояние конечности не имеет значения для трансплантации. Кости богаты ‖color:gui.blue‖Кальцием‖end‖ и являются вкусным лакомством для питомцев.</entitydescription.larm>
-  
+
 <!-- Right Leg -->
 <entityname.rleg>Правая нога</entityname.rleg>
 <entitydescription.rleg>Отрезанная правая нога. Может быть хирургически прикреплена после ‖color:gui.orange‖Распиливания костей‖end‖. Отрезанные конечности будут медленно разлагаться, если не хранить их в холодильнике, хотя состояние конечности не имеет значения для трансплантации. Кости богаты ‖color:gui.blue‖Кальцием‖end‖ и являются вкусным лакомством для питомцев.</entitydescription.rleg>
-  
+
 <!-- Left Leg -->
 <entityname.lleg>Левая нога</entityname.lleg>
 <entitydescription.lleg>Отрезанная левая нога. Может быть хирургически прикреплена после ‖color:gui.orange‖Распиливания костей‖end‖. Отрезанные конечности будут медленно разлагаться, если не хранить их в холодильнике, хотя состояние конечности не имеет значения для трансплантации. Кости богаты ‖color:gui.blue‖Кальцием‖end‖ и являются вкусным лакомством для питомцев.</entitydescription.lleg>
-  
+
 <!-- Severed Head -->
 <entityname.headta>Остатки головы</entityname.headta>
 <entitydescription.headta>Остатки человеческой головы, которая была оторвана. Лицо изуродовано и неузнаваемо, и оно будет медленно разлагаться, если не хранить его в холодильнике. Кости богаты ‖color:gui.blue‖Кальцием‖end‖ и являются вкусным лакомством для питомцев. Нет, вы не можете её трансплантировать, даже не думайте об этом.</entitydescription.headta>
-  
+
 <!-- Amputated Head -->
 <entityname.headsa>Ампутированная голова</entityname.headsa>
 <entitydescription.headsa>Ампутированная голова в мешке, которая будет медленно разлагаться, если не хранить её в холодильнике. Кости богаты ‖color:gui.blue‖Кальцием‖end‖ и являются вкусным лакомством для питомцев. Нет, вы не можете её трансплантировать, даже не думайте об этом.</entitydescription.headsa>
-  
+
 <!-- Right Arm Prosthesis -->
 <entityname.rarmp>Бионический протез правой руки</entityname.rarmp>
 <entitydescription.rarmp>Бионическая правая рука. Может использоваться для лечения ампутации, превращаясь в биологическую руку. Может быть прикреплена после ‖color:gui.orange‖Распиливания костей‖end‖.</entitydescription.rarmp>
-  
+
 <!-- Left Arm Prosthesis -->
 <entityname.larmp>Бионический протез левой руки</entityname.larmp>
 <entitydescription.larmp>Бионическая левая рука. Может использоваться для лечения ампутации, превращаясь в биологическую руку. Может быть прикреплена после ‖color:gui.orange‖Распиливания костей‖end‖.</entitydescription.larmp>
-  
+
 <!-- Right Leg Prosthesis -->
 <entityname.rlegp>Бионический протез правой ноги</entityname.rlegp>
 <entitydescription.rlegp>Бионическая правая нога. Может использоваться для лечения ампутации, превращаясь в биологическую руку. Может быть прикреплена после ‖color:gui.orange‖Распиливания костей‖end‖.</entitydescription.rlegp>
-  
+
 <!-- Left Leg Prosthesis -->
 <entityname.llegp>Бионический протез левой ноги</entityname.llegp>
 <entitydescription.llegp>Бионическая левая нога. Может использоваться для лечения ампутации, превращаясь в биологическую руку. Может быть прикреплена после ‖color:gui.orange‖Распиливания костей‖end‖.</entitydescription.llegp>
-  
+
 <!-- Liver Transplant Item -->
 <entityname.livertransplant>Трансплантат печени</entityname.livertransplant>
 <entitydescription.livertransplant>Человеческая печень. Для трансплантации органа старый нужно удалить, а новый поместить внутрь. Органы быстро разлагаются, если не хранить их в холодильнике или в человеке, и являются вкусным лакомством для питомцев.</entitydescription.livertransplant>
@@ -686,7 +686,7 @@
 <entityname.livertransplant_q3>Трансплантат печени</entityname.livertransplant_q3>
 <entityname.livertransplant_q4>Трансплантат печени</entityname.livertransplant_q4>
 <entityname.livertransplant_q5>Трансплантат печени</entityname.livertransplant_q5>
-  
+
 <!-- Lungs Transplant Item -->
 <entityname.lungtransplant>Трансплантат лёгких</entityname.lungtransplant>
 <entitydescription.lungtransplant>Набор человеческих лёгких. Для трансплантации органа старый нужно удалить, а новый поместить внутрь. Органы быстро разлагаются, если не хранить их в холодильнике или в человеке, и являются вкусным лакомством для питомцев.</entitydescription.lungtransplant>
@@ -696,7 +696,7 @@
 <entityname.lungtransplant_q3>Трансплантат лёгких</entityname.lungtransplant_q3>
 <entityname.lungtransplant_q4>Трансплантат лёгких</entityname.lungtransplant_q4>
 <entityname.lungtransplant_q5>Трансплантат лёгких</entityname.lungtransplant_q5>
-  
+
 <!-- Kidney Transplant Item -->
 <entityname.kidneytransplant>Трансплантат почки</entityname.kidneytransplant>
 <entitydescription.kidneytransplant>Человеческая почка. Для трансплантации органа старый нужно удалить, а новый поместить внутрь. Органы быстро разлагаются, если не хранить их в холодильнике или в человеке, и являются вкусным лакомством для питомцев.</entitydescription.kidneytransplant>
@@ -706,7 +706,7 @@
 <entityname.kidneytransplant_q3>Трансплантат почки</entityname.kidneytransplant_q3>
 <entityname.kidneytransplant_q4>Трансплантат почки</entityname.kidneytransplant_q4>
 <entityname.kidneytransplant_q5>Трансплантат почки</entityname.kidneytransplant_q5>
-  
+
 <!-- Heart Transplant Item -->
 <entityname.hearttransplant>Трансплантат сердца</entityname.hearttransplant>
 <entitydescription.hearttransplant>Человеческое сердце. Для трансплантации органа старый нужно удалить, а новый поместить внутрь. Органы быстро разлагаются, если не хранить их в холодильнике или в человеке, и являются вкусным лакомством для питомцев.</entitydescription.hearttransplant>
@@ -716,7 +716,7 @@
 <entityname.hearttransplant_q3>Трансплантат сердца</entityname.hearttransplant_q3>
 <entityname.hearttransplant_q4>Трансплантат сердца</entityname.hearttransplant_q4>
 <entityname.hearttransplant_q5>Трансплантат сердца</entityname.hearttransplant_q5>
-  
+
 <!-- Brain Transplant Item -->
 <entityname.braintransplant>Трансплантат мозга</entityname.braintransplant>
 <entitydescription.braintransplant>Человеческий мозг. Для трансплантации органа старый нужно удалить, а новый поместить внутрь. Мозг будет разлагаться даже в холодильнике и крайне хрупок, а также является вкусным лакомством для питомцев.</entitydescription.braintransplant>
@@ -726,23 +726,23 @@
 <entitydescription.armlock>Эта рука стала непригодной для использования! \nЭто может быть из-за ‖color:gui.red‖Вывиха‖end‖, ‖color:gui.red‖Перелома‖end‖ или ‖color:gui.red‖Ампутации‖end‖.</entitydescription.armlock>
 
 <!-- ================================================= Consumables ================================================= -->
-  
+
 <!-- Mannitol -->
 <entityname.mannitol>Маннитол</entityname.mannitol>
 <entitydescription.mannitol>Сахарный спирт, используемый для лечения значительной части ‖color:gui.green‖Нейротравмы‖end‖ и снижения скорости её увеличения вдвое. Однако он не будет работать, если у пациента нет более 70% кровяного давления и кислород насыщенной крови. Кроме того, он вызовет ‖color:gui.red‖Повреждение сердца‖end‖ и ‖color:gui.red‖Почек‖end‖. При неудаче он менее эффективен и вызовет больше ‖color:gui.red‖Повреждений сердца‖end‖ и ‖color:gui.red‖Почек‖end‖.</entitydescription.mannitol>
-  
+
 <!-- Streptokinase -->
 <entityname.streptokinase>Стрептокиназа</entityname.streptokinase>
 <entitydescription.streptokinase>Фермент, расщепляющий сгустки крови, полезен при лечении ‖color:gui.green‖Сердечных приступов‖end‖. Однако он увеличит риск ‖color:gui.red‖Инсультов‖end‖, если у пользователя кровяное давление выше 150%. Кроме того, используется для лечения ‖color:gui.green‖Гемотрансфузионного шока‖end‖.</entitydescription.streptokinase>
-  
+
 <!-- Azathioprine -->
 <entityname.immunosuppressant>Азатиоприн</entityname.immunosuppressant>
 <entitydescription.immunosuppressant>Иммунодепрессант, который снижает ‖color:gui.green‖Иммунитет‖end‖ пациента. Это полезно для предотвращения ‖color:gui.green‖Отторжения органа‖end‖ или для ‖color:gui.green‖введения несовместимых групп крови‖end‖ без запуска иммунного ответа. Однако сниженный иммунитет сделает пациента более восприимчивым к ‖color:gui.red‖Сепсису‖end‖. Если пациенту пересадили орган, но он сразу отказал, значит, он был отторгнут иммунной системой. При неудаче вызывает ‖color:gui.red‖Сепсис‖end‖.</entitydescription.immunosuppressant>
-  
+
 <!-- Thiamine -->
 <entityname.thiamine>Тиамин</entityname.thiamine>
 <entitydescription.thiamine>Иначе известен как витамин B1. Эти таблетки дают небольшой прирост к ‖color:gui.green‖Регенерации органов‖end‖. При неудаче менее эффективен.</entitydescription.thiamine>
-  
+
 <!-- Antibiotic ointment -->
 <entityname.ointment>Антибиотическая мазь</entityname.ointment>
 <entitydescription.ointment>Антибиотический гель, который помогает бороться с ‖color:gui.green‖Заражёнными ранами‖end‖ и облегчает незначительные ‖color:gui.green‖Ожоги‖end‖. При неудаче менее эффективен.</entitydescription.ointment>
@@ -750,27 +750,27 @@
 <!-- Tourniquet -->
 <entityname.tourniquet>Жгут</entityname.tourniquet>
 <entitydescription.tourniquet>Предмет, предотвращающий ‖color:gui.green‖Потерю крови из артериального кровотечения‖end‖. Не может быть использован для ‖color:gui.red‖Кровотечения сонной артерии‖end‖. Конечность с жгутом со временем подвергнется ‖color:gui.red‖Гангрене‖end‖, и жгут снимается во время операции. При неудаче вызывает ‖color:gui.red‖Тупую травму‖end‖.</entitydescription.tourniquet>
-  
+
 <!-- Drainage -->
 <entityname.drainage>Дренаж</entityname.drainage>
 <entitydescription.drainage>Лечит ‖color:gui.green‖Пневмоторакс‖end‖ и ‖color:gui.green‖Тампонаду сердца‖end‖, отводя воздух и жидкость соответственно. Может быть использован после ‖color:gui.orange‖Оттягивания кожи‖end‖.</entitydescription.drainage>
-  
+
 <!-- Needle -->
 <entityname.needle>Игла</entityname.needle>
 <entitydescription.needle>Специализированная игла, используемая для сброса давления воздуха и жидкости в качестве первой помощи при ‖color:gui.green‖Пневмотораксе‖end‖ и ‖color:gui.green‖Тампонаде сердца‖end‖. Если у пациента ещё нет пневмоторакса, она ‖color:gui.red‖вызовет его‖end‖. При неудаче вызывает ‖color:gui.red‖Повреждение органов‖end‖ и ‖color:gui.red‖Кровотечение‖end‖.</entitydescription.needle>
-  
+
 <!-- Ringer's solution -->
 <entityname.ringerssolution>Раствор Рингера</entityname.ringerssolution>
 <entitydescription.ringerssolution>Изотонический раствор, используемый для повышения ‖color:gui.green‖Кровяного давления‖end‖ и дополнительно вызывающий ‖color:gui.green‖Алкалоз‖end‖. При неудаче имеет меньшую длительность.</entitydescription.ringerssolution>
-  
+
 <!-- Propofol -->
 <entityname.propofol>Пропофол</entityname.propofol>
 <entitydescription.propofol>Общий ‖color:gui.green‖Анестетик‖end‖. Его эффекты наступают через некоторое время и длятся не очень долго. Пациенты под анестезией ‖color:gui.red‖Без сознания‖end‖ и не получают ‖color:gui.green‖Травматический шок‖end‖ от хирургических операций. Использование может сопровождаться различными несмертельными ‖color:gui.red‖Побочными эффектами‖end‖.</entitydescription.propofol>
-  
+
 <!-- Gypsum -->
 <entityname.gypsum>Гипс</entityname.gypsum>
 <entitydescription.gypsum>Порошок, из которого можно сформировать гипсовый слепок. Используется для фиксации ‖color:gui.green‖Переломов конечностей‖end‖, позволяя им заживать. Применяется после ‖color:gui.blue‖Перевязки‖end‖ конечности. При неудаче расходуется без формирования слепка.</entitydescription.gypsum>
-  
+
 <!-- Gel coolant pack -->
 <entityname.gelipack>Гелевый охлаждающий пакет</entityname.gelipack>
 <entitydescription.gelipack>Пакет с холодным гелем, который значительно увеличивает естественное заживление ‖color:gui.green‖Тупой травмы‖end‖ и со временем лечит ‖color:gui.green‖Внутреннее кровотечение‖end‖. Неэффективен против ‖color:gui.red‖других типов травм‖end‖ и ухудшает ‖color:gui.red‖Инфекции‖end‖. Эффекты, увеличивающие скорость естественного заживления, не работают, если травма превышает порог естественного заживления. Может использоваться до трёх раз и теряет эффективность, если не хранить в холодильнике. В холодильнике его состояние со временем восстанавливается. При неудаче длительность охлаждения снижается.</entitydescription.gelipack>
@@ -828,81 +828,81 @@
 <!-- Medical container -->
 <entityname.medtoolbox>Медицинский контейнер</entityname.medtoolbox>
 <entitydescription.medtoolbox>Может хранить лекарства и медицинские инструменты</entitydescription.medtoolbox>
-  
+
 <!-- Surgery toolbox -->
 <entityname.surgerytoolbox>Ящик для хирургических инструментов</entityname.surgerytoolbox>
 <entitydescription.surgerytoolbox>Может хранить множество мелких предметов, используемых во время операции</entitydescription.surgerytoolbox>
-  
+
 <!-- Surgery toolbox (Kit) -->
 <entityname.surgerytoolboxset>Ящик для хирургических инструментов</entityname.surgerytoolboxset>
 <entitydescription.surgerytoolboxset>Может хранить множество мелких предметов, используемых во время операции</entitydescription.surgerytoolboxset>
 <displayname.surgeryset>[itemname] (набор)</displayname.surgeryset>
 <displayname.surgerysetscalpel>[itemname] (набор, скальпели для органов)</displayname.surgerysetscalpel>
-  
+
 <!-- Refrigerated crate -->
 <entityname.organcrate>Холодильный ящик</entityname.organcrate>
 <entitydescription.organcrate>Ящик для хранения ценных готовых к трансплантации органов и конечностей. Органы быстро разлагаются на открытом воздухе, а конечности — медленнее. Органы и конечности восстанавливаются в холодильнике — но только если состояние органа выше 90% или конечности выше 95%.</entitydescription.organcrate>
-  
+
 <!-- Medical starter crate -->
 <entityname.medstartercrate>Стартовый медицинский ящик</entityname.medstartercrate>
 <entitydescription.medstartercrate>После получения этот ящик создаст предметы первой помощи и хирургические принадлежности.</entitydescription.medstartercrate>
-  
+
 <!-- Refrigerated container -->
 <entityname.organtoolbox>Холодильный контейнер</entityname.organtoolbox>
 <entitydescription.organtoolbox>Контейнер для хранения ценных готовых к трансплантации органов и конечностей. Органы быстро разлагаются на открытом воздухе, а конечности — медленнее. Органы и конечности восстанавливаются в холодильнике — но только если состояние органа выше 90% или конечности выше 95%.</entitydescription.organtoolbox>
-  
+
 <!-- Body bag -->
 <entityname.bodybag>Мешок для трупов</entityname.bodybag>
 <entitydescription.bodybag>Мешок, занимающий слот верхней одежды пациента или трупа. Позволяет ‖color:gui.green‖тащить их на полной скорости‖end‖, но живой человек не может дышать через мешок, что вызывает ‖color:gui.red‖Низкий кислород‖end‖.</entitydescription.bodybag>
-  
+
 <!-- Stasis bag -->
 <entityname.stasisbag>Стазис-мешок</entityname.stasisbag>
 <entitydescription.stasisbag>Мешок, занимающий слот верхней одежды пациента, защищающий от давления до 7000 метров. Это вызовет ‖color:gui.red‖Остановку сердца‖end‖, ‖color:gui.red‖Остановку дыхания‖end‖, ‖color:gui.red‖Потерю сознания‖end‖ и ‖color:gui.red‖предотвратит хирургические операции‖end‖, но ‖color:gui.green‖приостановит прогрессирование негативных состояний‖end‖ во время ношения. При ношении мешок изнашивается на 1% каждые четыре секунды.</entitydescription.stasisbag>
 <stasisbagequipconfirmation>Вы потеряете сознание. Вы уверены, что хотите надеть стазис-мешок?</stasisbagequipconfirmation>
 
 <!-- ================================================= Surgical Equipment ================================================= -->
-   
+
 <!-- Scalpel -->
 <entityname.advscalpel>Скальпель</entityname.advscalpel>
 <entitydescription.advscalpel>Инструмент, используемый для создания ‖color:gui.orange‖Хирургических разрезов‖end‖ во время операции. Разрезы — первый шаг во всех хирургических операциях, но вызовут ‖color:gui.red‖Потерю крови‖end‖, если после них не использовать ‖color:gui.blue‖Гемостат‖end‖. Кроме того, разрезы можно делать только в том случае, если пациент не чувствует боли, а пациенты, которые начинают чувствовать боль во время операции, получат ‖color:gui.red‖Травматический шок‖end‖. При неудаче вызывает ‖color:gui.red‖Кровотечение‖end‖ и ‖color:gui.red‖Рваные раны‖end‖.</entitydescription.advscalpel>
-  
+
 <!-- Hemostat -->
 <entityname.advhemostat>Зажим</entityname.advhemostat>
 <entitydescription.advhemostat>Инструмент, используемый для ‖color:gui.orange‖Зажима кровеносных сосудов‖end‖ во время операции. Второй шаг в большинстве хирургических операций, выполняется после ‖color:gui.orange‖Хирургических разрезов‖end‖.</entitydescription.advhemostat>
-  
+
 <!-- Skin retractors -->
 <entityname.advretractors>Кожный расширитель</entityname.advretractors>
 <entitydescription.advretractors>Инструмент, используемый для ‖color:gui.orange‖Оттягивания кожи‖end‖ во время операции. Оттягивание кожи — третий шаг в большинстве хирургических операций, но вызовет ‖color:gui.red‖Травматический шок‖end‖, если пациент в сознании и не лежит на кровати или рядом с ‖color:gui.blue‖Операционным столом‖end‖ или больничной койкой. Используется после ‖color:gui.orange‖Зажима‖end‖. При неудаче вызывает ‖color:gui.red‖Внутренние повреждения‖end‖.</entitydescription.advretractors>
-  
+
 <!-- Tweezers -->
 <entityname.tweezers>Пинцет</entityname.tweezers>
 <entitydescription.tweezers>Небольшой инструмент, позволяющий удалять нежелательные ткани. После ‖color:gui.orange‖Оттягивания кожи‖end‖ пинцет можно использовать для удаления некоторых ‖color:gui.green‖Инородных тел‖end‖ или преобразования ‖color:gui.green‖Тупой травмы‖end‖ и ‖color:gui.green‖Внутренних повреждений‖end‖ в ‖color:gui.blue‖Зашиваемые‖end‖ ‖color:gui.red‖Рваные раны‖end‖. ‖color:gui.green‖Инородные тела‖end‖ также можно удалить через открытые огнестрельные раны или глубокие повреждения тканей, но это вызовет небольшой ‖color:gui.red‖Травматический шок‖end‖. При неудаче вызывает ‖color:gui.red‖Внутренние повреждения‖end‖.</entitydescription.tweezers>
-  
+
 <!-- Surgical saw -->
 <entityname.surgerysaw>Хирургическая пила</entityname.surgerysaw>
 <entitydescription.surgerysaw>Инструмент, используемый для ‖color:gui.orange‖Распиливания костей‖end‖. После ‖color:gui.orange‖Оттягивания кожи‖end‖ кости можно распилить, чтобы удалить существующие конечности или добавить новые. Замена конечностей требуется, если гангрена превышает 15%. При неудаче вызывает ‖color:gui.red‖Кровотечение‖end‖, ‖color:gui.red‖Внутренние повреждения‖end‖ и ‖color:gui.red‖Рваные раны‖end‖.</entitydescription.surgerysaw>
-  
+
 <!-- Suture -->
 <entityname.suture>Медицинские швы</entityname.suture>
 <entitydescription.suture>Биоразлагаемые швы, используемые для завершения операции. При использовании завершают хирургические операции на любом этапе. Кроме того, их можно использовать для ‖color:gui.orange‖Ушивания‖end‖ ‖color:gui.green‖Открытых ран‖end‖ и значительного снижения внешнего ‖color:gui.green‖Кровотечения‖end‖. При неудаче вызывает ‖color:gui.red‖Внутренние повреждения‖end‖.</entitydescription.suture>
-  
+
 <!-- Surgical drill -->
 <entityname.surgicaldrill>Хирургическая дрель</entityname.surgicaldrill>
 <entitydescription.surgicaldrill>Инструмент, используемый для ‖color:gui.orange‖Просверливания костей‖end‖ во время операции. После ‖color:gui.orange‖Оттягивания кожи‖end‖ кости можно просверлить для выполнения ‖color:gui.orange‖Остеосинтеза‖end‖, который может исправить переломы. При неудаче вызывает ‖color:gui.red‖Кровотечение‖end‖ и ‖color:gui.red‖Внутренние повреждения‖end‖.</entitydescription.surgicaldrill>
-  
+
 <!-- Osteosynthesis implants -->
 <entityname.osteosynthesisimplants>Остеосинтетические имплантаты</entityname.osteosynthesisimplants>
 <entitydescription.osteosynthesisimplants>Титановые имплантаты, используемые для восстановления переломов. Их можно установить после ‖color:gui.orange‖Просверливания костей‖end‖. В случае полного омертвения костей ‖color:gui.orange‖Остеосинтез‖end‖ должен быть выполнен на всех частях тела. При неудаче вызывает ‖color:gui.red‖Кровотечение‖end‖ и ‖color:gui.red‖Внутренние повреждения‖end‖.</entitydescription.osteosynthesisimplants>
-  
+
 <!-- Spinal cord implants -->
 <entityname.spinalimplant>Имплантаты спинного мозга</entityname.spinalimplant>
 <entitydescription.spinalimplant>Титановые имплантаты, используемые для восстановления повреждений спинного мозга. Их можно установить после ‖color:gui.orange‖Оттягивания кожи‖end‖. Однако спинной мозг снова будет повреждён, если перелом шеи не исправлен с помощью ‖color:gui.orange‖Остеосинтеза‖end‖. При неудаче вызывает ‖color:gui.red‖Кровотечение‖end‖ и ‖color:gui.red‖Внутренние повреждения‖end‖.</entitydescription.spinalimplant>
-  
+
 <!-- Surgery table -->
 <entityname.operatingtable>Операционный стол</entityname.operatingtable>
 <entitydescription.operatingtable>Портативная версия больничной койки, предназначенная для установки на подводных лодках. Как и больничная койка, он оснащён ‖color:gui.green‖Искусственной вентиляцией‖end‖. Кроме того, он имеет электрические разъёмы, которые могут выводить показатели жизнедеятельности человека. Встроены слоты для размещения ‖color:gui.blue‖Баллона с анальгетиком‖end‖, одного из ‖color:gui.blue‖Фильтров‖end‖ и ‖color:gui.blue‖Холодильного ящика‖end‖. Чтобы использовать ‖color:gui.blue‖Баллон с анальгетиком‖end‖ и ‖color:gui.blue‖Фильтры‖end‖ на пациенте без сознания, его придётся принудительно уложить на стол.</entitydescription.operatingtable>
 <itemmsgmodifytable>[[attack]] Взаимодействовать</itemmsgmodifytable>
-<operatingtabellabel>Улучшения операционного стола</operatingtabellabel>  
+<operatingtabellabel>Улучшения операционного стола</operatingtabellabel>
 
 <!-- /// SIGNALS /// -->
 <connection.aliveout>Жив</connection.aliveout>
@@ -958,7 +958,7 @@
 <!-- Endovascular balloon -->
 <entityname.endovascballoon>Эндоваскулярный баллон</entityname.endovascballoon>
 <entitydescription.endovascballoon>Баллон, вставляемый в разорванную аорту. Это предотвратит ‖color:gui.green‖Потерю крови‖end‖, вызванную разрывом, но закупорка со временем вызовет ‖color:gui.red‖Гангрену‖end‖. Может быть установлен после ‖color:gui.orange‖Надреза скальпелем‖end‖.</entitydescription.endovascballoon>
-  
+
 <!-- Medical stent -->
 <entityname.medstent>Медицинский стент</entityname.medstent>
 <entitydescription.medstent>Стент, который можно вставить в аорту для восстановления разрыва. Должен использоваться после ‖color:gui.blue‖Эндоваскулярного баллона‖end‖.</entitydescription.medstent>
@@ -966,7 +966,7 @@
 <!-- Antiseptic -->
 <entityname.antiseptic>Антисептик</entityname.antiseptic>
 <entitydescription.antiseptic>Используется ‖color:gui.blue‖Антисептическим распылителем‖end‖, эффективен против лечения ‖color:gui.green‖Заражённых ран‖end‖.</entitydescription.antiseptic>
-  
+
 <!-- Antiseptic sprayer -->
 <entityname.antisepticspray>Антисептический спрей</entityname.antisepticspray>
 <entitydescription.antisepticspray>Распыляет ‖color:gui.blue‖Антисептик‖end‖ для борьбы с ‖color:gui.green‖Заражёнными ранами‖end‖.</entitydescription.antisepticspray>
@@ -974,19 +974,19 @@
 <!-- Organ procurement scalpel: Liver -->
 <entityname.organscalpel_liver>Скальпель для забора органов: Печень</entityname.organscalpel_liver>
 <entitydescription.organscalpel_liver>Специализированный скальпель для извлечения печени.</entitydescription.organscalpel_liver>
-  
+
 <!-- Organ procurement scalpel: Kidneys -->
 <entityname.organscalpel_kidneys>Скальпель для забора органов: Почки</entityname.organscalpel_kidneys>
 <entitydescription.organscalpel_kidneys>Специализированный скальпель для извлечения почек.</entitydescription.organscalpel_kidneys>
-  
+
 <!-- Organ procurement scalpel: Lungs -->
 <entityname.organscalpel_lungs>Скальпель для забора органов: Лёгкие</entityname.organscalpel_lungs>
 <entitydescription.organscalpel_lungs>Специализированный скальпель для извлечения лёгких.</entitydescription.organscalpel_lungs>
-  
+
 <!-- Organ procurement scalpel: Heart -->
 <entityname.organscalpel_heart>Скальпель для забора органов: Сердце</entityname.organscalpel_heart>
 <entitydescription.organscalpel_heart>Специализированный скальпель для извлечения сердца.</entitydescription.organscalpel_heart>
-  
+
 <!-- Organ procurement scalpel: Brain -->
 <entityname.organscalpel_brain>Скальпель для забора органов: Мозг</entityname.organscalpel_brain>
 <entitydescription.organscalpel_brain>Специализированный скальпель для извлечения мозга.</entitydescription.organscalpel_brain>
@@ -1129,7 +1129,7 @@
 <!-- Regenerative ointment -->
 <entityname.skinaid>Регенеративная мазь</entityname.skinaid>
 <entitydescription.skinaid>Мощный регенеративный гель, способствующий естественному заживлению большинства поверхностных травм.</entitydescription.skinaid>
-  
+
 <!-- ================================================= Miscellaneous Translations ================================================= -->
 
 <!-- Emergency Suit Equip Warning -->
@@ -1258,7 +1258,7 @@
 <!-- ================================================= HUI Button Translations ================================================= -->
 <!-- Surgery Tools Button -->
 <nt_huibutton_surgerytools>Хирургические инструменты</nt_huibutton_surgerytools>
-	
+
 <!-- Scalpel Button -->
 <nt_huibutton_enabled_scalpel>Использовать скальпель на выбранной конечности. \nТребуемый медицинский навык: ‖color:gui.green‖30‖end‖</nt_huibutton_enabled_scalpel>
 
@@ -1510,7 +1510,7 @@
 
 <ntconfigname_debugmode>Режим отладки</ntconfigname_debugmode>
 <ntconfigdescription_debugmode>БОЛЬШЕ ЛОГОВ! Полезно, если вы отлаживаете или разрабатываете аддон.</ntconfigdescription_debugmode>
-	
+
 <!-- =================== Common Item Price Multipliers =================== -->
 <ntconfig.entryname.header3>Множители цен обычных предметов</ntconfig.entryname.header3>
 <!-- Morphine -->
