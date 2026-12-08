@@ -245,7 +245,7 @@
         </Deconstruct>
 
         <Price baseprice="50" soldbydefault="false">
-            <Price storeidentifier="merchantmedical" sold="true" multiplier="10" minavailable="1"/>
+            <Price storeidentifier="merchantmedical" sold="true" buyingpricemultiplier="10" minavailable="1"/>
         </Price>
 
         <Throwable characterusable="true" canbecombined="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
@@ -287,7 +287,7 @@
         </Deconstruct>
 
         <Price baseprice="50" soldbydefault="false">
-            <Price storeidentifier="merchantmedical" sold="true" multiplier="10" minavailable="1"/>
+            <Price storeidentifier="merchantmedical" sold="true" buyingpricemultiplier="10" minavailable="1"/>
         </Price>
 
         <Throwable characterusable="true" canbecombined="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
@@ -329,7 +329,7 @@
         </Deconstruct>
 
         <Price baseprice="50" soldbydefault="false">
-            <Price storeidentifier="merchantmedical" sold="true" multiplier="10" minavailable="1"/>
+            <Price storeidentifier="merchantmedical" sold="true" buyingpricemultiplier="10" minavailable="1"/>
         </Price>
 
         <Throwable characterusable="true" canbecombined="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
@@ -371,7 +371,7 @@
         </Deconstruct>
 
         <Price baseprice="50" soldbydefault="false">
-            <Price storeidentifier="merchantmedical" sold="true" multiplier="10" minavailable="1"/>
+            <Price storeidentifier="merchantmedical" sold="true" buyingpricemultiplier="10" minavailable="1"/>
         </Price>
 
         <Throwable characterusable="true" canbecombined="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
