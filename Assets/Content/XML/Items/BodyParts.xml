@@ -33,9 +33,9 @@
             </StatusEffect>
             <StatusEffect type="OnFire" target="This" Condition="-25.0" />
             <!-- yuck! organs on the floor! -->
-            <StatusEffect type="OnNotContained" target="NearbyCharacters" delay="5" interval="5" disabledeltatime="true" range="300">
+            <!-- <StatusEffect type="OnNotContained" target="NearbyCharacters" delay="5" interval="5" disabledeltatime="true" range="300">
                 <Affliction identifier="nausea" amount="1"/>
-            </StatusEffect>
+            </StatusEffect> -->
             <StatusEffect type="OnBroken" target="This">
                 <LuaHook name="NT.RotOrgan" />
             </StatusEffect>
@@ -79,9 +79,9 @@
             </StatusEffect>
             <StatusEffect type="OnFire" target="This" Condition="-25.0" />
             <!-- yuck! organs on the floor! -->
-            <StatusEffect type="OnNotContained" target="NearbyCharacters" delay="5" interval="5" disabledeltatime="true" range="300">
+            <!-- <StatusEffect type="OnNotContained" target="NearbyCharacters" delay="5" interval="5" disabledeltatime="true" range="300">
                 <Affliction identifier="nausea" amount="1"/>
-            </StatusEffect>
+            </StatusEffect> -->
             <StatusEffect type="OnBroken" target="This">
                 <LuaHook name="NT.RotOrgan" />
             </StatusEffect>
@@ -125,9 +125,9 @@
             </StatusEffect>
             <StatusEffect type="OnFire" target="This" Condition="-25.0" />
             <!-- yuck! organs on the floor! -->
-            <StatusEffect type="OnNotContained" target="NearbyCharacters" delay="5" interval="5" disabledeltatime="true" range="300">
+            <!-- <StatusEffect type="OnNotContained" target="NearbyCharacters" delay="5" interval="5" disabledeltatime="true" range="300">
                 <Affliction identifier="nausea" amount="1"/>
-            </StatusEffect>
+            </StatusEffect> -->
             <StatusEffect type="OnBroken" target="This">
                 <LuaHook name="NT.RotOrgan" />
             </StatusEffect>
@@ -171,9 +171,9 @@
             </StatusEffect>
             <StatusEffect type="OnFire" target="This" Condition="-25.0" />
             <!-- yuck! organs on the floor! -->
-            <StatusEffect type="OnNotContained" target="NearbyCharacters" delay="5" interval="5" disabledeltatime="true" range="300">
+            <!-- <StatusEffect type="OnNotContained" target="NearbyCharacters" delay="5" interval="5" disabledeltatime="true" range="300">
                 <Affliction identifier="nausea" amount="1"/>
-            </StatusEffect>
+            </StatusEffect> -->
             <StatusEffect type="OnBroken" target="This">
                 <LuaHook name="NT.RotOrgan" />
             </StatusEffect>
@@ -221,9 +221,9 @@
             </StatusEffect>
             <StatusEffect type="OnFire" target="This" Condition="-50.0" />
             <!-- yuck! organs on the floor! -->
-            <StatusEffect type="OnNotContained" target="NearbyCharacters" range="300">
+            <!-- <StatusEffect type="OnNotContained" target="NearbyCharacters" range="300">
                 <Affliction identifier="nausea" amount="0.2"/>
-            </StatusEffect>
+            </StatusEffect> -->
             <StatusEffect type="OnBroken" target="This">
                 <LuaHook name="NT.RotOrgan" />
             </StatusEffect>

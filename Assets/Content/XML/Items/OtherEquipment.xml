@@ -1013,6 +1013,7 @@
 
             <StatusEffect type="OnActive" target="Character">
                 <reduceaffliction identifier="nausea" strength="0.05"/>
+                <reduceaffliction identifier="nausea_nt" strength="0.05"/>
                 <reduceaffliction identifier="opiatewithdrawal" strength="0.05"/>
                 <reduceaffliction identifier="opiateaddiction" strength="0.05"/>
                 <reduceaffliction identifier="chemwithdrawal" strength="0.05"/>
