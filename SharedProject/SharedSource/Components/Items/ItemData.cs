@@ -1572,8 +1572,8 @@ public class NTItemsData
             healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "bitewounds", 0), 0, 20);
             healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "explosiondamage", 0), 0, 20);
             healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "gunshotwound", 0), 0, 20);
-            healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "bleeding", 0) / 10, 0, 40);
-            healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "bleedingnonstop", 0) / 10, 0, 40);
+            healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "bleeding", 0), 0, 40) / 10f;
+            healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "bleedingnonstop", 0), 0, 40) / 10f;
 
             if (healeddamage > 0 || HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type)) consumeItem = true;
 
