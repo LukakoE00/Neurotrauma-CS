@@ -7,13 +7,23 @@ public class NTItems
     private static Dictionary<string, Action<ItemUpdateFunctionInfos>> NTItemsRegistry { get; } = new Dictionary<string, Action<ItemUpdateFunctionInfos>> { };
 
     /// <summary>
-    /// Stores which mod defined an item last. 
+    /// Stores which mod defined an item last.
     /// Key is is a tuple of (ModName, ItemID) and Value is Mod Name.
     /// </summary>
     public static Dictionary<string, string> NTItemsModDefinerRegistry { get; } = new Dictionary<string, string>(); // Stores the mod that defined the affliction
 
+    #if CLIENT
+        private static readonly PropertyInfo? HealingCooldownProperty =
+            AccessTools.TypeByName("Barotrauma.HealingCooldown")?.GetProperty("IsOnCooldown", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+
+        private static bool IsHealingCooldownActive()
+        {
+            return HealingCooldownProperty?.GetValue(null) is true;
+        }
+    #endif
+
     /// <summary>
-    /// When an Item action is overriden, the old Item action is stored here in case a mod needs to access the original action. 
+    /// When an Item action is overriden, the old Item action is stored here in case a mod needs to access the original action.
     /// The Key is a tuple of (ModName, ItemID) and the Value is the old action.
     /// </summary>
     public static Dictionary<(string, string), Action<ItemUpdateFunctionInfos>> NTOldItemsRegistry { get; } = new Dictionary<(string, string), Action<ItemUpdateFunctionInfos>>();
@@ -50,7 +60,7 @@ public class NTItems
         /// <example>
         /// <code>
         /// NTItemFunctionLoader loader = new NTItems.NTItemFunctionLoader("MyMod");
-        /// 
+        ///
         /// loader.Register("MyItemID", (infos) => {
         ///     // Your item update logic here
         /// });
@@ -60,7 +70,7 @@ public class NTItems
         /// <param name="ItemID">The ID of the item defined in the XML.</param>
         /// <param name="UpdateFunction">A function that runs when the item is used.</param>
         /// <returns>true if the function was registered successfully, false otherwise (the item already has a function assigned).</returns>
-        /// 
+        ///
         public bool Register(string ItemID, Action<ItemUpdateFunctionInfos> UpdateFunction)
         {
             // TODO: set debug mode to false when going public to avoid spamming console like retards
@@ -242,25 +252,25 @@ public class NTItems
 
         /// <summary>
         /// Calls the old function associated with the given item ID and mod name after an override.
-        /// 
+        ///
         /// /// <example>
         /// <code>
         /// NTItemFunctionLoader loader = new NTItems.NTItemFunctionLoader("MyMod");
-        /// 
+        ///
         /// loader.Override("MyItemID", (infos) => {
         ///     // Your item update logic here
-        ///     
+        ///
         ///     loader.CallOld("MyItemID", "OtherMod", infos); // Call the old function defined by OtherMod
         /// });
         /// </code>
         /// </example>
-        /// 
+        ///
         /// ```lua
         /// local loader = NTCS.ItemFunctionLoader("MyMod")
-        /// 
-        /// loader:Override("MyItemID", function (infos) 
+        ///
+        /// loader:Override("MyItemID", function (infos)
         ///     -- do your things
-        ///     
+        ///
         ///     loader:CallOld("MyItemID", "OtherMod", infos) -- Call the old function defined by OtherMod
         /// end)
         /// ```
@@ -461,7 +471,14 @@ public class NTItems
                 HF.PrintError($"Error trying to ApplyTreatment of item {__instance.Name} : {character.Name} is not an NTHuman!");
                 return;
             }
-
+            // The vanilla cooldown is checked inside Item.ApplyTreatment, which runs after this prefix.
+            // Without this check the custom item functions would still fire during the cooldown.
+            #if CLIENT
+                if (user == Character.Controlled && IsHealingCooldownActive())
+                {
+                    return;
+                }
+            #endif
             if (!t.HasAffliction("luabotomy"))
             {
                 t.AddAffliction("luabotomy", 0.1f);
@@ -527,7 +544,7 @@ public class NTItems
             }
         }
 
-        
+
     }
 
     /// <summary>

@@ -465,8 +465,6 @@ public class NTItemsData
             double alkalosis = HF.GetAfflictionStrength(infos.target.Human, "alkalosis", 0);
             double sepsis = HF.GetAfflictionStrength(infos.target.Human, "sepsis", 0);
 
-            HF.SetAffliction(infos.target.Human, "acidosis", (float)HF.GetAfflictionStrength(infos.target.Human, "acidosis", 0) * (float)0.9, infos.user.Human, 0);
-            HF.SetAffliction(infos.target.Human, "alkalosis", (float)HF.GetAfflictionStrength(infos.target.Human, "alkalosis", 0) * (float)0.9, infos.user.Human, 0);
             HF.AddAffliction(infos.target.Human, "bloodloss", bloodlossinduced, infos.user.Human);
 
             string btID = bloodtype == "o_negative" ? "antibloodloss2" : "bloodpack" + bloodtype;
@@ -626,7 +624,7 @@ public class NTItemsData
                     HF.AddAffliction(infos.target.Human, "organdamage", newdamage / 5f, infos.target.Human);
 
                     //TODO: check if it works
-                    
+
 
                     string transplantID = infos.user.Human.HasTalent("ntsp_unspecialisedspecialist".ToIdentifier())
                         ? "lungtransplant" : "lungtransplant_q1";
@@ -680,11 +678,11 @@ public class NTItemsData
                 }
                 else
                 {
-                    float newdamage = Math.Clamp(((100f - damage) - workcondition) / 2f, -100f, 100f);
+                    float oldcondition = Math.Max(100f - damage * 2f, 0f);
                     HF.SetAffliction(infos.target.Human, "kidneyremoved", 0f, infos.user.Human, 0);
                     HF.SetAffliction(infos.target.Human, "kidneyswap", 0f, infos.user.Human, 0);
                     HF.SetAffliction(infos.target.Human, "kidneydamage", 50f - workcondition / 2f, infos.user.Human, 0);
-                    HF.AddAffliction(infos.target.Human, "organdamage", newdamage / 5f, infos.user.Human);
+                    HF.AddAffliction(infos.target.Human, "organdamage", (oldcondition - workcondition) / 5f, infos.user.Human);
 
                     string transplantID = infos.user.Human.HasTalent("ntsp_unspecialisedspecialist".ToIdentifier()) ? "kidneytransplant" : "kidneytransplant_q1";
 
@@ -697,7 +695,7 @@ public class NTItemsData
                 }
             });
         }
-        
+
         // Brain Transplant
         loader.Register("braintransplant", infos =>
         {
@@ -1574,8 +1572,8 @@ public class NTItemsData
             healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "bitewounds", 0), 0, 20);
             healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "explosiondamage", 0), 0, 20);
             healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "gunshotwound", 0), 0, 20);
-            healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "bleeding", 0) / 10, 0, 40);
-            healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "bleedingnonstop", 0) / 10, 0, 40);
+            healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "bleeding", 0), 0, 40) / 10f;
+            healeddamage += Math.Clamp(HF.GetAfflictionStrengthLimb(infos.target.Human, infos.targetLimb.type, "bleedingnonstop", 0), 0, 40) / 10f;
 
             if (healeddamage > 0 || HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type)) consumeItem = true;
 
@@ -2099,7 +2097,7 @@ public class NTItemsData
                 if (!sedated)
                 {
                     infos.target.SetSymptomTrue("intensepain", 2, infos.targetLimb.type);
-                    
+
                     HF.AddAffliction(infos.target.Human, "stun", 0.1f, infos.user.Human);
                 }
 
@@ -2215,9 +2213,9 @@ public class NTItemsData
                 {
                     string transplantID = "lungtransplant_q1";
                     if (infos.user.Tags.HasTag("tag", "organssellforfull")) transplantID = "lungtransplant";
-                    
+
                     SpawnOrganTransplantInContainer(transplantID, infos.user.Human, 100 - damage);
-                    
+
                 }
             }
         });
@@ -2315,18 +2313,20 @@ public class NTItemsData
                 if (damage < 50)
                 {
                     // First kidney
+                    float condition = 100 - damage * 2;
                     HF.SetAffliction(infos.target.Human, "kidneydamage", 50, infos.user.Human, 0);
-                    HF.AddAffliction(infos.target.Human, "organdamage", (100 - damage) / 5, infos.user.Human);
-                    SpawnOrganTransplantInContainer(transplantID, infos.user.Human, 100);
+                    HF.AddAffliction(infos.target.Human, "organdamage", condition / 5, infos.user.Human);
+                    SpawnOrganTransplantInContainer(transplantID, infos.user.Human, condition);
                 }
                 else if (damage < 95)
                 {
                     // Second kidney
+                    float condition = 100 - (damage - 50) * 2;
                     HF.SetAffliction(infos.target.Human, "kidneyremoved", 100, infos.user.Human, 0);
                     HF.SetAffliction(infos.target.Human, "kidneyswap", 0, infos.user.Human, 0);
                     HF.SetAffliction(infos.target.Human, "kidneydamage", 100, infos.user.Human, 0);
-                    HF.AddAffliction(infos.target.Human, "organdamage", (100 - damage) / 5, infos.user.Human);
-                    SpawnOrganTransplantInContainer(transplantID, infos.user.Human, 100 - (damage - 50) * 2);
+                    HF.AddAffliction(infos.target.Human, "organdamage", condition / 5, infos.user.Human);
+                    SpawnOrganTransplantInContainer(transplantID, infos.user.Human, condition);
                 }
             }
         });
@@ -2381,40 +2381,37 @@ public class NTItemsData
                 {
                     float finalCondition = 100 - damage;
                     var client = HF.CharacterToClient(infos.target.Human);
-                    var capturedTarget = infos.target.Human;
                     var capturedUser = infos.user.Human;
 
-                    var container = infos.user.Human.Inventory.GetItemInLimbSlot(InvSlotType.RightHand);
-                    if (container == null || container.OwnInventory == null || container.OwnInventory.IsFull())
-                        container = infos.user.Human.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand);
-                    var capturedContainer = container;
-
-                    if (capturedContainer != null && capturedContainer.OwnInventory != null && !capturedContainer.OwnInventory.IsFull())
+                    HF.SpawnItemPlusFunction("braintransplant", null, InvSlotType.Any, capturedUser.WorldPosition, (args) =>
                     {
-                        HF.SpawnItemPlusFunction("braintransplant", capturedContainer.OwnInventory, InvSlotType.Any, capturedUser.WorldPosition, (args) =>
+                        Item item = (Item)args[0];
+                        item.Condition = finalCondition;
+
+                        var inv = capturedUser.Inventory;
+                        if (inv != null)
                         {
-                            Item item = (Item)args[0];
-                            item.Condition = finalCondition;
+                            bool stored = false;
+                            foreach (var slot in new[] { InvSlotType.RightHand, InvSlotType.LeftHand })
+                            {
+
+                                // we check the hand containers first
+                                var held = inv.GetItemInLimbSlot(slot);
+                                if (held?.OwnInventory != null && held.OwnInventory.TryPutItem(item, null))
+                                {
+                                    stored = true;
+                                    break;
+                                }
+                            }
+                            // if no hand container then inventory or ground if full
+                            if (!stored) inv.TryPutItem(item, null, [InvSlotType.Any]);
+                        }
 
 #if SERVER
-                            if (client != null) item.Description = client.Name;
-                            if (client != null) GameMain.Server.SetClientCharacter(client, null);
+                        if (client != null) item.Description = client.Name;
+                        if (client != null) GameMain.Server.SetClientCharacter(client, null);
 #endif
-                        });
-                    }
-                    else
-                    {
-                        HF.GiveItemPlusFunction("braintransplant", capturedUser, (args) =>
-                        {
-                            Item item = (Item)args[0];
-                            item.Condition = finalCondition;
-
-#if SERVER
-                            if (client != null) item.Description = client.Name;
-                            if (client != null) GameMain.Server.SetClientCharacter(client, null);
-#endif
-                        });
-                    }
+                    });
                 }
             }
         });
@@ -2661,7 +2658,7 @@ public class NTItemsData
                 }, 50);
             }
         });
-        
+
     }
 
     public static readonly HashSet<string> FixCondition = new()
