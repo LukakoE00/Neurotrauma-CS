@@ -241,7 +241,7 @@ public static class _32xStacksCompatibility
         foreach (var item in items)
         {
             if (ItemsToOverrideCustomAddons.Any(existing => existing.Identifier.Equals(item.Identifier, StringComparison.OrdinalIgnoreCase)) ||
-                RegisteredItems.Any(existing => existing.Identifier.Equals(existing.Identifier, StringComparison.OrdinalIgnoreCase)))
+                RegisteredItems.Any(existing => existing.Identifier.Equals(item.Identifier, StringComparison.OrdinalIgnoreCase)))
             {
                 continue;
             }
