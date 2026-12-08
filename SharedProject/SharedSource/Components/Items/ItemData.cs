@@ -465,8 +465,6 @@ public class NTItemsData
             double alkalosis = HF.GetAfflictionStrength(infos.target.Human, "alkalosis", 0);
             double sepsis = HF.GetAfflictionStrength(infos.target.Human, "sepsis", 0);
 
-            HF.SetAffliction(infos.target.Human, "acidosis", (float)HF.GetAfflictionStrength(infos.target.Human, "acidosis", 0) * (float)0.9, infos.user.Human, 0);
-            HF.SetAffliction(infos.target.Human, "alkalosis", (float)HF.GetAfflictionStrength(infos.target.Human, "alkalosis", 0) * (float)0.9, infos.user.Human, 0);
             HF.AddAffliction(infos.target.Human, "bloodloss", bloodlossinduced, infos.user.Human);
 
             string btID = bloodtype == "o_negative" ? "antibloodloss2" : "bloodpack" + bloodtype;
@@ -626,7 +624,7 @@ public class NTItemsData
                     HF.AddAffliction(infos.target.Human, "organdamage", newdamage / 5f, infos.target.Human);
 
                     //TODO: check if it works
-                    
+
 
                     string transplantID = infos.user.Human.HasTalent("ntsp_unspecialisedspecialist".ToIdentifier())
                         ? "lungtransplant" : "lungtransplant_q1";
@@ -697,7 +695,7 @@ public class NTItemsData
                 }
             });
         }
-        
+
         // Brain Transplant
         loader.Register("braintransplant", infos =>
         {
@@ -2099,7 +2097,7 @@ public class NTItemsData
                 if (!sedated)
                 {
                     infos.target.SetSymptomTrue("intensepain", 2, infos.targetLimb.type);
-                    
+
                     HF.AddAffliction(infos.target.Human, "stun", 0.1f, infos.user.Human);
                 }
 
@@ -2215,9 +2213,9 @@ public class NTItemsData
                 {
                     string transplantID = "lungtransplant_q1";
                     if (infos.user.Tags.HasTag("tag", "organssellforfull")) transplantID = "lungtransplant";
-                    
+
                     SpawnOrganTransplantInContainer(transplantID, infos.user.Human, 100 - damage);
-                    
+
                 }
             }
         });
@@ -2660,7 +2658,7 @@ public class NTItemsData
                 }, 50);
             }
         });
-        
+
     }
 
     public static readonly HashSet<string> FixCondition = new()
