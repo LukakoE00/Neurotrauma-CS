@@ -11,12 +11,6 @@
 	<Text file="%ModDir%/Localization/Russian/Russian.xml" />
 	<Text file="%ModDir%/Localization/Italian/Italian.xml" />
 	<Text file="%ModDir%/Localization/Polish/Polish.xml" />
-	<!-- 32x Stacks Compatibility-->
-	<Text file="%ModDir%/Localization/_32xStacksCompatibility/English.xml" />
-	<Text file="%ModDir%/Localization/_32xStacksCompatibility/PortugueseBrazil.xml" />
-	<Text file="%ModDir%/Localization/_32xStacksCompatibility/Russian.xml" />
-	<Text file="%ModDir%/Localization/_32xStacksCompatibility/Italian.xml" />
-	<Text file="%ModDir%/Localization/_32xStacksCompatibility/Polish.xml" />
     <!-- Afflictions -->
     <Afflictions file="%ModDir%/XML/Afflictions/AnyBodypart.xml" />
     <Afflictions file="%ModDir%/XML/Afflictions/Blood.xml" />

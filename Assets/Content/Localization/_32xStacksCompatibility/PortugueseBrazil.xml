@@ -1,6 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<infotexts language="English" nowhitespace="false" translatedname="English">
-	<!-- Because baro is a bitch, it "randomizes" the files(mods) loaded, so sometimes descriptions can end up being vanilla, -->
-	<!-- and sometimes end up being from NTCS. This happens if another mod also overrides basic items (such as 32x stacks) -->
-	<!-- this is to specifically show baro where to look for descriptions so it won't have a stroke trying to decide between NTCS and Vanilla descriptions -->
-</infotexts>

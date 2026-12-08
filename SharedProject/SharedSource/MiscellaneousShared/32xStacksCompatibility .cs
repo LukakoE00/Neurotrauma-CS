@@ -211,14 +211,56 @@ public static class _32xStacksCompatibility
     };
 
     //add ability for other addons to add their own items cause it's nice to do and why not
-    private static readonly List<(string Name, string Identifier, bool followMaxStackSize)> ItemsToOverrideCustomAddons = new();
     private static bool hasRegistered;
+    private static readonly List<(string Name, string Identifier, bool followMaxStackSize)> ItemsToOverrideCustomAddons = new();
     private static List<(string Identifier, int characterMaxStackSize, int maxStackSize)> RegisteredItems = new();
-    private static List<(string Identifier, string OriginalDescription, string NewDescription)> RegisteredDescriptionOverrides = new();
     public static (string Name, string Identifier, bool followMaxStackSize) DefineItem(string Name, string Identifier, bool followMaxStackSize = true)
     {
         // used for cases where item preferably should be 32x but MaxStackSize stops it from happening
         return (Name, Identifier, followMaxStackSize);
+    }
+    public static void AddItems(IEnumerable<(string Name, string Identifier, bool followMaxStackSize)> items)
+    {
+        if (items == null) return;
+        var newItems = new List<(string Name, string Identifier, bool followMaxStackSize)>();
+
+        // simple duplicate check
+        foreach (var item in items)
+        {
+            if (ItemsToOverrideCustomAddons.Any(existing =>
+                existing.Identifier.Equals(item.Identifier, StringComparison.OrdinalIgnoreCase)))
+            {
+                continue;
+            }
+
+            ItemsToOverrideCustomAddons.Add(item);
+            newItems.Add(item);
+        }
+        // add this so no matter of load order, they will always register
+        if (hasRegistered && CanOverrideNeurotraumaItems())
+        {
+            OverrideItems(newItems);
+        }
+    }
+    public static void AddItemsLua(Table items)
+    {
+        if (items == null) return;
+
+        var itemsToRegister = new List<(string Name, string Identifier, bool followMaxStackSize)>();
+
+        foreach (TablePair pair in items.Pairs)
+        {
+            Table item = pair.Value.Table;
+            DynValue nameValue = item.Get("name");
+            DynValue identifierValue = item.Get("identifier");
+            DynValue followValue = item.Get("followMaxStackSize");
+
+            if (nameValue.Type != DataType.String || identifierValue.Type != DataType.String) return;
+
+            bool followMaxStackSize = followValue.IsNil() ? true : followValue.Boolean;
+            itemsToRegister.Add((nameValue.String, identifierValue.String, followMaxStackSize));
+        }
+        AddItems(itemsToRegister);
     }
     private static bool Is32xStacksEnabled()
     {
@@ -228,16 +270,6 @@ public static class _32xStacksCompatibility
     {
         return NTConfig.Get("NT_EnableNeurotrauma32xStacksCompatibility", true);
     }
-    public static void AddItems(IEnumerable<(string Name, string Identifier, bool followMaxStackSize)> items)
-    {
-        var newItems = items.ToArray();
-        ItemsToOverrideCustomAddons.AddRange(newItems);
-        // add this so no matter of load order, they will always register
-        if (hasRegistered && CanOverrideNeurotraumaItems())
-        {
-            OverrideItems(newItems);
-        }
-    }
     [MoonSharpHidden]
     public static void Register()
     {
@@ -245,17 +277,18 @@ public static class _32xStacksCompatibility
         //check if 32x stacks is enabled
         if (!Is32xStacksEnabled()) return;
         HF.PrintUtility("Found 32x Stacks package, overriding items");
+        if (hasRegistered) return; // just in case
         hasRegistered = true;
 
         // check if NTCS addons are present
         bool IsNTCSThermalEnabled = HF.IsWorkshopPackageEnabledByID("3821023763");
         bool IsNTCSGraftingEnabled = HF.IsWorkshopPackageEnabledByID("3836733196");
         bool IsNTCSNaniteIntegrationEnabled = HF.IsWorkshopPackageEnabledByID("3816472416");
-        bool IsNTCSEyesEnabled = HF.IsWorkshopPackageEnabledByID("");
-        bool IsNTCSInfectionsEnabled = HF.IsWorkshopPackageEnabledByID("");
-        bool IsNTCSSurgeryPlusEnabled = HF.IsWorkshopPackageEnabledByID("");
-        bool IsNTCSCyberneticsEnabled = HF.IsWorkshopPackageEnabledByID("");
-        bool IsNTCSPharmacyEnabled = HF.IsWorkshopPackageEnabledByID("");
+        bool IsNTCSEyesEnabled = HF.IsWorkshopPackageEnabledByID("3820738363");
+        bool IsNTCSInfectionsEnabled = HF.IsWorkshopPackageEnabledByID("3816468450");
+        bool IsNTCSSurgeryPlusEnabled = HF.IsWorkshopPackageEnabledByID("3816469440");
+        bool IsNTCSCyberneticsEnabled = HF.IsWorkshopPackageEnabledByID("3816467889");
+        bool IsNTCSPharmacyEnabled = HF.IsWorkshopPackageEnabledByID("3816469939");
 
         // Base NTCS and 32x Stacks are present?
         OverrideItems(ItemsToOverrideBase);
@@ -361,7 +394,6 @@ public static class _32xStacksCompatibility
             }
             RegisteredItems.Add((entry.Identifier, prefab.maxStackSizeCharacterInventory, prefab.maxStackSize));
             SetCharacterStackLimit(prefab, entry.followMaxStackSize);
-            ApplyDescription(prefab);
         }
     }
     private static void SetCharacterStackLimit(ItemPrefab prefab, bool followMaxStackSize)
@@ -409,8 +441,8 @@ public static class _32xStacksCompatibility
         }
         else
         {
-            maxSizePropertySetter.Invoke(prefab, new object[] { 32 });
-            characterMaxSizePropertySetter.Invoke(prefab, new object[] { 32 });
+            maxSizePropertySetter.Invoke(prefab, new object[] { Math.Max(32, (int)maxSizePropertyPreviousValue!) });
+            characterMaxSizePropertySetter.Invoke(prefab, new object[] { Math.Max(32, (int)characterMaxSizePropertyPreviousValue!) });
         }
 
         if (NTConfig.Get("NT_DEBUG_MODE", false))
@@ -420,37 +452,6 @@ public static class _32xStacksCompatibility
             HF.Print($"Set {prefab.Identifier.Value} character stack limit: {characterMaxSizePropertyPreviousValue} -> {characterMaxSizePropertyCurrentValue}. " +
                 $"| max stack limit {maxSizePropertyPreviousValue} -> {maxSizePropertyCurrentValue}");
         }
-    }
-    public static void ApplyDescription(ItemPrefab prefab)
-    {
-        //fuck you baro, i WILL get those descriptions
-        if (prefab == null) return;
-
-        PropertyInfo? descriptionProperty = typeof(MapEntityPrefab)
-            .GetProperty(
-                nameof(MapEntityPrefab.Description),
-                BindingFlags.Instance | BindingFlags.Public
-            );
-
-        if (descriptionProperty == null) return;
-
-        MethodInfo? descriptionSetter = descriptionProperty.GetSetMethod(nonPublic: true);
-        if (descriptionSetter == null) return;
-
-        string tag = $"entitydescription.ntcs_{prefab.Identifier.Value}";
-        if (!TextManager.ContainsTag(tag))
-        {
-            HF.Print($"32x Stacks compatibility: missing description tag: {tag}");
-            return;
-        }
-        if (!TextManager.ContainsTag(tag)) return;
-        LocalizedString description = TextManager.Get(tag);
-        
-        HF.Print($"32x Stacks compatibility: found description tag: {tag} | result: {description.Value}");
-        
-        if (description.IsNullOrEmpty()) return;
-
-        descriptionSetter.Invoke(prefab, new object[] { description });
     }
 }
 
