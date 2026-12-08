@@ -2025,19 +2025,22 @@ namespace Neurotrauma
         /// <param name="Key">The stat relevant for this limb.</param>
         /// <returns>True if it should, else False.</returns>
         public static bool LimbLockedInitial(NTHuman C, LimbType Limb, string Key)
-        {   
+        {
+            bool IsArm = Limb == LimbType.LeftArm || Limb == LimbType.RightArm;
+
             return (
-                    C.HasSymptom(Key)
-                    || LimbIsAmputated(C.Human, Limb)
+                C.HasSymptom(Key)
+                || (IsArm && LimbIsAmputated(C.Human, Limb))
 
-                    || (GetAfflictionStrengthLimb(C.Human, Limb, "bandaged") <= 0 
-                        && GetAfflictionStrengthLimb(C.Human, Limb, "bandageddirty") <= 0 && GetAfflictionStrength(C.Human, "afadrenaline") <= 0 
-                        && LimbIsDislocated(C.Human, Limb, Limb == LimbType.LeftArm || Limb == LimbType.RightArm))
+                || (GetAfflictionStrengthLimb(C.Human, Limb, "bandaged") <= 0
+                    && GetAfflictionStrengthLimb(C.Human, Limb, "bandageddirty") <= 0
+                    && GetAfflictionStrength(C.Human, "afadrenaline") <= 0
+                    && LimbIsDislocated(C.Human, Limb))
 
-                    || (GetAfflictionStrengthLimb(C.Human, Limb, "plastercast") <= 0
-                        && GetAfflictionStrength(C.Human, "afadrenaline") <= 0
-                        && LimbIsBroken(C.Human, Limb, Limb == LimbType.LeftArm || Limb == LimbType.RightArm)
-           ));
+                || (GetAfflictionStrengthLimb(C.Human, Limb, "plastercast") <= 0
+                    && GetAfflictionStrength(C.Human, "afadrenaline") <= 0
+                    && LimbIsBroken(C.Human, Limb))
+            );
         }
 
         /// <summary>
