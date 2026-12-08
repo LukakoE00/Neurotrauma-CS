@@ -33,6 +33,7 @@ public static class Hooks
         HF.AddLuaHook("NT.RotOrgan", "NTCS.RotOrgan", OnOrganRot);
         HF.AddLuaHook("NTCS.DragFast", "NTCS.DragFast", OnFastDrag);
         HF.AddLuaHook("NTCS.setvisualsym", "NTCS.setvisualsym", SetVisualSym);
+        HF.AddLuaHook("roundEnd", "NTCS.RoundEndCleanup", OnRoundEnd);
     }
 
     // All functions that should trigger every tick.

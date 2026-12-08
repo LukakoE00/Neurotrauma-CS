@@ -68,6 +68,36 @@ namespace Neurotrauma
 
             });
 
+            HF.AddCommand("PrintSymptoms", "PrintSymptoms [character_name]: Prints out all active symptoms of a given character.", (string[] args) =>
+            {
+                Character? FetchedCharacter = (args.Length == 0) ? null : DebugConsole.FindMatchingCharacter(args);
+
+                if (FetchedCharacter == null)
+                {
+                    HF.PrintUtility("Character didn't exist!\n");
+                    return;
+                }
+
+                HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");
+
+                NTHuman? ntHuman = NTHuman.getNTHumanFromCharacter(FetchedCharacter);
+
+                if (ntHuman == null)
+                {
+                    HF.PrintUtility("NTHuman didn't exist!\n");
+                    return;
+                }
+
+                string Result = "";
+                HF.PrintUtility($"Here are all the symptoms on {FetchedCharacter.Name}: \n");
+                foreach (NTAfflictions.NTSymptoms.NTSymptomData s in ntHuman.GetAllSymptoms())
+                {
+                    Result += $"{s.Affliction.ID}{(s.Limb == LimbType.None ? "" : $" [{s.Limb}]")}: Duration {s.Duration}\n";
+                }
+                HF.PrintUtility("\n" + Result);
+
+            });
+
             HF.AddCommand("PrintRegisteredAfflictions", "PrintRegisteredAfflictions: Prints out all registered afflictions in the Human Update.", (string[] args) =>
             {
                 HF.PrintUtility("\n-------------------------------------------------------------------------------------------------");

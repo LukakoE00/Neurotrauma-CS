@@ -93,3 +93,5 @@ AI can be extremely useful for many things, we do not mind it being used when do
 * Italian: Rosa
 
 * Polish: Normal Person
+
+* Simplified Chinese: BHLuotianyi

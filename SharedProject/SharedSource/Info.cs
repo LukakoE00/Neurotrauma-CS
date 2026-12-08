@@ -44,8 +44,8 @@ public struct NTLuaAddonIDs
 public static class NTInfo
 {
     public const string Name = "Neurotrauma C#";
-    public const string Version = "2.0.15";
-    public const int VersionNum = 02000120;
+    public const string Version = "2.0.18";
+    public const int VersionNum = 02000180;
 
     public static bool NTSPEnabled = false;
 
@@ -124,9 +124,7 @@ public static class NTInfo
 
             // Checking for incompatible mods
 
-            List<String> incompatibleMods = [NTLegacy, NTDev, NTOld, NTLite, NTAi, NTOptimized, NTRussianFix, 
-                                            NTLuaCyber, NTLuaEmergencyMedicine, NTLuaEyes, NTLuaInfections, NTLuaLobotomy, 
-                                            NTLuaNanite, NTLuaSurgeryPlus, NTLuaThermal];
+            List<String> incompatibleMods = [NTLegacy, NTDev, NTOld, NTLite, NTAi, NTOptimized, NTRussianFix];
             string detectedMods = "";
             string warnedMods = "";
 

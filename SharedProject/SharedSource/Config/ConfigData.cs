@@ -197,6 +197,17 @@ namespace Neurotrauma
                             Resettable = true,
                         },
 
+                        ["NT_healthscannerRadiationMultiplier"] = new ConfigEntry
+                        {
+                            Name = TextManager.Get("ntconfig.entryname.healthscannerradiationmultiplier"),
+                            Description = TextManager.Get("ntconfig.entrydescription.healthscannerradiationmultiplier"),
+                            Default = 1f,
+                            Range = new float[] { 0, 10 },
+                            Type = ConfigEntryType.Float,
+                            Group = true,
+                            Resettable = true,
+                        },
+
                         ["NT_cl_DoHUIButtons"] = new ConfigEntry
                         {
                             Name = TextManager.Get("ntconfig.entryname.DoHUIButtons"),
@@ -316,6 +327,7 @@ namespace Neurotrauma
                             },
                             Style = TextManager.Get("ntconfig.style.creaturenofalldamage"),
                             Type = ConfigEntryType.String,
+                            Resettable = true,
                             Boxsize = 0.1f,
                             Description = TextManager.Get("ntconfig.entrydescription.creaturenofalldamage"),
                         },
@@ -340,6 +352,7 @@ namespace Neurotrauma
                             Default = 25f,
                             Range = new float[] { 0, 100 },
                             Type = ConfigEntryType.Float,
+                            Resettable = true,
                             Description = TextManager.Get("ntconfig.entrydescription.lowmedthreshold"),
                             Group = true,
                         },
@@ -350,6 +363,7 @@ namespace Neurotrauma
                             Default = 65f,
                             Range = new float[] { 0, 100 },
                             Type = ConfigEntryType.Float,
+                            Resettable = true,
                             Description = TextManager.Get("ntconfig.entrydescription.medhighthreshold"),
                             Group = true,
                         },
@@ -470,6 +484,7 @@ namespace Neurotrauma
                             },
                             Style = TextManager.Get("ntconfig.style.vitalcategory"),
                             Type = ConfigEntryType.String,
+                            Resettable = true,
                             Boxsize = 0.1f,
                             Description = TextManager.Get("ntconfig.entrydescription.vitalcategory"),
                         },
@@ -487,6 +502,7 @@ namespace Neurotrauma
                             },
                             Style = TextManager.Get("ntconfig.style.removalcategory"),
                             Type = ConfigEntryType.String,
+                            Resettable = true,
                             Boxsize = 0.1f,
                             Description = TextManager.Get("ntconfig.entrydescription.removalcategory"),
                         },
@@ -497,6 +513,7 @@ namespace Neurotrauma
                             Default = new List<string> { "" },
                             Style = TextManager.Get("ntconfig.style.customcategory"),
                             Type = ConfigEntryType.String,
+                            Resettable = true,
                             Boxsize = 0.1f,
                             Description = TextManager.Get("ntconfig.entrydescription.customcategory"),
                         },
@@ -507,6 +524,7 @@ namespace Neurotrauma
                             Default = new List<string> { "" },
                             Style = TextManager.Get("ntconfig.style.ignoredcategory"),
                             Type = ConfigEntryType.String,
+                            Resettable = true,
                             Boxsize = 0.1f,
                             Description = TextManager.Get("ntconfig.entrydescription.ignoredcategory"),
                         },

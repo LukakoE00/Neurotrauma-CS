@@ -27,14 +27,23 @@ namespace Neurotrauma
             }
         }
 
+        [ThreadStatic] private static bool restoringInventory;
+
+        [HarmonyPatch(typeof(Character), nameof(Character.SpawnInventoryItems)), HarmonyPrefix]
+        private static void SpawnInventoryItems_Prefix() => restoringInventory = true;
+
+        [HarmonyPatch(typeof(Character), nameof(Character.SpawnInventoryItems)), HarmonyFinalizer]
+        private static void SpawnInventoryItems_Finalizer() => restoringInventory = false;
+
         [HarmonyPatch(typeof(CharacterInventory), nameof(CharacterInventory.CanBePutInSlot), new Type[] { typeof(Item), typeof(int), typeof(bool), typeof(bool) }), HarmonyPostfix]
         private static void CanBePutInSlot_Postfix(CharacterInventory __instance, Item item, int i, bool allowReplacingIntactLimb, ref bool __result)
         {
-            if (!__result || allowReplacingIntactLimb ||  __instance.Owner is not Character character) return;
+            if (!__result || allowReplacingIntactLimb || restoringInventory || __instance.Owner is not Character character) return;
 
             LimbType GivenLimbType = HF.ProstheticSlotToLimb(__instance.SlotTypes[i]);
 
-            if (GivenLimbType != LimbType.None && !HasBonesSawed(character, GivenLimbType))
+            // TODO: use a better way for determining if the limb needs to drop, using Limb == null? May cause more errors due to confusing invalid limbs as "amputated"
+            if (GivenLimbType != LimbType.None && (!HasBonesSawed(character, GivenLimbType) && character.AnimController.GetLimb(GivenLimbType) == null))
             {
                 __result = false;
             }

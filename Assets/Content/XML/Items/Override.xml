@@ -49,8 +49,8 @@
         </Item>
 
         <!-- Scanner, ID card -->
-        <Item name="" identifier="healthscanner" scale="0.27" category="Equipment" tags="smallitem,tool,medical" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light" isshootable="true" requireaimtouse="True" useinhealthinterface="True">
-            <PreferredContainer primary="medcab" />
+        <Item name="" identifier="healthscanner" scale="0.27" category="Equipment" tags="smallitem,tool,medical,poweredcontainer" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light" isshootable="true" requireaimtouse="True" useinhealthinterface="True">
+            <PreferredContainer primary="medcab" spawnprobability="1" minamount="1" maxamount="2" />
             <PreferredContainer secondary="abandonedmedcab,piratemedcab,wreckmedcab,outpostmedcab" spawnprobability="0.03" />
             <Price baseprice="150" minavailable="1">
                 <Price storeidentifier="merchantoutpost" sold="false" multiplier="1.3" />

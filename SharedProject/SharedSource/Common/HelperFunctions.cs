@@ -596,6 +596,17 @@ namespace Neurotrauma
 #endif
         }
 
+        // Thank god, worse mode of all time
+        public static bool InSubEditor()
+        {
+#if SERVER
+            return false;
+#endif
+#if CLIENT
+            return SubEditorScreen.IsSubEditor();
+#endif
+        }
+
         /// <summary>
         /// Gives an item to a character at a specific condition.
         /// </summary>
@@ -902,6 +913,38 @@ namespace Neurotrauma
         {
             LocalizedString Text = TextManager.Get(Identifier);
             return Convert.ToString(Text) ?? "";
+        }
+
+        public static string GetText(string ID, LanguageIdentifier Language) => GetText(ID.ToIdentifier(), Language);
+
+        /// <summary>
+        /// Gets the text of an Identifier in a specific language, falling back to English, then to the identifier itself.
+        /// </summary>
+        /// <param name="Identifier">The text identifier.</param>
+        /// <param name="Language">The language to get the text in.</param>
+        /// <returns></returns>
+        public static string GetText(Identifier ID, LanguageIdentifier Language)
+        {
+            // We check for both the given language and english in case it isn't translated
+            LanguageIdentifier[] langs = [Language, TextManager.DefaultLanguage];
+
+            foreach (var lang in langs)
+            {
+                foreach (var textPack in TextManager.TextPacks[lang])
+                {
+                    // in case the given language is non existent
+                    if (textPack == null) continue;
+
+                    if (textPack.Texts.TryGetValue(ID, out var texts))
+                    {
+                        return texts[0].String;
+                    }
+
+                }
+            }
+            
+
+            return ID.Value;
         }
 
         /// <summary>

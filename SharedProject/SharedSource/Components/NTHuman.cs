@@ -278,6 +278,17 @@ public class NTHuman
             // Only fetch afflictions whose priority is part of this cycle
             if (!priorities.Contains(NTPrefab.Priority)) continue;
 
+            if (NTPrefab.Symptom)
+            {
+
+                LimbType l = NTPrefab.LimbSpecific ? HF.NormalizeLimbType(this.Human.CharacterHealth.GetAfflictionLimb(aff).type) : LimbType.None;
+
+                if (!this.HasSymptom(NTPrefab, l))
+                {
+                    this.SetSymptomTrue(NTPrefab, 2, l);
+                }
+            }
+
             if (aff.Prefab.LimbSpecific)
             {
                 r.Add(new KeyValuePair<string, LimbType>(
@@ -558,6 +569,15 @@ public class NTHuman
     }
 
     /// <summary>
+    /// Returns every active symptoms
+    /// </summary>
+    public IEnumerable<NTSymptomData> GetAllSymptoms()
+    {
+        LimbType[] limbs = { LimbType.None, LimbType.Head, LimbType.Torso, LimbType.RightArm, LimbType.LeftArm, LimbType.RightLeg, LimbType.LeftLeg };
+        return limbs.SelectMany(l => this.Symptoms.getDictFromLimb(l).Values);
+    }
+
+    /// <summary>
     /// This counts down the duration of every symptoms and remove the ones where duration reaches 0.
     /// </summary>
     public void UpdateSymptoms()
@@ -718,8 +738,8 @@ public class NTHuman
             TickAfflictions(TorsoAfflictions, LimbType.Torso);
             TickAfflictions(RightArmAfflictions, LimbType.RightArm);
             TickAfflictions(LeftArmAfflictions, LimbType.LeftArm);
-            TickAfflictions(RightLegAfflictions, LimbType.RightLeg);
-            TickAfflictions(LeftLegAfflictions, LimbType.LeftLeg);
+            TickAfflictions(RightLegAfflictions, LimbType.RightThigh);
+            TickAfflictions(LeftLegAfflictions, LimbType.LeftThigh);
             TickAfflictions(NonLimbSpecificAfflictions, null);
         }
     }

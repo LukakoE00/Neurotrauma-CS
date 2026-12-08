@@ -1050,7 +1050,7 @@ public class NTAfflictionsToAdd
 
                 // Effects:
                 // Reduce Cardiac Arrest
-                C.AddAffliction("cardiacarrest", -2f * dT * multiplier);
+                C.AddAffliction("cardiacarrest", -20f * dT * multiplier);
 
                 // Reduce Fibrillation
                 C.AddAffliction("fibrillation", -1f * dT * multiplier);
@@ -1247,12 +1247,12 @@ public class NTAfflictionsToAdd
                     HF.RemoveItem(RightLockItem);
                 }
 
-                if ((!LeftArmLocked) && C.GetBoolStat("lockleftarm"))
+                if ((!LeftArmLocked) && C.GetBoolStat("lockleftarm") && (!HF.LimbIsAmputated(C.Human, LimbType.LeftArm)))
                 {
                     HF.ForceArmLock(C.Human, "LeftArm");
                 }
 
-                if ((!RightArmLocked) && C.GetBoolStat("lockrightarm"))
+                if ((!RightArmLocked) && C.GetBoolStat("lockrightarm") && (!HF.LimbIsAmputated(C.Human, LimbType.RightArm)))
                 {
                     HF.ForceArmLock(C.Human, "RightArm");
                 }
@@ -2345,7 +2345,7 @@ public class NTAfflictionsToAdd
         // Not constant; gets applied by other sources.
         // Type: Limb Specific, Basegame Override
         // Caused By: Damage, failed skill checks.
-        // Effects: Blood Loss (Hardcoded?)
+        // Effects: Blood Loss
         AfflictionsToAdd.Add(
             builder.New("bleeding")
             .IsLimbSpecific(true)
@@ -2354,6 +2354,11 @@ public class NTAfflictionsToAdd
                 float str = C.GetAfflictionStrengthLimb(ID, Limb);
 
                 if (!(str > 0)) return;
+
+                if (str > 80)
+                {
+                    HF.ArteryCutLimb(C.Human, Limb);
+                }
 
                 if (!C.HasAfflictionLimb("tourniqueted", Limb))
                 {
@@ -2446,7 +2451,12 @@ public class NTAfflictionsToAdd
                // Internal Damage if no cast
                if ((!HasCast) && (!C.GetBoolStat("sedated")) && (HF.LimbIsExtremity(Limb) || (!HasBandage)))
                {
-                   C.SetSymptomTrue("intensepain", 2, Limb);
+                   // No pain if unconscious
+                   if (C.GetAfflictionStrength("unconsciousness") <= 0)
+                   {
+                       C.SetSymptomTrue("intensepain", 2, Limb);
+                   }
+
                    C.AddAfflictionLimb("internaldamage", Limb, 0.1f * dT);
                }
            })
@@ -2799,7 +2809,7 @@ public class NTAfflictionsToAdd
                 float ForeignBodyAbove20 = str >= 20 ? str : 0;
                 float ForeignBodyCutChance = (float) Math.Pow(ForeignBodyAbove20 / 100, 6) * 0.5f;
 
-                if (C.GetAfflictionStrengthLimb("bleeding", Limb) > 80 || HF.Chance(ForeignBodyCutChance))
+                if (HF.Chance(ForeignBodyCutChance))
                 {
                     HF.ArteryCutLimb(C.Human, Limb);
                 }
