@@ -1364,6 +1364,10 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <ntconfig.entryname.falldamageseriousinjurychance>Falldamage serious injury chance multiplier</ntconfig.entryname.falldamageseriousinjurychance>
 <ntconfig.entrydescription.falldamageseriousinjurychance>‖color:gui.green‖Make Fall-damage only do minor damage by setting this value to 0.‖end‖\n\nTweak the chance for serious injuries to happen due to Fall-damage. A multiplier of 0.5 would decrease the chance by 50%, while increasing it to 1.5 would increase it by 50%.</ntconfig.entrydescription.falldamageseriousinjurychance>
 
+<!-- Health Scanner Radiation Multiplier -->
+<ntconfig.entryname.healthscannerradiationmultiplier>Falldamage serious injury chance multiplier</ntconfig.entryname.healthscannerradiationmultiplier>
+<ntconfig.entrydescription.healthscannerradiationmultiplier>‖color:gui.green‖Remove radiation sickness from Health Scanner usage in the Health UI by setting this value to 0.‖end‖\n\nTweak the amount of radiation sickness given by the Health Scanner when used via the Health UI. A multiplier of 0.5 would decrease the chance by 50%, while increasing it to 1.5 would increase it by 50%.</ntconfig.entrydescription.healthscannerradiationmultiplier>
+
 <!-- Clientside: Show HUI Buttons -->
 <ntconfig.entryname.DoHUIButtons>Show Neurotrauma Tool Buttons</ntconfig.entryname.DoHUIButtons>
 <ntconfig.entrydescription.DoHUIButtons>‖color:gui.green‖Clientside option.‖end‖\n\nAdds an extra overlay to the HealthUI that can be clicked to use the depicted item. Disable this if you don't plan on using them and find them annoying.</ntconfig.entrydescription.DoHUIButtons>
