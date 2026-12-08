@@ -4015,32 +4015,50 @@ public class NTAfflictionsToAdd
             builder.New("onwheelchair")
             .IsSymptom(true)
             .IsConst(true)
-            .SetStrengths(0,2,0)
+            .SetStrengths(0, 2, 0)
             .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 // Removal Conditions
                 bool keep = C.GetAfflictionStrength("unconsciousness") <= 0
-                        && (C.HasSymptom("onwheelchair") || HF.GetOuterWearIdentifier(C.Human) == "nt_wheelchair");
+                         && (C.HasSymptom("onwheelchair") || HF.GetOuterWearIdentifier(C.Human) == "nt_wheelchair");
 
                 C.SetAffliction(ID, HF.BoolToNum(keep, 2f));
-                if (!keep) C.SetSymptomFalse(ID);
 
-                if (keep)
+                if (!keep)
                 {
-                    float SpeedMult = .8f;
-                    List<LimbType> Arms = [LimbType.LeftArm, LimbType.RightArm];
-
-                    foreach (LimbType Arm in Arms)
-                    {
-                        if (HF.LimbIsBroken(C.Human, Arm, true) || HF.LimbIsDislocated(C.Human, Arm, true) || HF.LimbIsAmputated(C.Human, Arm)) SpeedMult -= .2f;
-                    }
-
-                    C.SetFloatStat("speedmultiplier", C.GetFloatStat("speedmultiplier") * SpeedMult); // slow the character down.
-
+                    C.SetSymptomFalse(ID);
+                    C.SetSymptomFalse("onwheelchair_severed");
+                    return;
                 }
+
+                bool bothLegsAmputated = HF.LimbIsAmputated(C.Human, LimbType.LeftLeg)
+                                      && HF.LimbIsAmputated(C.Human, LimbType.RightLeg);
+
+                if (bothLegsAmputated)
+                    C.SetAffliction("onwheelchair_severed", 10f);
+                else
+                    C.SetSymptomFalse("onwheelchair_severed");
+
+                // Slow the character down for injured arms.
+                float SpeedMult = .8f;
+
+                foreach (LimbType Arm in HF.ArmsToCheck)
+                {
+                    if (HF.LimbIsBroken(C.Human, Arm, true) || HF.LimbIsDislocated(C.Human, Arm, true) || HF.LimbIsAmputated(C.Human, Arm))
+                        SpeedMult -= .2f;
+                }
+
+                C.SetFloatStat("speedmultiplier", C.GetFloatStat("speedmultiplier") * SpeedMult);
             })
             .Build()
-            );
+        );
+
+        AfflictionsToAdd.Add(
+            builder.New("onwheelchair_severed")
+            .IsSymptom(true)
+            .SetStrengths(0, 10, 0)
+            .Build()
+        );
 
         // Force Prone
         // Constant; too complicated otherwise.

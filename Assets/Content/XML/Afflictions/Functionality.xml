@@ -238,6 +238,32 @@
       <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,640,128,128" color="195,177,60,255" origin="0,0"/>
     </Affliction>
 
+    <Affliction
+      name=""
+      description=""
+      identifier="onwheelchair_severed"
+
+      healableinmedicalclinic="false"
+      limbspecific="false"
+      indicatorlimb="Torso"
+
+      showinhealthscannerthreshold="999"
+      showiconthreshold="999"
+      maxstrength="10">
+
+      <Effect minstrength="0" maxstrength="10" MinSpeedMultiplier="1" MaxSpeedMultiplier="2">
+        <StatusEffect target="Character">
+          <TriggerAnimation Type="Crouch" path="%ModDir%\Characters\Human\Animations\HumanWheelchairCrouchSevered.xml" priority="20" ExpectedSpecies="Human" />
+          <TriggerAnimation Type="Walk" path="%ModDir%\Characters\Human\Animations\HumanWheelchairWalkSevered.xml" priority="20" ExpectedSpecies="Human" />
+          <TriggerAnimation Type="Run" path="%ModDir%\Characters\Human\Animations\HumanWheelchairRunSevered.xml" priority="20" ExpectedSpecies="Human" />
+          <TriggerAnimation Type="SwimSlow" path="%ModDir%\Characters\Human\Animations\HumanProneSwimSlow.xml" priority="20" ExpectedSpecies="Human" />
+          <TriggerAnimation Type="SwimFast" path="%ModDir%\Characters\Human\Animations\HumanProneSwimFast.xml" priority="20" ExpectedSpecies="Human" />
+        </StatusEffect>
+      </Effect>
+
+      <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,640,128,128" color="195,177,60,255" origin="0,0"/>
+    </Affliction>
+
     <!-- Stasis Bag HUD overlay. Invisible, (yet very apparent). -->
     <Affliction
         name=""
@@ -278,26 +304,26 @@
     </Affliction>
     
     <!-- Stretchers. Makes you drag fast. -->
-	<Affliction
-	name=""
-    description=""
-	identifier="stretchers"
+    <Affliction
+      name=""
+      description=""
+      identifier="stretchers"
 
-	isbuff="True"
-	limbspecific="False"
-	type="ambulance"
+      isbuff="True"
+      limbspecific="False"
+      type="ambulance"
 
-	showinhealthscannerthreshold="999"
-	showiconthreshold="999"
-	maxstrength="100"
-	healableinmedicalclinic="false">
+      showinhealthscannerthreshold="999"
+      showiconthreshold="999"
+      maxstrength="100"
+      healableinmedicalclinic="false">
 
-	<Effect minstrength="0" maxstrength="100" strengthchange="-100">
-		<AbilityFlag flagtype="MoveNormallyWhileDragging" />
-	</Effect>
+      <Effect minstrength="0" maxstrength="100" strengthchange="-100">
+        <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      </Effect>
 
-	<icon texture="%ModDir%/Images/AfflictionIcons.png" sourcerect="0,256,128,128" color="139,60,42,255" origin="0,0" />
-	</Affliction>
+      <icon texture="%ModDir%/Images/AfflictionIcons.png" sourcerect="0,256,128,128" color="139,60,42,255" origin="0,0" />
+    </Affliction>
 
     <!-- Stasis. Invisible, used by the Stasis bag to stop certain afflictions from progressing. -->
     <Affliction
