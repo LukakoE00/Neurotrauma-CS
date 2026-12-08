@@ -12,6 +12,9 @@
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\AssemblySettings.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Afflictions\Symptom\Symptom.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Afflictions\Amputations.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\NTHuman\NTHumanAfflictions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\NTHuman\NTHumanBase.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\NTHuman\NTHumanTags.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Config\ConfigNetworking.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Config\ConfigPresets.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)sharedsource\harmonypatches\HarmonyRegisters.cs" />
@@ -47,7 +50,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Hooks\Blood.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Afflictions\AfflictionFunctionality.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Afflictions\AfflictionData.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\NTHuman.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\NTHuman\NTHumanStats.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Items\ItemFunctionality.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Items\ItemData.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Components\Stats\StatFunctionality.cs" />

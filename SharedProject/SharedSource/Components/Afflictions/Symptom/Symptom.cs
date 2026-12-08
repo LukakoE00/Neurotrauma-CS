@@ -1,15 +1,17 @@
 using Barotrauma;
 using MoonSharp.Interpreter;
+using System.Security.Cryptography;
 
 namespace Neurotrauma;
 
 // Code was based off the "AfflictionHusk" implementation in Barotrauma.
 public partial class Symptom : Affliction
 {
-
+    public readonly NTAfflictions.NTAfflictionPrefab? ntAffPrefab;
     public readonly AfflictionPrefab? SymPrefab;
-    private Character character;
-    private NTHuman ?ntHuman;
+    public Character character;
+    public NTHuman ?ntHuman;
+    public LimbType onLimb = LimbType.Torso;
 
     private float SymptomDuration 
     {
@@ -20,6 +22,7 @@ public partial class Symptom : Affliction
         if (value <= 0)
             {
                 this.Strength = 0;
+                ntHuman?.RemoveSymptomFromLimb(this, ntAffPrefab, onLimb);
             }
         }
     }
@@ -28,6 +31,7 @@ public partial class Symptom : Affliction
     {
         HF.Print($"Symptom test! {prefab.Name}");
 
+        ntAffPrefab = Initialization.NTAfflLoader.Get(Identifier.ToString());
         SymPrefab = prefab;
         SymptomDuration = symptomDuration;
 
@@ -38,26 +42,27 @@ public partial class Symptom : Affliction
 
     }
 
-    // We need to override this so we can get the character!
-    public override void Update(CharacterHealth characterHealth, Limb targetLimb, float deltaTime)
+    public void Register(Character newCharacter, LimbType limb, int duration = 2)
     {
-        HF.Print("Update Symptom!");
+        character = newCharacter;
+        ntHuman = NTHuman.getNTHumanFromCharacter(newCharacter);
+        SymptomDuration = 2;
+        onLimb = limb;
 
-        if (SymPrefab == null) { return; }
-        base.Update(characterHealth, targetLimb, deltaTime);
-        if (ntHuman != null)
-        {
-            return;
-        }
-        character = characterHealth.Character;
-        if (character == null) { return; }
-        // Symptoms should only work on Humans!
-        if (!character.IsHuman)
+        if (newCharacter == null)
         {
             Strength = 0;
             return;
         }
-        ntHuman = NTHuman.getNTHumanFromCharacter(character);
+
+        ntHuman?.RegisterSymptomToLimb(this, ntAffPrefab, limb);
+    }
+
+    // We need to override this so we can get the character!
+    public override void Update(CharacterHealth characterHealth, Limb targetLimb, float deltaTime)
+    {
+        HF.Print("Update Symptom!");
+        base.Update(characterHealth, targetLimb, deltaTime);
     }
 
     public void Tick()

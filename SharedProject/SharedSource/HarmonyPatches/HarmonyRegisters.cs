@@ -1,6 +1,7 @@
 using Barotrauma;
 using Barotrauma.Items.Components;
 using Neurotrauma;
+using System.Security.Cryptography;
 
 [HarmonyPatch]
 public static class HarmonyPatches
@@ -109,11 +110,23 @@ public static class HarmonyPatches
     private static bool ConvertAfflictionToSymptom_PreFix(CharacterHealth __instance, Limb targetLimb, Affliction affliction, bool allowStacking = true, bool ignoreUnkillability = false, bool recalculateVitality = true)
     {
 
-        if ((!(affliction is Symptom)) && affliction.Prefab.AfflictionType == "nt_symptom")
+        return true;
+
+        NTAfflictions.NTAfflictionPrefab? NTPrefab = Initialization.NTAfflLoader.Get(affliction.Identifier.ToString());
+
+        if ((!(affliction is Symptom)) && NTPrefab != null && NTPrefab.Symptom)
         {
             HF.Print($"Aff Type of {affliction}: {affliction.Prefab.AfflictionType}");
 
+            NTHuman? ntHuman = NTHuman.getNTHumanFromCharacter(__instance.Character);
+
+            if (ntHuman == null)
+            {
+                return true;
+            }
+
             Symptom ReplacementSym = new(affliction.Prefab, affliction.Strength, 2);
+            ntHuman.RegisterSymptomToLimb(ReplacementSym, NTPrefab, targetLimb.type);
             __instance.ApplyAffliction(targetLimb, ReplacementSym, allowStacking, ignoreUnkillability, recalculateVitality);
 
             return false; // Prevent execution
