@@ -1412,7 +1412,8 @@ namespace Neurotrauma
             "- Russian : " + Coloured("Heelge", 255, 102, 102) + "\n" +
             "- Brazilian Portuguese : Pombo Espadachim" + "\n" +
             "- Italian : Rosa" + "\n" +
-            "- Polish : Normal Person"
+            "- Polish : Normal Person" + "\n" +
+            "- Simplified Chinese: BHLuotianyi"
         ;
 
         public static void OpenCredits()
