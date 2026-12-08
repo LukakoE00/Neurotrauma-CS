@@ -3,12 +3,11 @@ using MoonSharp.Interpreter;
 namespace Neurotrauma;
 // just so people would stop complaining about their morphine not working!
 // and just as a good qol feature for those who use 32x stacks (xml one) 
+// sorry for anyone reading this, this a mess of a code
 public static class _32xStacksCompatibility
 {
-    // TODO add actuall lua support and not half baked C# support!
     // TODO move all of the addon support to their respective addons as this is a LOT of arrays
-    // TODO fix o- bloodpacks registering as "blood pack" and many more items losing their description
-    // TODO cleanup error handling
+    #region Overrides
     private static readonly (string Name, string Identifier, bool followMaxStackSize)[] ItemsToOverrideBase =
     {
     #region vanilla medical items override
@@ -62,7 +61,7 @@ public static class _32xStacksCompatibility
     private static readonly (string Name, string Identifier, bool followMaxStackSize)[] ItemsToOverrideNTCS =
     {
     #region neurotrauma items override
-    DefineItem("Blank donor card", "bloodcollector"),
+    //DefineItem("Blank donor card", "bloodcollector"),
     DefineItem("Blood pack O-", "antibloodloss2"), //interestingly bloodpacko_negative doesn't work :think:
     DefineItem("Blood pack O+", "bloodpacko_positive"),
     DefineItem("Blood pack A+", "bloodpacka_positive"),
@@ -83,7 +82,7 @@ public static class _32xStacksCompatibility
     DefineItem("Propofol", "propofol"),
     DefineItem("Analgesic Tank", "analgesictank"),
     DefineItem("Toxic Filter", "toxfilter"),
-    DefineItem("dialyzer", "dialyzer"),
+    DefineItem("Dialyzer", "dialyzer"),
     DefineItem("Suture", "suture"),
     DefineItem("Drainage", "drainage", false),
     DefineItem ("Endovascular Balloon", "endovascballoon", false),
@@ -96,12 +95,12 @@ public static class _32xStacksCompatibility
     {
     #region NTCS Thermal items override
     DefineItem("Heatpads", "heatpads"),
-    DefineItem("Warm rag", "warm_rag"),
+    DefineItem("Warm rag", "warm_rag", false),
     DefineItem("Warm I.V Bag", "warm_iv_bag"),
-    DefineItem("Alteplase", "alteplase"),
+    DefineItem("Alteplase", "alteplase", false),
     DefineItem("Furosemide", "furosemide"),
     DefineItem("Stasis-Starter", "stasis_starter"),
-    DefineItem("A.A.F.N", "aafn"),
+    DefineItem("A.A.F.N", "aafn", false),
     DefineItem("Cryo Tank", "cryotank"),
     #endregion
     };
@@ -115,19 +114,19 @@ public static class _32xStacksCompatibility
     private static readonly (string Name, string Identifier, bool followMaxStackSize)[] ItemsToOverrideNTCSNaniteIntegration =
     {
     #region NTCS Nanite Integration items override
-    DefineItem("Nanite Base", "nanitebase"),
-    DefineItem("Nanite Remover", "naniteremover"),
-    DefineItem("Reconstructor Nanite", "reconstructornanite"),
-    DefineItem("Bone fix Nanite", "bonefixnanite"),
-    DefineItem("Antioxnanite", "antitoxnanite"),
-    DefineItem("Oxygen Blood Nanite", "oxybloodnanite"),
-    DefineItem("Neural Nanite", "neuralnanite"),
-    DefineItem("Husk Nanite", "husknanite"),
-    DefineItem("Vigor Buff Nanite", "vigorbuffnanite"),
-    DefineItem("Hyper Buff Nanite", "hyperbuffnanite"),
-    DefineItem("Vision Buff Nanite", "visionbuffnanite"),
-    DefineItem("Emergency Energy Injection", "emergencyenergyinjection"),
-    DefineItem("Fulgurium Battery Cell", "fulguriumbatterycell")
+    DefineItem("Nanite Base", "nanitebase", false),
+    DefineItem("Nanite Remover", "naniteremover", false),
+    DefineItem("Reconstructor Nanite", "reconstructornanite", false),
+    DefineItem("Bone fix Nanite", "bonefixnanite", false),
+    DefineItem("Antioxnanite", "antitoxnanite", false),
+    DefineItem("Oxygen Blood Nanite", "oxybloodnanite", false),
+    DefineItem("Neural Nanite", "neuralnanite", false),
+    DefineItem("Husk Nanite", "husknanite", false),
+    DefineItem("Vigor Buff Nanite", "vigorbuffnanite", false),
+    DefineItem("Hyper Buff Nanite", "hyperbuffnanite", false),
+    DefineItem("Vision Buff Nanite", "visionbuffnanite", false),
+    DefineItem("Emergency Energy Injection", "emergencyenergyinjection", false),
+    DefineItem("Fulgurium Battery Cell", "fulguriumbatterycell", false)
     #endregion
     };
     private static readonly (string Name, string Identifier, bool followMaxStackSize)[] ItemsToOverrideNTCSEyes =
@@ -187,10 +186,10 @@ public static class _32xStacksCompatibility
     private static readonly (string Name, string Identifier, bool followMaxStackSize)[] ItemsToOverrideNTCSSurgeryPlus =
     {
     #region NTCS SurgeryPlus items override
-    DefineItem("Triage tags", "triagetag"),
-    DefineItem("Manual Triage Tags", "manualtriagetag"),
-    DefineItem("Mannitol Plus", "mannitolplus"),
-    DefineItem("Experimental Treatment", "experimentaltreatment"),
+    DefineItem("Triage tags", "triagetag", false),
+    DefineItem("Manual Triage Tags", "manualtriagetag", false),
+    DefineItem("Mannitol Plus", "mannitolplus", false),
+    DefineItem("Experimental Treatment", "experimentaltreatment", false),
     #endregion
     };
     private static readonly (string Name, string Identifier, bool followMaxStackSize)[] ItemsToOverrideNTCSCybernetics =
@@ -203,22 +202,36 @@ public static class _32xStacksCompatibility
     private static readonly (string Name, string Identifier, bool followMaxStackSize)[] ItemsToOverrideNTCSPharmacy =
     {
     #region NTCS Pharmacy items override
-    DefineItem("Base Custom Pill", "custompill"),
-    DefineItem("Horse Pill", "custompill_horsepill"),
-    DefineItem("Custom Tablets", "custompill_tablets"),
+    DefineItem("Base Custom Pill", "custompill", false),
+    DefineItem("Horse Pill", "custompill_horsepill", false),
+    DefineItem("Custom Tablets", "custompill_tablets", false),
 
     #endregion
     };
-
+    #endregion
+    // use reflection to access the private setter for MaxStackSizeCharacterInventory, MaxStackSize and MaxStackSizeWSearableInventory
+    // please don't break :pray:
+    private static PropertyInfo? characterMaxSizeProperty = typeof(ItemPrefab)
+        .GetProperty(nameof(ItemPrefab.MaxStackSizeCharacterInventory), BindingFlags.Instance | BindingFlags.Public);
+    private static PropertyInfo? maxSizeProperty = typeof(ItemPrefab)
+        .GetProperty(nameof(ItemPrefab.MaxStackSize), BindingFlags.Instance | BindingFlags.Public);
+    // this one is a bit sketchy, but it needs for the behavior that is ran when item's stack size is bigger than their defined stack size
+    private static PropertyInfo? maxStackSizeWearableInventoryProperty = typeof(ItemPrefab)
+        .GetProperty(nameof(ItemPrefab.MaxStackSizeHoldableOrWearableInventory), BindingFlags.Instance | BindingFlags.Public);
+    private static MethodInfo? characterMaxSizePropertySetter = characterMaxSizeProperty?.GetSetMethod(nonPublic: true);
+    private static MethodInfo? maxSizePropertySetter = maxSizeProperty?.GetSetMethod(nonPublic: true);
+    private static MethodInfo? maxStackSizeWearableInventoryPropertySetter = maxStackSizeWearableInventoryProperty?.GetSetMethod(nonPublic: true);
     //add ability for other addons to add their own items cause it's nice to do and why not
     private static bool hasRegistered;
     private static readonly List<(string Name, string Identifier, bool followMaxStackSize)> ItemsToOverrideCustomAddons = new();
-    private static List<(string Identifier, int characterMaxStackSize, int maxStackSize)> RegisteredItems = new();
+    private static List<(string Identifier, int characterMaxStackSize, int maxStackSize, int maxStackSizeWearabledInventory)> RegisteredItems = new();
+    [MoonSharpHidden]
     public static (string Name, string Identifier, bool followMaxStackSize) DefineItem(string Name, string Identifier, bool followMaxStackSize = true)
     {
         // used for cases where item preferably should be 32x but MaxStackSize stops it from happening
         return (Name, Identifier, followMaxStackSize);
     }
+    [MoonSharpHidden]
     public static void AddItems(IEnumerable<(string Name, string Identifier, bool followMaxStackSize)> items)
     {
         if (items == null) return;
@@ -227,8 +240,8 @@ public static class _32xStacksCompatibility
         // simple duplicate check
         foreach (var item in items)
         {
-            if (ItemsToOverrideCustomAddons.Any(existing =>
-                existing.Identifier.Equals(item.Identifier, StringComparison.OrdinalIgnoreCase)))
+            if (ItemsToOverrideCustomAddons.Any(existing => existing.Identifier.Equals(item.Identifier, StringComparison.OrdinalIgnoreCase)) ||
+                RegisteredItems.Any(existing => existing.Identifier.Equals(existing.Identifier, StringComparison.OrdinalIgnoreCase)))
             {
                 continue;
             }
@@ -246,7 +259,7 @@ public static class _32xStacksCompatibility
     {
         if (items == null) return;
 
-        var itemsToRegister = new List<(string Name, string Identifier, bool followMaxStackSize)>();
+        var ItemsToOverrideLuaTable = new List<(string Name, string Identifier, bool followMaxStackSize)>();
 
         foreach (TablePair pair in items.Pairs)
         {
@@ -258,9 +271,9 @@ public static class _32xStacksCompatibility
             if (nameValue.Type != DataType.String || identifierValue.Type != DataType.String) return;
 
             bool followMaxStackSize = followValue.IsNil() ? true : followValue.Boolean;
-            itemsToRegister.Add((nameValue.String, identifierValue.String, followMaxStackSize));
+            ItemsToOverrideLuaTable.Add((nameValue.String, identifierValue.String, followMaxStackSize));
         }
-        AddItems(itemsToRegister);
+        AddItems(ItemsToOverrideLuaTable);
     }
     private static bool Is32xStacksEnabled()
     {
@@ -289,7 +302,6 @@ public static class _32xStacksCompatibility
         bool IsNTCSSurgeryPlusEnabled = HF.IsWorkshopPackageEnabledByID("3816469440");
         bool IsNTCSCyberneticsEnabled = HF.IsWorkshopPackageEnabledByID("3816467889");
         bool IsNTCSPharmacyEnabled = HF.IsWorkshopPackageEnabledByID("3816469939");
-
         // Base NTCS and 32x Stacks are present?
         OverrideItems(ItemsToOverrideBase);
         if (OverrideNeurotraumaItems)
@@ -341,24 +353,13 @@ public static class _32xStacksCompatibility
     [MoonSharpHidden]
     public static void ClientUnregister()
     {
-        // nice to have as we modify both client and server, and client saves shit in the memory and doesn't reload prefabs i believe
-        PropertyInfo? characterMaxSizeProperty = typeof(ItemPrefab)
-            .GetProperty(
-                nameof(ItemPrefab.MaxStackSizeCharacterInventory),
-                BindingFlags.Instance | BindingFlags.Public
-            );
-        PropertyInfo? maxSizeProperty = typeof(ItemPrefab)
-            .GetProperty(
-                nameof(ItemPrefab.MaxStackSize),
-                BindingFlags.Instance | BindingFlags.Public
-            );
+        // nice to have as we modify both client and server, and client saves shit in the memory (not sure if useful though, but just incase)
+        if (characterMaxSizeProperty == null || maxSizeProperty == null || maxStackSizeWearableInventoryProperty == null ||
+            characterMaxSizePropertySetter == null || maxSizePropertySetter == null || maxStackSizeWearableInventoryPropertySetter == null)
+        {
+            return;
+        }
 
-        if (characterMaxSizeProperty == null || maxSizeProperty == null) return;
-
-        MethodInfo? characterMaxSizePropertySetter = characterMaxSizeProperty.GetSetMethod(nonPublic: true);
-        MethodInfo? maxSizePropertySetter = maxSizeProperty.GetSetMethod(nonPublic: true); ;
-
-        if (characterMaxSizePropertySetter == null || maxSizePropertySetter == null) return;
         foreach (var entry in RegisteredItems)
         {
             ItemPrefab? prefab = ItemPrefab.Prefabs.FirstOrDefault(item => item.Identifier.Value == entry.Identifier);
@@ -367,7 +368,10 @@ public static class _32xStacksCompatibility
                 HF.PrintError($"[ClientUnregister] 32x Stacks compatibility: item prefab '{entry.Identifier}' was not found.");
                 continue;
             }
-
+            if (prefab.MaxStackSizeHoldableOrWearableInventory != entry.maxStackSizeWearabledInventory)
+            {
+                maxStackSizeWearableInventoryPropertySetter.Invoke(prefab, new object[] { entry.maxStackSizeWearabledInventory });
+            }
             if (prefab.maxStackSize != entry.maxStackSize)
             {
                 maxSizePropertySetter.Invoke(prefab, new object[] { entry.maxStackSize });
@@ -392,65 +396,52 @@ public static class _32xStacksCompatibility
                 HF.PrintError($"32x Stacks compatibility: item prefab '{entry.Identifier}' ({entry.Name}) was not found.");
                 continue;
             }
-            RegisteredItems.Add((entry.Identifier, prefab.maxStackSizeCharacterInventory, prefab.maxStackSize));
+            RegisteredItems.Add((entry.Identifier, prefab.maxStackSizeCharacterInventory, prefab.maxStackSize, prefab.maxStackSizeHoldableOrWearableInventory));
             SetCharacterStackLimit(prefab, entry.followMaxStackSize);
         }
     }
     private static void SetCharacterStackLimit(ItemPrefab prefab, bool followMaxStackSize)
     {
         // since this is pretty prone for breaking, add extensive error checking
-        // use reflection to access the private setter for MaxStackSizeCharacterInventory and MaxStackSize
-        // please don't break :pray:
-        PropertyInfo? characterMaxSizeProperty = typeof(ItemPrefab)
-            .GetProperty(
-                nameof(ItemPrefab.MaxStackSizeCharacterInventory),
-                BindingFlags.Instance | BindingFlags.Public
-            );
-        PropertyInfo? maxSizeProperty = typeof(ItemPrefab)
-            .GetProperty(
-                nameof(ItemPrefab.MaxStackSize),
-                BindingFlags.Instance | BindingFlags.Public
-            );
-
-        if (characterMaxSizeProperty == null || maxSizeProperty == null)
+        if (characterMaxSizeProperty == null || maxSizeProperty == null || maxStackSizeWearableInventoryProperty == null ||
+            characterMaxSizePropertySetter == null || maxSizePropertySetter == null || maxStackSizeWearableInventoryPropertySetter == null)
         {
             HF.PrintError($"32x Stacks compatibility: character stack properties were not found for {prefab.Identifier.Value}\n" +
+                $"(maxStackSizeHoldableOrWearableInventory = {maxStackSizeWearableInventoryProperty?.ToString() ?? "null"})" +
                 $"(characterMaxStackSize = {characterMaxSizeProperty?.ToString() ?? "null"})\n" +
                 $"(maxStackSize = {maxSizeProperty?.ToString() ?? "null"})\n" +
-                $"Please report");
-            return;
-        }
-
-        MethodInfo? characterMaxSizePropertySetter = characterMaxSizeProperty.GetSetMethod(nonPublic: true);
-        MethodInfo? maxSizePropertySetter = maxSizeProperty.GetSetMethod(nonPublic: true); ;
-
-        if (characterMaxSizePropertySetter == null || maxSizePropertySetter == null)
-        {
-            HF.PrintError($"32x Stacks compatibility: private stack setters were not found for {prefab.Identifier.Value}\n" +
+                $"(maxStackSizeHoldableOrWearableInventory = {maxStackSizeWearableInventoryProperty?.ToString() ?? "null"})" +
                 $"(characterMaxSizePropertySetter = {characterMaxSizePropertySetter?.ToString() ?? "null"})\n" +
                 $"(maxSizePropertySetter = {maxSizePropertySetter?.ToString() ?? "null"})\n" +
                 $"Please report");
             return;
         }
 
+        object? maxStackSizeWearableInventoryPropertyPreviousValue = maxStackSizeWearableInventoryProperty.GetValue(prefab);
         object? characterMaxSizePropertyPreviousValue = characterMaxSizeProperty.GetValue(prefab);
         object? maxSizePropertyPreviousValue = maxSizeProperty.GetValue(prefab);
+
+        // follow stacks? nice set it to the stack limit or 32 | doesn't follow stacks? set it to at least 32 
         if (followMaxStackSize)
         {
             characterMaxSizePropertySetter.Invoke(prefab, new object[] { Math.Min(prefab.maxStackSize, 32) });
+            maxStackSizeWearableInventoryPropertySetter!.Invoke(prefab, new object[] { Math.Min(prefab.maxStackSize, 32) });
         }
         else
         {
-            maxSizePropertySetter.Invoke(prefab, new object[] { Math.Max(32, (int)maxSizePropertyPreviousValue!) });
-            characterMaxSizePropertySetter.Invoke(prefab, new object[] { Math.Max(32, (int)characterMaxSizePropertyPreviousValue!) });
+           maxSizePropertySetter!.Invoke(prefab, new object[] { Math.Max(32, (int)maxSizePropertyPreviousValue!) }); // chud up compiler, i know what i'm doing
+           characterMaxSizePropertySetter.Invoke(prefab, new object[] { Math.Max(32, (int)characterMaxSizePropertyPreviousValue!) });
+           maxStackSizeWearableInventoryPropertySetter!.Invoke(prefab, new object[] { Math.Max(32, (int)maxStackSizeWearableInventoryPropertyPreviousValue!) });
         }
 
         if (NTConfig.Get("NT_DEBUG_MODE", false))
         {
             object? characterMaxSizePropertyCurrentValue = characterMaxSizeProperty.GetValue(prefab);
+            object? maxStackSizeWearableInventoryPropertyCurrentValue = maxStackSizeWearableInventoryProperty.GetValue(prefab);
             object? maxSizePropertyCurrentValue = maxSizeProperty.GetValue(prefab);
             HF.Print($"Set {prefab.Identifier.Value} character stack limit: {characterMaxSizePropertyPreviousValue} -> {characterMaxSizePropertyCurrentValue}. " +
-                $"| max stack limit {maxSizePropertyPreviousValue} -> {maxSizePropertyCurrentValue}");
+                $"| max stack limit {maxSizePropertyPreviousValue} -> {maxSizePropertyCurrentValue}\n" +
+                $"maxStackSizeInventory limit {maxStackSizeWearableInventoryPropertyPreviousValue} -> {characterMaxSizePropertyCurrentValue}");
         }
     }
 }

@@ -534,11 +534,11 @@
 <!-- Blood Pack O+ -->
 <entityname.bloodpacko_positive>Blood Pack O+</entityname.bloodpacko_positive>
 <entitydescription.bloodpacko_positive>Administerable to: O+, A+, B+, AB+</entitydescription.bloodpacko_positive>
-  
+<override>
 <!-- Blood Pack O- -->
 <entityname.antibloodloss2>Blood Pack O-</entityname.antibloodloss2>
 <entitydescription.antibloodloss2>A blood pack that can be used on any patient.</entitydescription.antibloodloss2>
-  
+</override>
 <!-- Blood Pack A+ -->
 <entityname.bloodpacka_positive>Blood Pack A+</entityname.bloodpacka_positive>
 <entitydescription.bloodpacka_positive>Administerable to: A+, AB+</entitydescription.bloodpacka_positive>
@@ -562,7 +562,7 @@
 <!-- Blood Pack AB- -->
 <entityname.bloodpackab_negative>Blood Pack AB-</entityname.bloodpackab_negative>
 <entitydescription.bloodpackab_negative>Administerable to: AB-, AB+</entitydescription.bloodpackab_negative>
-  
+   
 <!-- Donor card O- -->
 <entityname.o_negativecard>Donor Card O-</entityname.o_negativecard>
 <entitydescription.o_negativecard>Can take blood from: O-
@@ -962,7 +962,7 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 
 <!-- ================================================= Vanilla Overrides ================================================= -->
 <!-- 99% of this is by the goat ThousandFields. -->
-
+<override>
 <!-- Alien Blood -->
 <entitydescription.alienblood>Blood extracted from a Europan lifeform. It is ‖color:gui.red‖incompatible‖end‖ with human blood.</entitydescription.alienblood>
 
@@ -1088,7 +1088,7 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 
 <!-- Advanced Syringe Gun -->
 <entitydescription.advancedsyringegun>Launches syrettes containing drugs or poisons. Has a higher capacity and integrated health scanner. Doesn't seem to be compatible with ‖color:gui.blue‖Opioids‖end‖.</entitydescription.advancedsyringegun>
-
+</override>
 <!-- ================================================= Unused ================================================= -->
 
 <!-- Emergency Suit -->

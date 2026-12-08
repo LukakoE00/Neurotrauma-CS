@@ -534,11 +534,11 @@
 <!-- Blood Pack O+ -->
 <entityname.bloodpacko_positive>Blood Pack O+</entityname.bloodpacko_positive>
 <entitydescription.bloodpacko_positive>Administerable to: O+, A+, B+, AB+</entitydescription.bloodpacko_positive>
-  
+<override>
 <!-- Blood Pack O- -->
 <entityname.antibloodloss2>Blood Pack O-</entityname.antibloodloss2>
 <entitydescription.antibloodloss2>A blood pack that can be used on any patient.</entitydescription.antibloodloss2>
-  
+</override>  
 <!-- Blood Pack A+ -->
 <entityname.bloodpacka_positive>Blood Pack A+</entityname.bloodpacka_positive>
 <entitydescription.bloodpacka_positive>Administerable to: A+, AB+</entitydescription.bloodpacka_positive>
@@ -962,7 +962,7 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 
 <!-- ================================================= Vanilla Overrides ================================================= -->
 <!-- 99% of this is by the goat ThousandFields. -->
-
+<override>
 <!-- Alien Blood -->
 <entitydescription.alienblood>Blood extracted from a Europan lifeform. It is ‖color:gui.red‖incompatible‖end‖ with human blood.</entitydescription.alienblood>
 
@@ -1088,7 +1088,7 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 
 <!-- Advanced Syringe Gun -->
 <entitydescription.advancedsyringegun>Launches syrettes containing drugs or poisons. Has a higher capacity and integrated health scanner. Doesn't seem to be compatible with ‖color:gui.blue‖Opioids‖end‖.</entitydescription.advancedsyringegun>
-
+</override>
 <!-- ================================================= Unused ================================================= -->
 
 <!-- Emergency Suit -->
@@ -1414,7 +1414,7 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 
 <!-- Neurotrauma items override if 32x stacks is present-->
 <ntconfig.entryname.enableneurotrauma32xstackscompatibility>Enable 32x stacks compatibility for neurotrauma items</ntconfig.entryname.enableneurotrauma32xstackscompatibility>
-<ntconfig.entrydescription.enableneurotrauma32xstackscompatibility>Allows Neurotrauma items to stack up to 32 in character inventories.</ntconfig.entrydescription.enableneurotrauma32xstackscompatibility>
+<ntconfig.entrydescription.enableneurotrauma32xstackscompatibility>Allows Neurotrauma items to stack up to 32 in character inventories. Server restart is needed.</ntconfig.entrydescription.enableneurotrauma32xstackscompatibility>
 
 <!-- Excluded creatures that abuse the fall damage mechanic -->
 <ntconfig.entryname.creaturenofalldamage>Excluded creatures that abuse the fall damage mechanic</ntconfig.entryname.creaturenofalldamage>

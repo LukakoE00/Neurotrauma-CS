@@ -566,11 +566,11 @@
 <!-- Blood Pack O+ -->
 <entityname.bloodpacko_positive>Пакет крови O+</entityname.bloodpacko_positive>
 <entitydescription.bloodpacko_positive>Можно вводить: O+, A+, B+, AB+</entitydescription.bloodpacko_positive>
-  
+<override>
 <!-- Blood Pack O- -->
 <entityname.antibloodloss2>Пакет крови O-</entityname.antibloodloss2>
 <entitydescription.antibloodloss2>Пакет крови, который можно использовать на любом пациенте.</entitydescription.antibloodloss2>
-  
+</override>
 <!-- Blood Pack A+ -->
 <entityname.bloodpacka_positive>Пакет крови A+</entityname.bloodpacka_positive>
 <entitydescription.bloodpacka_positive>Можно вводить: A+, AB+</entitydescription.bloodpacka_positive>
@@ -993,7 +993,7 @@
 
 <!-- ================================================= Vanilla Overrides ================================================= -->
 <!-- 99% of this is by the goat ThousandFields. -->
-
+<override>
 <!-- Alien Blood -->
 <entitydescription.alienblood>Кровь, извлечённая из европской формы жизни. Она ‖color:gui.red‖несовместима‖end‖ с человеческой кровью.</entitydescription.alienblood>
 
@@ -1119,7 +1119,7 @@
 
 <!-- Advanced Syringe Gun -->
 <entitydescription.advancedsyringegun>Запускает шприцы, содержащие наркотики или яды. Имеет большую ёмкость и встроенный сканер здоровья. Похоже, несовместим с ‖color:gui.blue‖Опиоидами‖end‖.</entitydescription.advancedsyringegun>
-
+</override>
 <!-- ================================================= Unused ================================================= -->
 
 <!-- Emergency Suit -->
