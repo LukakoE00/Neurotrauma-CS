@@ -2383,40 +2383,37 @@ public class NTItemsData
                 {
                     float finalCondition = 100 - damage;
                     var client = HF.CharacterToClient(infos.target.Human);
-                    var capturedTarget = infos.target.Human;
                     var capturedUser = infos.user.Human;
 
-                    var container = infos.user.Human.Inventory.GetItemInLimbSlot(InvSlotType.RightHand);
-                    if (container == null || container.OwnInventory == null || container.OwnInventory.IsFull())
-                        container = infos.user.Human.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand);
-                    var capturedContainer = container;
-
-                    if (capturedContainer != null && capturedContainer.OwnInventory != null && !capturedContainer.OwnInventory.IsFull())
+                    HF.SpawnItemPlusFunction("braintransplant", null, InvSlotType.Any, capturedUser.WorldPosition, (args) =>
                     {
-                        HF.SpawnItemPlusFunction("braintransplant", capturedContainer.OwnInventory, InvSlotType.Any, capturedUser.WorldPosition, (args) =>
+                        Item item = (Item)args[0];
+                        item.Condition = finalCondition;
+
+                        var inv = capturedUser.Inventory;
+                        if (inv != null)
                         {
-                            Item item = (Item)args[0];
-                            item.Condition = finalCondition;
+                            bool stored = false;
+                            foreach (var slot in new[] { InvSlotType.RightHand, InvSlotType.LeftHand })
+                            {
+
+                                // we check the hand containers first
+                                var held = inv.GetItemInLimbSlot(slot);
+                                if (held?.OwnInventory != null && held.OwnInventory.TryPutItem(item, null))
+                                {
+                                    stored = true;
+                                    break;
+                                }
+                            }
+                            // if no hand container then inventory or ground if full
+                            if (!stored) inv.TryPutItem(item, null, [InvSlotType.Any]);
+                        }
 
 #if SERVER
-                            if (client != null) item.Description = client.Name;
-                            if (client != null) GameMain.Server.SetClientCharacter(client, null);
+                        if (client != null) item.Description = client.Name;
+                        if (client != null) GameMain.Server.SetClientCharacter(client, null);
 #endif
-                        });
-                    }
-                    else
-                    {
-                        HF.GiveItemPlusFunction("braintransplant", capturedUser, (args) =>
-                        {
-                            Item item = (Item)args[0];
-                            item.Condition = finalCondition;
-
-#if SERVER
-                            if (client != null) item.Description = client.Name;
-                            if (client != null) GameMain.Server.SetClientCharacter(client, null);
-#endif
-                        });
-                    }
+                    });
                 }
             }
         });
