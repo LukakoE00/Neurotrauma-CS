@@ -680,11 +680,11 @@ public class NTItemsData
                 }
                 else
                 {
-                    float newdamage = Math.Clamp(((100f - damage) - workcondition) / 2f, -100f, 100f);
+                    float oldcondition = Math.Max(100f - damage * 2f, 0f);
                     HF.SetAffliction(infos.target.Human, "kidneyremoved", 0f, infos.user.Human, 0);
                     HF.SetAffliction(infos.target.Human, "kidneyswap", 0f, infos.user.Human, 0);
                     HF.SetAffliction(infos.target.Human, "kidneydamage", 50f - workcondition / 2f, infos.user.Human, 0);
-                    HF.AddAffliction(infos.target.Human, "organdamage", newdamage / 5f, infos.user.Human);
+                    HF.AddAffliction(infos.target.Human, "organdamage", (oldcondition - workcondition) / 5f, infos.user.Human);
 
                     string transplantID = infos.user.Human.HasTalent("ntsp_unspecialisedspecialist".ToIdentifier()) ? "kidneytransplant" : "kidneytransplant_q1";
 
@@ -2315,18 +2315,20 @@ public class NTItemsData
                 if (damage < 50)
                 {
                     // First kidney
+                    float condition = 100 - damage * 2;
                     HF.SetAffliction(infos.target.Human, "kidneydamage", 50, infos.user.Human, 0);
-                    HF.AddAffliction(infos.target.Human, "organdamage", (100 - damage) / 5, infos.user.Human);
-                    SpawnOrganTransplantInContainer(transplantID, infos.user.Human, 100);
+                    HF.AddAffliction(infos.target.Human, "organdamage", condition / 5, infos.user.Human);
+                    SpawnOrganTransplantInContainer(transplantID, infos.user.Human, condition);
                 }
                 else if (damage < 95)
                 {
                     // Second kidney
+                    float condition = 100 - (damage - 50) * 2;
                     HF.SetAffliction(infos.target.Human, "kidneyremoved", 100, infos.user.Human, 0);
                     HF.SetAffliction(infos.target.Human, "kidneyswap", 0, infos.user.Human, 0);
                     HF.SetAffliction(infos.target.Human, "kidneydamage", 100, infos.user.Human, 0);
-                    HF.AddAffliction(infos.target.Human, "organdamage", (100 - damage) / 5, infos.user.Human);
-                    SpawnOrganTransplantInContainer(transplantID, infos.user.Human, 100 - (damage - 50) * 2);
+                    HF.AddAffliction(infos.target.Human, "organdamage", condition / 5, infos.user.Human);
+                    SpawnOrganTransplantInContainer(transplantID, infos.user.Human, condition);
                 }
             }
         });
