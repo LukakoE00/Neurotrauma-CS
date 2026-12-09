@@ -232,6 +232,11 @@ public static class _32xStacksCompatibility
         return (Name, Identifier, followMaxStackSize);
     }
     [MoonSharpHidden]
+    // Expects any Enumerable from C# , ex.
+    //  _32xStacksCompatibility.AddItems(new[]
+    //  {
+    //       _32xStacksCompatibility.DefineItem("Blood pack O+", "bloodpacko_positive"),
+    //  });
     public static void AddItems(IEnumerable<(string Name, string Identifier, bool followMaxStackSize)> items)
     {
         if (items == null) return;
@@ -255,18 +260,24 @@ public static class _32xStacksCompatibility
             OverrideItems(newItems);
         }
     }
-    public static void AddItemsLua(Table items)
+    // expects Table from lua, ex. 
+    // NTCS._32xStacksCompatibility.AddItemsLua(
+    //	{ 
+    //		name = "Blood Pack C+",
+    //		identifier = "bloodpackabc_positive"
+    //	})
+    public static void AddItemsLua(params Table[] tables)
     {
-        if (items == null) return;
+        if (tables == null || tables.Length < 1) return;
 
         var ItemsToOverrideLuaTable = new List<(string Name, string Identifier, bool followMaxStackSize)>();
 
-        foreach (TablePair pair in items.Pairs)
+        foreach (Table table in tables)
         {
-            Table item = pair.Value.Table;
-            DynValue nameValue = item.Get("name");
-            DynValue identifierValue = item.Get("identifier");
-            DynValue followValue = item.Get("followMaxStackSize");
+            if (table == null) return;
+            DynValue nameValue = table.Get("name");
+            DynValue identifierValue = table.Get("identifier");
+            DynValue followValue = table.Get("followMaxStackSize");
 
             if (nameValue.Type != DataType.String || identifierValue.Type != DataType.String) return;
 
