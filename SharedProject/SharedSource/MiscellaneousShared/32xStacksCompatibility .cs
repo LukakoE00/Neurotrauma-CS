@@ -61,7 +61,7 @@ public static class _32xStacksCompatibility
     private static readonly (string Name, string Identifier, bool followMaxStackSize)[] ItemsToOverrideNTCS =
     {
     #region neurotrauma items override
-    //DefineItem("Blank donor card", "bloodcollector"),
+    DefineItem("Blank donor card", "bloodcollector"),
     DefineItem("Blood pack O-", "antibloodloss2"), //interestingly bloodpacko_negative doesn't work :think:
     DefineItem("Blood pack O+", "bloodpacko_positive"),
     DefineItem("Blood pack A+", "bloodpacka_positive"),
