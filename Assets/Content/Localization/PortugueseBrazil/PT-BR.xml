@@ -566,11 +566,11 @@
 <!-- Blood Pack O+ -->
 <entityname.bloodpacko_positive>Bolsa de Sangue O+</entityname.bloodpacko_positive>
 <entitydescription.bloodpacko_positive>Compatível com: O+, A+, B+, AB+</entitydescription.bloodpacko_positive>
-  
+<override>
 <!-- Blood Pack O- -->
 <entityname.antibloodloss2>Bolsa de Sangue O-</entityname.antibloodloss2>
 <entitydescription.antibloodloss2>Uma bolsa de sangue que pode ser transfundida em qualquer paciente.</entitydescription.antibloodloss2>
-  
+</override>
 <!-- Blood Pack A+ -->
 <entityname.bloodpacka_positive>Bolsa de Sangue A+</entityname.bloodpacka_positive>
 <entitydescription.bloodpacka_positive>Compatível com: A+, AB+</entitydescription.bloodpacka_positive>
@@ -995,7 +995,7 @@ Pode doar sangue para: AB+</entitydescription.ab_positivecard>
 
 <!-- ================================================= Vanilla Overrides ================================================= -->
 <!-- 99% of this is by the goat ThousandFields. -->
-
+<override>
 <!-- Alien Blood -->
 <entitydescription.alienblood>Sangue extraído de uma forma de vida europana. É ‖color:gui.red‖incompatível‖end‖ com sangue humano.</entitydescription.alienblood>
 
@@ -1127,7 +1127,7 @@ Pode doar sangue para: AB+</entitydescription.ab_positivecard>
 
 <!-- Advanced Syringe Gun -->
 <entitydescription.advancedsyringegun>Dispara seringas contendo fármacos ou venenos. Possui maior capacidade e scanner médico integrado. Não parece ser compatível com ‖color:gui.blue‖Opiáceos‖end‖.</entitydescription.advancedsyringegun>
-
+</override>
 <!-- ================================================= Unused ================================================= -->
 
 <!-- Emergency Suit -->

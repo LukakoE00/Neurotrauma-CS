@@ -396,9 +396,11 @@
   <!-- Blood Pack O+ -->
   <entityname.bloodpacko_positive>Worek krwi O+</entityname.bloodpacko_positive>
   <entitydescription.bloodpacko_positive>Można podać: O+, A+, B+, AB+</entitydescription.bloodpacko_positive>
+  <override>
   <!-- Blood Pack O- -->
   <entityname.antibloodloss2>Worek krwi O-</entityname.antibloodloss2>
   <entitydescription.antibloodloss2>Uniwersalny typ krwi który można podać każdemu.</entitydescription.antibloodloss2>
+  </override>
   <!-- Blood Pack A+ -->
   <entityname.bloodpacka_positive>Worek krwi A+</entityname.bloodpacka_positive>
   <entitydescription.bloodpacka_positive>Można podać: A+, AB+</entitydescription.bloodpacka_positive>
@@ -730,6 +732,7 @@ Może oddać krew dla: AB+</entitydescription.ab_positivecard>
   <entitydescription.organscalpel_brain>Specjalistyczny skalpel do usuwania mózgu.</entitydescription.organscalpel_brain>
   <!-- ================================================= Vanilla Overrides ================================================= -->
   <!-- 99% of this is by the goat ThousandFields. -->
+  <override>
   <!-- Alien Blood -->
   <entitydescription.alienblood>Krew pobrana z europańskiej formy życia. Jest ‖color:gui.red‖niezgodna‖end‖ z ludzką krwią i nie powinno sie ludzią jej dawać.</entitydescription.alienblood>
   <!-- Saline -->
@@ -814,6 +817,7 @@ Może oddać krew dla: AB+</entitydescription.ab_positivecard>
   <entitydescription.syringegun>Wystrzeliwuje ampułko-strzykawki z lekami lub truciznami. Wygląda na to, że nie jest kompatybilny z ‖color:gui.blue‖Opioidami‖end‖.</entitydescription.syringegun>
   <!-- Advanced Syringe Gun -->
   <entitydescription.advancedsyringegun>Wystrzeliwuje ampułko-strzykawki z lekami lub truciznami. Ma większą pojemność i wbudowany skaner zdrowia. Wygląda na to, że nie jest kompatybilny z ‖color:gui.blue‖Opioidami‖end‖.</entitydescription.advancedsyringegun>
+  </override>
   <!-- ================================================= Unused ================================================= -->
   <!-- Emergency Suit -->
   <!--<entityname.emergencysuit>Emergency suit</entityname.emergencysuit>

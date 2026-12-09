@@ -534,11 +534,11 @@
 <!-- Blood Pack O+ -->
 <entityname.bloodpacko_positive>血袋 O+</entityname.bloodpacko_positive>
 <entitydescription.bloodpacko_positive>可输给：O+、A+、B+、AB+</entitydescription.bloodpacko_positive>
-
+<override>
 <!-- Blood Pack O- -->
 <entityname.antibloodloss2>血袋 O-</entityname.antibloodloss2>
 <entitydescription.antibloodloss2>可用于任何患者的血袋。</entitydescription.antibloodloss2>
-
+</override>
 <!-- Blood Pack A+ -->
 <entityname.bloodpacka_positive>血袋 A+</entityname.bloodpacka_positive>
 <entitydescription.bloodpacka_positive>可输给：A+、AB+</entitydescription.bloodpacka_positive>
@@ -962,7 +962,7 @@
 
 <!-- ================================================= Vanilla Overrides ================================================= -->
 <!-- 99% of this is by the goat ThousandFields. -->
-
+<override>
 <!-- Alien Blood -->
 <entitydescription.alienblood>从木卫二生物体内提取的血液。与人类血液‖color:gui.red‖不相容‖end‖。</entitydescription.alienblood>
 
@@ -1088,7 +1088,7 @@
 
 <!-- Advanced Syringe Gun -->
 <entitydescription.advancedsyringegun>发射装有药物或毒物的注射囊。容量更大，并集成健康扫描仪。似乎与‖color:gui.blue‖阿片类药物‖end‖不兼容。</entitydescription.advancedsyringegun>
-
+</override>
 <!-- ================================================= Unused ================================================= -->
 
 <!-- Emergency Suit -->

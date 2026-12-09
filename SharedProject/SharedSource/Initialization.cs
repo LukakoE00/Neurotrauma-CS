@@ -5,7 +5,6 @@ using Microsoft.Xna.Framework;
 using Barotrauma.LuaCs.Events;
 using MoonSharp.Interpreter;
 
-
 namespace Neurotrauma;
 
 public partial class Initialization : IAssemblyPlugin
@@ -70,6 +69,9 @@ public partial class Initialization : IAssemblyPlugin
     [MoonSharpHidden]
     public void Dispose()
     {
+#if CLIENT
+        _32xStacksCompatibility.ClientUnregister();
+#endif
         harmony?.UnpatchSelf();
         DisposeClient();
     }
@@ -83,6 +85,9 @@ public partial class Initialization : IAssemblyPlugin
         // Shared Scripts
         NTConfigData.Register();
         NTConfig.LoadStartupPreset();
+
+        // Apply 32x stacks compatability if the package is enabled
+         _32xStacksCompatibility.Register(); 
 
         // Serverside code that ALSO runs in Singleplayer
         if (HF.GameIsMultiplayer())

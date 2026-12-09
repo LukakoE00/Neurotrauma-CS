@@ -48,6 +48,7 @@ namespace Neurotrauma
 
             // MiscellaneousShared
             UserData.RegisterType(typeof(NTHumanUpdate));
+            UserData.RegisterType(typeof(_32xStacksCompatibility));
 
             // Multiscalpel
             UserData.RegisterType(typeof(NTMultiscalpel));
