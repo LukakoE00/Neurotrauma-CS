@@ -1,3 +1,4 @@
+using Barotrauma;
 using Barotrauma.LuaCs.Compatibility;
 using MonoMod.RuntimeDetour;
 using static Neurotrauma.NTAfflictions;
@@ -269,6 +270,7 @@ public class NTHuman
         IReadOnlyCollection<Affliction> afflictions = this.Human.CharacterHealth.GetAllAfflictions();
 
         var r = new List<KeyValuePair<string, LimbType>>();
+        List<(NTAfflictionPrefab, LimbType)> deferredSymptoms = new() { };
 
         foreach (var aff in this.Human.CharacterHealth.GetAllAfflictions())
         {
@@ -285,7 +287,7 @@ public class NTHuman
 
                 if (!this.HasSymptom(NTPrefab, l))
                 {
-                    this.SetSymptomTrue(NTPrefab, 2, l);
+                    deferredSymptoms.Add((NTPrefab, l));
                 }
             }
 
@@ -338,6 +340,12 @@ public class NTHuman
             }
 
         } 
+
+        // Add our deferred symptoms (prevent ourselves from editing the enumerator on accident)
+        foreach (var symSet in deferredSymptoms)
+        {
+            this.SetSymptomTrue(symSet.Item1, 2, symSet.Item2);
+        }
 
         return r;
         
