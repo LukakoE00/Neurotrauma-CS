@@ -13,6 +13,13 @@
     <Compile Include="$(MSBuildThisFileDirectory)sharedsource\components\afflictions\Amputations.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Config\ConfigNetworking.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Config\ConfigPresets.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\ConsentRequired\OnMeleeWeaponHandleImpact.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\ConsentRequired\OnHandleProjectileCollision.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\ConsentRequired\Init.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\ConsentRequired\Api.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\ConsentRequired\OnItemApplied.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\ConsentRequired\Main.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\ConsentRequired\Config.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)sharedsource\harmonypatches\HarmonyRegisters.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)sharedsource\harmonypatches\ProstheticSlots.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)sharedsource\hooks\Bodybags.cs" />

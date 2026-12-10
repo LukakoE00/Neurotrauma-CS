@@ -19,6 +19,8 @@ public partial class Initialization : IAssemblyPlugin
     public static NTItems.NTItemFunctionLoader NTItemsLoader = new NTItems.NTItemFunctionLoader(NTInfo.Name);
     public static NTStats.NTStatLoader NTStatsLoader = new NTStats.NTStatLoader(NTInfo.Name);
 
+    public static GameSession GameSession { get; set; }
+
     public static ContentPackage NeurotraumaContentPackage;
     public static string NeurotraumaModDir;
 
