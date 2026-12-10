@@ -52,9 +52,9 @@ public static class HarmonyPatches
 
     // Character Revive
     [HarmonyPatch(typeof(Character), nameof(Character.Revive)), HarmonyPrefix]
-    private static void Revive_Prefix(Character __instance, ref bool removeAfflictions)
+    private static void Revive_Prefix(Character __instance, ref bool removeAllInjuries)
     {
-        RevivePatch.Prefix_Revive(__instance, ref removeAfflictions);
+        RevivePatch.Prefix_Revive(__instance, ref removeAllInjuries);
     }
 
     [HarmonyPatch(typeof(Character), nameof(Character.Revive)), HarmonyPostfix]

@@ -58,13 +58,6 @@ public partial class Symptom : Affliction
         ntHuman?.RegisterSymptomToLimb(this, ntAffPrefab, limb);
     }
 
-    // We need to override this so we can get the character!
-    public override void Update(CharacterHealth characterHealth, Limb targetLimb, float deltaTime)
-    {
-        HF.Print("Update Symptom!");
-        base.Update(characterHealth, targetLimb, deltaTime);
-    }
-
     public void Tick()
     {
         RemoveDuration(1);
