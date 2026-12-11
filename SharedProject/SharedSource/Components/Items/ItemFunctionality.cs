@@ -425,6 +425,16 @@ public class NTItems
     public static List<string> HematologyDetectable { get; } = [];
 
     /// <summary>
+    /// A List containing Identifiers for purely beneficial afflictions, always shown in the low (good) colour by the Blood Analyzer and Health Scanner.
+    /// </summary>
+    public static List<string> BeneficialAfflictions { get; } = [];
+
+    /// <summary>
+    /// A List containing Identifiers for afflictions where a high value is good, so the Blood Analyzer and Health Scanner invert their colour thresholds.
+    /// </summary>
+    public static List<string> InvertedAfflictions { get; } = [];
+
+    /// <summary>
     /// A List containing Identifiers for all items with Wrench functionality.
     /// </summary>
     public static List<string> WrenchItems { get; } = [];

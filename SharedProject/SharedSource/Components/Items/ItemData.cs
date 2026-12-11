@@ -285,6 +285,20 @@ public class NTItemsData
             "afanaesthetic"
         ]);
 
+        // Purely beneficial treatments, always shown in the low (good) colour by the Blood Analyzer and Health Scanner.
+        BeneficialAfflictions.AddRange(
+        [
+            "afthiamine",
+            "afmannitol",
+            "needlec"
+        ]);
+
+        // Afflictions where a high value is good, colour thresholds are inverted by the Blood Analyzer and Health Scanner.
+        InvertedAfflictions.AddRange(
+        [
+            "immunity"
+        ]);
+
         // Hematology Analyzer
         loader.Register("bloodanalyzer", infos =>
         {
@@ -393,6 +407,7 @@ public class NTItemsData
                 if (isVital) vitalReadout += entry;
                 else if (isRemoval) removalReadout += entry;
                 else if (isCustom) customReadout += entry;
+                else if (BeneficialAfflictions.Contains(id)) lowStrengthReadout += entry;
                 else if (isPressure)
                 {
                     if (strength > 130 || strength < 70) highPressureReadout += entry;
@@ -400,8 +415,9 @@ public class NTItemsData
                 }
                 else
                 {
-                    if (strength < lowMedThreshold) lowStrengthReadout += entry;
-                    else if (strength < medHighThreshold) mediumStrengthReadout += entry;
+                    float severity = InvertedAfflictions.Contains(id) ? 100f - strength : strength;
+                    if (severity < lowMedThreshold) lowStrengthReadout += entry;
+                    else if (severity < medHighThreshold) mediumStrengthReadout += entry;
                     else highStrengthReadout += entry;
                 }
 
@@ -1250,6 +1266,10 @@ public class NTItemsData
                         {
                             customReadout += entry;
                         }
+                        else if (BeneficialAfflictions.Contains(id))
+                        {
+                            lowStrengthReadout += entry;
+                        }
                         else if (isPressure)
                         {
                             if (strength > 130 || strength < 70)
@@ -1265,11 +1285,12 @@ public class NTItemsData
                         // If not in an already mentioned category, just apply normal colour logic
                         else
                         {
-                            if (strength < lowMedThreshold)
+                            float severity = InvertedAfflictions.Contains(id) ? 100f - strength : strength;
+                            if (severity < lowMedThreshold)
                             {
                                 lowStrengthReadout += entry;
                             }
-                            else if (strength < medHighThreshold)
+                            else if (severity < medHighThreshold)
                             {
                                 mediumStrengthReadout += entry;
                             }

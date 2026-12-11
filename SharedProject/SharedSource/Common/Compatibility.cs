@@ -240,6 +240,24 @@ namespace Neurotrauma
             NTItems.HematologyDetectable.Add(Identifier);
         }
 
+        /// <summary>
+        /// Sets an affliction as purely beneficial, so the Blood Analyzer and Health Scanner always show it in the good colour.
+        /// This only changes its colour: for the Blood Analyzer it still needs AddHematologyAffliction to be shown at all.
+        /// </summary>
+        public static void SetAfflictionBeneficial(string Identifier)
+        {
+            if (!NTItems.BeneficialAfflictions.Contains(Identifier)) NTItems.BeneficialAfflictions.Add(Identifier);
+        }
+
+        /// <summary>
+        /// Sets an affliction as inverted (a high value is good), so the Blood Analyzer and Health Scanner invert its colour thresholds (100 shows as good, 0 as bad).
+        /// This only changes its colour: for the Blood Analyzer it still needs AddHematologyAffliction to be shown at all.
+        /// </summary>
+        public static void SetAfflictionInverted(string Identifier)
+        {
+            if (!NTItems.InvertedAfflictions.Contains(Identifier)) NTItems.InvertedAfflictions.Add(Identifier);
+        }
+
         public static void AddSuturableAffliction(string Identifier, int SurgerySkillGain, string RequiredAfflictionID, Func<NTItems.ItemUpdateFunctionInfos, bool> Func)
         {
             if (!NTItems.SutureAfflictions.ContainsKey(Identifier))
