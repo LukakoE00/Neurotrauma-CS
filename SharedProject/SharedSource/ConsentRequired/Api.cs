@@ -64,28 +64,76 @@ public static class ConsentRequired
         return null;
     }
 
-    public static bool IsRescueTarget(Character target)
+    public static bool IsRescueTarget(Character Target)
     {
-        return RescueTargets.Contains(target);
+        return RescueTargets.Contains(Target);
     }
 
-    public static bool HasConsent(Character user, Character target)
+    public static bool HasConsent(Character User, Character Target)
     {
-        return IsOnSameTeam(user, target) || target.IsEscorted || IsRescueTarget(target);
+        return IsOnSameTeam(User, Target) || Target.IsEscorted || IsRescueTarget(Target);
     }
 
-    public static void CanAiSeeTarget()
+    public static bool CanAiSeeTarget(Character AIChar, Character Target)
     {
+        List<Hull> AIVisibleHulls = AIChar.GetVisibleHulls();
+        Hull TargetCurrentHull = Target.CurrentHull;
+        foreach (Hull hull in AIVisibleHulls)
+        {
+            if (TargetCurrentHull == hull)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static List<Character> GetWitnessesToCrime(Character User, Character Victim)
+    {
+
+        List<Character> Witnesses = new();
+        foreach (Character character in Character.CharacterList)
+        {
+            if (
+                (!character.Removed)
+                && (!character.IsUnconscious)
+                && character.IsBot
+                && character.IsHuman
+                && IsOnSameTeam(User,Victim)
+                )
+            {
+                bool IsWitnessingUser = CanAiSeeTarget(character,User);
+                if (IsWitnessingUser)
+                {
+                    Witnesses.Add(character);
+                }
+            }
+        }
+
+        return Witnesses;
 
     }
 
-    public static void GetWitnessesToCrime()
+    public static void OnAffectedItemApplied(Character User, Character Target)
     {
 
-    }
+        if ((!HasConsent(User, Target)) && Target.IsBot && Target.IsHuman)
+        {
 
-    public static void OnAffectedItemApplied()
-    {
+            if ((!Target.IsIncapacitated) && Target.IsHuman && Target.IsBot)
+            {
+                MakeHostile(Target, User);
+            }
+            else
+            {
+                List<Character> Witnesses = GetWitnessesToCrime(User,Target);
+                foreach (Character witness in Witnesses)
+                {
+                    MakeHostile(witness, User);
+                }
+            }
+        }
 
     }
 

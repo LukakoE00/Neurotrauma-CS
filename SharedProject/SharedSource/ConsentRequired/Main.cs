@@ -40,7 +40,7 @@ public static class ConsentRequiredMain
     [HarmonyPatch(typeof(Projectile), "HandleProjectileCollision", new Type[] { typeof(Fixture), typeof(Vector2), typeof(Vector2) }), HarmonyPostfix]
     private static void HandleProjectileCollision_Postfix(Projectile __instance, Fixture target, Vector2 collisionNormal, Vector2 velocity)
     {
-        
+        ConsentRequiredProjectileCollision.OnHandleProjectileCollision(__instance, target, collisionNormal, velocity);
     }
 
 }

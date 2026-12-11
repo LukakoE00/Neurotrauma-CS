@@ -12,6 +12,8 @@ public static class ConsentRequiredConfig
 
     public static List<string> AffectedItems = new List<string>()
 	{
+		// TODO: Make these afflictions use the new ID's!!!!!!!!
+
 		// Neurotrauma
 		// "healthscanner", // whats a tiny bit of radiation damage between friends?
 		"bloodanalyzer", 

@@ -120,6 +120,7 @@ public partial class Initialization : IAssemblyPlugin
         NTHumanOptimizer.AddOptimizations(); // Add our optimizations
         NTCommands.AddCommands();
         OnDamaged.InitializeOnDamagedMethods(); // Add OnDamaged patches
+        ConsentRequiredInit.OnLoaded();
 
         //BotTreatment.InitBotTreatment(); // Bot Treatment code
     }

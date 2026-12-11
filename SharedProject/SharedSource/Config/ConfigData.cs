@@ -301,7 +301,7 @@ namespace Neurotrauma
                         ["NTCRE_ConsentRequiredExtra"] = new ConfigEntry
                         {
                             Name = TextManager.Get("ntconfig.entryname.consentrequiredextra"),
-                            Default = false,
+                            Default = true,
                             Type = ConfigEntryType.Bool,
                             Description = TextManager.Get("ntconfig.entrydescription.consentrequiredextra"),
                         },

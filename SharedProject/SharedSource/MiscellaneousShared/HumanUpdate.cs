@@ -155,8 +155,6 @@ public class NTHumanUpdate
         }, (int)delay);
     }
 
-
-
     private static void UpdateMonster(Character Monster, double delay)
     {
 
