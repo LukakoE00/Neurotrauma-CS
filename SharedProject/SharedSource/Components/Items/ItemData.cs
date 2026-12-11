@@ -348,6 +348,8 @@ public class NTItemsData
             List<string> pressureCategory = ["bloodpressure"];
             // Afflictions where a high value is good (colour thresholds are inverted)
             List<string> invertedCategory = ["immunity"];
+            // Purely beneficial medications, always shown in the low (good) colour
+            List<string> beneficialCategory = ["afthiamine", "afmannitol"];
 
             // Readout Strings
             string lowPressureReadout = "";
@@ -395,6 +397,7 @@ public class NTItemsData
                 if (isVital) vitalReadout += entry;
                 else if (isRemoval) removalReadout += entry;
                 else if (isCustom) customReadout += entry;
+                else if (beneficialCategory.Contains(id)) lowStrengthReadout += entry;
                 else if (isPressure)
                 {
                     if (strength > 130 || strength < 70) highPressureReadout += entry;
@@ -1174,6 +1177,8 @@ public class NTItemsData
             List<string> pressureCategory = new() { "bloodpressure" };
             // Afflictions where a high value is good (colour thresholds are inverted)
             List<string> invertedCategory = ["immunity"];
+            // Purely beneficial medications, always shown in the low (good) colour
+            List<string> beneficialCategory = ["afthiamine", "afmannitol"];
 
             // Readout strings
             string lowPressureReadout = "";
@@ -1254,6 +1259,10 @@ public class NTItemsData
                         else if (isCustom)
                         {
                             customReadout += entry;
+                        }
+                        else if (beneficialCategory.Contains(id))
+                        {
+                            lowStrengthReadout += entry;
                         }
                         else if (isPressure)
                         {
