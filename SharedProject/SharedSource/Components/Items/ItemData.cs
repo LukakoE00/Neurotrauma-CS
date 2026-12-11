@@ -346,6 +346,8 @@ public class NTItemsData
 
             // Not changeable
             List<string> pressureCategory = ["bloodpressure"];
+            // Afflictions where a high value is good (colour thresholds are inverted)
+            List<string> invertedCategory = ["immunity"];
 
             // Readout Strings
             string lowPressureReadout = "";
@@ -400,8 +402,9 @@ public class NTItemsData
                 }
                 else
                 {
-                    if (strength < lowMedThreshold) lowStrengthReadout += entry;
-                    else if (strength < medHighThreshold) mediumStrengthReadout += entry;
+                    float severity = invertedCategory.Contains(id) ? 100f - strength : strength;
+                    if (severity < lowMedThreshold) lowStrengthReadout += entry;
+                    else if (severity < medHighThreshold) mediumStrengthReadout += entry;
                     else highStrengthReadout += entry;
                 }
 
@@ -1169,6 +1172,8 @@ public class NTItemsData
 
             // Not changeable
             List<string> pressureCategory = new() { "bloodpressure" };
+            // Afflictions where a high value is good (colour thresholds are inverted)
+            List<string> invertedCategory = ["immunity"];
 
             // Readout strings
             string lowPressureReadout = "";
@@ -1265,11 +1270,12 @@ public class NTItemsData
                         // If not in an already mentioned category, just apply normal colour logic
                         else
                         {
-                            if (strength < lowMedThreshold)
+                            float severity = invertedCategory.Contains(id) ? 100f - strength : strength;
+                            if (severity < lowMedThreshold)
                             {
                                 lowStrengthReadout += entry;
                             }
-                            else if (strength < medHighThreshold)
+                            else if (severity < medHighThreshold)
                             {
                                 mediumStrengthReadout += entry;
                             }
