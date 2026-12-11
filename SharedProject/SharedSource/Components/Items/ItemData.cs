@@ -335,8 +335,8 @@ public class NTItemsData
             Color customColor = useColoredScanner ? HF.GetColorFromConfigEntry("NTSCAN_customcolor") : new Color(127, 255, 255);
 
             // Floats
-            float lowMedThreshold = NTConfig.Get("NTSCAN_lowmedThreshold", 1);
-            float medHighThreshold = NTConfig.Get("NT_medhighThreshold", 1);
+            float lowMedThreshold = NTConfig.Get("NTSCAN_lowmedThreshold", 25f);
+            float medHighThreshold = NTConfig.Get("NT_medhighThreshold", 65f);
 
             // Strings
             List<string> vitalCategory = NTConfig.Get("NTSCAN_VitalCategory", []);
@@ -1158,8 +1158,8 @@ public class NTItemsData
             Color customColor = useColoredScanner ? HF.GetColorFromConfigEntry("NTSCAN_customcolor") : new Color(127, 255, 255);
 
             // Floats
-            float lowMedThreshold = NTConfig.Get("NTSCAN_lowmedThreshold", 1);
-            float medHighThreshold = NTConfig.Get("NT_medhighThreshold", 1);
+            float lowMedThreshold = NTConfig.Get("NTSCAN_lowmedThreshold", 25f);
+            float medHighThreshold = NTConfig.Get("NT_medhighThreshold", 65f);
 
             // Strings
             List<string> vitalCategory = NTConfig.Get("NTSCAN_VitalCategory", new List<string>());
