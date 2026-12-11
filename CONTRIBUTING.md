@@ -1,8 +1,6 @@
 
 <h1>Guidlines for pull requests/issues</h1>
 
-<hr>
-
 <h3>Contributions/Pull Requests</h3>
 
 <hr>
