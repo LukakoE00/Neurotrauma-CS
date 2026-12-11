@@ -56,6 +56,7 @@ public static class CharacterEvents
     public static void OnCharacterDeath(params object[] args)
     {
         if (args.Length < 1 || args[0] is not Character character) { return; }
+        if (character == null || character.IdFreed) { return; }
         if (!character.IsHuman) { return; }
 
         if (NTConfig.Get("NT_fancyGibbing", true))
