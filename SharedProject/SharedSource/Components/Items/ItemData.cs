@@ -335,8 +335,8 @@ public class NTItemsData
             Color customColor = useColoredScanner ? HF.GetColorFromConfigEntry("NTSCAN_customcolor") : new Color(127, 255, 255);
 
             // Floats
-            float lowMedThreshold = NTConfig.Get("NTSCAN_lowmedThreshold", 1);
-            float medHighThreshold = NTConfig.Get("NT_medhighThreshold", 1);
+            float lowMedThreshold = NTConfig.Get("NTSCAN_lowmedThreshold", 25f);
+            float medHighThreshold = NTConfig.Get("NT_medhighThreshold", 65f);
 
             // Strings
             List<string> vitalCategory = NTConfig.Get("NTSCAN_VitalCategory", []);
@@ -1158,8 +1158,8 @@ public class NTItemsData
             Color customColor = useColoredScanner ? HF.GetColorFromConfigEntry("NTSCAN_customcolor") : new Color(127, 255, 255);
 
             // Floats
-            float lowMedThreshold = NTConfig.Get("NTSCAN_lowmedThreshold", 1);
-            float medHighThreshold = NTConfig.Get("NT_medhighThreshold", 1);
+            float lowMedThreshold = NTConfig.Get("NTSCAN_lowmedThreshold", 25f);
+            float medHighThreshold = NTConfig.Get("NT_medhighThreshold", 65f);
 
             // Strings
             List<string> vitalCategory = NTConfig.Get("NTSCAN_VitalCategory", new List<string>());
@@ -1816,7 +1816,7 @@ public class NTItemsData
 
                 HF.SetAfflictionLimb(infos.target.Human, "stimulatedbonegrowth", infos.targetLimb.type, 100f, infos.user.Human, 0);
 
-                float itemUses = (1f / NTConfig.Get("NT_OsteoImplants_uses", 4)) * 100f;
+                float itemUses = (1f / NTConfig.Get("NT_OsteoImplants_uses", 4f)) * 100f;
 
                 infos.item.Condition -= itemUses;
                 if (infos.item.Condition <= 1f)
@@ -1853,7 +1853,7 @@ public class NTItemsData
             {
                 HF.SetAffliction(infos.target.Human, "spinalcordinjury", 0f, infos.user.Human, 0);
 
-                float itemUses = (1f / NTConfig.Get("NT_SpinalImplants_uses", 1)) * 100f;
+                float itemUses = (1f / NTConfig.Get("NT_SpinalImplants_uses", 1f)) * 100f;
 
                 infos.item.Condition -= itemUses;
 
