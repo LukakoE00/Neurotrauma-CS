@@ -285,6 +285,20 @@ public class NTItemsData
             "afanaesthetic"
         ]);
 
+        // Purely beneficial treatments, always shown in the low (good) colour by the Blood Analyzer and Health Scanner.
+        BeneficialAfflictions.AddRange(
+        [
+            "afthiamine",
+            "afmannitol",
+            "needlec"
+        ]);
+
+        // Afflictions where a high value is good, colour thresholds are inverted by the Blood Analyzer and Health Scanner.
+        InvertedAfflictions.AddRange(
+        [
+            "immunity"
+        ]);
+
         // Hematology Analyzer
         loader.Register("bloodanalyzer", infos =>
         {
@@ -346,10 +360,6 @@ public class NTItemsData
 
             // Not changeable
             List<string> pressureCategory = ["bloodpressure"];
-            // Afflictions where a high value is good (colour thresholds are inverted)
-            List<string> invertedCategory = ["immunity"];
-            // Purely beneficial treatments, always shown in the low (good) colour
-            List<string> beneficialCategory = ["afthiamine", "afmannitol", "needlec"];
 
             // Readout Strings
             string lowPressureReadout = "";
@@ -397,7 +407,7 @@ public class NTItemsData
                 if (isVital) vitalReadout += entry;
                 else if (isRemoval) removalReadout += entry;
                 else if (isCustom) customReadout += entry;
-                else if (beneficialCategory.Contains(id)) lowStrengthReadout += entry;
+                else if (BeneficialAfflictions.Contains(id)) lowStrengthReadout += entry;
                 else if (isPressure)
                 {
                     if (strength > 130 || strength < 70) highPressureReadout += entry;
@@ -405,7 +415,7 @@ public class NTItemsData
                 }
                 else
                 {
-                    float severity = invertedCategory.Contains(id) ? 100f - strength : strength;
+                    float severity = InvertedAfflictions.Contains(id) ? 100f - strength : strength;
                     if (severity < lowMedThreshold) lowStrengthReadout += entry;
                     else if (severity < medHighThreshold) mediumStrengthReadout += entry;
                     else highStrengthReadout += entry;
@@ -1175,10 +1185,6 @@ public class NTItemsData
 
             // Not changeable
             List<string> pressureCategory = new() { "bloodpressure" };
-            // Afflictions where a high value is good (colour thresholds are inverted)
-            List<string> invertedCategory = ["immunity"];
-            // Purely beneficial treatments, always shown in the low (good) colour
-            List<string> beneficialCategory = ["afthiamine", "afmannitol", "needlec"];
 
             // Readout strings
             string lowPressureReadout = "";
@@ -1260,7 +1266,7 @@ public class NTItemsData
                         {
                             customReadout += entry;
                         }
-                        else if (beneficialCategory.Contains(id))
+                        else if (BeneficialAfflictions.Contains(id))
                         {
                             lowStrengthReadout += entry;
                         }
@@ -1279,7 +1285,7 @@ public class NTItemsData
                         // If not in an already mentioned category, just apply normal colour logic
                         else
                         {
-                            float severity = invertedCategory.Contains(id) ? 100f - strength : strength;
+                            float severity = InvertedAfflictions.Contains(id) ? 100f - strength : strength;
                             if (severity < lowMedThreshold)
                             {
                                 lowStrengthReadout += entry;
