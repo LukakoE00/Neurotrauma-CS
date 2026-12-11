@@ -348,8 +348,8 @@ public class NTItemsData
             List<string> pressureCategory = ["bloodpressure"];
             // Afflictions where a high value is good (colour thresholds are inverted)
             List<string> invertedCategory = ["immunity"];
-            // Purely beneficial medications, always shown in the low (good) colour
-            List<string> beneficialCategory = ["afthiamine", "afmannitol"];
+            // Purely beneficial treatments, always shown in the low (good) colour
+            List<string> beneficialCategory = ["afthiamine", "afmannitol", "needlec"];
 
             // Readout Strings
             string lowPressureReadout = "";
@@ -1177,8 +1177,8 @@ public class NTItemsData
             List<string> pressureCategory = new() { "bloodpressure" };
             // Afflictions where a high value is good (colour thresholds are inverted)
             List<string> invertedCategory = ["immunity"];
-            // Purely beneficial medications, always shown in the low (good) colour
-            List<string> beneficialCategory = ["afthiamine", "afmannitol"];
+            // Purely beneficial treatments, always shown in the low (good) colour
+            List<string> beneficialCategory = ["afthiamine", "afmannitol", "needlec"];
 
             // Readout strings
             string lowPressureReadout = "";
