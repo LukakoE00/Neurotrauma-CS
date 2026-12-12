@@ -314,6 +314,22 @@ namespace Neurotrauma
                             Description = TextManager.Get("ntconfig.entrydescription.enableneurotrauma32xstackscompatibility"),
                         },
 
+                        ["NT_SkipVitalityCalculations"] = new ConfigEntry
+                        {
+                            Name = TextManager.Get("ntconfig.entryname.skipvitalitycalculations"),
+                            Default = true,
+                            Type = ConfigEntryType.Bool,
+                            Description = TextManager.Get("ntconfig.entrydescription.skipvitalitycalculations"),
+                        },
+
+                        ["NT_CacheAfflictionsDuringHumanUpdate"] = new ConfigEntry
+                        {
+                            Name = TextManager.Get("ntconfig.entryname.cacheafflictionsduringhumanupdate"),
+                            Default = true,
+                            Type = ConfigEntryType.Bool,
+                            Description = TextManager.Get("ntconfig.entrydescription.cacheafflictionsduringhumanupdate"),
+                        },
+
                         ["NT_creatureNoFallDamage"] = new ConfigEntry
                         {
                             Name = TextManager.Get("ntconfig.entryname.creaturenofalldamage"),

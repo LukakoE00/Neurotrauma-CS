@@ -1403,6 +1403,11 @@ namespace Neurotrauma
             Limb? limb = Target.AnimController.GetLimb(GivenLimbType);
             if (limb == null) return false;
 
+            if (NTHumanUpdate.UpdatingHuman && NTConfig.Get("NT_CacheAfflictionsDuringHumanUpdate",true)) // If in a human update, just fetch the cached the affliction!
+            {
+                return NTHumanUpdate.HasCachedAffliction(Target, limb.type, AfflictionID);
+            }
+
             Affliction aff = Target.CharacterHealth.GetAffliction(AfflictionID.ToIdentifier(), limb);
             return aff != null && aff.Strength >= MinAmount;
         }
@@ -1648,7 +1653,7 @@ namespace Neurotrauma
                 Affliction,
                 false,
                 false,
-                true
+                (!NTHumanUpdate.UpdatingHuman) && NTConfig.Get("NT_SkipVitalityCalculations",true) // DO NOT, calculate vitality if it's a human update.
             );
         }
 

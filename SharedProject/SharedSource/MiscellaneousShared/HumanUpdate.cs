@@ -5,6 +5,12 @@ namespace Neurotrauma;
 public class NTHumanUpdate
 {
 
+    // Based off cookies optimization idea.
+    // *glaze
+    public static bool UpdatingHuman = false;
+    // Cache the afflictions since baro doesn't!
+    public static Dictionary<Character, Dictionary<LimbType, HashSet<string>>> CachedAfflictions = new() { }; // Structure: NTHuman -> LimbType -> Hash Set of strings in the given limb! (Hash set for speed!)
+
     private static int UpdateIntervalHigh = (int)Math.Round(NTConfig.Get("NT_UpdateInterval_High", 120f));
     private static int UpdateIntervalMedium = UpdateIntervalHigh * 2;
     private static int UpdateIntervalLow = UpdateIntervalHigh * 3;
@@ -108,6 +114,34 @@ public class NTHumanUpdate
 
     }
 
+    // No error handling since we're based
+    public static bool HasCachedAffliction(Character human, LimbType limb, string affID)
+    {
+        return CachedAfflictions[human][limb].Contains(affID);
+    }
+
+    /// <summary>
+    /// Caches the afflictions of our characters before updating, this is much faster then using barotrauma's way!
+    /// </summary>
+    /// <param name="ntHuman"></param>
+    /// <param name="affs"></param>
+    private static void CacheAfflictions(NTHuman ntHuman, List<KeyValuePair<string, LimbType>> affs)
+    {
+        CachedAfflictions[ntHuman.Human] = new() { };
+        CachedAfflictions[ntHuman.Human] = new() { 
+            { LimbType.Head, [] },
+            { LimbType.Torso, [] },
+            { LimbType.LeftArm, [] },
+            { LimbType.RightArm, [] },
+            { LimbType.LeftLeg, [] },
+            { LimbType.RightLeg, [] }
+        };
+        foreach (KeyValuePair<string, LimbType> affPair in affs)
+        {
+            CachedAfflictions[ntHuman.Human][affPair.Value].Add(affPair.Key);
+        }
+    }
+
     private static void UpdateHuman(List<NTAfflictions.AfflictionPriority> priorities, Character character, double delay)
     {
 
@@ -148,9 +182,13 @@ public class NTHumanUpdate
 
                 ntHuman.PreHook(deltaTime);
                 ntHuman.UpdateStats(deltaTime);
+                UpdatingHuman = true; // Stats need to update before we cache our afflictions!!!!!!!
                 List<KeyValuePair<string, LimbType>> aff = ntHuman.FetchAfflictions(priorities);
+                CacheAfflictions(ntHuman,aff);
                 ntHuman.UpdateAfflictions(aff, deltaTime);
                 ntHuman.PostHook(deltaTime);
+
+                UpdatingHuman = false;
             }
         }, (int)delay);
     }

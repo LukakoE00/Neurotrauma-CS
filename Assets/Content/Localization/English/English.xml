@@ -1420,7 +1420,15 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <ntconfig.entryname.enableneurotrauma32xstackscompatibility>Enable 32x stacks compatibility for neurotrauma items</ntconfig.entryname.enableneurotrauma32xstackscompatibility>
 <ntconfig.entrydescription.enableneurotrauma32xstackscompatibility>Allows Neurotrauma items to stack up to 32 in character inventories. Server restart is needed.</ntconfig.entrydescription.enableneurotrauma32xstackscompatibility>
 
-<!-- Excluded creatures that abuse the fall damage mechanic -->
+<!-- Skip vitality calculations during human update? -->
+<ntconfig.entryname.skipvitalitycalculations>Skip vitality calculations during human updates</ntconfig.entryname.skipvitalitycalculations>
+	<ntconfig.entrydescription.skipvitalitycalculations>If enabled, skips vitality calculations during the human update, this optimization greatly improves performance.</ntconfig.entrydescription.skipvitalitycalculations>
+
+<!-- Cache afflictions? -->
+<ntconfig.entryname.cacheafflictionsduringhumanupdate>Cache afflictions during human updates</ntconfig.entryname.cacheafflictionsduringhumanupdate>
+<ntconfig.entrydescription.cacheafflictionsduringhumanupdate>If enabled, caches afflictions during the human update, this optimization greatly improves performance. NOTE: May have a few edge cases where it will store faulty info!</ntconfig.entrydescription.cacheafflictionsduringhumanupdate>
+
+	<!-- Excluded creatures that abuse the fall damage mechanic -->
 <ntconfig.entryname.creaturenofalldamage>Excluded creatures that abuse the fall damage mechanic</ntconfig.entryname.creaturenofalldamage>
 <ntconfig.style.creaturenofalldamage>SpeciesName,SpeciesName</ntconfig.style.creaturenofalldamage>
 <ntconfig.entrydescription.creaturenofalldamage>Certain creatures abuse the falldamage calculations in a way that causes way too much damage; damage by creatures in this list is decreased to counteract this.\n\nYou can add or remove creatures to customize this list to your liking. Use debug command `nt_listcreatures` to list the SpeciesName of the creature you are patching in your game.\n\nReport other creatures that abuse fall damage to the discord server to improve this default list.</ntconfig.entrydescription.creaturenofalldamage>
@@ -1777,4 +1785,7 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <!-- message to translators: keep the [name] and [limb] placeholders untranslated; you may reorder them freely-->
 <ntscan.header>Affliction readout for [name] on limb [limb]:</ntscan.header>
 <ntscan.nothing>No afflictions! Good work!</ntscan.nothing>
+
+
+
 </infotexts>
