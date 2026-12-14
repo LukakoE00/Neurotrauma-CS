@@ -1187,7 +1187,7 @@ public class NTItemsData
             HF.AddAffliction(infos.target.Human, "radiationsickness", 1 * NTConfig.Get("NT_healthscannerRadiationMultiplier", 1f), infos.user.Human);
             HF.AddAffliction(infos.user.Human, "radiationsickness", 0.6f * NTConfig.Get("NT_healthscannerRadiationMultiplier", 1f), infos.user.Human);
 
-            LanguageIdentifier? userLang = HF.CharacterToClient(infos.user.Human)?.Language;
+            LanguageIdentifier? userLang = HF.CharacterToClient(infos.user.Human)?.Language ?? GameSettings.CurrentConfig.Language;
 
             if (userLang == null) userLang = new LanguageIdentifier("English".ToIdentifier());
 
