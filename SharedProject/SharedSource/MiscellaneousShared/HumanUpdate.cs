@@ -182,13 +182,12 @@ public class NTHumanUpdate
 
                 ntHuman.PreHook(deltaTime);
                 ntHuman.UpdateStats(deltaTime);
-                UpdatingHuman = true; // Stats need to update before we cache our afflictions!!!!!!!
+                //UpdatingHuman = true; // Stats need to update before we cache our afflictions!!!!!!!
                 List<KeyValuePair<string, LimbType>> aff = ntHuman.FetchAfflictions(priorities);
-                CacheAfflictions(ntHuman,aff);
+                //CacheAfflictions(ntHuman,aff);
                 ntHuman.UpdateAfflictions(aff, deltaTime);
                 ntHuman.PostHook(deltaTime);
-
-                UpdatingHuman = false;
+                //UpdatingHuman = false;
             }
         }, (int)delay);
     }

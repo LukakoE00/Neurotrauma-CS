@@ -39,6 +39,8 @@ public class NTHuman
 
     public NTHumanPriority UpdatePriority { get; set; } = NTHumanPriority.HIGH;
 
+    public bool skipVitalityRecalculation { get; set; }
+
     public NTHuman(Character Human)
     {
         this.Human = Human;
@@ -255,6 +257,7 @@ public class NTHuman
     /// <param name="deltaTime"></param>
     public void PreHook(float deltaTime)
     {
+        this.skipVitalityRecalculation = true;
         EventService.Call("Neurotrauma.HumanUpdate.PreHook", this, deltaTime);
         return;
     }
@@ -451,8 +454,12 @@ public class NTHuman
 
         SetAffliction("slowdown", Math.Clamp(100*(1f - GetFloatStat("speedmultiplier")), 0, 100));
 
+        this.skipVitalityRecalculation = false;
+
         if (this.Human != null && this.Human.IdFreed == false)
         {
+            this.Human.CharacterHealth.RecalculateVitality();
+
             this.Human.SetStun((float)GetAfflictionStrength("stun"));
 
             if (this.Human.Health < 0)
