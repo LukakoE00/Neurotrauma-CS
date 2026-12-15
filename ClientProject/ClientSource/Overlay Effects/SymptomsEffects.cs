@@ -12,7 +12,7 @@ namespace Neurotrauma.ClientSource.OverlayEffects
     static class SymptomsEffects
     {
 
-        private static Texture2D bleedingTex;
+        private static Texture2D? bleedingTex;
 
         public static void InitSymptomsEffects()
         {

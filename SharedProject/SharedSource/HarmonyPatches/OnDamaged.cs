@@ -694,7 +694,7 @@ public static class OnDamaged
         }
     }
 
-    private static void FallOffChair(NTHuman NTCharacter, Character Character, double Strength, double MinimumStrength = 20)
+    private static void FallOffChair(NTHuman? NTCharacter, Character Character, double Strength, double MinimumStrength = 20)
     {
         // TODO: make it work
         return;

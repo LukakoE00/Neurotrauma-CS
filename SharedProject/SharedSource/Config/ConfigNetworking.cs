@@ -27,7 +27,7 @@ namespace Neurotrauma
             {
                 if (kvp.Value.Type != ConfigEntryType.Category && kvp.Value.IsClientside != true)
                 {
-                    Table[kvp.Key] = kvp.Value.Value;
+                    Table[kvp.Key] = kvp.Value.Value!;
                 }
             }
 

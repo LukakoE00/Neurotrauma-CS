@@ -52,7 +52,7 @@ public partial class NTStats
 
                     return ret switch
                     {
-                        DynValue dv => (float) dv.CastToNumber(),
+                        DynValue dv => (float) dv.CastToNumber()!,
                         float f => f,
                         _ => this.DefaultStrength
                     };

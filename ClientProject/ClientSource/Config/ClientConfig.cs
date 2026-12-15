@@ -181,10 +181,10 @@ namespace Neurotrauma
             };
 
             PopulateSidebar(SidebarListBox, PageListBox);
-            PopulateSettings(PageListBox, SelectedExpansion);
+            PopulateSettings(PageListBox, SelectedExpansion!);
             GUIComponents.CreateButtonRow(ButtonLayoutGroup, BaseFrame, ConfigFileNameTextBox);
 
-            return null;
+            return null!;
         }
 
         // Go over the Expansions set in the Config and sort them.
@@ -221,12 +221,12 @@ namespace Neurotrauma
                 // Some expansions have the NT prefix; some don't. This pisses me off, so if they don't have the prefix we force-add it.
                 var UIName = Expansion.Name;
 
-                if (!UIName.StartsWith("NT "))
+                if (!UIName!.StartsWith("NT "))
                 {
                     UIName = "NT " + UIName;
                 }
 
-                Pages.Add((UIName, Expansion.Name, "expansion"));
+                Pages.Add((UIName, Expansion.Name!, "expansion"));
             }
         }
 
@@ -344,7 +344,7 @@ namespace Neurotrauma
                         PrebuiltConfig.Add(CurrentGroup);
                     }
 
-                    CurrentGroup.Items.Add((key, entry));
+                    CurrentGroup.Items!.Add((key, entry));
                 }
                 else
                 {
@@ -373,7 +373,7 @@ namespace Neurotrauma
                 TextAlignment = Alignment.Center
             };
 
-            var layout = PrebuildConfigLayout(NTConfig.Entries, SelectedExpansion, SelectedType);
+            var layout = PrebuildConfigLayout(NTConfig.Entries, SelectedExpansion!, SelectedType!);
             bool Locked = HF.GameIsMultiplayer() && !GUIComponents.CanCurrentClientEditSettings();
 
             foreach (var chunk in layout)
@@ -381,7 +381,7 @@ namespace Neurotrauma
                 switch (chunk.Type)
                 {
                     case "category":
-                        new GUITextBlock(new RectTransform(new Vector2(1, 0.1f), PageListBox.Content.RectTransform), chunk.Entry.Name, font: GUIStyle.LargeFont)
+                        new GUITextBlock(new RectTransform(new Vector2(1, 0.1f), PageListBox.Content.RectTransform), chunk.Entry!.Name!, font: GUIStyle.LargeFont)
                         {
                             CanBeFocused = false,
                             TextAlignment = Alignment.BottomCenter
@@ -393,19 +393,19 @@ namespace Neurotrauma
                         break;
 
                     case "float_group":
-                        CreateFloatGroup(PageListBox, chunk.Items, Locked);
+                        CreateFloatGroup(PageListBox, chunk.Items!, Locked);
                         break;
 
                     case "integer_group":
-                        CreateIntegerGroup(PageListBox, chunk.Items, Locked);
+                        CreateIntegerGroup(PageListBox, chunk.Items!, Locked);
                         break;
 
                     case "string_group":
-                        CreateStringGroup(PageListBox, chunk.Items, Locked);
+                        CreateStringGroup(PageListBox, chunk.Items!, Locked);
                         break;
 
                     case "standalone":
-                        CreateEntry(PageListBox, chunk.Key, chunk.Entry, Locked);
+                        CreateEntry(PageListBox, chunk.Key!, chunk.Entry!, Locked);
                         break;
                 }
             }
@@ -443,7 +443,7 @@ namespace Neurotrauma
                 float Min = entry.Range?.Length > 0 ? entry.Range[0] : 0f;
                 float Max = entry.Range?.Length > 1 ? entry.Range[1] : 100f;
 
-                var Label = entry.Name;
+                var Label = entry.Name!;
 
                 if (entry.Type == ConfigEntryType.Float && entry.Range != null && entry.Range.Length >= 2)
                 {
@@ -535,7 +535,7 @@ namespace Neurotrauma
                 var ResetCell = new GUILayoutGroup(new RectTransform(new Vector2(ResetWidth, 0.6f), Row.RectTransform), isHorizontal: true);
                 var SpacerCell = new GUILayoutGroup(new RectTransform(new Vector2(ResetWidth, 0.6f), Row.RectTransform), isHorizontal: true);
 
-                var Label = entry.Name;
+                var Label = entry.Name!;
 
                 if (entry.Type == ConfigEntryType.Integer && entry.Range != null && entry.Range.Length >= 2)
                 {
@@ -554,11 +554,13 @@ namespace Neurotrauma
 
                 GUIComponents.ApplyDescriptionTooltip(LabelBlock, entry, SetHoverColour: true);
 
+                if (entry.Range is not { Length: >= 2 } range) return;
+
                 var Scalar = new GUINumberInput(new RectTransform(new Vector2(1f, 0.6f), ScalarCell.RectTransform), NumberType.Int)
                 {
-                    MinValueInt = (int)entry.Range[0],
-                    MaxValueInt = (int)entry.Range[1],
-                    IntValue = (int)entry.Value,
+                    MinValueInt = (int)range[0],
+                    MaxValueInt = (int)range[1],
+                    IntValue = Convert.ToInt32(entry.Value),
                     ValueStep = 1f,
                     Enabled = !EntryLocked
                 };
@@ -616,7 +618,7 @@ namespace Neurotrauma
                 var inputCell = new GUILayoutGroup(new RectTransform(new Vector2(InputWidth, 1f), Row.RectTransform), isHorizontal: true);
                 var resetCell = new GUILayoutGroup(new RectTransform(new Vector2(ResetWidth, 0.6f), Row.RectTransform), isHorizontal: true);
 
-                string Label = entry.Name.Value + (entry.Style.IsNullOrWhiteSpace() ? "" : $" ({entry.Style})");
+                string Label = entry.Name!.Value + (entry.Style.IsNullOrWhiteSpace() ? "" : $" ({entry.Style})");
                 string DefaultValue = Convert.ToString(entry.Default) ?? string.Empty;
                 string Value = GUIComponents.GetStringValue(key, entry);
 
@@ -657,7 +659,7 @@ namespace Neurotrauma
         {
             if (entry.Type == ConfigEntryType.Category)
             {
-                var header = new GUITextBlock(new RectTransform(new Vector2(1f, 0.09f), PageListBox.Content.RectTransform), entry.Name)
+                var header = new GUITextBlock(new RectTransform(new Vector2(1f, 0.09f), PageListBox.Content.RectTransform), entry.Name!)
                 {
                     CanBeFocused = false,
                     TextAlignment = Alignment.BottomCenter,
@@ -882,7 +884,7 @@ namespace Neurotrauma
                 ConfigFileNameTextBox.Text = GetDisplayedPresetName();
             }
 
-            PopulateSettings(PageListBox, SelectedExpansion);
+            PopulateSettings(PageListBox, SelectedExpansion!);
         }
     }
 
@@ -998,7 +1000,7 @@ namespace Neurotrauma
 
                 if (ConfigurationMenu.PageListBox != null)
                 {
-                    ConfigurationMenu.PopulateSettings(ConfigurationMenu.PageListBox, ConfigurationMenu.SelectedExpansion);
+                    ConfigurationMenu.PopulateSettings(ConfigurationMenu.PageListBox, ConfigurationMenu.SelectedExpansion!);
                 }
 
                 Container.Parent.RemoveChild(Container);
@@ -1370,7 +1372,7 @@ namespace Neurotrauma
                         ConfigurationMenu.ConfigFileNameTextBox.Text = Path.GetFileNameWithoutExtension(path);
                     }
 
-                    ConfigurationMenu.PopulateSettings(ConfigurationMenu.PageListBox, ConfigurationMenu.SelectedExpansion);
+                    ConfigurationMenu.PopulateSettings(ConfigurationMenu.PageListBox!, ConfigurationMenu.SelectedExpansion!);
                 }
 
                 CloseAndRestore(MessageBox);

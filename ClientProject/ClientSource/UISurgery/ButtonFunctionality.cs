@@ -20,7 +20,7 @@ namespace Neurotrauma.ClientSource
         private static GUIButton? ContextMenuAnchor;
         private static readonly Dictionary<string, GUIButton> ContextMenuButtons = new Dictionary<string, GUIButton>();
 
-        private static readonly FieldInfo SelectedLimbIndexField = typeof(CharacterHealth).GetField("selectedLimbIndex", BindingFlags.Instance | BindingFlags.NonPublic);
+        private static readonly FieldInfo? SelectedLimbIndexField = typeof(CharacterHealth).GetField("selectedLimbIndex", BindingFlags.Instance | BindingFlags.NonPublic);
 
         // Cooldown stuff
         private const double UseCooldown = 0.5;
@@ -232,11 +232,11 @@ namespace Neurotrauma.ClientSource
             }
 
             // Get the data we need to do treatment!
-            CharacterHealth HealthData = CharacterHealth.OpenHealthWindow ?? Character.Controlled?.CharacterHealth;
-            Character User = Character.Controlled;
-            Character Target = HealthData.Character;
+            CharacterHealth? HealthData = CharacterHealth.OpenHealthWindow ?? Character.Controlled?.CharacterHealth;
+            Character? User = Character.Controlled;
+            Character? Target = HealthData!.Character;
 
-            int SelectedLimbIndex = (int)SelectedLimbIndexField.GetValue(HealthData);
+            int SelectedLimbIndex = (int)SelectedLimbIndexField!.GetValue(HealthData)!;
 
             if (SelectedLimbIndex < 0)
             {
@@ -247,7 +247,7 @@ namespace Neurotrauma.ClientSource
 
             if (GameMain.NetworkMember == null)
             {
-                ApplyTreatmentLocally(User, Target, SelectedLimbIndex, Entry.ItemIdentifier.ToIdentifier());
+                ApplyTreatmentLocally(User!, Target, SelectedLimbIndex, Entry.ItemIdentifier.ToIdentifier());
                 return;
             }
 
@@ -270,10 +270,7 @@ namespace Neurotrauma.ClientSource
                 return;
             }
 
-            Initialization.NTItemsLoader.Get(ItemIdentifier.Value)?.Invoke(new NTItems.ItemUpdateFunctionInfos(null,
-                NTHuman.getNTHumanFromCharacter(User),
-                NTHuman.getNTHumanFromCharacter(Target),
-                TargetLimb));
+            Initialization.NTItemsLoader.Get(ItemIdentifier.Value)?.Invoke(new NTItems.ItemUpdateFunctionInfos(null!, NTHuman.getNTHumanFromCharacter(User)!, NTHuman.getNTHumanFromCharacter(Target)!, TargetLimb));
         }
 
         private static void PopulateButtonGrid(GUIComponent Container, IReadOnlyList<ButtonData> Entries, Dictionary<string, GUIButton> TargetDict, int MaxPerRow, int ButtonSize, int OutlineSize, Action<ButtonData, GUIButton> OnClicked)
@@ -403,7 +400,7 @@ namespace Neurotrauma.ClientSource
                 return null;
             }
 
-            int SelectedLimbIndex = (int)SelectedLimbIndexField.GetValue(HealthData);
+            int SelectedLimbIndex = (int)SelectedLimbIndexField?.GetValue(HealthData)!;
 
             if (SelectedLimbIndex < 0)
             {

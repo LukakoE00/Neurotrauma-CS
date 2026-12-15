@@ -323,7 +323,7 @@ public class NTItemsData
             {
                 HF.RemoveItem(ContainedItem);
 
-                string BloodType = NTBloodTypes.GetBloodType(infos.target.Human);
+                string? BloodType = NTBloodTypes.GetBloodType(infos.target.Human);
 
                 var TargetIDCard = infos.target.Human.Inventory.GetItemAt(0);
 
@@ -371,7 +371,7 @@ public class NTItemsData
             string removalReadout = "";
             string customReadout = "";
 
-            string BloodTypeName = AfflictionPrefab.Prefabs[NTBloodTypes.GetBloodType(infos.target.Human)].Name.Value;
+            string BloodTypeName = AfflictionPrefab.Prefabs[NTBloodTypes.GetBloodType(infos.target.Human)!].Name.Value;
 
             string startReadout =
                 $"‖color:{nameColor.R},{nameColor.G},{nameColor.B}‖" +
@@ -474,7 +474,7 @@ public class NTItemsData
             bool success = HF.GetSkillRequirementMet(infos.user.Human, "medical".ToIdentifier(), 30);
             int bloodlossinduced = success ? 30 : 40;
 
-            string bloodtype = NTBloodTypes.GetBloodType(infos.target.Human);
+            string? bloodtype = NTBloodTypes.GetBloodType(infos.target.Human);
 
             // We store the data we need for the item tags
             double acidosis = HF.GetAfflictionStrength(infos.target.Human, "acidosis", 0);
@@ -2566,7 +2566,7 @@ public class NTItemsData
             // Antiseptic use
             if (hasAntiseptic)
             {
-                containedItem.Condition -= 10f;
+                containedItem!.Condition -= 10f;
 
                 HF.AddAfflictionLimb(infos.target.Human, "infectedwound", infos.targetLimb.type, -100f, infos.user.Human);
                 HF.AddAfflictionLimb(infos.target.Human, "ointmented", infos.targetLimb.type, 20f, infos.user.Human);

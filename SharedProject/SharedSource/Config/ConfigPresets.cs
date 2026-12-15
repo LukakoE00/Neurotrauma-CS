@@ -10,7 +10,7 @@ namespace Neurotrauma
     {
         // This is a fucking mess :fire:
         private static readonly string PresetDirectoryPath = Path.Combine(SaveUtil.DefaultSaveFolder, "ModConfigs", "Neurotrauma Configs").Replace('\\', '/');
-        private static readonly string DefaultPresetDirectory = Path.Combine(Initialization.NeurotraumaModDir, "DefaultPresets").Replace('\\', '/');
+        private static readonly string DefaultPresetDirectory = Path.Combine(Initialization.NeurotraumaModDir!, "DefaultPresets").Replace('\\', '/');
         private static readonly string DefaultPresetDirectoryFull = Path.GetFullPath(DefaultPresetDirectory).Replace('\\', '/');
         private static readonly string DefaultConfigFilePath = Path.Combine(DefaultPresetDirectory, "Intended Config Preset.json").Replace('\\', '/');
         private static readonly string SelectedPresetFilePath = Path.Combine(SaveUtil.DefaultSaveFolder, "ModConfigs", "Neurotrauma Selected Preset.json").Replace('\\', '/');

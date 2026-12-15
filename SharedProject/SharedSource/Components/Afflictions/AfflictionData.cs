@@ -1,4 +1,3 @@
-using static Barotrauma.Networking.MessageFragment;
 using static Neurotrauma.NTAfflictions;
 
 namespace Neurotrauma;
@@ -63,7 +62,7 @@ public class NTAfflictionsToAdd
             .SetPriority(AfflictionPriority.MEDIUM)
             .Build());
 
-        
+
         // Radiation Sickness
         // Not constant; gets applied by other sources.
         // Type: Damage, Vanilla Override
@@ -108,7 +107,7 @@ public class NTAfflictionsToAdd
                     C.SetSymptomTrue("nausea_nt", 2);
                 }
             })
-            .Build()); 
+            .Build());
 
         // Respiratory Arrest
         // Not constant; gets applied by other sources, removes itself however.
@@ -122,13 +121,13 @@ public class NTAfflictionsToAdd
             {
                 // Removal Conditions
                 if ((!C.GetBoolStat("stasis")) // Not in Stasis
-                        && C.GetAfflictionStrength("lungremoved")<= 0 // No Lungs Removed
-                        && C.GetAfflictionStrength("brainremoved")<= 0 // No Brain Removed
-                        && C.GetAfflictionStrength("opiateoverdose")<= 60 // Below Opiate Overdose Threshold
-                        && C.GetAfflictionStrength("lungdamage")<= 99 // Below Lung Damage Threshold
-                        && C.GetAfflictionStrength("traumaticshock")<= 30 // Below Traumatic Shock Threshold
-                        && C.GetAfflictionStrength("neurotrauma")<= 100 // Below Neurotrauma Threshold
-                        && C.GetAfflictionStrength("hypoxemia")<= 70 // Below Hypoxemia Threshold
+                        && C.GetAfflictionStrength("lungremoved") <= 0 // No Lungs Removed
+                        && C.GetAfflictionStrength("brainremoved") <= 0 // No Brain Removed
+                        && C.GetAfflictionStrength("opiateoverdose") <= 60 // Below Opiate Overdose Threshold
+                        && C.GetAfflictionStrength("lungdamage") <= 99 // Below Lung Damage Threshold
+                        && C.GetAfflictionStrength("traumaticshock") <= 30 // Below Traumatic Shock Threshold
+                        && C.GetAfflictionStrength("neurotrauma") <= 100 // Below Neurotrauma Threshold
+                        && C.GetAfflictionStrength("hypoxemia") <= 70 // Below Hypoxemia Threshold
                         )
                 {
                     // Passive Regeneration
@@ -138,9 +137,9 @@ public class NTAfflictionsToAdd
                 // Effects:
                 // Acidosis
                 // Shares increase with Cardiac Arrest
-                float AcidosisIncrease = HF.BoolToNum(C.GetAfflictionStrength("cardiacarrest")<= 0
-                        && C.GetAfflictionStrength("respiratoryarrest")> 0
-                        && C.GetAfflictionStrength("artificialventilation")<= 0.1f)
+                float AcidosisIncrease = HF.BoolToNum(C.GetAfflictionStrength("cardiacarrest") <= 0
+                        && C.GetAfflictionStrength("respiratoryarrest") > 0
+                        && C.GetAfflictionStrength("artificialventilation") <= 0.1f)
                     * 0.18f * dT;
 
                 C.AddAffliction("acidosis", AcidosisIncrease);
@@ -275,7 +274,7 @@ public class NTAfflictionsToAdd
                 // Does not progress while in Stasis
                 if (C.GetBoolStat("stasis")) return;
 
-                float LungDamage = (float) HF.OrganDamageCalc(C, C.GetAfflictionStrength(ID) + NTC.GetMultiplier(C, "lungdamagegain") * C.GetFloatStat("neworgandamage"), dT);
+                float LungDamage = (float)HF.OrganDamageCalc(C, C.GetAfflictionStrength(ID) + NTC.GetMultiplier(C, "lungdamagegain") * C.GetFloatStat("neworgandamage"), dT);
 
                 // Passive Regeneration / Increase
                 C.SetAffliction(ID, LungDamage);
@@ -684,7 +683,7 @@ public class NTAfflictionsToAdd
 
                 float str = C.GetAfflictionStrength(ID);
 
-                float HeartDamage = (float) HF.OrganDamageCalc(C, str + NTC.GetMultiplier(C, "heartdamagegain") * C.GetFloatStat("neworgandamage"), dT);
+                float HeartDamage = (float)HF.OrganDamageCalc(C, str + NTC.GetMultiplier(C, "heartdamagegain") * C.GetFloatStat("neworgandamage"), dT);
 
                 // Passive Regeneration / Increase
                 C.SetAffliction(ID, HeartDamage);
@@ -766,7 +765,7 @@ public class NTAfflictionsToAdd
 
                 float str = C.GetAfflictionStrength(ID);
 
-                float KidneyDamage = (float) HF.KidneyDamageCalc(C, str
+                float KidneyDamage = (float)HF.KidneyDamageCalc(C, str
                     + NTC.GetMultiplier(C, "kidneydamagegain") * (C.GetFloatStat("neworgandamage")
                     + Math.Clamp((C.GetAfflictionStrength("bloodpressure") - 120) / 160, 0, 0.5f) * dT * 0.5f), dT);
 
@@ -831,14 +830,14 @@ public class NTAfflictionsToAdd
         AfflictionsToAdd.Add(
             builder.New("liverdamage")
             .IsConst(true)
-            .SetUpdateAction((C,ID,Limb,dT) =>
+            .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 // Does not progress in Stasis
                 if (C.GetBoolStat("stasis")) return;
 
                 float str = C.GetAfflictionStrength(ID);
 
-                float LiverDamage = (float) HF.OrganDamageCalc(C, str + NTC.GetMultiplier(C, "liverdamagegain") * C.GetFloatStat("neworgandamage"), dT);
+                float LiverDamage = (float)HF.OrganDamageCalc(C, str + NTC.GetMultiplier(C, "liverdamagegain") * C.GetFloatStat("neworgandamage"), dT);
 
                 // Passive Regeneration / Increase
                 C.SetAffliction(ID, LiverDamage);
@@ -1088,14 +1087,14 @@ public class NTAfflictionsToAdd
                 //C.SetAffliction("cardiacarrest", Math.Max(0, C.GetAfflictionStrength("cardiacarrest") - 1.5f * dT));
 
                 // Reduce Fibrillation
-                
+
                 C.AddAffliction("fibrillation", -1f * dT);
 
                 // Increase Blood Pressure
                 C.AddAffliction("bloodpressure", 5f * dT);
 
                 // Reduce Oxygen Low
-                C.AddAffliction("oxygenlow",  -3f * dT);
+                C.AddAffliction("oxygenlow", -3f * dT);
 
                 // If Cardiac Arrest is above 0 and below or equal to 0.5, clear it and apply Fibrillation
                 float CardiacArrest = C.GetAfflictionStrength("cardiacarrest");
@@ -1269,7 +1268,7 @@ public class NTAfflictionsToAdd
         // Effects: Hypoventilation.
         AfflictionsToAdd.Add(
             builder.New("afopioid")
-            .SetStrengths(0,200,0)
+            .SetStrengths(0, 200, 0)
             .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 // Passive Decrease
@@ -1331,7 +1330,7 @@ public class NTAfflictionsToAdd
         // Effects: Reduces Oxygen Low
         AfflictionsToAdd.Add(
             builder.New("artificialventilation")
-            .SetUpdateAction((C,ID,Limb, dT) =>
+            .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 // Passive Decrease
                 C.AddAffliction(ID, -20 * dT);
@@ -1424,7 +1423,7 @@ public class NTAfflictionsToAdd
         // Effects: Craving, Sweating, Nausea, Fever, Vomiting, Headache, Confusion, Increased Heartrate, Seizure, Hypertension. 
         AfflictionsToAdd.Add(
             builder.New("alcoholwithdrawal")
-            .SetUpdateAction((C,ID,Limb,dT) =>
+            .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 // Effects:
                 // Hypertension (in BloodPressure constant)
@@ -1522,7 +1521,7 @@ public class NTAfflictionsToAdd
         // Type: Functionality
         // Caused By: Traumatic Shock.
         // Effects: Damage Sounds (XML), Slowdown (XML). Removes self via XML.
-        AfflictionsToAdd.Add(builder.New("shockpain").SetStrengths(0,2,0).Build());
+        AfflictionsToAdd.Add(builder.New("shockpain").SetStrengths(0, 2, 0).Build());
 
         // Analgesia
         // Not constant; gets applied by other sources.
@@ -1586,97 +1585,97 @@ public class NTAfflictionsToAdd
            .Build()
            );
 
-       // =============== Head =============== //
+        // =============== Head =============== //
 
-       // Stroke
-       // Not constant; gets applied by other sources.
-       // Type: Non-Limb Specific
-       // Caused By: Hypertension.
-       // Effects: Headache, Coma, Seizure, Neurotrauma.
-       AfflictionsToAdd.Add(
-            builder.New("stroke")
-            .SetUpdateAction((C, ID, Limb, dT) =>
-            {
-                // Does not progress in Stasis
-                if (C.GetBoolStat("stasis")) return;
+        // Stroke
+        // Not constant; gets applied by other sources.
+        // Type: Non-Limb Specific
+        // Caused By: Hypertension.
+        // Effects: Headache, Coma, Seizure, Neurotrauma.
+        AfflictionsToAdd.Add(
+             builder.New("stroke")
+             .SetUpdateAction((C, ID, Limb, dT) =>
+             {
+                 // Does not progress in Stasis
+                 if (C.GetBoolStat("stasis")) return;
 
-                // Passive Regeneration
-                C.AddAffliction(ID, (1.0f / 20f) * C.GetFloatStat("clottingrate") * -dT);
+                 // Passive Regeneration
+                 C.AddAffliction(ID, (1.0f / 20f) * C.GetFloatStat("clottingrate") * -dT);
 
-                float str = C.GetAfflictionStrength(ID);
+                 float str = C.GetAfflictionStrength(ID);
 
-                // Effects:
-                // Headache
-                if (str > 1 && C.GetAfflictionStrength("unconsciousness") <= 0)
-                {
-                    C.SetSymptomTrue("headache", 2);
-                }
+                 // Effects:
+                 // Headache
+                 if (str > 1 && C.GetAfflictionStrength("unconsciousness") <= 0)
+                 {
+                     C.SetSymptomTrue("headache", 2);
+                 }
 
-                // Coma & Seizure
-                if (str > 1 && HF.Chance(0.05f))
-                {
-                    C.AddAffliction("coma", 14);
-                    C.AddAffliction("seizure", 10);
-                }
-            })
-            .Build()
-            );
+                 // Coma & Seizure
+                 if (str > 1 && HF.Chance(0.05f))
+                 {
+                     C.AddAffliction("coma", 14);
+                     C.AddAffliction("seizure", 10);
+                 }
+             })
+             .Build()
+             );
 
         // Neurotrauma
         // Constant for Regeneration
         // Type: Non-Limb Specific, Organ Damage, Lethal
         // Caused By: Stroke, Liver Damage, Kidney Damage, Sepsis, Hypoxemia, Items, Traumatic Shock, Cyanide Poisoning, GSW (DMG).
         // Effects: Unconsciousness, Respiratory Arrest
-         AfflictionsToAdd.Add(
-            builder.New("neurotrauma")
-            .IsConst(true)
-            .SetStrengths(0, 200, 0)
-            .SetUpdateAction((C, ID, Limb, dT) =>
-            {
-                // Does not progress in Stasis
-                if (C.GetBoolStat("stasis")) return;
+        AfflictionsToAdd.Add(
+           builder.New("neurotrauma")
+           .IsConst(true)
+           .SetStrengths(0, 200, 0)
+           .SetUpdateAction((C, ID, Limb, dT) =>
+           {
+               // Does not progress in Stasis
+               if (C.GetBoolStat("stasis")) return;
 
-                float FractureModifier = C.HasAfflictionLimb("fracturedskull", LimbType.Head, 1) ? 0f : 1f;
+               float FractureModifier = C.HasAfflictionLimb("fracturedskull", LimbType.Head, 1) ? 0f : 1f;
 
-                float PassiveRegeneration = (
-                    -0.1f * C.GetFloatStat("healingrate") * FractureModifier
-                    + C.GetAfflictionStrength("hypoxemia") / 100f
-                    + Math.Clamp(C.GetAfflictionStrength("stroke"), 0f, 20f) * 0.1f
-                    + C.GetAfflictionStrength("sepsis") / 100f * 0.4f
-                    + C.GetAfflictionStrength("liverdamage") / 800f
-                    + C.GetAfflictionStrength("kidneydamage") / 1000f
-                    + C.GetAfflictionStrength("traumaticshock") / 100f
-                ) * dT;
+               float PassiveRegeneration = (
+                   -0.1f * C.GetFloatStat("healingrate") * FractureModifier
+                   + C.GetAfflictionStrength("hypoxemia") / 100f
+                   + Math.Clamp(C.GetAfflictionStrength("stroke"), 0f, 20f) * 0.1f
+                   + C.GetAfflictionStrength("sepsis") / 100f * 0.4f
+                   + C.GetAfflictionStrength("liverdamage") / 800f
+                   + C.GetAfflictionStrength("kidneydamage") / 1000f
+                   + C.GetAfflictionStrength("traumaticshock") / 100f
+               ) * dT;
 
-                if (PassiveRegeneration > 0)
-                {
-                    PassiveRegeneration *= NTC.GetMultiplier(C, "neurotraumagain")
-                        * NTConfig.Get("NT_neurotraumaGain", 1f)
-                        * (1 - Math.Clamp(C.GetAfflictionStrength("afmannitol"), 0f, 0.5f));
-                }
-                else if (PassiveRegeneration < -0.04f * dT)
-                {
-                    PassiveRegeneration *= 2.5f;
-                }
+               if (PassiveRegeneration > 0)
+               {
+                   PassiveRegeneration *= NTC.GetMultiplier(C, "neurotraumagain")
+                       * NTConfig.Get("NT_neurotraumaGain", 1f)
+                       * (1 - Math.Clamp(C.GetAfflictionStrength("afmannitol"), 0f, 0.5f));
+               }
+               else if (PassiveRegeneration < -0.04f * dT)
+               {
+                   PassiveRegeneration *= 2.5f;
+               }
 
-                float Strength = Math.Clamp(C.GetAfflictionStrength(ID) + PassiveRegeneration, 0f, 200f);
+               float Strength = Math.Clamp(C.GetAfflictionStrength(ID) + PassiveRegeneration, 0f, 200f);
 
-                C.SetAffliction(ID, Strength);
+               C.SetAffliction(ID, Strength);
 
-                // Effects:
-                // Unconsciousness & Respiratory Arrest
-                if (Strength > 100)
-                {
-                    C.SetSymptomTrue("unconsciousness", 2);
+               // Effects:
+               // Unconsciousness & Respiratory Arrest
+               if (Strength > 100)
+               {
+                   C.SetSymptomTrue("unconsciousness", 2);
 
-                    if (HF.Chance(0.05f))
-                    {
-                        C.AddAffliction("respiratoryarrest", 200);
-                    }
-                }
-            })
-            .Build()
-            );
+                   if (HF.Chance(0.05f))
+                   {
+                       C.AddAffliction("respiratoryarrest", 200);
+                   }
+               }
+           })
+           .Build()
+           );
 
         // Seizure
         // Not constant; gets applied by other sources.
@@ -2170,7 +2169,7 @@ public class NTAfflictionsToAdd
                 if (!(str > 0)) return;
 
                 // Passive Regeneration
-                C.SetAffliction(ID, (float) HF.OrganDamageCalc(C, str, dT));
+                C.SetAffliction(ID, (float)HF.OrganDamageCalc(C, str, dT));
 
                 // Bone Regeneration
                 if (str < 90)
@@ -2224,7 +2223,7 @@ public class NTAfflictionsToAdd
             builder.New("stun")
             .SetStrengths(0, 30, 0)
             .IsConst(true)
-            .SetUpdateAction((C,ID,Limb,dT) =>
+            .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 if (C.GetAfflictionStrength("spinalcordinjury") > 0
                    || C.GetAfflictionStrength("anesthesia") > 15
@@ -2494,24 +2493,24 @@ public class NTAfflictionsToAdd
            .Build()
            );
 
-       // Tourniquet around Extremity
-       // Not constant; gets applied by other sources.
-       // Type: Limb Specific
-       // Caused By: Tourniquet item.
-       // Effects: Reduces Bleeding (XML), Gangrene.
-       AfflictionsToAdd.Add(
-            builder.New("tourniqueted")
-            .IsLimbSpecific(true)
-            .SetUpdateAction((C, ID, Limb, dT) =>
-            {
-                float str = C.GetAfflictionStrengthLimb(ID, Limb);
+        // Tourniquet around Extremity
+        // Not constant; gets applied by other sources.
+        // Type: Limb Specific
+        // Caused By: Tourniquet item.
+        // Effects: Reduces Bleeding (XML), Gangrene.
+        AfflictionsToAdd.Add(
+             builder.New("tourniqueted")
+             .IsLimbSpecific(true)
+             .SetUpdateAction((C, ID, Limb, dT) =>
+             {
+                 float str = C.GetAfflictionStrengthLimb(ID, Limb);
 
-                if (!(str > 0)) return;
+                 if (!(str > 0)) return;
 
-                C.AddAfflictionLimb("gangrene", Limb, HF.BoolToNum(HF.Chance(0.1f)) * 0.5f * NTConfig.Get("NT_gangrenespeed", 1f) * dT);
-            })
-            .Build()
-            );
+                 C.AddAfflictionLimb("gangrene", Limb, HF.BoolToNum(HF.Chance(0.1f)) * 0.5f * NTConfig.Get("NT_gangrenespeed", 1f) * dT);
+             })
+             .Build()
+             );
 
         // Plaster Cast
         // Not constant; gets applied by other sources.
@@ -2694,7 +2693,7 @@ public class NTAfflictionsToAdd
                 // Effects:
                 // Slowdown (5% per limb)
                 C.SetFloatStat("speedmultiplier", C.GetFloatStat("speedmultiplier") * 0.95f);
-                
+
                 // Effects:
                 // Reduce Internal Bleeding if on Torso
                 if (Limb == LimbType.Torso)
@@ -2742,7 +2741,7 @@ public class NTAfflictionsToAdd
                 if (C.GetBoolStat("stasis")) return;
 
                 // Bandages counter at most 1.5 while ointment does wayy more.
-                float BandageOrOintment = Math.Clamp(C.GetAfflictionStrengthLimb("bandaged", Limb), 0, 1) * 1.5f  + C.GetAfflictionStrengthLimb("ointmented", Limb) * 3f;
+                float BandageOrOintment = Math.Clamp(C.GetAfflictionStrengthLimb("bandaged", Limb), 0, 1) * 1.5f + C.GetAfflictionStrengthLimb("ointmented", Limb) * 3f;
                 float InfectIndex = (-C.GetAfflictionStrength("immunity") / 200f - BandageOrOintment) * dT;
 
                 // Dirty bandage over open wounds :skull:
@@ -2807,7 +2806,7 @@ public class NTAfflictionsToAdd
 
                 // Arterial Cut chance
                 float ForeignBodyAbove20 = str >= 20 ? str : 0;
-                float ForeignBodyCutChance = (float) Math.Pow(ForeignBodyAbove20 / 100, 6) * 0.5f;
+                float ForeignBodyCutChance = (float)Math.Pow(ForeignBodyAbove20 / 100, 6) * 0.5f;
 
                 if (HF.Chance(ForeignBodyCutChance))
                 {
@@ -2859,7 +2858,7 @@ public class NTAfflictionsToAdd
             builder.New("burn")
             .SetStrengths(0, 200, 0)
             .IsLimbSpecific(true)
-            .SetUpdateAction((C,ID,Limb,dT) =>
+            .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 float str = C.GetAfflictionStrengthLimb(ID, Limb);
 
@@ -3099,7 +3098,7 @@ public class NTAfflictionsToAdd
                         + Math.Clamp(C.GetAfflictionStrengthLimb("bandaged", Limb), 0, 1) * 0.1f
                         + Math.Clamp(C.GetAfflictionStrengthLimb("ointmented", Limb), 0, 1) * 0.12f
                     ) * C.GetFloatStat("healingrate") * dT));
-                    
+
                 }
 
                 // Effects:
@@ -3147,7 +3146,7 @@ public class NTAfflictionsToAdd
                         + Math.Clamp(C.GetAfflictionStrengthLimb("bandaged", Limb), 0, 1) * 0.1f
                         + Math.Clamp(C.GetAfflictionStrengthLimb("ointmented", Limb), 0, 1) * 0.12f
                     ) * C.GetFloatStat("healingrate") * dT));
-                        
+
                 }
 
                 // Effects:
@@ -3183,7 +3182,7 @@ public class NTAfflictionsToAdd
             builder.New("blunttrauma")
             .SetStrengths(0, 200, 0)
             .IsLimbSpecific(true)
-            .SetUpdateAction((C,ID,Limb,dT) =>
+            .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 float str = C.GetAfflictionStrengthLimb(ID, Limb);
 
@@ -3387,7 +3386,7 @@ public class NTAfflictionsToAdd
         AfflictionsToAdd.Add(
             builder.New("hypoxemia")
             .IsConst(true)
-            .SetUpdateAction((C, ID, Limb, dT) => 
+            .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 // Does not progress in Stasis
                 if (C.GetBoolStat("stasis")) return;
@@ -3403,7 +3402,7 @@ public class NTAfflictionsToAdd
                 }
                 else
                 {
-                    RegularHypoxemiaChange = (float) Double.Lerp(RegularHypoxemiaChange * 2, 0, Math.Clamp((50 - C.GetFloatStat("bloodamount")) / 50, 0, 1));
+                    RegularHypoxemiaChange = (float)Double.Lerp(RegularHypoxemiaChange * 2, 0, Math.Clamp((50 - C.GetFloatStat("bloodamount")) / 50, 0, 1));
                 }
 
                 float str = C.GetAfflictionStrength(ID);
@@ -3481,7 +3480,7 @@ public class NTAfflictionsToAdd
         // Effects: Seizures, Palpitations.
         AfflictionsToAdd.Add(
             builder.New("alkalosis")
-            .SetUpdateAction((C,ID,Limb,dT) =>
+            .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 // Does not progress in Stasis
                 if (C.GetBoolStat("stasis")) return;
@@ -3588,7 +3587,7 @@ public class NTAfflictionsToAdd
         // Effects: Vomiting, Chest Pain, Blood Loss (XML), Vanilla Organ Damage (XML), Liver Damage (XML), Heart Damage (XML), Kidney Damage (XML), Lung Damage (XML), Shortness of Breath, Abdominal Pain, Wheezing.
         AfflictionsToAdd.Add(
             builder.New("hemotransfusionshock")
-            .SetUpdateAction((C,ID,Limb,dT) =>
+            .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 float str = C.GetAfflictionStrength(ID);
 
@@ -3666,7 +3665,7 @@ public class NTAfflictionsToAdd
 
                 // Effects:
                 // Bone Damage
-                C.AddAffliction("bonedamage", str / 500f * (float) NTC.GetMultiplier(C, "bonedamagegain") * dT);
+                C.AddAffliction("bonedamage", str / 500f * (float)NTC.GetMultiplier(C, "bonedamagegain") * dT);
 
                 // Fever
                 if (str > 5)
@@ -3705,7 +3704,7 @@ public class NTAfflictionsToAdd
         // Effects: Increased regeneration for Burns and Wounds.
         AfflictionsToAdd.Add(
             builder.New("immunity")
-            .SetStrengths(0,100,100)
+            .SetStrengths(0, 100, 100)
             .IsConst(true)
             .SetUpdateAction((C, ID, Limb, dT) =>
             {
@@ -3724,7 +3723,7 @@ public class NTAfflictionsToAdd
 
                 if (C.GetBoolStat("stasis")) return;
 
-                C.SetAffliction(ID, (float) Math.Clamp(C.GetAfflictionStrength(ID) + (0.5 + C.GetAfflictionStrength(ID, -1) / 100) * dT, 5f, 100f)); 
+                C.SetAffliction(ID, (float)Math.Clamp(C.GetAfflictionStrength(ID) + (0.5 + C.GetAfflictionStrength(ID, -1) / 100) * dT, 5f, 100f));
             })
             .Build()
             );
@@ -4098,7 +4097,7 @@ public class NTAfflictionsToAdd
             .SetUpdateAction((C, ID, Limb, dT) =>
             {
 
-                if(C.GetAfflictionStrength("respiratoryarrest") > 0)
+                if (C.GetAfflictionStrength("respiratoryarrest") > 0)
                 {
                     C.SetAffliction(ID, 0f);
                     C.SetSymptomFalse(ID);
@@ -4306,7 +4305,7 @@ public class NTAfflictionsToAdd
             builder.New("inflammation")
             .IsLimbSpecific(true)
             .IsSymptom(true)
-            .SetStrengths(0,2,0)
+            .SetStrengths(0, 2, 0)
             .SetUpdateAction((C, ID, Limb, dT) =>
             {
                 float str = C.GetAfflictionStrengthLimb(ID, Limb);
