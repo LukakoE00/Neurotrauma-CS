@@ -67,7 +67,7 @@ public partial class Initialization
 
             LastButtonUsed[Sender] = Timing.TotalTime;
 
-            Initialization.NTItemsLoader.Get(ButtonUsed.ItemIdentifier)?.Invoke(new NTItems.ItemUpdateFunctionInfos(null, u, t, targetLimb));
+            Initialization.NTItemsLoader.Get(ButtonUsed.ItemIdentifier)?.Invoke(new NTItems.ItemUpdateFunctionInfos(null!, u, t, targetLimb));
         });
     }
 

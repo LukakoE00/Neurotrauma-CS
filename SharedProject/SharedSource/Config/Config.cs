@@ -176,7 +176,7 @@ namespace Neurotrauma
             if (Expansions.Any(e => e.Name == Expansion.Name)) return;
 
             Expansions.Add(Expansion);
-            foreach (KeyValuePair<string, ConfigEntry> kvp in Expansion.ConfigData)
+            foreach (KeyValuePair<string, ConfigEntry> kvp in Expansion.ConfigData!)
             {
                 ConfigEntry entry = kvp.Value;
                 entry.Value = entry.Default;

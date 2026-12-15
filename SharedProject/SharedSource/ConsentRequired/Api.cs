@@ -47,7 +47,7 @@ public static class ConsentRequired
 
     public static object ?UpdateRescueTargets(params object[] args)
     {
-        foreach (Mission mission in Initialization.GameSession.Missions)
+        foreach (Mission mission in Initialization.GameSession!.Missions)
         {
             if (mission is AbandonedOutpostMission)
             {

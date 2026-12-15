@@ -38,7 +38,7 @@ public static class HarmonyPatches
     {
         bool ntAddsThisBloodLoss = __instance.Identifier == "bleeding" && HF.HasAffliction(characterHealth.Character, "luabotomy");
         bool tourniqueted = targetLimb != null && characterHealth.GetAffliction("tourniqueted".ToIdentifier(), targetLimb)?.Strength > 0f;
-        return !(ntAddsThisBloodLoss || tourniqueted) || CharacterPatches.Override_BleedingUpdate(characterHealth, targetLimb, deltaTime);
+        return !(ntAddsThisBloodLoss || tourniqueted) || CharacterPatches.Override_BleedingUpdate(characterHealth, targetLimb!, deltaTime);
     }
 
     // NPC Speak About Issues

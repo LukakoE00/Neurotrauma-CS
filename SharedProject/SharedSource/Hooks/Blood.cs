@@ -130,20 +130,21 @@ namespace Neurotrauma
             var deltaTime = args[1];
 
             var item = args[2] as Barotrauma.Item;
-            if (item == null) return null;
+            if (item == null) return null!;
 
             var targets = args[3];
 
             var position = args[4];
 
             var owner = item.GetRootInventoryOwner();
-            if (owner == null) return null;
+            if (owner == null) return null!;
 
             var character = owner as Barotrauma.Character;
+            if (character == null) return null!;
 
             var contained = item.OwnInventory.GetItemAt(0);
-            if (contained == null) return null;
-            if (!(contained.HasTag("bloodbag".ToIdentifier()) || contained.HasTag("allblood".ToIdentifier()))) return null;
+            if (contained == null) return null!;
+            if (!(contained.HasTag("bloodbag".ToIdentifier()) || contained.HasTag("allblood".ToIdentifier()))) return null!;
 
             // Doesn't yet work in SP?
             HF.GiveItem(character, "ntsfx_syringe");

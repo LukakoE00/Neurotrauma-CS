@@ -96,7 +96,7 @@ namespace Neurotrauma
                 "NT.GetAdjustedItemBuyPrice",       // identifier for our Patch
                 "Barotrauma.Location+StoreInfo",    // className
                 "GetAdjustedItemBuyPrice",          // methodName
-                null,                               // parameterTypes (this one has none)
+                null!,                               // parameterTypes (this one has none)
 
                 new LuaCsPatchFunc((object instance, LuaPatcherService.ParameterTable ptable) =>
                 {
@@ -104,7 +104,7 @@ namespace Neurotrauma
                     {
                         // Get the item from the parameter table with null checks to avoid crashes
                         object itemObj = ptable["item"];
-                        if (itemObj == null) return null;
+                        if (itemObj == null) return null!;
 
                         ItemPrefab? itemPrefab = itemObj as ItemPrefab;
                         if (itemPrefab == null)
@@ -113,18 +113,18 @@ namespace Neurotrauma
                             if (item != null) itemPrefab = item.Prefab;
                         }
 
-                        if (itemPrefab == null || itemPrefab.Identifier == null) return null;
+                        if (itemPrefab == null || itemPrefab.Identifier == null) return null!;
 
                         string id = itemPrefab.Identifier.Value;
 
                         float mult = GetItemMultiplier(id);
 
                         // Don't do extra math if the item value is unchanged
-                        if (mult == 1.0f) return null;
+                        if (mult == 1.0f) return null!;
 
                         // Get the 'actual price' after the game is done with it's calculations
                         var baseVal = ptable.OriginalReturnValue;
-                        if (baseVal == null) return null;
+                        if (baseVal == null) return null!;
 
                         // Convert baseVal to int
                         int price = Convert.ToInt32(baseVal);
@@ -139,7 +139,7 @@ namespace Neurotrauma
                         HF.Print($"Error in GetAdjustedItemBuyPrice patch: {e.Message}");
                     }
 
-                    return null;
+                    return null!;
                 }),
                 ILuaCsHook.HookMethodType.After
             );
@@ -158,7 +158,7 @@ namespace Neurotrauma
                     try
                     {
                         var store = instance as Barotrauma.Store;
-                        if (store == null) return null;
+                        if (store == null) return null!;
 
                         LuaCsSetup.Instance.Timer.Wait((params object[] args) =>
                         {
@@ -198,7 +198,7 @@ namespace Neurotrauma
                         HF.Print($"Error in Store.FilterStoreItems patch: {e.Message}");
                     }
 
-                    return null;
+                    return null!;
                 }),
                 ILuaCsHook.HookMethodType.After
             );

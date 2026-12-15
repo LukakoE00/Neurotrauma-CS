@@ -230,6 +230,7 @@ public class NTAfflictions
             NTAfflictionPrefab ?aff = Get(AfflictionID);
 #pragma warning restore CS8602
 
+            if (aff == null) return;
             aff.UpdateAction = LuaUpdate + aff.UpdateAction;
 
         }
@@ -265,6 +266,7 @@ public class NTAfflictions
             NTAfflictionPrefab ?aff = Get(AfflictionID);
 #pragma warning restore CS8602
 
+            if (aff == null) return;
             aff.UpdateAction = aff.UpdateAction + LuaUpdate;
 
         }

@@ -1,9 +1,3 @@
-
-using Barotrauma;
-using Barotrauma.Items.Components;
-using HarmonyLib;
-using System;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Neurotrauma

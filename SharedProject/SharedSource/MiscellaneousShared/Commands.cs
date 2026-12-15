@@ -60,7 +60,7 @@ namespace Neurotrauma
 
                 string Result = "";
                 HF.PrintUtility($"Here are all the afflictions on {CharacterName}: \n");
-                foreach (KeyValuePair<Affliction,CharacterHealth.LimbHealth> kvp in ntHuman.Human.CharacterHealth.afflictions)
+                foreach (KeyValuePair<Affliction,CharacterHealth.LimbHealth> kvp in ntHuman!.Human.CharacterHealth.afflictions)
                 {
                     Result += $"{kvp.Key.Name}: Strength {kvp.Key.Strength}%\n";
                 }
@@ -181,7 +181,7 @@ namespace Neurotrauma
 
                 string Result = "";
                 HF.PrintUtility($"Here are all the tags on {FetchedCharacter.Name}: \n");
-                foreach (KeyValuePair<string,float> kvp in ntHuman.Tags.Tags)
+                foreach (KeyValuePair<string,float> kvp in ntHuman!.Tags.Tags)
                 {
                     Result += $"Tag: {kvp.Key}: Data {kvp.Value}\n";
                 }

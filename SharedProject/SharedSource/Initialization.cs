@@ -9,20 +9,20 @@ namespace Neurotrauma;
 
 public partial class Initialization : IAssemblyPlugin
 {
-    public IConfigService ConfigService { get; set; }
-    public IEventService EventService { get; set; }
-    public IPluginManagementService PluginService { get; set; }
-    public ILoggerService LoggerService { get; set; }
-    public ILuaScriptManagementService luaScriptManagementService = LuaCsSetup.Instance.LuaScriptManagementService;
+    public IConfigService? ConfigService { get; set; }
+    public IEventService? EventService { get; set; }
+    public IPluginManagementService? PluginService { get; set; }
+    public ILoggerService? LoggerService { get; set; }
+    public ILuaScriptManagementService? luaScriptManagementService = LuaCsSetup.Instance.LuaScriptManagementService;
 
     public static NTAfflictions.NTAfflictionsLoader NTAfflLoader = new NTAfflictions.NTAfflictionsLoader(NTInfo.Name);
     public static NTItems.NTItemFunctionLoader NTItemsLoader = new NTItems.NTItemFunctionLoader(NTInfo.Name);
     public static NTStats.NTStatLoader NTStatsLoader = new NTStats.NTStatLoader(NTInfo.Name);
 
-    public static GameSession GameSession { get; set; }
+    public static GameSession? GameSession { get; set; }
 
-    public static ContentPackage NeurotraumaContentPackage;
-    public static string NeurotraumaModDir;
+    public static ContentPackage? NeurotraumaContentPackage;
+    public static string? NeurotraumaModDir;
 
     private Harmony? harmony;
 
@@ -31,7 +31,7 @@ public partial class Initialization : IAssemblyPlugin
     {
         LuaCompat.RegisterTypes();
 
-        PluginService.TryGetPackageForPlugin<Initialization>(out NeurotraumaContentPackage);
+        PluginService!.TryGetPackageForPlugin<Initialization>(out NeurotraumaContentPackage);
         NeurotraumaModDir = Path.GetDirectoryName(NeurotraumaContentPackage.Path.ToString());
 
         harmony = new Harmony("Neurotrauma");

@@ -652,7 +652,7 @@ namespace Neurotrauma
         /// <param name="Position">The position in the world where to spawn the item.</param>
         /// <param name="Function">The function to run when the item is spawned.</param>
         /// <param name="Parameters">The parameters for the function used by the item.</param>
-        public static void SpawnItemPlusFunction(string ItemIdentifier, Inventory Inventory, InvSlotType Slot, Vector2 Position, LuaCsAction ?Function, params object[] Parameters)
+        public static void SpawnItemPlusFunction(string ItemIdentifier, Inventory? Inventory, InvSlotType Slot, Vector2 Position, LuaCsAction? Function, params object[] Parameters)
         {
 #if CLIENT
                 if (HF.GameIsMultiplayer()) return;
@@ -974,7 +974,7 @@ namespace Neurotrauma
         public static void SendTextBox(string Header, string Msg, Client CharacterClient)
         {
 #if SERVER
-            LuaGame.SendDirectChatMessage(Header, Msg, null, ChatMessageType.MessageBox, CharacterClient);
+            LuaGame.SendDirectChatMessage(Header, Msg, null!, ChatMessageType.MessageBox, CharacterClient);
 #elif CLIENT
             new GUIMessageBox(Header, Msg);
 #endif
@@ -2221,9 +2221,9 @@ namespace Neurotrauma
         /// <param name="EventName"></param>
         /// <param name="Identifier"></param>
         /// <param name="Callback"></param>
-        public static void AddLuaHook(string EventName, string Identifier, LuaCsFunc Callback)
+        public static void AddLuaHook(string eventName, string hookName, Func<object[], object?> callback)
         {
-            LuaCsSetup.Instance.EventService.Add(EventName, Identifier, Callback);
+            LuaCsSetup.Instance.Hook.Add(eventName, hookName, new LuaCsFunc(args => callback(args)!));
         }
 
         // ---------------------------------------- Lua Helper Functions -------------------------------------------------- \\
@@ -2284,7 +2284,7 @@ namespace Neurotrauma
         /// <summary>
         /// Registers a new command in the debug console.
         /// </summary>
-        public static void AddCommand(string CommandName, string Help, Action<string[]> OnExecute, Func<string[][]> GetValidArgs = null, bool IsCheat = false)
+        public static void AddCommand(string CommandName, string Help, Action<string[]> OnExecute, Func<string[][]>? GetValidArgs = null, bool IsCheat = false)
         {
             DebugConsole.commands.Add(new DebugConsole.Command(
                 CommandName, 
@@ -2298,7 +2298,7 @@ namespace Neurotrauma
         /// <summary>
         /// Registers a new command in the debug console.
         /// </summary>
-        public static void AddCommand(string CommandName, string Help, LuaCsAction OnExecute, LuaCsAction GetValidArgs = null, bool IsCheat = false)
+        public static void AddCommand(string CommandName, string Help, LuaCsAction OnExecute, LuaCsAction? GetValidArgs = null, bool IsCheat = false)
         {
             //Func<string[][]> NewValidateArgs = () => { return ;  };
 
@@ -2364,9 +2364,10 @@ namespace Neurotrauma
         /// <param name="UsingCharacter">Character performing the surgery.</param>
         /// <param name="GivenLimbType">The limb to amputate.</param>
         /// <param name="TargetCharacter">Character receiving the surgery.</param>
-        public static void AmputateLimbAndGenerateItem(Character UsingCharacter, LimbType GivenLimbType, Character TargetCharacter, bool IsTraumatic = false)
+        public static void AmputateLimbAndGenerateItem(Character? UsingCharacter, LimbType GivenLimbType, Character TargetCharacter, bool IsTraumatic = false)
         {
             if (TargetCharacter == null || TargetCharacter.Removed) return;
+            if (UsingCharacter == null || UsingCharacter.Removed) return;
 
             GivenLimbType = NormalizeLimbType(GivenLimbType);
 

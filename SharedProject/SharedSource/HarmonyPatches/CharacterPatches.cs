@@ -49,7 +49,7 @@
             }
             else
             {
-                Limb mainLimb = __instance.AnimController?.MainLimb;
+                Limb? mainLimb = __instance.AnimController?.MainLimb;
                 if (mainLimb == null) return;
 
                 HF.AddAfflictionLimb(__instance, "burning", mainLimb.type, deltaTime * 5f, null);

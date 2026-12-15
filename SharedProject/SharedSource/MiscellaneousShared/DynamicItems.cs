@@ -28,7 +28,7 @@ namespace Neurotrauma
                 (params object[] args) =>
                 {
                     DynamicRemoveItems();
-                    return null;
+                    return null!;
                 });
 
             // Recreate stores command to make sure newly added items are actually in stores

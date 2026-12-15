@@ -35,7 +35,7 @@ namespace Neurotrauma
 
             MyValue["deltatime"] = deltaTime;
             MyValue["targets"] = targets;
-            MyValue["worldposition"] = worldPosition;
+            MyValue["worldposition"] = worldPosition!;
 
             foreach (ContentXElement X in Element.Elements())
             {

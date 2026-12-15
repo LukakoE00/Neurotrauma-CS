@@ -66,7 +66,7 @@ public static class NTSurgeryTable
         var Position = args[4];
 
         // Fetch controller component
-        var ControllerComponent = Item.GetComponent<Controller>();
+        var ControllerComponent = Item!.GetComponent<Controller>();
 
         if (ControllerComponent == null)
         {
