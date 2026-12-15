@@ -27,7 +27,7 @@ public partial class NTStats
                 + Math.Max(C.GetAfflictionStrength("radiationsickness") - 25, 0) / 400
                )
                 * NTC.GetMultiplier(C.Human, "anyorgandamage")
-                * NTConfig.Get("NT_organDamageGain", 1)
+                * NTConfig.Get("NT_organDamageGain", 1f)
                 * dt;
         }));
 

@@ -207,7 +207,7 @@ namespace Neurotrauma
 
             bool FractureImmune = false;
 
-            double InjuryChanceMultiplier = NTConfig.Get("NT_falldamageSeriousInjuryChance", 1);
+            double InjuryChanceMultiplier = NTConfig.Get("NT_falldamageSeriousInjuryChance", 1f);
 
             NTHuman? NTCharacter = NTHuman.getNTHumanFromCharacter(character);
 
@@ -219,12 +219,12 @@ namespace Neurotrauma
                         (strength - 15)
                             / 100
                             * GetMultiplier(NTCharacter, "anyfracturechance")
-                            * NTConfig.Get("NT_fractureChance", 1)
+                            * NTConfig.Get("NT_fractureChance", 1f)
                             * InjuryChanceMultiplier
                         )))
                 {
                     BreakLimb(character, limbtype);
-                    if (HasLungs(character) && strength >= 5 && Chance((float)(strength / 70 * GetMultiplier(NTCharacter, "pneumothoraxchance") * NTConfig.Get("NT_pneumothoraxChance", 1))))
+                    if (HasLungs(character) && strength >= 5 && Chance((float)(strength / 70 * GetMultiplier(NTCharacter, "pneumothoraxchance") * NTConfig.Get("NT_pneumothoraxChance", 1f))))
                     {
                         AddAffliction(character, "pneumothorax", 5, character);
                     }
@@ -253,7 +253,7 @@ namespace Neurotrauma
                     && Chance((float)(
                         Math.Min((strength - 15) / 100, .7)
                             * GetMultiplier(NTCharacter, "anyfracturechance")
-                            * NTConfig.Get("NT_fractureChance", 1)
+                            * NTConfig.Get("NT_fractureChance", 1f)
                             * InjuryChanceMultiplier)))
                 {
                     BreakLimb(character, limbtype);
@@ -262,7 +262,7 @@ namespace Neurotrauma
                     && Chance((float)(
                         Math.Min((strength - 15) / 100, .7)
                             * GetMultiplier(NTCharacter, "anyfracturechance")
-                            * NTConfig.Get("NT_fractureChance", 1)
+                            * NTConfig.Get("NT_fractureChance", 1f)
                             * InjuryChanceMultiplier)))
                 {
                     AddAffliction(character, "fracturedneck", 5, character);
@@ -280,7 +280,7 @@ namespace Neurotrauma
                         (strength - 15)
                             / 100
                             * NTC.GetMultiplier(NTCharacter, "anyfracturechance")
-                            * NTConfig.Get("NT_fractureChance", 1)
+                            * NTConfig.Get("NT_fractureChance", 1f)
                             * InjuryChanceMultiplier)))
                 {
                     BreakLimb(character, limbtype);
