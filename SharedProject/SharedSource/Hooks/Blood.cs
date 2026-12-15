@@ -107,6 +107,7 @@ namespace Neurotrauma
 
             LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
             {
+                if (createdCharacter == null || createdCharacter.Removed) return;
                 if (createdCharacter.IsHuman && !createdCharacter.IsDead)
                 {
                     GetBloodType(createdCharacter);

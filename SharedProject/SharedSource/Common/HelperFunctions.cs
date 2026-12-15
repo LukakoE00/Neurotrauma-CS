@@ -1961,6 +1961,8 @@ namespace Neurotrauma
             
             LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
             {
+                if (character == null || character.Removed) return;
+
                 if (HasAffliction(character, "surgeryincision"))
                 {
                     SetAffliction(character, "tshocktimeout", 300f);
