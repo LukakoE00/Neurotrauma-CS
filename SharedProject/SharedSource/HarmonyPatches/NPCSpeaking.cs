@@ -57,14 +57,41 @@ namespace Neurotrauma
             }
         }
 
+        // How long before the same affliction's voiceline can be said again by the same character.
+        private const double IntervalBetweenSameMessage = 600.0;
+
+        // How long a character waits after any voiceline before saying another one (to prevent spamming chat).
+        private const double IntervalBetweenAnyMessage = 30.0;
+
+        // Per-character record of when voicelines were last said.
+        private sealed class SpeechState
+        {
+            public double LastAnyMessageTime = double.NegativeInfinity;
+            public readonly Dictionary<string, double> LastMessageTimes = new();
+        }
+
+        // Weak table allow entries to be garbage collected
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Character, SpeechState> SpeechStates = new();
+
         public static void Postfix_SpeakAboutIssues(HumanAIController __instance)
         {
+            // Speaking is handled serverside
+            if (GameMain.NetworkMember?.IsClient == true) return;
+
             Character character = __instance.Character;
+            SpeechState state = SpeechStates.GetOrCreateValue(character);
+            double now = Timing.TotalTime;
+
+            // Only one voiceline per character every IntervalBetweenAnyMessage seconds, so many afflictions don't cause a burst of lines.
+            if (now - state.LastAnyMessageTime < IntervalBetweenAnyMessage) return;
+
             ChatMessageType chatType = ChatMessage.CanUseRadio(character) ? ChatMessageType.Radio : ChatMessageType.Default;
 
-            // Go over the List above and if a character has them, force them to play a voice line on the Radio.
+            // Go over the List above (in priority order) and say the first affliction the character has that isn't on cooldown.
             foreach (var (Identifier, MinStrength, VoiceLineCount) in Afflictions)
             {
+                // Afflictions still on cooldown are skipped, so they don't block the ones below them.
+                if (state.LastMessageTimes.TryGetValue(Identifier, out double lastTime) && now - lastTime < IntervalBetweenSameMessage) continue;
                 if (!HF.HasAffliction(character, Identifier, MinStrength)) continue;
 
                 // Randomly pick a VoiceLine from Localization, based on the 'known' amount of them.
@@ -87,11 +114,12 @@ namespace Neurotrauma
                 }
 
                 // Play the selected message on the Radio.
-                float IntervalBetweenSameMessage = 600f;
                 int DelayBeforeSendingMessage = Rand.Range(0, 5);
 
-                character.Speak(Message, chatType, DelayBeforeSendingMessage, new Identifier($"{Identifier}DialogSym"), IntervalBetweenSameMessage);
+                character.Speak(Message, chatType, DelayBeforeSendingMessage, new Identifier($"{Identifier}DialogSym"), (float)IntervalBetweenSameMessage);
 
+                state.LastMessageTimes[Identifier] = now;
+                state.LastAnyMessageTime = now;
                 break;
             }
         }
