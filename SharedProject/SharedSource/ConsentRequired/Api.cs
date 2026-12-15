@@ -47,7 +47,10 @@ public static class ConsentRequired
 
     public static object ?UpdateRescueTargets(params object[] args)
     {
-        foreach (Mission mission in Initialization.GameSession.Missions)
+        RescueTargets.Clear();
+        if (GameMain.GameSession == null) return null;
+
+        foreach (Mission mission in GameMain.GameSession.Missions)
         {
             if (mission is AbandonedOutpostMission)
             {
