@@ -169,6 +169,7 @@ namespace Neurotrauma
             }
 
             Expansions.Add(LuaExpansion);
+            ApplySavedValues(LuaExpansion.ConfigData.Keys);
         }
 
         public static void AddConfigOptions(ConfigExpansion Expansion)
@@ -182,6 +183,32 @@ namespace Neurotrauma
                 entry.Value = entry.Default;
                 entry.Expansion = Expansion.Name;
                 Entries[kvp.Key] = entry;
+            }
+            ApplySavedValues(Expansion.ConfigData.Keys);
+        }
+
+        // Addons register their options after the startup preset was loaded, which skipped their keys:
+        // give the new entries their saved values from the active preset.
+        private static void ApplySavedValues(IEnumerable<string> Keys)
+        {
+            if (!File.Exists(CurrentConfigPath)) return;
+
+            try
+            {
+                var Saved = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(File.ReadAllText(CurrentConfigPath));
+                if (Saved == null) return;
+
+                foreach (string Key in Keys)
+                {
+                    if (Saved.TryGetValue(Key, out JsonElement Value) && Entries.TryGetValue(Key, out ConfigEntry? Entry))
+                    {
+                        ConvertJsonValues(Entry, Value);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                HF.PrintError("Error loading saved config values: " + ex.Message);
             }
         }
 
