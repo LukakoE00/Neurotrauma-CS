@@ -2367,7 +2367,6 @@ namespace Neurotrauma
         public static void AmputateLimbAndGenerateItem(Character? UsingCharacter, LimbType GivenLimbType, Character TargetCharacter, bool IsTraumatic = false)
         {
             if (TargetCharacter == null || TargetCharacter.Removed) return;
-            if (UsingCharacter == null || UsingCharacter.Removed) return;
 
             GivenLimbType = NormalizeLimbType(GivenLimbType);
 
@@ -2426,8 +2425,8 @@ namespace Neurotrauma
                 return;
             }
 
-            GiveItem(UsingCharacter, itemIdentifier);
-            GiveSurgerySkill(UsingCharacter, 0.5f);
+            GiveItem(UsingCharacter!, itemIdentifier);
+            GiveSurgerySkill(UsingCharacter!, 0.5f);
         }
 
         /// <summary>
