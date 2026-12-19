@@ -69,9 +69,6 @@ public partial class Initialization : IAssemblyPlugin
     [MoonSharpHidden]
     public void Dispose()
     {
-#if CLIENT
-        _32xStacksCompatibility.ClientUnregister();
-#endif
         harmony?.UnpatchSelf();
         DisposeProjectSpecific();
 

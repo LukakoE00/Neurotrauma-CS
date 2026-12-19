@@ -45,5 +45,7 @@ public partial class Initialization
     {
         ButtonsHUI.RemoveNTButtons();
         ConfigurationMenu.RemoveConfigButtonFromPauseMenu();
+
+        _32xStacksCompatibility.ClientUnregister();
     }
 }
