@@ -32,8 +32,8 @@ namespace Neurotrauma
                 });
 
             // Recreate stores command to make sure newly added items are actually in stores
-            LuaCsSetup.Instance.Game.AddCommand("nt_recreatestores", "Recreate all stores.",
-                new LuaCsAction(args =>
+            HF.AddCommand("nt_recreatestores", "Recreate all stores.",
+                args =>
                 {
                     if (GameMain.GameSession.Map != null)
                     {
@@ -46,7 +46,7 @@ namespace Neurotrauma
                     {
                         HF.Print("nt_recreatestores: Tried to recreate stores in the campaign map, but there are none!");
                     }
-                }));
+                });
         }
     }
 }
