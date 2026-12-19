@@ -41,9 +41,11 @@ public partial class Initialization
         });
     }
 
-    partial void DisposeClient()
+    public partial void DisposeProjectSpecific()
     {
         ButtonsHUI.RemoveNTButtons();
         ConfigurationMenu.RemoveConfigButtonFromPauseMenu();
+
+        _32xStacksCompatibility.ClientUnregister();
     }
 }
