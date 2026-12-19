@@ -891,7 +891,20 @@ public class NTAfflictionsToAdd
         // Caused By: Many things.
         // Effects: Many things.
         AfflictionsToAdd.Add(
-            builder.New("organdamage").Build());
+            builder.New("organdamage")
+            .SetUpdateAction((c, id, limb, dt) =>
+            {
+                // Does not progress in Stasis
+                if (c.GetBoolStat("stasis")) return;
+
+                float str = c.GetAfflictionStrength(id);
+
+                float organDamage = HF.OrganDamageCalc(c, str, dt);
+
+                // Passive Regeneration
+                c.SetAffliction(id, organDamage);
+            })
+            .Build());
 
         // Liver Removed
         // Not constant; gets applied by other sources.
