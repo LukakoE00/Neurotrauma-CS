@@ -122,15 +122,11 @@
         <Body width="80" height="45" density="11"/>
 
         <MeleeWeapon canBeCombined="false" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="0,0" holdangle="10" reload="1.0" msg="ItemMsgPickUpSelect" HitOnlyCharacters="true">
-            <!-- HE compatibility -->
-            <StatusEffect type="Always" target="This" interval="5" disabledeltatime="true" condition="-0.15" conditionalComparison="and">
+            <StatusEffect type="Always" target="This" interval="5" disabledeltatime="true" condition="-0.15">
                 <Conditional hastag="neq refrigerated" targetcontainer="true" />
-                <Conditional HasStatusTag="neq activecooling" targetcontainer="true" />
             </StatusEffect>
-            <!-- HE compatibility -->
             <StatusEffect type="OnContained" target="This" interval="5" disabledeltatime="true" condition="17.5">
                 <Conditional hastag="refrigerated" targetcontainer="true" />
-                <Conditional HasStatusTag="eq activecooling" targetcontainer="true" />
             </StatusEffect>
             <StatusEffect type="OnFire" target="This" Condition="-25.0" />
         </MeleeWeapon>
