@@ -27,7 +27,7 @@
                 <Conditional hastag="neq refrigerated" targetcontainer="true" />
                 <Conditional hastag="neq medicalfabricator" Locked="neq true" targetitemcomponent="ItemContainer" targetcontainer="true" />
             </StatusEffect>
-            <StatusEffect type="OnContained" target="This" condition="0.1" comparison="and">
+            <StatusEffect type="OnContained" target="This" condition="0.5" interval="5" disabledeltatime="true" comparison="and">
                 <Conditional condition="gte 90" />
                 <Conditional hastag="refrigerated" targetcontainer="true" />
             </StatusEffect>
@@ -73,7 +73,7 @@
                 <Conditional hastag="neq refrigerated" targetcontainer="true" />
                 <Conditional hastag="neq medicalfabricator" Locked="neq true" targetitemcomponent="ItemContainer" targetcontainer="true" />
             </StatusEffect>
-            <StatusEffect type="OnContained" target="This" condition="0.1" comparison="and">
+            <StatusEffect type="OnContained" target="This" condition="0.5" interval="5" disabledeltatime="true" comparison="and">
                 <Conditional condition="gte 90" />
                 <Conditional hastag="refrigerated" targetcontainer="true" />
             </StatusEffect>
@@ -119,7 +119,7 @@
                 <Conditional hastag="neq refrigerated" targetcontainer="true" />
                 <Conditional hastag="neq medicalfabricator" Locked="neq true" targetitemcomponent="ItemContainer" targetcontainer="true" />
             </StatusEffect>
-            <StatusEffect type="OnContained" target="This" condition="0.1" comparison="and">
+            <StatusEffect type="OnContained" target="This" condition="0.5" interval="5" disabledeltatime="true" comparison="and">
                 <Conditional condition="gte 90" />
                 <Conditional hastag="refrigerated" targetcontainer="true" />
             </StatusEffect>
@@ -165,7 +165,7 @@
                 <Conditional hastag="neq refrigerated" targetcontainer="true" />
                 <Conditional hastag="neq medicalfabricator" Locked="neq true" targetitemcomponent="ItemContainer" targetcontainer="true" />
             </StatusEffect>
-            <StatusEffect type="OnContained" target="This" condition="0.1" comparison="and">
+            <StatusEffect type="OnContained" target="This" condition="0.5" interval="5" disabledeltatime="true" comparison="and">
                 <Conditional condition="gte 90" />
                 <Conditional hastag="refrigerated" targetcontainer="true" />
             </StatusEffect>
@@ -216,7 +216,7 @@
             <StatusEffect type="OnContained" target="This" condition="-1" interval="5" disabledeltatime="true" comparison="and">
                 <Conditional hastag="refrigerated" targetcontainer="true" />
             </StatusEffect>
-            <StatusEffect type="OnContained" target="This" condition="0.1" comparison="and">
+            <StatusEffect type="OnContained" target="This" condition="0.5" interval="5" disabledeltatime="true" comparison="and">
                 <Conditional hastag="braincontainer" targetcontainer="true" />
             </StatusEffect>
             <StatusEffect type="OnFire" target="This" Condition="-50.0" />
