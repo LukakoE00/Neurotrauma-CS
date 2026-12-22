@@ -622,7 +622,7 @@
         damageparticles="false"
         MedicalSkillGain="0.1">
 
-        <Effect minstrength="0" maxstrength="200" multiplybymaxvitality="true" strengthchange="-0.01"
+        <Effect minstrength="0" maxstrength="200" multiplybymaxvitality="true"
             minvitalitydecrease="0"
             maxvitalitydecrease="2"/>
 
@@ -1333,7 +1333,6 @@
         healcostmultiplier="2.5">
 
         <Effect minstrength="0" maxstrength="10"
-			strengthchange="-0.001"
             minscreendistort="0.02"
             maxscreendistort="0.1"
             minscreenblur="0.1"
