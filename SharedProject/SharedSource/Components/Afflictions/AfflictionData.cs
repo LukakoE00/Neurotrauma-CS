@@ -899,7 +899,7 @@ public class NTAfflictionsToAdd
 
                 float str = c.GetAfflictionStrength(id);
 
-                float organDamage = HF.OrganDamageCalc(c, str, dt);
+                float organDamage = HF.OrganDamageCalc(c, str, dt, NoMaxStrength: true);
 
                 // Passive Regeneration
                 c.SetAffliction(id, organDamage);
