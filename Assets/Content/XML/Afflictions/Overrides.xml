@@ -1241,77 +1241,89 @@
 
         <!-- Cause burns, seizures, internal bleeding and organ damage depending on strength -->
         <!-- TODO: move this to lua -->
-        <Effect minstrength="25" maxstrength="50" mingrainstrength="0" maxgrainstrength="0.25">
+        <Effect minstrength="25" maxstrength="50" mingrainstrength="0.25" maxgrainstrength="0.1">
 
             <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
             <Conditional ishuman="false"/>
-            <Affliction identifier="burn" amount="0.06" />
+            <Affliction identifier="burn" amount="0.06" dividebylimbcount="true" penetration="1.0" />
             </StatusEffect>
 
         </Effect>
 
-        <Effect minstrength="50" maxstrength="75" mingrainstrength="0.25" maxgrainstrength="1.0"
+        <Effect minstrength="50" maxstrength="75" mingrainstrength="0.4" maxgrainstrength="0.25"
             minchromaticaberration="0.0"
-            maxchromaticaberration="1.0">
+            maxchromaticaberration="1.0"
+            minbodytint="255,0,0,0"
+            maxbodytint="255,0,0,30">
 
             <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
             <Conditional ishuman="false"/>
-            <Affliction identifier="burn" amount="0.115" />
+            <Affliction identifier="burn" amount="0.084" dividebylimbcount="true" penetration="1.0" />
             </StatusEffect>
 
         </Effect>
 
-        <Effect minstrength="75" maxstrength="100" mingrainstrength="1.0" maxgrainstrength="0.75"
+        <Effect minstrength="75" maxstrength="100" mingrainstrength="0.55" maxgrainstrength="0.4"
             minchromaticaberration="1.0"
-            maxchromaticaberration="5.0">
+            maxchromaticaberration="5.0"
+			minbodytint="255,0,0,30"
+            maxbodytint="255,0,0,60">
 
             <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
             <Conditional ishuman="false"/>
-            <Affliction identifier="burn" amount="0.235" />
+            <Affliction identifier="burn" amount="0.12" dividebylimbcount="true" penetration="1.0" />
             </StatusEffect>
 
         </Effect>
 
-        <Effect minstrength="100" maxstrength="125" mingrainstrength="1.0" maxgrainstrength="1.0"
+        <Effect minstrength="100" maxstrength="125" mingrainstrength="0.7" maxgrainstrength="0.55"
             minchromaticaberration="1.0"
-            maxchromaticaberration="5.0">
+            maxchromaticaberration="5.0"
+			minbodytint="255,0,0,60"
+			maxbodytint="255,0,0,90">
 
-            <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
+			<StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
             <Conditional ishuman="false"/>
-            <Affliction identifier="burn" amount="0.395" />
+            <Affliction identifier="burn" amount="0.16" dividebylimbcount="true" penetration="1.0" />
             </StatusEffect>
 
         </Effect>
 
-        <Effect minstrength="125" maxstrength="150" mingrainstrength="1.0" maxgrainstrength="1.0"
+        <Effect minstrength="125" maxstrength="150" mingrainstrength="0.85" maxgrainstrength="0.7"
             minchromaticaberration="1.0"
-            maxchromaticaberration="5.0">
+            maxchromaticaberration="5.0"
+			minbodytint="255,0,0,90"
+            maxbodytint="255,0,0,120">
 
             <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
             <Conditional ishuman="false"/>
-            <Affliction identifier="burn" amount="0.555" />
+            <Affliction identifier="burn" amount="0.21" dividebylimbcount="true" penetration="1.0" />
             </StatusEffect>
 
         </Effect>
 
-        <Effect minstrength="150" maxstrength="175" mingrainstrength="1.0" maxgrainstrength="1.0"
+        <Effect minstrength="150" maxstrength="175" mingrainstrength="1.0" maxgrainstrength="0.85"
             minchromaticaberration="1.0"
-            maxchromaticaberration="5.0">
+            maxchromaticaberration="5.0"
+			minbodytint="255,0,0,120"
+			maxbodytint="255,0,0,150">
 
-            <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
+			<StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
             <Conditional ishuman="false"/>
-            <Affliction identifier="burn" amount="0.715" />
+            <Affliction identifier="burn" amount="0.24" dividebylimbcount="true" penetration="1.0" />
             </StatusEffect>
 
         </Effect>
 
         <Effect minstrength="175" maxstrength="200" mingrainstrength="1.0" maxgrainstrength="1.0"
             minchromaticaberration="1.0"
-            maxchromaticaberration="5.0">
+            maxchromaticaberration="5.0"
+			minbodytint="255,0,0,150"
+            maxbodytint="255,0,0,180">
 
             <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true">
             <Conditional ishuman="false"/>
-            <Affliction identifier="burn" amount="0.875" />
+            <Affliction identifier="burn" amount="0.48" dividebylimbcount="true" penetration="1.0" />
             </StatusEffect>
 
         </Effect>
@@ -1402,7 +1414,7 @@
         <!-- previously this wasnt a thing because it crashed the game for some reason when overridden -->
         <!-- but i kinda need to override it now to detect vanilla vomiting -->
         <!-- lets hope it no longer crashes! -->
-		<!--
+        <!--
         <Affliction
         name="Nausea"
         identifier="nausea"
@@ -1485,7 +1497,7 @@
 
         <icon texture="Content/UI/CommandUIAtlas.png" sourcerect="896,896,128,128" origin="0,0"/>
         </Affliction>
-		-->
+        -->
 
         <!-- Adrenaline Rush Override -->
         <Affliction
