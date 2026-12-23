@@ -2415,6 +2415,18 @@ public class NTAfflictionsToAdd
 
                if (!(str > 0)) return;
 
+               // add a check for both because for some ungodly reason this can happen
+               if (Limb == LimbType.Torso)
+               {
+                   C.SetAfflictionLimb(ID, Limb, 0);
+                   C.AddAffliction("fracturedribs", str);
+
+               } else if (Limb == LimbType.Head)
+               {
+                   C.SetAfflictionLimb(ID, Limb, 0);
+                   C.AddAffliction("fracturedskull", str);
+               }
+
                bool HasCast = HF.HasAfflictionLimb(C.Human, "plastercast", Limb);
                bool HasBandage = HF.HasAfflictionLimb(C.Human, "bandaged", Limb) || HF.HasAfflictionLimb(C.Human, "bandageddirty", Limb);
 
@@ -2476,6 +2488,11 @@ public class NTAfflictionsToAdd
 
                if (!(str > 0)) return;
 
+               if (Limb == LimbType.Torso || Limb == LimbType.Head)
+               {
+                   C.SetAfflictionLimb(ID, Limb, 0); 
+                   return;
+               }
                // If painlessness is present, don't cause problems
                if (C.GetBoolStat("sedated")) return;
 
