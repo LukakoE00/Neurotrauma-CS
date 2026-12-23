@@ -1609,7 +1609,7 @@ public class NTItemsData
 
             HF.GiveSkillScaled(infos.user.Human, "medical".ToIdentifier(), (float)healeddamage * 100);
 
-            HF.AddAffliction(infos.target.Human, "tshocktimeout", -100, infos.user.Human);
+            HF.AddAffliction(infos.target.Human, "tshocktimeout", -300, infos.user.Human);
 
             List<NTItems.ItemsAfflictionInfos> affToheal = new();
 
