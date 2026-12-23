@@ -1869,7 +1869,7 @@ public class NTAfflictionsToAdd
                 // Reduce Neurotrauma if Blood Pressure and Hypoxemia conditions are met.
                 if (C.GetAfflictionStrength("bloodpressure") >= 70 && C.GetAfflictionStrength("hypoxemia") <= 30)
                 {
-                    C.AddAffliction("neurotrauma", -2 * dT);
+                    C.AddAffliction("neurotrauma", -1 * dT);
                 }
             })
             .Build()
