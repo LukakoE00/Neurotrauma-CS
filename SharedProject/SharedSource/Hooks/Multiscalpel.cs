@@ -157,7 +157,7 @@ namespace Neurotrauma
             switch (UsedOnLimb)
             {
                 case LimbType.Head:
-                    loader.Get("organscalpel_brain")?.Invoke(new NTItems.ItemUpdateFunctionInfos(infos.item, infos.user, infos.target, torsoLimb));
+                    loader.Get("organscalpel_brain")?.Invoke(infos);
                     break;
 
                 case LimbType.LeftArm:
