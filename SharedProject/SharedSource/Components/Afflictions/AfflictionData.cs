@@ -2795,7 +2795,7 @@ public class NTAfflictionsToAdd
                 // Inflammation
                 if (str > 10)
                 {
-                    C.AddAfflictionLimb("inflammation", Limb, 0.5f * dT);
+                    C.SetSymptomTrue("inflammation", 2, Limb);
                 }
             })
             .Build()
@@ -2841,7 +2841,7 @@ public class NTAfflictionsToAdd
                 // Inflammation
                 if (str > 15)
                 {
-                    C.AddAfflictionLimb("inflammation", Limb, 0.5f * dT);
+                    C.SetSymptomTrue("inflammation", 2, Limb);
                 }
 
                 // Infected Wounds
@@ -4323,15 +4323,6 @@ public class NTAfflictionsToAdd
             .IsLimbSpecific(true)
             .IsSymptom(true)
             .SetStrengths(0, 2, 0)
-            .SetUpdateAction((C, ID, Limb, dT) =>
-            {
-                float str = C.GetAfflictionStrengthLimb(ID, Limb);
-
-                if (str > 0)
-                {
-                    C.SetAfflictionLimb(ID, Limb, str - (0.1f * dT));
-                }
-            })
             .Build()
             );
 
