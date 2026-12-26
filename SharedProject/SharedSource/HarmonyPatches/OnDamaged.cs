@@ -122,6 +122,20 @@ public static class OnDamaged
             Afflictions = hook(__instance, Afflictions, hitLimb);
         }
 
+        // extra limbs have no limbtypes and might cause things to explodes so we take the 
+        // limb based on matching health
+        LimbType HitLimbType = hitLimb.type;
+        if (HF.NormalizeLimbType(HitLimbType) == LimbType.None)
+        {
+            Limb? bodyLimb = __instance.Character.AnimController.Limbs.FirstOrDefault(limb =>
+                limb.type != LimbType.None &&
+                limb.HealthIndex == hitLimb.HealthIndex);
+
+            HitLimbType = bodyLimb?.type ?? LimbType.None;
+        }
+        
+        LimbType NormalizedHitLimbType = HF.NormalizeLimbType(HitLimbType);
+
         // Run the method corresponding to the identifier (if it exists)
         foreach (Affliction affliction in Afflictions)
         {
@@ -129,9 +143,9 @@ public static class OnDamaged
 
             if (OnDamaged.OnDamagedMethods.TryGetValue(Identifier, out var method))
             {
-                float Resistance = HF.GetResistance(__instance.Character, Identifier, hitLimb.type);
+                float Resistance = HF.GetResistance(__instance.Character, Identifier, HitLimbType);
                 float Strength = ((float)HF.NormalizeDouble((double)affliction.Strength * (1f - Resistance)));
-                method(__instance.Character, Strength, hitLimb.type);
+                method(__instance.Character, Strength, NormalizedHitLimbType);
             }
         }
 
