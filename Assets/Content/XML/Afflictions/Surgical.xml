@@ -195,12 +195,7 @@
       showiconthreshold="5"
       maxstrength="100">
 
-      <Effect minstrength="0" maxstrength="5">
-        <StatusEffect target="Character">
-          <Conditional ishuman="false"/>
-          <ReduceAffliction identifier="traumaticshock" amount="999"/>
-        </StatusEffect>
-      </Effect>
+      <Effect minstrength="0" maxstrength="5" />
       
       <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="6,7" sheetelementsize="128,128" origin="0,0"/>
     </Affliction>

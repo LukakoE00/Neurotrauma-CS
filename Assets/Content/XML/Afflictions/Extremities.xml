@@ -72,11 +72,6 @@
         <StatusEffect target="Limb">
           <Affliction identifier="arterialcutbleeding" strength="8" />
         </StatusEffect>
-
-        <StatusEffect target="Character">
-          <Conditional ishuman="False" />
-          <ReduceAffliction identifier="arterialcut" amount="999"/>
-        </StatusEffect>
       </Effect>
 
       <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="3,3" sheetelementsize="128,128" origin="0,0"/>

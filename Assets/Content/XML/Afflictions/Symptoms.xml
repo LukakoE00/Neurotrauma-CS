@@ -194,6 +194,7 @@
       treatmentthreshold="1000"
       karmachangeonapplied="-0.1"
       iconcolors="255,90,0,255;255,90,0,255"
+      targets="human"
       
       showinhealthscannerthreshold="999"
       showiconthreshold="0"
@@ -202,7 +203,6 @@
         <PeriodicEffect mininterval="12" maxinterval="16">
 	        <StatusEffect target="Character" SpeedMultiplier="0.0" setvalue="true" duration="1.7" />
 	        <StatusEffect target="Character" comparison="and">
-		        <Conditional ishuman="true" />
 		        <Conditional ismale="true"/>
 		        <Sound file="Content/Sounds/HUMAN_chokeMale1.ogg" selectionmode="Random" />
 		        <Sound file="Content/Sounds/HUMAN_chokeMale2.ogg" />
@@ -210,7 +210,6 @@
 	        </StatusEffect>
 
 	        <StatusEffect target="Character" comparison="and">
-		        <Conditional ishuman="true" />
 		        <Conditional isfemale="true"/>
 		        <Sound file="Content/Sounds/HUMAN_chokeFemale1.ogg" selectionmode="Random" />
 		        <Sound file="Content/Sounds/HUMAN_chokeFemale2.ogg" />
@@ -248,6 +247,7 @@
       treatmentthreshold="1000"
       karmachangeonapplied="-0.1"
       damageoverlayalpha="0"
+      targets="human"
 
       showinhealthscannerthreshold="999"
       showiconthreshold="0"
@@ -256,7 +256,6 @@
 		<PeriodicEffect mininterval="8" maxinterval="16">
 			<StatusEffect target="Character" SpeedMultiplier="0.0" setvalue="true" duration="1.7" />
 			<StatusEffect target="Character" comparison="and">
-				<Conditional ishuman="true" />
 				<Conditional ismale="true"/>
 				<Sound file="Content/Sounds/HUMAN_chokeMale1.ogg" selectionmode="Random" />
 				<Sound file="Content/Sounds/HUMAN_chokeMale2.ogg" />
@@ -264,7 +263,6 @@
 			</StatusEffect>
 
 			<StatusEffect target="Character" comparison="and">
-				<Conditional ishuman="true" />
 				<Conditional isfemale="true"/>
 				<Sound file="Content/Sounds/HUMAN_chokeFemale1.ogg" selectionmode="Random" />
 				<Sound file="Content/Sounds/HUMAN_chokeFemale2.ogg" />
@@ -452,7 +450,7 @@
 
 
 	<PeriodicEffect mininterval="0.5" maxinterval="1.5">
-		<StatusEffect target="limb" disabledeltatime="true" stackable="false" delay="1" checkconditionalalways="false">
+		<StatusEffect target="limb" disabledeltatime="true" stackable="false" interval="1" checkconditionalalways="false">
 			<Explosion range="5.0" structuredamage="0" itemdamage="0" force="12.0" severlimbsprobability="0.0"
 				ballastfloradamage="0" smoke="false" flash="false" flames="false" shockwave="false" sparks="false" underwaterbubble="false" />
 			<ReduceAffliction identifier="spasm" amount="500"/>
@@ -559,7 +557,7 @@
       maxstrength="100">
 
 	  <PeriodicEffect mininterval="4" maxinterval="4">
-		  <StatusEffect target="Character"  multiplyafflictionsbymaxvitality="true" disabledeltatime="true" stackable="false" delay="1" checkconditionalalways="false">
+		  <StatusEffect target="Character"  multiplyafflictionsbymaxvitality="true" disabledeltatime="true" stackable="false" interval="1" checkconditionalalways="false">
 			  <Affliction identifier="pain" amount="4"/>
 		  </StatusEffect>
 	  </PeriodicEffect>

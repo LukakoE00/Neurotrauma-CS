@@ -24,7 +24,6 @@
 
         <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" comparison="and">
           <Conditional analgesia="lte 4.5" />
-          <Conditional ishuman="true" />
           <Affliction identifier="analgesia" amount="1" />
         </StatusEffect>
       </Effect>

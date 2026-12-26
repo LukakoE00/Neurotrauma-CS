@@ -213,14 +213,7 @@
         </StatusEffect>
       </Effect>
       <Effect minstrength="6" maxstrength="100" strengthchange="1.5"/>
-
-      <PeriodicEffect mininterval="1" maxinterval="1">
-        <StatusEffect target="Character" disabledeltatime="true" stackable="false" delay="1" checkconditionalalways="false">
-          <Conditional ishuman="false" />
-          <ReduceAffliction identifier="dislocation" amount="1000"/>  <!--- This used to be dislocation1, I uh, changed it to dislocation -->
-        </StatusEffect>
-      </PeriodicEffect>
-
+      
       <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,3" sheetelementsize="128,128" origin="0,0"/>
     </Affliction>
   </Afflictions>
