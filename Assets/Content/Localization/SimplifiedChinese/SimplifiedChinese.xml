@@ -869,7 +869,7 @@
 <!-- Surgery table -->
 <entityname.operatingtable>手术台</entityname.operatingtable>
 <entitydescription.operatingtable>病床的便携版本，用于安装在潜艇上。与病床一样自带‖color:gui.green‖人工通气‖end‖。此外还装有可输出患者生命体征的电路接口。内置槽位，可放置一个‖color:gui.blue‖镇痛气瓶‖end‖、一个‖color:gui.blue‖滤器‖end‖和一个‖color:gui.blue‖冷藏箱‖end‖。若要对昏迷患者使用‖color:gui.blue‖镇痛气瓶‖end‖和‖color:gui.blue‖滤器‖end‖，必须强制将其放上手术台。</entitydescription.operatingtable>
-<itemmsgmodifytable>[[attack]] 交互</itemmsgmodifytable>
+<itemmsgmodifytable>[[use]] 交互</itemmsgmodifytable>
 <operatingtabellabel>手术台升级</operatingtabellabel>  
 
 <!-- /// SIGNALS /// -->
