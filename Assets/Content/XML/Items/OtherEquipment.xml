@@ -889,6 +889,25 @@
 
         <sprite texture="%ModDir%/Images/MedBayAssets.png" sourcerect="100,311,407,184" depth="0.53" premultiplyalpha="false" origin="0.5,0.5"/>
 
+		<Holdable selectkey="Action" pickkey="Use" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" PickingTime="5" aimpos="85,-10" handle1="0,0" attachable="true" aimable="true" AllowInGameSpriteDepthEditing="true" AllowInGameFlipping="true" MsgWhenDropped="ItemMsgPickupSelect">
+			<!-- Artificial Ventilation and Table afflictions -->
+			<StatusEffect type="OnNotContained" target="NearbyCharacters" range="200" interval="1" stackable="true" disabledeltatime="true" >
+				<Affliction identifier="safesurgery" amount="70" />
+				<Affliction identifier="artificialventilation" amount="100" />
+			</StatusEffect>
+			<!-- Output value update -->
+			<StatusEffect type="Always" target="NearbyCharacters" range="200" interval="1" stackable="false">
+				<LuaHook name="surgerytable.update" />
+			</StatusEffect>
+			<!-- Hide contained items to prevent sprites glitching -->
+			<StatusEffect type="OnUse" target="this" hideitems="false" setvalue="true"/>
+			<!-- If placed, show items -->
+			<StatusEffect type="OnContained" target="this" hideitems="true" setvalue="true"/>
+			<!-- If contained (player inventory, storage etc.) hide items.-->
+
+			<RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+		</Holdable>
+
 		<Controller allowingameediting="false" UserPos="0,-300" direction="Right" hidehud="false" canbeselected="true" AllowPuttingInOtherCharacters="true" KickOutCharacterMsg="ItemMsgTakeOutSelectKey" putothercharactermsg="ItemMsgPutInsideSelectKey" SelectingKicksCharacterOut="true" AllowSelectingWhenSelectedByOther="false" selectkey="Select" forceusertostayattached="true">        
             <limbposition limb="Head" position="-6,-10" allowusinglimb="true"/>
             <limbposition limb="Torso" position="104,0" allowusinglimb="true"/>
@@ -1025,9 +1044,9 @@
             </StatusEffect>
         </Controller>
 
-        <ItemContainer canbeselected="true" selectkey="Attack" capacity="0" maxstacksize="0" hideitems="true" hidehud="false" msg="itemmsgmodifytable" uilabel="operatingtabellabel">
-        <GuiFrame relativesize="0.2,0.2" anchor="BottomCenter" style="ItemUI" />
-        
+        <ItemContainer canbeselected="true" selectkey="Action" capacity="0" maxstacksize="0" hideitems="true" hidehud="false" msg="itemmsgmodifytable" uilabel="operatingtabellabel">
+            <GuiFrame relativesize="0.2,0.2" anchor="BottomCenter" style="ItemUI" />
+			<RequiredItem items="screwdriver,wrench" type="Equipped" requireempty="true" />
             <!-- Subcontainers to prepare for future sprite changes - Lukako -->
             <!-- First Slot (Tanks) -->
             <SubContainer capacity="1">
@@ -1048,9 +1067,6 @@
             </SubContainer>
         </ItemContainer>
 
-        <!-- Controller output was made editable in v1.1.4.0, disallow it on surgery tables -->
-        <Upgrade gameversion="2.1.4.0" allowingameediting="false" />
-
         <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
             <GuiFrame relativesize="0.15,0.6" minsize="300,450" maxsize="380,500" anchor="Center" style="ConnectionPanel" />
             <RequiredItem items="screwdriver" type="Equipped" />
@@ -1069,24 +1085,6 @@
             <output name="causeofdeath_out" displayname="connection.causeofdeathout" />
             <output name="bloodph_out" displayname="connection.bloodphout" />
         </ConnectionPanel>
-
-        <Holdable selectkey="Action" pickkey="Use" slots="RightHand+LeftHand" msg="ItemMsgDetach" PickingTime="5" aimpos="85,-10" handle1="0,0" attachable="true" aimable="true">
-            <!-- Artificial Ventilation and Table afflictions -->
-            <StatusEffect type="OnNotContained" target="NearbyCharacters" range="200" interval="1" stackable="true" disabledeltatime="true" >
-              <Affliction identifier="safesurgery" amount="70" />
-              <Affliction identifier="artificialventilation" amount="100" />
-            </StatusEffect>
-            <!-- Output value update -->
-            <StatusEffect type="Always" target="NearbyCharacters" range="200" interval="1" stackable="false">
-                <LuaHook name="surgerytable.update" />
-            </StatusEffect>
-            <!-- Hide contained items to prevent sprites glitching -->
-            <StatusEffect type="OnUse" target="this" hideitems="false" setvalue="true"/> <!-- If placed, show items -->
-            <StatusEffect type="OnContained" target="this" hideitems="true" setvalue="true"/> <!-- If contained (player inventory, storage etc.) hide items.-->
-
-            <!-- Prevent Sub Editor shenanigans -->
-			<RequiredItem items="screwdriver" type="Equipped" requireempty="true" IgnoreInEditor="false" />
-        </Holdable>
     </Item>
 
 </Items>
