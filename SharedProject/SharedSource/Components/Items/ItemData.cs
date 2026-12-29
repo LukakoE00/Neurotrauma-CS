@@ -442,7 +442,6 @@ public class NTItemsData
         });
 
         // Blood Packs (A, B, AB, 0)
-        // TODO
         BloodPacks.AddRange(
         [
             "antibloodloss2",
@@ -467,7 +466,6 @@ public class NTItemsData
             if (infos.item.condition <= 0) return;
 
             // changing from 31 to somthing like 15 can stop easy station kill by using two blood pack in a row
-            // Minor Spelling Mistake :skull: - Lukako
             float BloodLossStrength = HF.GetAfflictionStrength(infos.target.Human, "bloodloss", 0);
             if (BloodLossStrength >= 31f) return;
 
@@ -485,7 +483,8 @@ public class NTItemsData
 
             string btID = bloodtype == "o_negative" ? "antibloodloss2" : "bloodpack" + bloodtype;
 
-            HF.GiveItemPlusFunction(btID, infos.user.Human, (args) => {
+            HF.GiveItemPlusFunction(btID, infos.user.Human, (args) =>
+            {
 
                 List<string> tags = [];
 
@@ -508,7 +507,6 @@ public class NTItemsData
         });
 
         // ============== BodyParts ==============
-
         // ForEach are used to act like the 'startswith' method, to prevent us having to do this twice for each organ. - Lukako
         // Liver Transplant
         foreach (string id in new[] { "livertransplant", "livertransplant_q1" })
@@ -1244,7 +1242,7 @@ public class NTItemsData
 
                     if (!isIgnored)
                     {
-                        string name = HF.GetText($"afflictionname.{prefab.Identifier.Value}", (LanguageIdentifier) userLang);
+                        string name = HF.GetText($"afflictionname.{prefab.Identifier.Value}", (LanguageIdentifier)userLang);
                         string entry = $"\n{name}: {strength}%";
 
                         // Check which category the affliction should be in
@@ -1307,7 +1305,7 @@ public class NTItemsData
             // Add a message in case there is nothing to display
             if (afflictionsDisplayed <= 0)
             {
-                lowStrengthReadout += $"\n{HF.GetText("ntscan.nothing", (LanguageIdentifier)userLang)}" ;
+                lowStrengthReadout += $"\n{HF.GetText("ntscan.nothing", (LanguageIdentifier)userLang)}";
             }
 
             LuaCsSetup.Instance.Timer.Wait((params object[] _) =>
@@ -1478,46 +1476,56 @@ public class NTItemsData
         // ============== SurgicalEquipment ==============
         // Sutures
         // Bad to the bones 💀
-        SutureAfflictions["sawedbones"] = new ItemsAfflictionInfos("sawedbones", 0, infos => {
+        SutureAfflictions["sawedbones"] = new ItemsAfflictionInfos("sawedbones", 0, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 95);
         });
 
-        SutureAfflictions["drilledbones"] = new ItemsAfflictionInfos("drilledbones", 0, infos => {
+        SutureAfflictions["drilledbones"] = new ItemsAfflictionInfos("drilledbones", 0, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 95);
         });
 
         // Organs
-        SutureAfflictions["liverswap"] = new ItemsAfflictionInfos("liverswap", 0, infos => {
+        SutureAfflictions["liverswap"] = new ItemsAfflictionInfos("liverswap", 0, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 95);
         });
 
-        SutureAfflictions["heartswap"] = new ItemsAfflictionInfos("heartswap", 0, infos => {
+        SutureAfflictions["heartswap"] = new ItemsAfflictionInfos("heartswap", 0, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 95);
         });
 
-        SutureAfflictions["lungswap"] = new ItemsAfflictionInfos("lungswap", 0, infos => {
+        SutureAfflictions["lungswap"] = new ItemsAfflictionInfos("lungswap", 0, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 95);
         });
 
-        SutureAfflictions["kidneyswap"] = new ItemsAfflictionInfos("kidneyswap", 0, infos => {
+        SutureAfflictions["kidneyswap"] = new ItemsAfflictionInfos("kidneyswap", 0, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 95);
         });
 
-        SutureAfflictions["brainswap"] = new ItemsAfflictionInfos("brainswap", 0, infos => {
+        SutureAfflictions["brainswap"] = new ItemsAfflictionInfos("brainswap", 0, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "surgeryincision", infos.targetLimb.type, 95);
         });
 
         // Arterialcuts
 
-        SutureAfflictions["arterialcut"] = new ItemsAfflictionInfos("arterialcut", 3, infos => {
+        SutureAfflictions["arterialcut"] = new ItemsAfflictionInfos("arterialcut", 3, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
-        SutureAfflictions["carotidarterialcut"] = new ItemsAfflictionInfos("carotidarterialcut", 3, infos => {
+        SutureAfflictions["carotidarterialcut"] = new ItemsAfflictionInfos("carotidarterialcut", 3, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
-        SutureAfflictions["aorticrupture"] = new ItemsAfflictionInfos("aorticrupture", 3, infos => {
+        SutureAfflictions["aorticrupture"] = new ItemsAfflictionInfos("aorticrupture", 3, infos =>
+        {
 
             if (NTConfig.Get("NT_HardmodeAorticRupture", false)) return false;
 
@@ -1526,7 +1534,8 @@ public class NTItemsData
 
         // Tamponade
 
-        SutureAfflictions["tamponade"] = new ItemsAfflictionInfos("tamponade", 3, infos => {
+        SutureAfflictions["tamponade"] = new ItemsAfflictionInfos("tamponade", 3, infos =>
+        {
 
             if (!NTConfig.Get("NT_OpenCloseTamponade", false)) return false;
 
@@ -1535,33 +1544,40 @@ public class NTItemsData
 
         // Misc
 
-        SutureAfflictions["tourniqueted"] = new ItemsAfflictionInfos("tourniqueted", 0, infos => {
+        SutureAfflictions["tourniqueted"] = new ItemsAfflictionInfos("tourniqueted", 0, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
-        SutureAfflictions["internalbleeding"] = new ItemsAfflictionInfos("internalbleeding", 3, infos => {
+        SutureAfflictions["internalbleeding"] = new ItemsAfflictionInfos("internalbleeding", 3, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
-        SutureAfflictions["stroke"] = new ItemsAfflictionInfos("stroke", 6, infos => {
+        SutureAfflictions["stroke"] = new ItemsAfflictionInfos("stroke", 6, infos =>
+        {
             return HF.HasAfflictionLimb(infos.target.Human, "retractedskin", infos.targetLimb.type, 99);
         });
 
         // Surgery Related
 
-        SutureAfflictions["clampedbleeding"] = new ItemsAfflictionInfos("clampedbleeding", 0, infos => {
+        SutureAfflictions["clampedbleeding"] = new ItemsAfflictionInfos("clampedbleeding", 0, infos =>
+        {
             return true;
         });
 
-        SutureAfflictions["surgeryincision"] = new ItemsAfflictionInfos("surgeryincision", 0, infos => {
+        SutureAfflictions["surgeryincision"] = new ItemsAfflictionInfos("surgeryincision", 0, infos =>
+        {
             return true;
         });
 
-        SutureAfflictions["retractedskin"] = new ItemsAfflictionInfos("retractedskin", 0, infos => {
+        SutureAfflictions["retractedskin"] = new ItemsAfflictionInfos("retractedskin", 0, infos =>
+        {
             return true;
         });
 
-        SutureAfflictions["caviclean"] = new ItemsAfflictionInfos("caviclean", 0, infos => {
+        SutureAfflictions["caviclean"] = new ItemsAfflictionInfos("caviclean", 0, infos =>
+        {
             return true;
         });
 
@@ -2680,8 +2696,12 @@ public class NTItemsData
             }
         });
 
+        // ============== HOME AND HARBOUR ADDITIONS ==============
+        // Utility Arm
+        loader.Register("utilityarm_wrench", WrenchFunctionality);
     }
 
+    // ============== MISCELLANEOUS ==============
     public static readonly HashSet<string> FixCondition = new()
     {
         "healthscanner",
