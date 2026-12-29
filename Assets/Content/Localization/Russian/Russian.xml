@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <infotexts language="Russian" nowhitespace="false" translatedname="Russian">
+<Override>
 <!-- ================================================= ORIGINAL SKELETON ================================================= -->
 
 <!-- Sample Client Setting --><!--
@@ -1781,4 +1782,5 @@
 <ntconfig.style.reviveexcluded>identifier,identifier</ntconfig.style.reviveexcluded>
 <ntconfig.entrydescription.reviveexcluded>Состояния в этом списке ‖color:gui.red‖не‖end‖ будут удалены при использовании команды Revive.</ntconfig.entrydescription.reviveexcluded>
 
+</Override>
 </infotexts>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <infotexts language="English" nowhitespace="false" translatedname="English">
+<Override>
 <!-- ================================================= ORIGINAL SKELETON ================================================= -->
 
 <!-- Sample Client Setting --><!--
@@ -1787,5 +1788,5 @@ Can give blood to: AB+</entitydescription.ab_positivecard>
 <ntscan.nothing>No afflictions! Good work!</ntscan.nothing>
 
 
-
+</Override>
 </infotexts>

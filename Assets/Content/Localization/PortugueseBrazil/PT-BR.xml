@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <infotexts language="Brazilian Portuguese" nowhitespace="false" translatedname="Português (Brasil)">
+<Override>
 <!-- ================================================= ORIGINAL SKELETON ================================================= -->
 
 <!-- Sample Client Setting --><!--
@@ -1856,4 +1857,5 @@ Faz com que os genes de Matriarca Tubarão-Martelo curem danos aos órgãos do N
 <ntconfig.style.reviveexcluded>identifier,identifier</ntconfig.style.reviveexcluded>
 <ntconfig.entrydescription.reviveexcluded>Condições nesta lista ‖color:gui.red‖não‖end‖ serão removidas ao utilizar o comando Revive.</ntconfig.entrydescription.reviveexcluded>
 
+</Override>
 </infotexts>

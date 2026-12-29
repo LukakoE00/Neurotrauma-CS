@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <infotexts language="Italian" nowhitespace="false" translatedname="Italiano">
+<Override>
 <!-- ================================================= ORIGINAL SKELETON ================================================= -->
 
 <!-- Sample Client Setting --><!--
@@ -1783,4 +1784,5 @@ Può dare sangue a: AB+</entitydescription.ab_positivecard>
 <ntconfig.style.reviveexcluded>identifier,identifier</ntconfig.style.reviveexcluded>
 <ntconfig.entrydescription.reviveexcluded>Afflictions in this list will ‖color:gui.red‖not‖end‖ be removed when using the Revive command.</ntconfig.entrydescription.reviveexcluded>
 
+</Override>
 </infotexts>

@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <infotexts language="Polish" nowhitespace="false" translatedname="Polski">
+<Override>
   <!-- ================================================= ORIGINAL SKELETON ================================================= -->
   <!-- Sample Client Setting -->
   <!--
@@ -1301,6 +1302,8 @@ Może oddać krew dla: AB+</entitydescription.ab_positivecard>
   <ntconfig.entryname.reviveexcluded>Wykluczone dolegliwości przy wskrzeszeniu</ntconfig.entryname.reviveexcluded>
   <ntconfig.style.reviveexcluded>identifier,identifier</ntconfig.style.reviveexcluded>
   <ntconfig.entrydescription.reviveexcluded>Dolegliwości z tej listy ‖color:gui.red‖nie‖end‖ zostaną usunięte po użyciu komendy "Revive"</ntconfig.entrydescription.reviveexcluded>
+
+</Override>
 </infotexts>
 
 <!-- Guest pozdrawia -->
