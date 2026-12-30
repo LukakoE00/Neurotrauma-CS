@@ -382,16 +382,15 @@ public class NTHuman
 
             if (aff.Delay != 0)
             {
-                if (this.AffDelay.TryGetValue(affID, out var delay))
-                {
-                    if (delay != aff.Delay)
-                    {
-                        this.AffDelay[affID] = delay + 1;
-                    }
-                }
-                else
+                if (!this.AffDelay.TryGetValue(affID, out var delay))
                 {
                     this.AffDelay.Add(affID, 1);
+                    continue;
+                }
+
+                if (aff.Delay > delay)
+                {
+                    this.AffDelay[affID] = delay + 1;
                     continue;
                 }
             }
