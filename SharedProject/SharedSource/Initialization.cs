@@ -1,19 +1,17 @@
-using Barotrauma;
-using Barotrauma.Plugins;
-using HarmonyLib;
-using Microsoft.Xna.Framework;
-using Barotrauma.LuaCs.Events;
 using MoonSharp.Interpreter;
 
 namespace Neurotrauma;
 
 public partial class Initialization : IAssemblyPlugin
 {
-    public IConfigService? ConfigService { get; set; }
-    public IEventService? EventService { get; set; }
-    public IPluginManagementService? PluginService { get; set; }
-    public ILoggerService? LoggerService { get; set; }
-    public ILuaScriptManagementService? luaScriptManagementService = LuaCsSetup.Instance.LuaScriptManagementService;
+    public static Initialization Instance { get; private set; } = null!;
+
+    public IConfigService ConfigService { get; set; } = null!;
+    public IEventService EventService { get; set; } = null!;
+    public IPluginManagementService PluginService { get; set; } = null!;
+    public ILoggerService LoggerService { get; set; } = null!;
+    public ILuaScriptManagementService luaScriptManagementService = LuaCsSetup.Instance.LuaScriptManagementService;
+    public IConsoleCommandsService ConsoleCommandsService { get; set; } = null!;
 
     public static NTAfflictions.NTAfflictionsLoader NTAfflLoader = new NTAfflictions.NTAfflictionsLoader(NTInfo.Name);
     public static NTItems.NTItemFunctionLoader NTItemsLoader = new NTItems.NTItemFunctionLoader(NTInfo.Name);
@@ -27,6 +25,8 @@ public partial class Initialization : IAssemblyPlugin
     [MoonSharpHidden]
     public void Initialize()
     {
+        Instance = this;
+
         LuaCompat.RegisterTypes();
 
         PluginService!.TryGetPackageForPlugin<Initialization>(out NeurotraumaContentPackage);
@@ -69,15 +69,13 @@ public partial class Initialization : IAssemblyPlugin
     [MoonSharpHidden]
     public void Dispose()
     {
-#if CLIENT
-        _32xStacksCompatibility.ClientUnregister();
-#endif
         harmony?.UnpatchSelf();
-        DisposeClient();
+        DisposeProjectSpecific();
+
+        Instance = null!;
     }
 
-    partial void DisposeClient();
-    partial void DisposeServer();
+    public partial void DisposeProjectSpecific();
 
     [MoonSharpHidden]
     public void OnLoadCompleted()
@@ -87,7 +85,7 @@ public partial class Initialization : IAssemblyPlugin
         NTConfig.LoadStartupPreset();
 
         // Apply 32x stacks compatability if the package is enabled
-         _32xStacksCompatibility.Register(); 
+        _32xStacksCompatibility.Register();
 
         // Serverside code that ALSO runs in Singleplayer
         if (HF.GameIsMultiplayer())

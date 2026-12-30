@@ -71,7 +71,7 @@ public partial class Initialization
         });
     }
 
-    partial void DisposeServer()
+    public partial void DisposeProjectSpecific()
     {
         LastButtonUsed.Clear();
     }
