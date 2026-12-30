@@ -902,7 +902,7 @@
 <!-- Surgery table -->
 <entityname.operatingtable>Операционный стол</entityname.operatingtable>
 <entitydescription.operatingtable>Портативная версия больничной койки, предназначенная для установки на подводных лодках. Как и больничная койка, он оснащён ‖color:gui.green‖Искусственной вентиляцией‖end‖. Кроме того, он имеет электрические разъёмы, которые могут выводить показатели жизнедеятельности человека. Встроены слоты для размещения ‖color:gui.blue‖Баллона с анальгетиком‖end‖, одного из ‖color:gui.blue‖Фильтров‖end‖ и ‖color:gui.blue‖Холодильного ящика‖end‖. Чтобы использовать ‖color:gui.blue‖Баллон с анальгетиком‖end‖ и ‖color:gui.blue‖Фильтры‖end‖ на пациенте без сознания, его придётся принудительно уложить на стол.</entitydescription.operatingtable>
-<itemmsgmodifytable>[[attack]] Взаимодействовать</itemmsgmodifytable>
+<itemmsgmodifytable>[[use]] Взаимодействовать</itemmsgmodifytable>
 <operatingtabellabel>Улучшения операционного стола</operatingtabellabel>
 
 <!-- /// SIGNALS /// -->
