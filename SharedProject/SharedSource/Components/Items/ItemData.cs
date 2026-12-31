@@ -2507,7 +2507,7 @@ public class NTItemsData
         });
 
         // Diving Knife (Technically Override but similar to shears)
-        loader.Register("divingknife", infos =>
+        void CutBandages(NTItems.ItemUpdateFunctionInfos infos)
         {
             if (HF.HasAffliction(infos.target.Human, "stasis", (float)0.1)) { return; }
 
@@ -2526,7 +2526,11 @@ public class NTItemsData
                 HF.AddAfflictionLimb(infos.target.Human, "lacerations", infos.targetLimb.type, 10, infos.user.Human);
             }
 
-        });
+        }
+
+        loader.Register("divingknife", CutBandages);
+        loader.Register("divingknifehardened", CutBandages);
+        loader.Register("divingknifedementonite", CutBandages);
 
         // Antiseptic Sprayer
         loader.Register("antisepticspray", infos =>
@@ -2699,6 +2703,10 @@ public class NTItemsData
         // ============== HOME AND HARBOUR ADDITIONS ==============
         // Utility Arm
         loader.Register("utilityarm_wrench", WrenchFunctionality);
+
+        // Armblades
+        loader.Register("armblade_blade", CutBandages);
+        loader.Register("armblade_blade_crude", CutBandages);
     }
 
     // ============== MISCELLANEOUS ==============
