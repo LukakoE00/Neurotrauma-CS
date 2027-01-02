@@ -1,0 +1,1793 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Korean" nowhitespace="true" translatedname="한국어">
+<Override>
+<!-- ================================================= ORIGINAL SKELETON ================================================= -->
+
+<!-- Sample Client Setting --><!--
+<MyModName.SampleSettingClient.DisplayName>Sample Client Setting</MyModName.SampleSettingClient.DisplayName>
+<MyModName.SampleSettingClient.DisplayCategory>Sample</MyModName.SampleSettingClient.DisplayCategory>
+<MyModName.SampleSettingClient.Tooltip>Sample tooltip!</MyModName.SampleSettingClient.Tooltip>
+
+--><!-- Sample Server Setting --><!--
+<MyModName.SampleSettingServer.DisplayName>Sample Server Setting</MyModName.SampleSettingServer.DisplayName>
+<MyModName.SampleSettingServer.DisplayCategory>Sample</MyModName.SampleSettingServer.DisplayCategory>
+<MyModName.SampleSettingServer.Tooltip>Sample tooltip!</MyModName.SampleSettingServer.Tooltip>
+
+--><!-- Sample Shared Setting --><!--
+<MyModName.SampleSettingShared.DisplayName>Sample Shared Setting</MyModName.SampleSettingShared.DisplayName>
+<MyModName.SampleSettingShared.DisplayCategory>Sample</MyModName.SampleSettingShared.DisplayCategory>
+<MyModName.SampleSettingShared.Tooltip>Sample tooltip!</MyModName.SampleSettingShared.Tooltip>-->
+
+
+<!-- ================================================= COLOUR CODING ================================================= -->
+<!-- Blue: Used for Items. -->
+<!-- Green: Beneficial; Effect or Affliction. -->
+<!-- Red: Detrimental; Effect or Affliction. -->
+<!-- Orange: Surgical Procedures -->
+
+<!-- ================================================= AFFLICTIONS ================================================= -->
+<!-- TEMPLATE -->
+
+<!-- <afflictionname.organdamage>AfflictionName</afflictionname.organdamage> -->
+<!-- <afflictiondescription.organdamage>AfflictionDescription</afflictiondescription.organdamage> -->
+<!-- <afflictioncauseofdeath.organdamage>CauseOfDeathOther</afflictioncauseofdeath.organdamage> -->
+<!-- <afflictioncauseofdeathself.organdamage>CauseOfDeathSelf</afflictioncauseofdeathself.organdamage> -->
+
+<!-- ================================================= Any Bodypart ================================================= -->
+<!-- Bandaged -->
+<afflictionname.bandaged>붕대 처치</afflictionname.bandaged>
+<afflictiondescription.bandaged>가벼운 ‖color:gui.red‖감염‖end‖을 막고 ‖color:gui.red‖탈구‖end‖와 팔 ‖color:gui.red‖골절‖end‖을 고정하며, 작은 상처가 더 빨리 아물게 합니다. 대신 이동 속도가 약간 ‖color:gui.red‖감소‖end‖합니다.</afflictiondescription.bandaged>
+
+<!-- Dirty Bandage -->
+<afflictionname.bandageddirty>오염된 붕대</afflictionname.bandageddirty>
+<afflictiondescription.bandageddirty>오염된 ‖color:gui.blue‖붕대‖end‖는 벗기거나 새것으로 교체하세요. 그대로 두면 ‖color:gui.red‖감염‖end‖ 위험이 높아집니다. ‖color:gui.red‖탈구‖end‖와 팔 ‖color:gui.red‖골절‖end‖을 고정하는 효과는 유지됩니다.</afflictiondescription.bandageddirty>
+
+<!-- Iced -->
+<afflictionname.iced>냉찜질 중</afflictionname.iced>
+<afflictiondescription.iced>‖color:gui.blue‖젤 냉각 팩‖end‖을 대면 ‖color:gui.red‖둔력 외상‖end‖이 훨씬 빨리 낫고 ‖color:gui.red‖내출혈‖end‖이 서서히 멎습니다. 대신 이동 속도가 약간 ‖color:gui.red‖느려지고‖end‖ ‖color:gui.red‖감염‖end‖이 악화됩니다.</afflictiondescription.iced>
+
+<!-- Ointmented -->
+<afflictionname.ointmented>항생제 연고</afflictionname.ointmented>
+<afflictiondescription.ointmented>항생제 연고가 상처를 깨끗하게 유지해 ‖color:gui.red‖감염‖end‖ 위험이 크게 줄어듭니다.</afflictiondescription.ointmented>
+
+<!-- Infected Wound-->
+<afflictionname.infectedwound>감염된 상처</afflictionname.infectedwound>
+
+<!-- Foreign Body -->
+<afflictionname.foreignbody>이물질</afflictionname.foreignbody>
+
+<!-- First-Degree Burn -->
+<afflictionname.firstdegreeburn>1도 화상</afflictionname.firstdegreeburn>
+<afflictiondescription.firstdegreeburn>피부가 붉어지고 만지면 아픕니다. 화상이 심하면 ‖color:gui.red‖감염‖end‖될 수 있습니다. 필요하면 ‖color:gui.blue‖붕대‖end‖, ‖color:gui.blue‖항생 접착제‖end‖ 또는 ‖color:gui.blue‖항생제 연고‖end‖로 치료하세요.</afflictiondescription.firstdegreeburn>
+
+<!-- Second-Degree Burn-->
+<afflictionname.seconddegreeburn>2도 화상</afflictionname.seconddegreeburn>
+<afflictiondescription.seconddegreeburn>환부 곳곳에 통증이 심한 물집이 잡혔습니다. ‖color:gui.red‖감염‖end‖되기 쉬우며, 감염이 ‖color:gui.red‖패혈증‖end‖으로 이어지면 생명이 위태로울 수 있습니다. ‖color:gui.blue‖붕대‖end‖, ‖color:gui.blue‖항생 접착제‖end‖ 또는 ‖color:gui.blue‖항생제 연고‖end‖로 치료하세요.</afflictiondescription.seconddegreeburn>
+
+<!-- Third-Degree Burn-->
+<afflictionname.thirddegreeburn>3도 화상</afflictionname.thirddegreeburn>
+<afflictiondescription.thirddegreeburn>피부가 가죽처럼 뻣뻣해지고 감각이 완전히 사라졌습니다. 거의 즉시 ‖color:gui.red‖감염‖end‖되므로 ‖color:gui.red‖패혈증‖end‖도 빠르게 진행됩니다. ‖color:gui.blue‖항생 접착제‖end‖를 쓰면 가장 빨리 치료할 수 있습니다. ‖color:gui.orange‖절개 후 봉합‖end‖하기 전에 ‖color:gui.blue‖플라스틱 피복제‖end‖로 피부 전체를 대체할 수도 있습니다.</afflictiondescription.thirddegreeburn>
+
+<!-- ================================================= Blood ================================================= -->
+
+<!-- Blood Pressure -->
+<afflictionname.bloodpressure>혈압</afflictionname.bloodpressure>
+
+<!-- Hypoxemia -->
+<afflictionname.hypoxemia>저산소혈증</afflictionname.hypoxemia>
+
+<!-- Alkalosis -->
+<afflictionname.alkalosis>알칼리증</afflictionname.alkalosis>
+
+<!-- Acidosis -->
+<afflictionname.acidosis>산증</afflictionname.acidosis>
+
+<!-- Sepsis -->
+<afflictionname.sepsis>패혈증</afflictionname.sepsis>
+
+<!-- Immunity -->
+<afflictionname.immunity>면역력</afflictionname.immunity>
+
+<!-- Hemotransfusion Shock -->
+<afflictionname.hemotransfusionshock>수혈 쇼크</afflictionname.hemotransfusionshock>
+
+<!-- ================================================= Bones ================================================= -->
+
+<!-- Bone Damage-->
+<afflictionname.bonedamage>골 손상</afflictionname.bonedamage>
+
+<!-- Bone Death -->
+<afflictionname.bonedeath>골괴사</afflictionname.bonedeath>
+
+<!-- Stimulated Bone Growth -->
+<afflictionname.stimulatedbonegrowth>골 재생 촉진</afflictionname.stimulatedbonegrowth>
+<afflictiondescription.stimulatedbonegrowth>뼈가 더 빨리 자랍니다. ‖color:gui.red‖골괴사‖end‖를 치료하려면 모든 신체 부위에 골 재생 촉진 효과가 있어야 합니다.</afflictiondescription.stimulatedbonegrowth>
+
+<!-- Fractured Extremity -->
+<afflictionname.fracturedextremity>사지 골절</afflictionname.fracturedextremity>
+<afflictiondescription.fracturedextremity>골절된 부위에 ‖color:gui.blue‖석고 붕대‖end‖를 감거나 수술로 뼈를 고정할 때까지 ‖color:gui.red‖통증‖end‖이 계속됩니다.</afflictiondescription.fracturedextremity>
+
+<!-- Dislocation -->
+<afflictionname.dislocation>탈구</afflictionname.dislocation>
+<afflictiondescription.dislocation>관절이 어긋나 ‖color:gui.red‖통증‖end‖이 생기고 움직이기 어렵습니다. ‖color:gui.blue‖붕대‖end‖를 감으면 일시적으로 팔다리를 쓸 수 있습니다. 어긋난 뼈를 제자리에 맞추려면 ‖color:gui.blue‖렌치‖end‖를 사용하세요.</afflictiondescription.dislocation>
+
+<!-- Fractured Ribs -->
+<afflictionname.fracturedribs>늑골 골절</afflictionname.fracturedribs>
+<afflictiondescription.fracturedribs>갈비뼈가 부러졌습니다. 몸통에 ‖color:gui.green‖붕대를 감아‖end‖ 고정하지 않으면 ‖color:gui.red‖기흉‖end‖이 생길 수 있습니다. 골절을 치료하려면 ‖color:gui.orange‖골접합술‖end‖이 필요합니다.</afflictiondescription.fracturedribs>
+
+<!-- Fractured Skull -->
+<afflictionname.fracturedskull>두개골 골절</afflictionname.fracturedskull>
+<afflictiondescription.fracturedskull>두개골이 골절되어 ‖color:gui.red‖신경외상‖end‖ 수치가 저절로 낮아지지 않습니다. ‖color:gui.orange‖골접합술‖end‖로 치료해야 합니다.</afflictiondescription.fracturedskull>
+
+<!-- Fractured Neck -->
+<afflictionname.fracturedneck>경추 골절</afflictionname.fracturedneck>
+<afflictiondescription.fracturedneck>목뼈가 부러졌습니다. ‖color:gui.green‖붕대로 고정‖end‖하지 않으면 ‖color:gui.red‖척수 손상‖end‖이 발생합니다. ‖color:gui.orange‖골접합술‖end‖로 치료해야 합니다.</afflictiondescription.fracturedneck>
+
+<!-- ================================================= Brain ================================================= -->
+
+<!-- Stroke -->
+<afflictionname.stroke>뇌졸중</afflictionname.stroke>
+
+<!-- Seizure -->
+<afflictionname.seizure>발작</afflictionname.seizure>
+<afflictiondescription.seizure>환자가 전신 발작을 일으키고 있습니다. 주된 원인은 심한 ‖color:gui.red‖산증‖end‖, ‖color:gui.red‖알칼리증‖end‖, ‖color:gui.red‖뇌졸중‖end‖, ‖color:gui.red‖아편 남용‖end‖ 또는 ‖color:gui.red‖방사능증‖end‖입니다.</afflictiondescription.seizure>
+
+<!-- Coma -->
+<afflictionname.coma>혼수상태</afflictionname.coma>
+
+<!-- Neurotrauma -->
+<afflictionname.neurotrauma>신경외상</afflictionname.neurotrauma>
+<afflictioncauseofdeath.neurotrauma>신경외상으로 인한 사망</afflictioncauseofdeath.neurotrauma>
+<afflictioncauseofdeathself.neurotrauma>신경외상으로 사망했습니다.</afflictioncauseofdeathself.neurotrauma>
+
+<!-- Brain Removed -->
+<afflictionname.brainremoved>뇌 적출</afflictionname.brainremoved>
+<afflictiondescription.brainremoved>수술로 뇌를 적출했습니다.</afflictiondescription.brainremoved>
+<afflictioncauseofdeath.brainremoved>뇌가 없어 사망함</afflictioncauseofdeath.brainremoved>
+<afflictioncauseofdeathself.brainremoved>뇌가 적출되었습니다.</afflictioncauseofdeathself.brainremoved>
+
+<!-- Brain Swap -->
+<afflictionname.brainswap>뇌 교체 중</afflictionname.brainswap>
+<afflictiondescription.brainswap>새 뇌를 이식하기 위한 사전 수술을 마쳤습니다.</afflictiondescription.brainswap>
+<afflictioncauseofdeath.brainswap>뇌가 없어 사망함</afflictioncauseofdeath.brainswap>
+<afflictioncauseofdeathself.brainswap>뇌를 교체하는 중이었습니다.</afflictioncauseofdeathself.brainswap>
+
+<!-- ================================================= Extremities ================================================= -->
+
+<!-- Plaster Cast -->
+<afflictionname.plastercast>석고 붕대</afflictionname.plastercast>
+<afflictiondescription.plastercast>석고 붕대를 감으면 팔다리 ‖color:gui.red‖골절‖end‖이 서서히 낫지만 이동 속도가 ‖color:gui.red‖느려집니다‖end‖. ‖color:gui.blue‖외상용 가위‖end‖로 제거할 수 있습니다.</afflictiondescription.plastercast>
+
+<!-- Tourniqueted -->
+<afflictionname.tourniqueted>지혈대 착용 중</afflictionname.tourniqueted>
+<afflictiondescription.tourniqueted>동맥 ‖color:gui.red‖출혈‖end‖은 멎었지만 해당 부위로 가는 혈류가 크게 줄었습니다. 제때 지혈대를 풀지 않으면 ‖color:gui.red‖괴저‖end‖가 발생합니다.</afflictiondescription.tourniqueted>
+
+<!-- Arterial Bleeding -->
+<afflictionname.arterialcut>동맥 출혈</afflictionname.arterialcut>
+<afflictiondescription.arterialcut>동맥이 손상되어 ‖color:gui.red‖실혈‖end‖이 심합니다. 즉시 ‖color:gui.blue‖지혈대‖end‖를 감으세요!</afflictiondescription.arterialcut>
+
+<!-- Gangrene -->
+<afflictionname.gangrene>괴저</afflictionname.gangrene>
+<afflictiondescription.gangrene>팔다리가 쪼그라들고 검게 변했습니다. 괴저가 15%를 넘으면 이 부위는 더 이상 살릴 수 없어 ‖color:gui.red‖반드시‖end‖ ‖color:gui.orange‖절단‖end‖해야 합니다.</afflictiondescription.gangrene>
+
+<!-- ================================================= Functionality ================================================= -->
+
+<!-- Luabotomy -->
+<afflictionname.luabotomy>Lua 미실행</afflictionname.luabotomy>
+<afflictiondescription.luabotomy>Lua가 실행되지 않아 Neurotrauma와 Lua가 필요한 다른 모드가 작동하지 않습니다. 각 모드의 창작마당 페이지를 확인하세요.</afflictiondescription.luabotomy>
+
+<!-- Mod Conflict -->
+<afflictionname.modconflict>모드 충돌</afflictionname.modconflict>
+<afflictiondescription.modconflict>다른 모드가 Neurotrauma의 일부 항목을 덮어써서 기능이 제대로 작동하지 않을 수 있습니다. 모드 불러오기 순서를 조정하세요.</afflictiondescription.modconflict>
+
+<!-- Traumatic Shock Immunity -->
+<afflictionname.tshocktimeout>외상성 쇼크 면역</afflictionname.tshocktimeout>
+<afflictiondescription.tshocktimeout>환자를 한동안 돌보지 않았습니다. 당분간 환자는 몸이 절개된 사실을 알아차리지 못합니다.</afflictiondescription.tshocktimeout>
+
+<!-- ================================================= Head ================================================= -->
+
+<!-- Spinal Cord Injury -->
+<afflictionname.spinalcordinjury>척수 손상</afflictionname.spinalcordinjury>
+<afflictiondescription.spinalcordinjury>‖color:gui.red‖경추 골절‖end‖로 척수가 손상되어 ‖color:gui.red‖온몸이 마비‖end‖됐습니다. ‖color:gui.green‖통증은 느끼지 못하지만‖end‖ ‖color:gui.red‖의식을 잃지는 않습니다‖end‖. ‖color:gui.blue‖척수 임플란트‖end‖를 삽입하는 수술이 필요합니다.</afflictiondescription.spinalcordinjury>
+<afflictioncauseofdeath.spinalcordinjury>마비로 사망</afflictioncauseofdeath.spinalcordinjury>
+<afflictioncauseofdeathself.spinalcordinjury>마비로 인해 사망했습니다.</afflictioncauseofdeathself.spinalcordinjury>
+
+<!-- Carotid Artery Bleeding -->
+<afflictionname.carotidarterialcut>경동맥 출혈</afflictionname.carotidarterialcut>
+<afflictiondescription.carotidarterialcut>경동맥이 손상되어 ‖color:gui.red‖실혈‖end‖이 심합니다. 목에는 지혈대를 쓸 수 없으므로 수술로 지혈해야 합니다!</afflictiondescription.carotidarterialcut>
+
+<!-- ================================================= Heart ================================================= -->
+
+<!-- Increased Heartrate -->
+<afflictionname.increasedheartrate>심박수 증가</afflictionname.increasedheartrate>
+<afflictiondescription.increasedheartrate>심박수가 비정상적으로 높습니다. 수치가 계속 오르면 치명적일 수 있는 ‖color:gui.red‖심실세동‖end‖이 진행 중입니다. 주된 원인은 ‖color:gui.red‖저혈압‖end‖ 또는 ‖color:gui.red‖저산소혈증‖end‖입니다.</afflictiondescription.increasedheartrate>
+
+<!-- Irregular heartbeat -->
+<afflictionname.fibrillation>부정맥</afflictionname.fibrillation>
+<afflictiondescription.fibrillation>심장이 불규칙하게 뜁니다. 생명을 위협하는 ‖color:gui.red‖심실세동‖end‖의 징후일 수 있습니다. 주된 원인은 ‖color:gui.red‖저혈압‖end‖ 또는 ‖color:gui.red‖저산소혈증‖end‖입니다.</afflictiondescription.fibrillation>
+
+<!-- Increased Heartrate -->
+<afflictionname.cardiacarrest>심정지</afflictionname.cardiacarrest>
+<afflictiondescription.cardiacarrest>심장이 멎어 ‖color:gui.red‖혈압‖end‖이 정상으로 돌아오지 않습니다. 치료하지 않으면 ‖color:gui.red‖혼수상태‖end‖에 빠집니다. ‖color:gui.red‖심실세동‖end‖이 진행되거나 ‖color:gui.red‖저산소혈증‖end‖이 생기면 심장이 멎을 수 있습니다. ‖color:gui.blue‖제세동기‖end‖, ‖color:gui.blue‖아드레날린‖end‖ 또는 ‖color:gui.blue‖오토펄스‖end‖로 심장을 다시 뛰게 해야 합니다.</afflictiondescription.cardiacarrest>
+
+<!-- Cardiac tamponade -->
+<afflictionname.tamponade>심장압전</afflictionname.tamponade>
+
+<!-- Heart attack -->
+<afflictionname.heartattack>심근경색</afflictionname.heartattack>
+
+<!-- Heart damage -->
+<afflictionname.heartdamage>심장 손상</afflictionname.heartdamage>
+
+<!-- Heart failure -->
+<afflictionname.heartfailure>심부전</afflictionname.heartfailure>
+
+<!-- Heart Removed -->
+<afflictionname.heartremoved>심장 적출</afflictionname.heartremoved>
+<afflictiondescription.heartremoved>수술로 심장을 적출했습니다.</afflictiondescription.heartremoved>
+<afflictioncauseofdeath.heartremoved>심장이 없어 사망함</afflictioncauseofdeath.heartremoved>
+<afflictioncauseofdeathself.heartremoved>심장이 적출되었습니다.</afflictioncauseofdeathself.heartremoved>
+
+<!-- Heart Swap -->
+<afflictionname.heartswap>심장 교체 중</afflictionname.heartswap>
+<afflictiondescription.heartswap>새 심장을 이식하기 위한 사전 수술을 마쳤습니다.</afflictiondescription.heartswap>
+<afflictioncauseofdeath.heartswap>심장이 없어 사망함</afflictioncauseofdeath.heartswap>
+<afflictioncauseofdeathself.heartswap>심장을 교체하는 중이었습니다.</afflictioncauseofdeathself.heartswap>
+
+<!-- ================================================= Item Derived ================================================= -->
+
+<!-- Skin Ointment -->
+<afflictionname.skinointmented>재생 연고</afflictionname.skinointmented>
+<afflictiondescription.skinointmented>재생 연고가 화상과 둔력 외상의 회복을 앞당깁니다.</afflictiondescription.skinointmented>
+
+<!-- Needle -->
+<afflictionname.needlec>바늘</afflictionname.needlec>
+<afflictiondescription.needlec>가슴에 삽입한 바늘의 공기 밸브가 ‖color:gui.red‖기흉‖end‖ 악화를 막습니다. 건강한 환자에게 쓰면 오히려 ‖color:gui.red‖기흉‖end‖이 생깁니다. 치료하려면 ‖color:gui.orange‖절개 후 봉합‖end‖하기 전에 ‖color:gui.blue‖배액관‖end‖을 사용하세요.</afflictiondescription.needlec>
+
+<!-- Analgesia -->
+<afflictionname.analgesia>진통 효과</afflictionname.analgesia>
+<afflictiondescription.analgesia>진통 효과는 일부 증상을 억제하고 수술을 가능하게 합니다. 수치가 높으면 ‖color:gui.green‖피해 저항과 기절 내성‖end‖이 높아지고 조준이 안정됩니다.</afflictiondescription.analgesia>
+
+<!-- Anesthesia -->
+<afflictionname.anesthesia>마취</afflictionname.anesthesia>
+<afflictiondescription.anesthesia>약물로 ‖color:gui.red‖의식을 잃은‖end‖ 것으로 보입니다. 안전하게 수술할 수 있습니다.</afflictiondescription.anesthesia>
+
+<!-- Adrenaline -->
+<afflictionname.afadrenaline>아드레날린</afflictionname.afadrenaline>
+
+<!-- Anti-clot -->
+<afflictionname.afstreptokinase>혈전 억제</afflictionname.afstreptokinase>
+
+<!-- Thiamine -->
+<afflictionname.afthiamine>티아민</afflictionname.afthiamine>
+
+<!-- Blood pressure reducers -->
+<afflictionname.afpressuredrug>혈압 강하제</afflictionname.afpressuredrug>
+
+<!-- Saline -->
+<afflictionname.afsaline>식염수</afflictionname.afsaline>
+
+<!-- Ringer's solution -->
+<afflictionname.afringerssolution>링거액</afflictionname.afringerssolution>
+
+<!-- Mannitol -->
+<afflictionname.afmannitol>만니톨</afflictionname.afmannitol>
+
+<!-- Antibiotics -->
+<afflictionname.afantibiotics>항생제</afflictionname.afantibiotics>
+
+<!-- Anaesthetics -->
+<afflictionname.afanaesthetic>마취제</afflictionname.afanaesthetic>
+
+<!-- Opioids -->
+<afflictionname.afopioid>오피오이드</afflictionname.afopioid>
+
+<!-- Immunosuppressants -->
+<afflictionname.afimmunosuppressant>면역 억제제</afflictionname.afimmunosuppressant>
+
+<!-- Laying down on a Surgery Table -->
+<afflictionname.laytable>누워 있음</afflictionname.laytable>
+<afflictiondescription.laytable>휴식을 취하는 동안 더 많은 상태 이상이 회복됩니다.</afflictiondescription.laytable>
+
+<!-- ================================================= Kidneys ================================================= -->
+
+<!-- Kidney Damage -->
+<afflictionname.kidneydamage>신장 손상</afflictionname.kidneydamage>
+
+<!-- Kidneys Removed -->
+<afflictionname.kidneyremoved>신장 적출</afflictionname.kidneyremoved>
+<afflictiondescription.kidneyremoved>수술로 신장을 적출했습니다.</afflictiondescription.kidneyremoved>
+
+<!-- Replacing Kidneys -->
+<afflictionname.kidneyswap>신장 교체 중</afflictionname.kidneyswap>
+<afflictiondescription.kidneyswap>새 신장을 이식하기 위한 사전 수술을 마쳤습니다.</afflictiondescription.kidneyswap>
+
+<!-- ================================================= Liver ================================================= -->
+
+<!-- Liver Damage -->
+<afflictionname.liverdamage>간 손상</afflictionname.liverdamage>
+
+<!-- Liver Removed -->
+<afflictionname.liverremoved>간 적출</afflictionname.liverremoved>
+<afflictiondescription.liverremoved>수술로 간을 적출했습니다.</afflictiondescription.liverremoved>
+
+<!-- Replacing Liver -->
+<afflictionname.liverswap>간 교체 중</afflictionname.liverswap>
+<afflictiondescription.liverswap>새 간을 이식하기 위한 사전 수술을 마쳤습니다.</afflictiondescription.liverswap>
+
+<!-- ================================================= Lungs ================================================= -->
+
+<!-- Respiratory Arrest -->
+<afflictionname.respiratoryarrest>호흡 정지</afflictionname.respiratoryarrest>
+<afflictiondescription.respiratoryarrest>호흡이 멎어 혈액에 산소가 공급되지 않는 위급한 상태입니다. 주된 원인은 ‖color:gui.red‖저산소혈증‖end‖, ‖color:gui.red‖신경외상‖end‖ 또는 ‖color:gui.red‖아편 남용‖end‖입니다. ‖color:gui.blue‖수술대‖end‖의 ‖color:gui.green‖인공호흡‖end‖ 기능으로 영향을 완화할 수 있습니다.</afflictiondescription.respiratoryarrest>
+
+<!-- Hyperventilation -->
+<afflictionname.hyperventilation>과호흡</afflictionname.hyperventilation>
+<afflictiondescription.hyperventilation>호흡이 지나치게 빠릅니다. ‖color:gui.red‖알칼리증‖end‖ 수치가 서서히 오르지만 생명을 위협할 정도는 아닙니다. 주된 원인은 ‖color:gui.red‖저혈압‖end‖, ‖color:gui.red‖저산소혈증‖end‖ 또는 ‖color:gui.red‖기흉‖end‖입니다.</afflictiondescription.hyperventilation>
+
+<!-- Hypoventilation -->
+<afflictionname.hypoventilation>저환기</afflictionname.hypoventilation>
+<afflictiondescription.hypoventilation>호흡이 지나치게 느립니다. ‖color:gui.red‖산증‖end‖ 수치가 계속 오르면 생명이 위험해지며, ‖color:gui.blue‖수술대‖end‖의 ‖color:gui.green‖인공호흡‖end‖ 기능으로 이를 막을 수 있습니다. 저환기의 주된 원인은 ‖color:gui.green‖진통 효과‖end‖입니다. ‖color:gui.red‖산증‖end‖이 심해지면 ‖color:gui.red‖심실세동‖end‖이 발생합니다.</afflictiondescription.hypoventilation>
+
+<!-- Shortness of Breath -->
+<afflictionname.shortnessofbreath>호흡 곤란</afflictionname.shortnessofbreath>
+<afflictiondescription.shortnessofbreath>환자의 호흡이 거칠고 얕습니다. 주된 원인은 ‖color:gui.red‖심장압전‖end‖, ‖color:gui.red‖기흉‖end‖ 또는 ‖color:gui.red‖저산소혈증‖end‖입니다.</afflictiondescription.shortnessofbreath>
+
+<!-- Pneumothorax -->
+<afflictionname.pneumothorax>기흉</afflictionname.pneumothorax>
+
+<!-- Lung Damage -->
+<afflictionname.lungdamage>폐 손상</afflictionname.lungdamage>
+
+<!-- Lungs Removed -->
+<afflictionname.lungremoved>폐 적출</afflictionname.lungremoved>
+<afflictiondescription.lungremoved>수술로 폐를 적출했습니다.</afflictiondescription.lungremoved>
+<afflictioncauseofdeath.lungswap>폐가 없어 사망함</afflictioncauseofdeath.lungswap>
+<afflictioncauseofdeathself.lungswap>폐가 적출되었습니다.</afflictioncauseofdeathself.lungswap>
+
+<!-- Lungs Swap-->
+<afflictionname.lungswap>폐 교체 중</afflictionname.lungswap>
+<afflictiondescription.lungswap>새 폐를 이식하기 위한 사전 수술을 마쳤습니다.</afflictiondescription.lungswap>
+<afflictioncauseofdeath.lungswap>폐가 없어 사망함</afflictioncauseofdeath.lungswap>
+<afflictioncauseofdeathself.lungswap>폐를 교체하는 중이었습니다.</afflictioncauseofdeathself.lungswap>
+
+<!-- ================================================= Surgical ================================================= -->
+
+<!-- Surgery Incision -->
+<afflictionname.surgeryincision>수술 절개</afflictionname.surgeryincision>
+<afflictiondescription.surgeryincision>‖color:gui.blue‖메스‖end‖로 피부를 절개했습니다.</afflictiondescription.surgeryincision>
+
+<!-- Clamped Bleeding -->
+<afflictionname.clampedbleeding>혈관 고정</afflictionname.clampedbleeding>
+<afflictiondescription.clampedbleeding>‖color:gui.blue‖지혈 겸자‖end‖로 절개 부위의 출혈을 멈췄습니다.</afflictiondescription.clampedbleeding>
+
+<!-- Retracted Skin-->
+<afflictionname.retractedskin>피부 견인</afflictionname.retractedskin>
+<afflictiondescription.retractedskin>‖color:gui.blue‖피부 견인기‖end‖로 절개 부위를 벌려 놓았습니다.</afflictiondescription.retractedskin>
+
+<!-- Drilled Bones -->
+<afflictionname.drilledbones>뼈 천공</afflictionname.drilledbones>
+<afflictiondescription.drilledbones>정형외과 수술을 위해 ‖color:gui.blue‖수술용 드릴‖end‖로 뼈에 구멍을 뚫었습니다.</afflictiondescription.drilledbones>
+
+<!-- Stitched Incision -->
+<afflictionname.suturedi>절개 부위 봉합</afflictionname.suturedi>
+<afflictiondescription.suturedi>‖color:gui.blue‖봉합사‖end‖로 절개 부위를 꿰맸습니다.</afflictiondescription.suturedi>
+
+<!-- Bones Sawed-->
+<afflictionname.sawedbones>뼈 절단 완료</afflictionname.sawedbones>
+<afflictiondescription.sawedbones>‖color:gui.blue‖수술용 톱‖end‖으로 뼈를 잘랐습니다.</afflictiondescription.sawedbones>
+
+<!-- Ballooned Aorta -->
+<afflictionname.balloonedaorta>대동맥 풍선 차단</afflictionname.balloonedaorta>
+<afflictiondescription.balloonedaorta>대동맥 출혈은 멎었지만 팔다리와 장기로 가는 혈류가 차단됐습니다.</afflictiondescription.balloonedaorta>
+
+<!-- Stitched Wound -->
+<afflictionname.suturedw>봉합된 상처</afflictionname.suturedw>
+<afflictiondescription.suturedw>‖color:gui.blue‖봉합사‖end‖로 상처를 꿰맸습니다.</afflictiondescription.suturedw>
+
+<!-- Traumatic Shock -->
+<afflictionname.traumaticshock>외상성 쇼크</afflictionname.traumaticshock>
+<afflictiondescription.traumaticshock>주로 안전한 수술 조건을 갖추지 못했을 때 발생하며, 생명을 위협하는 ‖color:gui.red‖저혈압‖end‖을 일으킬 수 있습니다. 환자가 ‖color:gui.green‖진통 효과‖end‖를 받으면서 ‖color:gui.blue‖침대‖end‖ 근처에 있거나, ‖color:gui.red‖의식을 잃은‖end‖ 상태라면 안전하게 수술할 수 있습니다.</afflictiondescription.traumaticshock>
+
+<!-- Cavity Cleaning -->
+<afflictionname.caviclean>복강 세척 중</afflictionname.caviclean>
+<afflictiondescription.caviclean>감염을 없애기 위해 압력을 가한 식염수로 복강을 씻어 내고 있습니다.</afflictiondescription.caviclean>
+
+<!-- ================================================= Symptoms ================================================= -->
+
+<!-- Cough -->
+<afflictionname.cough>기침</afflictionname.cough>
+<afflictiondescription.cough>환자가 주기적으로 기침합니다. 주된 원인은 ‖color:gui.red‖심장압전‖end‖, ‖color:gui.red‖폐 손상‖end‖ 또는 ‖color:gui.red‖심장 손상‖end‖입니다.</afflictiondescription.cough>
+
+<!-- Pale Skin -->
+<afflictionname.paleskin>창백한 피부</afflictionname.paleskin>
+<afflictiondescription.paleskin>피부가 창백합니다. 주된 원인은 ‖color:gui.red‖저산소혈증‖end‖ 또는 ‖color:gui.red‖실혈‖end‖입니다.</afflictiondescription.paleskin>
+
+<!-- Lightheadedness -->
+<afflictionname.lightheadedness>어지럼증</afflictionname.lightheadedness>
+<afflictiondescription.lightheadedness>환자가 어지러워합니다. 주된 원인은 ‖color:gui.red‖저혈압‖end‖입니다.</afflictiondescription.lightheadedness>
+
+<!-- Blurred Vision -->
+<afflictionname.blurredvision>흐릿한 시야</afflictionname.blurredvision>
+<afflictiondescription.blurredvision>환자의 시야가 흐릿합니다. 주된 원인은 ‖color:gui.red‖저혈압‖end‖ 또는 ‖color:gui.red‖뇌진탕‖end‖입니다.</afflictiondescription.blurredvision>
+
+<!-- Confusion -->
+<afflictionname.confusion>혼란</afflictionname.confusion>
+<afflictiondescription.confusion>환자가 방향 감각을 잃고 혼란스러워합니다. 주된 원인은 ‖color:gui.red‖저산소혈증‖end‖, ‖color:gui.red‖산증‖end‖ 또는 ‖color:gui.red‖뇌진탕‖end‖입니다.</afflictiondescription.confusion>
+
+<!-- Headache -->
+<afflictionname.headache>두통</afflictionname.headache>
+<afflictiondescription.headache>환자가 두통을 호소합니다. 주된 원인은 ‖color:gui.red‖저산소혈증‖end‖, ‖color:gui.red‖두개골 골절‖end‖, ‖color:gui.red‖산증‖end‖, ‖color:gui.red‖뇌진탕‖end‖ 또는 ‖color:gui.red‖뇌졸중‖end‖입니다.</afflictiondescription.headache>
+
+<!-- Leg Swelling -->
+<afflictionname.legswelling>다리 부종</afflictionname.legswelling>
+<afflictiondescription.legswelling>환자의 다리가 부었습니다. 주된 원인은 ‖color:gui.red‖간 손상‖end‖, ‖color:gui.red‖신장 손상‖end‖ 또는 심한 ‖color:gui.red‖심장 손상‖end‖입니다.</afflictiondescription.legswelling>
+
+<!-- Weakness -->
+<afflictionname.weakness>무력감</afflictionname.weakness>
+<afflictiondescription.weakness>팔다리에 힘이 빠집니다. 주된 원인은 ‖color:gui.red‖심장압전‖end‖, ‖color:gui.red‖실혈‖end‖ 또는 ‖color:gui.red‖산증‖end‖입니다.</afflictiondescription.weakness>
+
+<!-- Wheezing -->
+<afflictionname.wheezing>천명음</afflictionname.wheezing>
+<afflictiondescription.wheezing>숨을 쉴 때 쌕쌕거리는 소리가 납니다. 주된 원인은 ‖color:gui.red‖수혈 쇼크‖end‖입니다.</afflictiondescription.wheezing>
+
+<!-- Vomiting -->
+<afflictionname.vomiting>구토</afflictionname.vomiting>
+<afflictiondescription.vomiting>환자가 주기적으로 구토합니다. 주된 원인은 ‖color:gui.red‖신장 손상‖end‖, 음주 또는 ‖color:gui.red‖수혈 쇼크‖end‖입니다. 구토는 ‖color:gui.red‖알칼리증‖end‖을 일으킵니다.</afflictiondescription.vomiting>
+<afflictioncauseofdeath.vomiting>구토물로 인한 질식사</afflictioncauseofdeath.vomiting>
+<afflictioncauseofdeathself.vomiting>자신의 구토물에 기도가 막혀 사망했습니다.</afflictioncauseofdeathself.vomiting>
+
+<!-- Vomiting Blood -->
+<afflictionname.vomitingblood>토혈</afflictionname.vomitingblood>
+<afflictiondescription.vomitingblood>환자가 주기적으로 피를 토합니다. 주된 원인은 심한 ‖color:gui.red‖내출혈‖end‖ 또는 ‖color:gui.red‖간 손상‖end‖입니다.</afflictiondescription.vomitingblood>
+
+<!-- Fever -->
+<afflictionname.fever>발열</afflictionname.fever>
+<afflictiondescription.fever>환자의 체온이 올랐습니다. 주된 원인은 ‖color:gui.red‖패혈증‖end‖ 또는 ‖color:gui.red‖복강 감염‖end‖입니다.</afflictiondescription.fever>
+
+<!-- Abdominal Discomfort -->
+<afflictionname.abdominaldiscomfort>복부 불편감</afflictionname.abdominaldiscomfort>
+<afflictiondescription.abdominaldiscomfort>환자가 복부에 불편함을 느낍니다. 주된 원인은 ‖color:gui.red‖간 손상‖end‖입니다.</afflictiondescription.abdominaldiscomfort>
+
+<!-- Bloating -->
+<afflictionname.bloating>복부 팽만</afflictionname.bloating>
+<afflictiondescription.bloating>환자의 배가 부풀어 올랐습니다. 주된 원인은 ‖color:gui.red‖간 손상‖end‖입니다.</afflictiondescription.bloating>
+
+<!-- Jaundice -->
+<afflictionname.jaundice>황달</afflictionname.jaundice>
+<afflictiondescription.jaundice>환자의 피부가 누렇게 변했습니다. 주된 원인은 심한 ‖color:gui.red‖간 손상‖end‖입니다.</afflictiondescription.jaundice>
+
+<!-- Sweating -->
+<afflictionname.sweating>발한</afflictionname.sweating>
+<afflictiondescription.sweating>땀이 비 오듯 쏟아집니다. 주된 원인은 ‖color:gui.red‖심근경색‖end‖ 또는 ‖color:gui.red‖약물 금단 증상‖end‖입니다.</afflictiondescription.sweating>
+
+<!-- Palpitations -->
+<afflictionname.palpitations>심계항진</afflictionname.palpitations>
+<afflictiondescription.palpitations>심장이 두근거립니다. 주된 원인은 ‖color:gui.red‖알칼리증‖end‖입니다.</afflictiondescription.palpitations>
+
+<!-- Unconsciousness -->
+<afflictionname.unconsciousness>의식 상실</afflictionname.unconsciousness>
+<afflictiondescription.unconsciousness>환자가 의식을 잃었습니다. 주된 원인은 심한 외상, ‖color:gui.red‖저산소혈증‖end‖, ‖color:gui.red‖신경외상‖end‖, ‖color:gui.red‖대동맥 파열‖end‖ 또는 ‖color:gui.red‖아편 남용‖end‖입니다.</afflictiondescription.unconsciousness>
+
+<!-- Inflammation -->
+<afflictionname.inflammation>염증</afflictionname.inflammation>
+<afflictiondescription.inflammation>해당 부위가 붉게 부어오르고 열이 납니다. 주된 원인은 ‖color:gui.red‖감염‖end‖ 또는 ‖color:gui.red‖이물질‖end‖입니다.</afflictiondescription.inflammation>
+
+<!-- Spasms -->
+<afflictionname.spasm>경련</afflictionname.spasm>
+<afflictiondescription.spasm>환자가 팔다리의 불규칙한 움직임을 제어하지 못합니다. 주된 원인은 심한 ‖color:gui.red‖산증‖end‖, ‖color:gui.red‖알칼리증‖end‖, ‖color:gui.red‖뇌졸중‖end‖, ‖color:gui.red‖아편 남용‖end‖ 또는 ‖color:gui.red‖방사능증‖end‖입니다.</afflictiondescription.spasm>
+
+<!-- Craving -->
+<afflictionname.craving>약물 갈망</afflictionname.craving>
+<afflictiondescription.craving>‖color:gui.red‖금단 증상‖end‖으로 약물을 강하게 원합니다.</afflictiondescription.craving>
+
+<!-- Nausea -->
+<afflictionname.nausea_nt>구역감</afflictionname.nausea_nt>
+<afflictiondescription.nausea_nt>피부가 축축하고 속이 메스껍습니다. 주된 원인은 ‖color:gui.red‖신장 손상‖end‖, ‖color:gui.red‖뇌진탕‖end‖, ‖color:gui.red‖약물 금단 증상‖end‖ 또는 ‖color:gui.red‖수혈 쇼크‖end‖입니다. 구토는 ‖color:gui.red‖알칼리증‖end‖을 일으킵니다.</afflictiondescription.nausea_nt>
+
+<!-- On Fire -->
+<afflictionname.onfire>불이 붙었다!</afflictionname.onfire>
+<afflictiondescription.onfire>환자에게 불이 붙었습니다! 소화기를 가져오세요!</afflictiondescription.onfire>
+
+<!-- Chest Pain -->
+<afflictionname.chestpain>흉통</afflictionname.chestpain>
+<afflictiondescription.chestpain>가슴을 날카롭게 찌르는 듯한 통증이 있습니다. 주된 원인은 ‖color:gui.red‖수혈 쇼크‖end‖ 또는 ‖color:gui.red‖늑골 골절‖end‖입니다.</afflictiondescription.chestpain>
+
+<!-- Abdominal Pain -->
+<afflictionname.abdominalpain>복통</afflictionname.abdominalpain>
+<afflictiondescription.abdominalpain>복부에 통증이 계속됩니다. 주된 원인은 ‖color:gui.red‖수혈 쇼크‖end‖입니다.</afflictiondescription.abdominalpain>
+
+<!-- Vomiting -->
+<afflictionname.intensepain>극심한 통증</afflictionname.intensepain>
+<afflictiondescription.intensepain>환자가 다친 부위에 극심한 통증을 느낍니다. 주된 원인은 ‖color:gui.red‖탈구‖end‖ 또는 ‖color:gui.red‖골절‖end‖입니다.</afflictiondescription.intensepain>
+
+<!-- ================================================= Torso ================================================= -->
+
+<!-- Internal Bleeding -->
+<afflictionname.internalbleeding>내출혈</afflictionname.internalbleeding>
+
+<!-- Aortic Rupture -->
+<afflictionname.aorticrupture>대동맥 파열</afflictionname.aorticrupture>
+
+<!-- Infected Stomach Cavity -->
+<afflictionname.infectedcavity>복강 감염</afflictionname.infectedcavity>
+
+<!-- ================================================= Invisible Afflictions ================================================= -->
+<afflictionname.safesurgery>안전한 수술</afflictionname.safesurgery>
+<afflictionname.artificialventilation>인공호흡</afflictionname.artificialventilation>
+
+<!-- ================================================= ITEMS ================================================= -->
+
+<!-- ================================================= Blood Stuff ================================================= -->
+
+<!-- Hematology Analyzer -->
+<entityname.bloodanalyzer>혈액 분석기</entityname.bloodanalyzer>
+<entitydescription.bloodanalyzer>환자의 혈액형과 면역력을 표시합니다. ‖color:gui.red‖실혈‖end‖, ‖color:gui.red‖패혈증‖end‖, ‖color:gui.red‖산증‖end‖, ‖color:gui.red‖알칼리증‖end‖ 여부와 혈액 속 약물도 확인할 수 있습니다. ‖color:gui.blue‖빈 헌혈 카드‖end‖를 넣으면 환자의 혈액형이 신분증에 인쇄됩니다. ‖color:gui.blue‖혈액 팩‖end‖을 넣으면 팩에 든 혈액의 ‖color:gui.red‖패혈증‖end‖, ‖color:gui.red‖산증‖end‖, ‖color:gui.red‖알칼리증‖end‖ 수치가 표시됩니다. 헌혈 카드를 인쇄하려면 ‖color:gui.red‖혈액‖end‖이 조금 필요합니다.</entitydescription.bloodanalyzer>
+
+<!-- Blank Donor Card -->
+<entityname.bloodcollector>빈 헌혈 카드</entityname.bloodcollector>
+<entitydescription.bloodcollector>‖color:gui.blue‖혈액 분석기‖end‖에 넣으면 환자의 혈액형이 기록되는 빈 헌혈 카드입니다.</entitydescription.bloodcollector>
+
+<!-- Empty Blood Pack -->
+<entityname.emptybloodpack>빈 혈액 팩</entityname.emptybloodpack>
+<entitydescription.emptybloodpack>채혈용 빈 혈액 팩입니다. 채혈한 혈액에는 헌혈자의 ‖color:gui.red‖산증‖end‖, ‖color:gui.red‖알칼리증‖end‖, ‖color:gui.red‖패혈증‖end‖ 수치가 일부 남습니다. 건강한 환자에게서는 한 팩을 안전하게 채혈할 수 있습니다. 실패하면 ‖color:gui.red‖생명이 위험할 만큼‖end‖ 많은 피를 뽑게 됩니다.</entitydescription.emptybloodpack>
+
+<!-- Blood Pack O+ -->
+<entityname.bloodpacko_positive>O+ 혈액 팩</entityname.bloodpacko_positive>
+<entitydescription.bloodpacko_positive>이 혈액을 받을 수 있는 혈액형은 O+, A+, B+, AB+입니다.</entitydescription.bloodpacko_positive>
+<override>
+<!-- Blood Pack O- -->
+<entityname.antibloodloss2>O- 혈액 팩</entityname.antibloodloss2>
+<entitydescription.antibloodloss2>모든 환자에게 사용할 수 있는 혈액 팩입니다.</entitydescription.antibloodloss2>
+</override>
+<!-- Blood Pack A+ -->
+<entityname.bloodpacka_positive>A+ 혈액 팩</entityname.bloodpacka_positive>
+<entitydescription.bloodpacka_positive>이 혈액을 받을 수 있는 혈액형은 A+, AB+입니다.</entitydescription.bloodpacka_positive>
+
+<!-- Blood Pack A- -->
+<entityname.bloodpacka_negative>A- 혈액 팩</entityname.bloodpacka_negative>
+<entitydescription.bloodpacka_negative>이 혈액을 받을 수 있는 혈액형은 A-, A+, AB-, AB+입니다.</entitydescription.bloodpacka_negative>
+
+<!-- Blood Pack B+ -->
+<entityname.bloodpackb_positive>B+ 혈액 팩</entityname.bloodpackb_positive>
+<entitydescription.bloodpackb_positive>이 혈액을 받을 수 있는 혈액형은 B+, AB+입니다.</entitydescription.bloodpackb_positive>
+
+<!-- Blood Pack B- -->
+<entityname.bloodpackb_negative>B- 혈액 팩</entityname.bloodpackb_negative>
+<entitydescription.bloodpackb_negative>이 혈액을 받을 수 있는 혈액형은 B-, B+, AB-, AB+입니다.</entitydescription.bloodpackb_negative>
+
+<!-- Blood Pack AB+ -->
+<entityname.bloodpackab_positive>AB+ 혈액 팩</entityname.bloodpackab_positive>
+<entitydescription.bloodpackab_positive>이 혈액을 받을 수 있는 혈액형은 AB+입니다.</entitydescription.bloodpackab_positive>
+
+<!-- Blood Pack AB- -->
+<entityname.bloodpackab_negative>AB- 혈액 팩</entityname.bloodpackab_negative>
+<entitydescription.bloodpackab_negative>이 혈액을 받을 수 있는 혈액형은 AB-, AB+입니다.</entitydescription.bloodpackab_negative>
+
+<!-- Donor card O- -->
+<entityname.o_negativecard>O- 헌혈 카드</entityname.o_negativecard>
+<entitydescription.o_negativecard>받을 수 있는 혈액형은 O-입니다.
+모든 혈액형에 줄 수 있습니다.</entitydescription.o_negativecard>
+
+<!-- Donor card O+ -->
+<entityname.o_positivecard>O+ 헌혈 카드</entityname.o_positivecard>
+<entitydescription.o_positivecard>받을 수 있는 혈액형은 O-, O+입니다.
+줄 수 있는 혈액형은 O+, A+, B+, AB+입니다.</entitydescription.o_positivecard>
+
+<!-- Donor card A- -->
+<entityname.a_negativecard>A- 헌혈 카드</entityname.a_negativecard>
+<entitydescription.a_negativecard>받을 수 있는 혈액형은 O-, A-입니다.
+줄 수 있는 혈액형은 A-, A+, AB-, AB+입니다.</entitydescription.a_negativecard>
+
+<!-- Donor card A+ -->
+<entityname.a_positivecard>A+ 헌혈 카드</entityname.a_positivecard>
+<entitydescription.a_positivecard>받을 수 있는 혈액형은 O-, O+, A-, A+입니다.
+줄 수 있는 혈액형은 A+, AB+입니다.</entitydescription.a_positivecard>
+
+<!-- Donor card B- -->
+<entityname.b_negativecard>B- 헌혈 카드</entityname.b_negativecard>
+<entitydescription.b_negativecard>받을 수 있는 혈액형은 O-, B-입니다.
+줄 수 있는 혈액형은 B-, B+, AB-, AB+입니다.</entitydescription.b_negativecard>
+
+<!-- Donor card B+ -->
+<entityname.b_positivecard>B+ 헌혈 카드</entityname.b_positivecard>
+<entitydescription.b_positivecard>받을 수 있는 혈액형은 O-, O+, B-, B+입니다.
+줄 수 있는 혈액형은 B+, AB+입니다.</entitydescription.b_positivecard>
+
+<!-- Donor card AB- -->
+<entityname.ab_negativecard>AB- 헌혈 카드</entityname.ab_negativecard>
+<entitydescription.ab_negativecard>받을 수 있는 혈액형은 O-, A-, B-, AB-입니다.
+줄 수 있는 혈액형은 AB-, AB+입니다.</entitydescription.ab_negativecard>
+
+<!-- Donor card AB+ -->
+<entityname.ab_positivecard>AB+ 헌혈 카드</entityname.ab_positivecard>
+<entitydescription.ab_positivecard>모든 혈액형에서 받을 수 있습니다.
+줄 수 있는 혈액형은 AB+입니다.</entitydescription.ab_positivecard>
+
+<!-- ================================================= Bodyparts ================================================= -->
+
+<!-- Right Arm -->
+<entityname.rarm>오른팔</entityname.rarm>
+<entitydescription.rarm>절단된 오른팔입니다. ‖color:gui.orange‖뼈 절단‖end‖ 단계를 마치면 수술로 다시 접합할 수 있습니다. 냉장하지 않으면 서서히 부패하지만 상태와 관계없이 이식할 수 있습니다. 뼈에는 ‖color:gui.blue‖칼슘‖end‖이 풍부해 반려동물의 간식으로도 좋습니다.</entitydescription.rarm>
+
+<!-- Left Arm -->
+<entityname.larm>왼팔</entityname.larm>
+<entitydescription.larm>절단된 왼팔입니다. ‖color:gui.orange‖뼈 절단‖end‖ 단계를 마치면 수술로 다시 접합할 수 있습니다. 냉장하지 않으면 서서히 부패하지만 상태와 관계없이 이식할 수 있습니다. 뼈에는 ‖color:gui.blue‖칼슘‖end‖이 풍부해 반려동물의 간식으로도 좋습니다.</entitydescription.larm>
+
+<!-- Right Leg -->
+<entityname.rleg>오른 다리</entityname.rleg>
+<entitydescription.rleg>절단된 오른 다리입니다. ‖color:gui.orange‖뼈 절단‖end‖ 단계를 마치면 수술로 다시 접합할 수 있습니다. 냉장하지 않으면 서서히 부패하지만 상태와 관계없이 이식할 수 있습니다. 뼈에는 ‖color:gui.blue‖칼슘‖end‖이 풍부해 반려동물의 간식으로도 좋습니다.</entitydescription.rleg>
+
+<!-- Left Leg -->
+<entityname.lleg>왼 다리</entityname.lleg>
+<entitydescription.lleg>절단된 왼 다리입니다. ‖color:gui.orange‖뼈 절단‖end‖ 단계를 마치면 수술로 다시 접합할 수 있습니다. 냉장하지 않으면 서서히 부패하지만 상태와 관계없이 이식할 수 있습니다. 뼈에는 ‖color:gui.blue‖칼슘‖end‖이 풍부해 반려동물의 간식으로도 좋습니다.</entitydescription.lleg>
+
+<!-- Severed Head -->
+<entityname.headta>머리 잔해</entityname.headta>
+<entitydescription.headta>산산이 부서진 사람의 머리 잔해입니다. 얼굴이 심하게 뭉개져 알아볼 수 없습니다. 냉장하지 않으면 서서히 부패합니다. 뼈에는 ‖color:gui.blue‖칼슘‖end‖이 풍부해 반려동물의 간식으로도 좋습니다. 이식할 수 있냐고요? 꿈도 꾸지 마세요.</entitydescription.headta>
+
+<!-- Amputated Head -->
+<entityname.headsa>절단된 머리</entityname.headsa>
+<entitydescription.headsa>가방에 담긴 절단된 머리입니다. 냉장하지 않으면 서서히 부패합니다. 뼈에는 ‖color:gui.blue‖칼슘‖end‖이 풍부해 반려동물의 간식으로도 좋습니다. 이식할 수 있냐고요? 꿈도 꾸지 마세요.</entitydescription.headsa>
+
+<!-- Right Arm Prosthesis -->
+<entityname.rarmp>생체공학 오른쪽 의수</entityname.rarmp>
+<entitydescription.rarmp>생체공학 오른쪽 의수입니다. ‖color:gui.orange‖뼈 절단‖end‖ 단계를 마친 뒤 장착할 수 있습니다. 절단된 팔을 대신하며, 장착하면 생체 팔로 바뀝니다.</entitydescription.rarmp>
+
+<!-- Left Arm Prosthesis -->
+<entityname.larmp>생체공학 왼쪽 의수</entityname.larmp>
+<entitydescription.larmp>생체공학 왼쪽 의수입니다. ‖color:gui.orange‖뼈 절단‖end‖ 단계를 마친 뒤 장착할 수 있습니다. 절단된 팔을 대신하며, 장착하면 생체 팔로 바뀝니다.</entitydescription.larmp>
+
+<!-- Right Leg Prosthesis -->
+<entityname.rlegp>생체공학 오른쪽 의족</entityname.rlegp>
+<entitydescription.rlegp>생체공학 오른쪽 의족입니다. ‖color:gui.orange‖뼈 절단‖end‖ 단계를 마친 뒤 장착할 수 있습니다. 절단된 다리를 대신하며, 장착하면 생체 다리로 바뀝니다.</entitydescription.rlegp>
+
+<!-- Left Leg Prosthesis -->
+<entityname.llegp>생체공학 왼쪽 의족</entityname.llegp>
+<entitydescription.llegp>생체공학 왼쪽 의족입니다. ‖color:gui.orange‖뼈 절단‖end‖ 단계를 마친 뒤 장착할 수 있습니다. 절단된 다리를 대신하며, 장착하면 생체 다리로 바뀝니다.</entitydescription.llegp>
+
+<!-- Liver Transplant Item -->
+<entityname.livertransplant>이식용 간</entityname.livertransplant>
+<entitydescription.livertransplant>사람의 간입니다. 이식하려면 기존 장기를 적출하고 새 장기를 넣으세요. 몸 밖에 꺼낸 장기는 냉장하지 않으면 빠르게 부패합니다. 반려동물에게는 맛있는 간식이기도 합니다.</entitydescription.livertransplant>
+<entityname.livertransplant_q1>이식용 간</entityname.livertransplant_q1>
+<entitydescription.livertransplant_q1>사람의 간입니다. 이식하려면 기존 장기를 적출하고 새 장기를 넣으세요. 몸 밖에 꺼낸 장기는 냉장하지 않으면 빠르게 부패합니다. 반려동물에게는 맛있는 간식이기도 합니다.</entitydescription.livertransplant_q1>
+<entityname.livertransplant_q2>이식용 간</entityname.livertransplant_q2>
+<entityname.livertransplant_q3>이식용 간</entityname.livertransplant_q3>
+<entityname.livertransplant_q4>이식용 간</entityname.livertransplant_q4>
+<entityname.livertransplant_q5>이식용 간</entityname.livertransplant_q5>
+
+<!-- Lungs Transplant Item -->
+<entityname.lungtransplant>이식용 폐</entityname.lungtransplant>
+<entitydescription.lungtransplant>사람의 폐입니다. 이식하려면 기존 장기를 적출하고 새 장기를 넣으세요. 몸 밖에 꺼낸 장기는 냉장하지 않으면 빠르게 부패합니다. 반려동물에게는 맛있는 간식이기도 합니다.</entitydescription.lungtransplant>
+<entityname.lungtransplant_q1>이식용 폐</entityname.lungtransplant_q1>
+<entitydescription.lungtransplant_q1>사람의 폐입니다. 이식하려면 기존 장기를 적출하고 새 장기를 넣으세요. 몸 밖에 꺼낸 장기는 냉장하지 않으면 빠르게 부패합니다. 반려동물에게는 맛있는 간식이기도 합니다.</entitydescription.lungtransplant_q1>
+<entityname.lungtransplant_q2>이식용 폐</entityname.lungtransplant_q2>
+<entityname.lungtransplant_q3>이식용 폐</entityname.lungtransplant_q3>
+<entityname.lungtransplant_q4>이식용 폐</entityname.lungtransplant_q4>
+<entityname.lungtransplant_q5>이식용 폐</entityname.lungtransplant_q5>
+
+<!-- Kidney Transplant Item -->
+<entityname.kidneytransplant>이식용 신장</entityname.kidneytransplant>
+<entitydescription.kidneytransplant>사람의 신장입니다. 이식하려면 기존 장기를 적출하고 새 장기를 넣으세요. 몸 밖에 꺼낸 장기는 냉장하지 않으면 빠르게 부패합니다. 반려동물에게는 맛있는 간식이기도 합니다.</entitydescription.kidneytransplant>
+<entityname.kidneytransplant_q1>이식용 신장</entityname.kidneytransplant_q1>
+<entitydescription.kidneytransplant_q1>사람의 신장입니다. 이식하려면 기존 장기를 적출하고 새 장기를 넣으세요. 몸 밖에 꺼낸 장기는 냉장하지 않으면 빠르게 부패합니다. 반려동물에게는 맛있는 간식이기도 합니다.</entitydescription.kidneytransplant_q1>
+<entityname.kidneytransplant_q2>이식용 신장</entityname.kidneytransplant_q2>
+<entityname.kidneytransplant_q3>이식용 신장</entityname.kidneytransplant_q3>
+<entityname.kidneytransplant_q4>이식용 신장</entityname.kidneytransplant_q4>
+<entityname.kidneytransplant_q5>이식용 신장</entityname.kidneytransplant_q5>
+
+<!-- Heart Transplant Item -->
+<entityname.hearttransplant>이식용 심장</entityname.hearttransplant>
+<entitydescription.hearttransplant>사람의 심장입니다. 이식하려면 기존 장기를 적출하고 새 장기를 넣으세요. 몸 밖에 꺼낸 장기는 냉장하지 않으면 빠르게 부패합니다. 반려동물에게는 맛있는 간식이기도 합니다.</entitydescription.hearttransplant>
+<entityname.hearttransplant_q1>이식용 심장</entityname.hearttransplant_q1>
+<entitydescription.hearttransplant_q1>사람의 심장입니다. 이식하려면 기존 장기를 적출하고 새 장기를 넣으세요. 몸 밖에 꺼낸 장기는 냉장하지 않으면 빠르게 부패합니다. 반려동물에게는 맛있는 간식이기도 합니다.</entitydescription.hearttransplant_q1>
+<entityname.hearttransplant_q2>이식용 심장</entityname.hearttransplant_q2>
+<entityname.hearttransplant_q3>이식용 심장</entityname.hearttransplant_q3>
+<entityname.hearttransplant_q4>이식용 심장</entityname.hearttransplant_q4>
+<entityname.hearttransplant_q5>이식용 심장</entityname.hearttransplant_q5>
+
+<!-- Brain Transplant Item -->
+<entityname.braintransplant>이식용 뇌</entityname.braintransplant>
+<entitydescription.braintransplant>사람의 뇌입니다. 이식하려면 기존 장기를 적출하고 새 장기를 넣으세요. 뇌는 매우 약하고 냉장해도 부패합니다. 반려동물에게는 맛있는 간식이기도 합니다.</entitydescription.braintransplant>
+
+<!-- Arm Locks -->
+<entityname.armlock>사용 불가 상태의 팔</entityname.armlock>
+<entitydescription.armlock>이 팔은 움직일 수 없습니다!\n‖color:gui.red‖탈구‖end‖, ‖color:gui.red‖골절‖end‖ 또는 ‖color:gui.red‖절단‖end‖ 때문일 수 있습니다.</entitydescription.armlock>
+
+<!-- ================================================= Consumables ================================================= -->
+
+<!-- Mannitol -->
+<entityname.mannitol>만니톨</entityname.mannitol>
+<entitydescription.mannitol>‖color:gui.green‖신경외상‖end‖ 수치를 크게 낮추고 진행 속도를 절반으로 줄이는 당알코올입니다. 혈압이 70% 이상이고 저산소혈증이 30% 이하일 때만 신경외상 수치가 낮아집니다. ‖color:gui.red‖심장‖end‖과 ‖color:gui.red‖신장‖end‖에 손상을 줍니다. 사용에 실패하면 효과가 줄고 ‖color:gui.red‖심장‖end‖과 ‖color:gui.red‖신장‖end‖에 더 큰 손상을 줍니다.</entitydescription.mannitol>
+
+<!-- Streptokinase -->
+<entityname.streptokinase>스트렙토키나아제</entityname.streptokinase>
+<entitydescription.streptokinase>혈전을 분해하는 효소로 ‖color:gui.green‖심근경색‖end‖ 치료에 유용합니다. 단, 혈압이 150%를 초과하면 ‖color:gui.red‖뇌졸중‖end‖ 위험이 커집니다. ‖color:gui.green‖수혈 쇼크‖end‖ 치료에도 쓰입니다.</entitydescription.streptokinase>
+
+<!-- Azathioprine -->
+<entityname.immunosuppressant>아자티오프린</entityname.immunosuppressant>
+<entitydescription.immunosuppressant>환자의 ‖color:gui.green‖면역력‖end‖을 낮추는 면역 억제제입니다. ‖color:gui.green‖장기 거부 반응‖end‖을 막거나 면역 반응 없이 ‖color:gui.green‖혈액형이 맞지 않는 혈액을 수혈‖end‖할 때 유용합니다. 단, 면역력이 낮아지면 ‖color:gui.red‖패혈증‖end‖에 더 취약해집니다. 이식 직후 장기가 기능을 잃었다면 거부 반응이 일어난 것입니다. 약물 투여에 실패하면 ‖color:gui.red‖패혈증‖end‖이 발생합니다.</entitydescription.immunosuppressant>
+
+<!-- Thiamine -->
+<entityname.thiamine>티아민</entityname.thiamine>
+<entitydescription.thiamine>비타민 B1이라고도 합니다. ‖color:gui.green‖장기 재생‖end‖을 조금 촉진하는 알약입니다. 사용에 실패하면 효과가 줄어듭니다.</entitydescription.thiamine>
+
+<!-- Antibiotic ointment -->
+<entityname.ointment>항생제 연고</entityname.ointment>
+<entitydescription.ointment>‖color:gui.green‖감염된 상처‖end‖를 치료하고 가벼운 ‖color:gui.green‖화상‖end‖을 완화하는 소독 젤입니다. 사용에 실패하면 효과가 줄어듭니다.</entitydescription.ointment>
+
+<!-- Tourniquet -->
+<entityname.tourniquet>지혈대</entityname.tourniquet>
+<entitydescription.tourniquet>‖color:gui.green‖동맥 출혈로 인한 실혈‖end‖을 막습니다. ‖color:gui.red‖경동맥‖end‖에는 쓸 수 없습니다. 지혈대를 오래 감아 두면 해당 부위에 ‖color:gui.red‖괴저‖end‖가 생깁니다. 수술 중에는 지혈대가 제거됩니다. 사용에 실패하면 ‖color:gui.red‖둔력 외상‖end‖이 발생합니다.</entitydescription.tourniquet>
+
+<!-- Drainage -->
+<entityname.drainage>배액관</entityname.drainage>
+<entitydescription.drainage>‖color:gui.orange‖피부를 견인‖end‖한 뒤 사용합니다. 공기를 빼내 ‖color:gui.green‖기흉‖end‖을 치료하고, 액체를 빼내 ‖color:gui.green‖심장압전‖end‖을 치료합니다.</entitydescription.drainage>
+
+<!-- Needle -->
+<entityname.needle>바늘</entityname.needle>
+<entitydescription.needle>‖color:gui.green‖기흉‖end‖이나 ‖color:gui.green‖심장압전‖end‖의 응급 처치에 쓰는 특수 바늘입니다. 고인 공기나 액체를 빼내 압력을 낮춥니다. 기흉이 없는 환자에게 사용하면 ‖color:gui.red‖오히려 기흉이 생깁니다‖end‖. 사용에 실패하면 ‖color:gui.red‖장기 손상‖end‖과 ‖color:gui.red‖출혈‖end‖이 발생합니다.</entitydescription.needle>
+
+<!-- Ringer's solution -->
+<entityname.ringerssolution>링거액</entityname.ringerssolution>
+<entitydescription.ringerssolution>‖color:gui.green‖혈압‖end‖을 높이는 등장성 수액입니다. ‖color:gui.green‖알칼리증‖end‖도 유발합니다. 투여에 실패하면 효과가 더 빨리 사라집니다.</entitydescription.ringerssolution>
+
+<!-- Propofol -->
+<entityname.propofol>프로포폴</entityname.propofol>
+<entitydescription.propofol>널리 쓰이는 ‖color:gui.green‖마취제‖end‖입니다. 효과가 나타나기까지 시간이 조금 걸리며 오래 지속되지는 않습니다. 마취된 환자는 ‖color:gui.red‖의식을 잃고‖end‖ 수술 중 ‖color:gui.green‖외상성 쇼크‖end‖를 겪지 않습니다. 여러 ‖color:gui.red‖부작용‖end‖이 생길 수 있지만 생명을 위협할 정도는 아닙니다.</entitydescription.propofol>
+
+<!-- Gypsum -->
+<entityname.gypsum>석고 가루</entityname.gypsum>
+<entitydescription.gypsum>석고 붕대를 만드는 가루입니다. ‖color:gui.green‖팔다리 골절‖end‖ 부위를 고정해 뼈가 붙도록 돕습니다. 해당 부위에 ‖color:gui.blue‖붕대를 감은‖end‖ 뒤 사용하세요. 실패하면 석고 붕대가 만들어지지 않고 석고 가루만 소모됩니다.</entitydescription.gypsum>
+
+<!-- Gel coolant pack -->
+<entityname.gelipack>젤 냉각 팩</entityname.gelipack>
+<entitydescription.gelipack>‖color:gui.green‖둔력 외상‖end‖이 훨씬 빨리 낫도록 돕고 ‖color:gui.green‖내출혈‖end‖을 서서히 멎게 하는 젤 냉각 팩입니다. ‖color:gui.red‖다른 부상‖end‖에는 효과가 없으며 ‖color:gui.red‖감염‖end‖을 악화시킵니다. 부상이 저절로 나을 수 있는 한계를 넘으면 회복 속도가 빨라지지 않습니다. 최대 3회까지 사용할 수 있습니다. 냉장하지 않으면 효과가 떨어지고, 냉장하면 팩의 내구도가 서서히 회복됩니다. 사용에 실패하면 냉각 시간이 짧아집니다.</entitydescription.gelipack>
+
+<!-- ================================================= Other Equipment ================================================= -->
+
+<!-- Manual defibrillator -->
+<entityname.defibrillator>수동 제세동기</entityname.defibrillator>
+<entitydescription.defibrillator>배터리 전력으로 ‖color:gui.green‖심정지‖end‖를 해소하거나 ‖color:gui.green‖심실세동‖end‖ 수치를 초기화합니다. 심정지를 처치할 때 의료 스킬이 80 미만이면 ‖color:gui.blue‖자동 제세동기(AED)‖end‖를 사용하세요. 심실세동을 처치할 때는 의료 스킬이 100 미만이면 ‖color:gui.blue‖자동 제세동기(AED)‖end‖를 사용하세요. 실패하면 ‖color:gui.red‖심정지‖end‖가 발생합니다.</entitydescription.defibrillator>
+
+<!-- Automated external defibrillator / AED -->
+<entityname.aed>자동 제세동기(AED)</entityname.aed>
+<entitydescription.aed>배터리 전력으로 작동합니다. 낮은 확률로 ‖color:gui.green‖심정지‖end‖를 해소하며, ‖color:gui.green‖심실세동‖end‖ 수치는 반드시 초기화합니다. 심정지 환자를 처치할 때 의료 스킬이 80을 넘으면 ‖color:gui.blue‖수동 제세동기‖end‖를 사용하세요.</entitydescription.aed>
+
+<!-- Ambu bag -->
+<entityname.bvm>앰부백(BVM)</entityname.bvm>
+<entitydescription.bvm>앰부백에 산소통을 끼우면 ‖color:gui.green‖산소 부족‖end‖을 해소합니다. 산소석통을 끼우면 ‖color:gui.green‖호흡 정지‖end‖도 치료합니다.</entitydescription.bvm>
+
+<!-- AutoPulse -->
+<entityname.autocpr>오토펄스</entityname.autocpr>
+<entitydescription.autocpr>환자의 겉옷 칸에 장착하는 장치입니다. 시간이 지나면서 ‖color:gui.green‖심정지‖end‖와 ‖color:gui.green‖심실세동‖end‖을 해소합니다. 오토펄스를 착용하면 ‖color:gui.green‖혈압‖end‖도 올라 응급 상황에 도움이 됩니다. 더 이상 필요하지 않으면 잊지 말고 벗기세요! 건강 상태 창에서 장착할 수 있습니다. 해제하려면 환자의 몸통에 ‖color:gui.blue‖렌치‖end‖를 사용하세요.</entitydescription.autocpr>
+
+<!-- Trauma shears -->
+<entityname.traumashears>외상용 가위</entityname.traumashears>
+<entitydescription.traumashears>‖color:gui.green‖붕대‖end‖나 ‖color:gui.green‖석고 붕대‖end‖를 잘라 내는 도구입니다. 사용에 실패하면 ‖color:gui.red‖출혈‖end‖과 ‖color:gui.red‖열상‖end‖이 발생합니다.</entitydescription.traumashears>
+
+<!-- Wheelchair -->
+<entityname.nt_wheelchair>휠체어</entityname.nt_wheelchair>
+	<entitydescription.nt_wheelchair>환자의 겉옷 칸에 장착합니다. 팔로 바퀴를 굴릴 수 있어 다리를 다쳐도 한결 수월하게 이동할 수 있습니다.</entitydescription.nt_wheelchair>
+
+<!-- Blue Shark -->
+<entityname.blahaj>블루 샤크</entityname.blahaj>
+<entitydescription.blahaj>이 귀여운 봉제 인형으로 환자를 때릴 때마다 ‖color:gui.green‖정신병‖end‖ 수치가 조금 낮아집니다.</entitydescription.blahaj>
+
+<!-- Lizard Doggo -->
+<entityname.lizarddoggo>리자드 도고</entityname.lizarddoggo>
+<entitydescription.lizarddoggo>이 귀여운 봉제 인형으로 환자를 때릴 때마다 ‖color:gui.green‖정신병‖end‖ 수치가 조금 낮아집니다. 절대로 방사성 폐기물을 먹이지 마세요!</entitydescription.lizarddoggo>
+
+<!-- Analgesic Tank -->
+<entityname.analgesictank>진통제 탱크</entityname.analgesictank>
+<entitydescription.analgesictank>‖color:gui.blue‖수술대‖end‖에 장착하면 누워 있는 환자에게 수술에 필요한 진통 효과를 줍니다. ‖color:gui.blue‖앰부백‖end‖에도 장착할 수 있지만 ‖color:gui.red‖중독‖end‖ 수치가 더 오릅니다.</entitydescription.analgesictank>
+
+<!-- Dialysis Filter -->
+<entityname.dialyzer>투석 필터</entityname.dialyzer>
+<entitydescription.dialyzer>‖color:gui.blue‖수술대‖end‖에 장착하면 누워 있는 환자의 ‖color:gui.green‖알칼리증‖end‖과 ‖color:gui.green‖산증‖end‖ 수치가 낮아집니다. 치료 중 낮은 확률로 ‖color:gui.red‖패혈증‖end‖이 발생할 수 있습니다.</entitydescription.dialyzer>
+
+<!-- Toxin Filter -->
+<entityname.toxfilter>독소 필터</entityname.toxfilter>
+<entitydescription.toxfilter>‖color:gui.blue‖수술대‖end‖에 장착하면 누워 있는 환자의 몸에서 ‖color:gui.green‖독‖end‖을 걸러 냅니다. 해독제보다 느리지만 본편에 등장하는 모든 독을 제거할 수 있습니다. 치료 중 낮은 확률로 ‖color:gui.red‖패혈증‖end‖이 발생할 수 있습니다.</entitydescription.toxfilter>
+
+<!-- Health scanner -->
+<entityname.healthscanner>건강 진단기</entityname.healthscanner>
+<entitydescription.healthscanner>배터리 전력으로 작동합니다. 대상을 조준하면 전신을, 건강 상태 창에서 부위를 선택하면 해당 부위만 진단합니다. 사용하면 ‖color:gui.red‖방사능증‖end‖ 수치가 조금 오릅니다. 혈액형, ‖color:gui.red‖패혈증‖end‖, ‖color:gui.green‖면역력‖end‖, ‖color:gui.red‖산증‖end‖, ‖color:gui.red‖알칼리증‖end‖ 및 혈액 속 약물은 ‖color:gui.blue‖혈액 분석기‖end‖로 확인해야 합니다.</entitydescription.healthscanner>
+
+<!-- Medical container -->
+<entityname.medtoolbox>의료 보관함</entityname.medtoolbox>
+<entitydescription.medtoolbox>의약품과 의료 도구를 보관할 수 있습니다.</entitydescription.medtoolbox>
+
+<!-- Surgery toolbox -->
+<entityname.surgerytoolbox>수술 도구 상자</entityname.surgerytoolbox>
+<entitydescription.surgerytoolbox>수술에 필요한 작은 도구를 여러 개 보관할 수 있습니다.</entitydescription.surgerytoolbox>
+
+<!-- Surgery toolbox (Kit) -->
+<entityname.surgerytoolboxset>수술 도구 상자</entityname.surgerytoolboxset>
+<entitydescription.surgerytoolboxset>수술에 필요한 작은 도구를 여러 개 보관할 수 있습니다.</entitydescription.surgerytoolboxset>
+<displayname.surgeryset>[itemname] (세트)</displayname.surgeryset>
+<displayname.surgerysetscalpel>[itemname] (장기 적출용 메스 포함 세트)</displayname.surgerysetscalpel>
+
+<!-- Refrigerated crate -->
+<entityname.organcrate>냉장 상자</entityname.organcrate>
+<entitydescription.organcrate>이식용 장기와 팔다리를 보관하는 냉장 상자입니다. 밖에 두면 장기는 빠르게 부패하고 팔다리는 그보다 천천히 부패합니다. 냉장 시 장기는 내구도가 90%를 넘을 때, 팔다리는 95%를 넘을 때만 내구도가 회복됩니다.</entitydescription.organcrate>
+
+<!-- Medical starter crate -->
+<entityname.medstartercrate>기본 의료 보급 상자</entityname.medstartercrate>
+<entitydescription.medstartercrate>상자를 획득하면 응급 처치와 수술에 필요한 물품이 생깁니다.</entitydescription.medstartercrate>
+
+<!-- Refrigerated container -->
+<entityname.organtoolbox>냉장 컨테이너</entityname.organtoolbox>
+<entitydescription.organtoolbox>이식용 장기와 팔다리를 보관하는 냉장 용기입니다. 밖에 두면 장기는 빠르게 부패하고 팔다리는 그보다 천천히 부패합니다. 냉장 시 장기는 내구도가 90%를 넘을 때, 팔다리는 95%를 넘을 때만 내구도가 회복됩니다.</entitydescription.organtoolbox>
+
+<!-- Body bag -->
+<entityname.bodybag>시신 운반 가방</entityname.bodybag>
+<entitydescription.bodybag>환자나 시신의 겉옷 칸에 장착하면 ‖color:gui.green‖속도가 줄지 않은 채 끌고 갈 수 있습니다‖end‖. 살아 있는 사람은 가방 안에서 숨을 쉬지 못해 ‖color:gui.red‖산소 부족‖end‖에 빠집니다.</entitydescription.bodybag>
+
+<!-- Stasis bag -->
+<entityname.stasisbag>생체 정지 가방</entityname.stasisbag>
+<entitydescription.stasisbag>환자의 겉옷 칸에 장착하면 수심 7,000m까지 수압을 견딥니다. 착용하면 ‖color:gui.red‖심정지‖end‖와 ‖color:gui.red‖호흡 정지‖end‖가 발생하고 ‖color:gui.red‖의식을 잃습니다‖end‖. ‖color:gui.red‖수술은 불가능‖end‖하지만 ‖color:gui.green‖해로운 상태 이상의 진행이 멈춥니다‖end‖. 착용 중에는 4초마다 가방의 내구도가 1%씩 줄어듭니다.</entitydescription.stasisbag>
+<stasisbagequipconfirmation>이 가방을 착용하면 의식을 잃습니다. 그래도 착용하시겠습니까?</stasisbagequipconfirmation>
+
+<!-- ================================================= Surgical Equipment ================================================= -->
+
+<!-- Scalpel -->
+<entityname.advscalpel>메스</entityname.advscalpel>
+<entitydescription.advscalpel>수술의 첫 단계인 ‖color:gui.orange‖절개‖end‖에 쓰는 도구입니다. 절개 후 ‖color:gui.blue‖지혈 겸자‖end‖를 쓰지 않으면 ‖color:gui.red‖실혈‖end‖이 발생합니다. 환자가 통증을 느끼지 않을 때만 절개할 수 있습니다. 수술 도중 통증을 느끼면 ‖color:gui.red‖외상성 쇼크‖end‖가 발생합니다. 사용에 실패하면 ‖color:gui.red‖출혈‖end‖과 ‖color:gui.red‖열상‖end‖이 생깁니다.</entitydescription.advscalpel>
+
+<!-- Hemostat -->
+<entityname.advhemostat>지혈 겸자</entityname.advhemostat>
+<entitydescription.advhemostat>‖color:gui.orange‖절개‖end‖한 뒤 ‖color:gui.orange‖혈관을 집어‖end‖ 출혈을 멈추는 도구입니다. 대부분의 수술에서 두 번째 단계에 사용합니다.</entitydescription.advhemostat>
+
+<!-- Skin retractors -->
+<entityname.advretractors>피부 견인기</entityname.advretractors>
+<entitydescription.advretractors>수술 중 ‖color:gui.orange‖피부를 벌리는‖end‖ 도구입니다. 대부분의 수술에서 ‖color:gui.orange‖지혈 겸자로 혈관을 고정‖end‖한 뒤 세 번째 단계에 사용합니다. 의식이 있는 환자는 침대에 눕히거나 ‖color:gui.blue‖수술대‖end‖ 또는 병상 근처에 두세요. 이 조건을 갖추지 않고 피부를 벌리면 ‖color:gui.red‖외상성 쇼크‖end‖가 발생합니다. 사용에 실패하면 ‖color:gui.red‖내부 손상‖end‖이 생깁니다.</entitydescription.advretractors>
+
+<!-- Tweezers -->
+<entityname.tweezers>핀셋</entityname.tweezers>
+<entitydescription.tweezers>불필요한 조직을 제거하는 작은 도구입니다. ‖color:gui.orange‖피부를 벌린‖end‖ 뒤 핀셋으로 일부 ‖color:gui.green‖이물질‖end‖을 꺼내거나 ‖color:gui.green‖둔력 외상‖end‖과 ‖color:gui.green‖내부 손상‖end‖을 ‖color:gui.blue‖봉합 가능한‖end‖ ‖color:gui.red‖열상‖end‖으로 바꿀 수 있습니다. 벌어진 총상이나 깊은 조직 손상 부위에서도 ‖color:gui.green‖이물질‖end‖을 꺼낼 수 있지만 가벼운 ‖color:gui.red‖외상성 쇼크‖end‖가 발생합니다. 사용에 실패하면 ‖color:gui.red‖내부 손상‖end‖이 생깁니다.</entitydescription.tweezers>
+
+<!-- Surgical saw -->
+<entityname.surgerysaw>수술용 톱</entityname.surgerysaw>
+<entitydescription.surgerysaw>‖color:gui.orange‖피부를 벌린‖end‖ 뒤 ‖color:gui.orange‖뼈를 자르는‖end‖ 데 쓰는 도구입니다. 이 단계를 거쳐 팔다리를 절단하거나 새 팔다리를 접합할 수 있습니다. 괴저가 15%를 넘으면 해당 팔다리를 교체해야 합니다. 사용에 실패하면 ‖color:gui.red‖출혈‖end‖, ‖color:gui.red‖내부 손상‖end‖, ‖color:gui.red‖열상‖end‖이 발생합니다.</entitydescription.surgerysaw>
+
+<!-- Suture -->
+<entityname.suture>봉합사</entityname.suture>
+<entitydescription.suture>수술 부위를 ‖color:gui.orange‖봉합‖end‖하는 생분해성 실입니다. 수술 단계에 관계없이 봉합사를 쓰면 수술이 끝납니다. ‖color:gui.green‖벌어진 상처‖end‖를 꿰매 외부 ‖color:gui.green‖출혈‖end‖을 크게 줄이는 데도 쓰입니다. 사용에 실패하면 ‖color:gui.red‖내부 손상‖end‖이 발생합니다.</entitydescription.suture>
+
+<!-- Surgical drill -->
+<entityname.surgicaldrill>수술용 드릴</entityname.surgicaldrill>
+<entitydescription.surgicaldrill>‖color:gui.orange‖피부를 견인‖end‖한 뒤 수술용 드릴로 ‖color:gui.orange‖뼈에 구멍을 뚫으면‖end‖ 골절을 치료하는 ‖color:gui.orange‖골접합술‖end‖을 시행할 수 있습니다. 사용에 실패하면 ‖color:gui.red‖출혈‖end‖과 ‖color:gui.red‖내부 손상‖end‖이 발생합니다.</entitydescription.surgicaldrill>
+
+<!-- Osteosynthesis implants -->
+<entityname.osteosynthesisimplants>골접합용 임플란트</entityname.osteosynthesisimplants>
+<entitydescription.osteosynthesisimplants>골절 부위를 고정하는 티타늄 임플란트입니다. ‖color:gui.orange‖뼈에 구멍을 뚫은‖end‖ 뒤 삽입합니다. 골괴사가 완전히 진행됐다면 모든 신체 부위에 ‖color:gui.orange‖골접합술‖end‖을 시행해야 합니다. 사용에 실패하면 ‖color:gui.red‖출혈‖end‖과 ‖color:gui.red‖내부 손상‖end‖이 발생합니다.</entitydescription.osteosynthesisimplants>
+
+<!-- Spinal cord implants -->
+<entityname.spinalimplant>척수 임플란트</entityname.spinalimplant>
+<entitydescription.spinalimplant>손상된 척수를 치료하는 티타늄 임플란트입니다. ‖color:gui.orange‖피부를 견인‖end‖한 뒤 삽입합니다. 경추 골절을 ‖color:gui.orange‖골접합술‖end‖로 치료하지 않으면 척수가 다시 손상됩니다. 사용에 실패하면 ‖color:gui.red‖출혈‖end‖과 ‖color:gui.red‖내부 손상‖end‖이 발생합니다.</entitydescription.spinalimplant>
+
+<!-- Surgery table -->
+<entityname.operatingtable>수술대</entityname.operatingtable>
+<entitydescription.operatingtable>잠수함에 설치할 수 있는 이동식 병상입니다. 일반 병상처럼 ‖color:gui.green‖인공호흡‖end‖ 기능이 있으며, 환자의 활력 징후를 출력하는 배선 단자도 갖추고 있습니다. ‖color:gui.blue‖진통제 탱크‖end‖, ‖color:gui.blue‖필터‖end‖ 한 개, ‖color:gui.blue‖냉장 상자‖end‖를 장착할 수 있습니다. 의식이 없는 환자에게 ‖color:gui.blue‖진통제 탱크‖end‖와 ‖color:gui.blue‖필터‖end‖를 사용하려면 환자를 직접 수술대에 눕혀야 합니다.</entitydescription.operatingtable>
+<itemmsgmodifytable>[[attack]] 상호작용</itemmsgmodifytable>
+<operatingtabellabel>수술대 업그레이드</operatingtabellabel>
+
+<!-- /// SIGNALS /// -->
+<connection.aliveout>생존</connection.aliveout>
+<connection.consciousout>의식 있음</connection.consciousout>
+<connection.nameout>환자 이름</connection.nameout>
+<connection.vitalityout>활력</connection.vitalityout>
+<connection.heartrateout>심박수</connection.heartrateout>
+<connection.breathingrateout>호흡수</connection.breathingrateout>
+<connection.bloodpressureout>혈압</connection.bloodpressureout>
+<connection.bloodoxygenout>혈중 산소</connection.bloodoxygenout>
+<connection.neurotraumaout>신경외상</connection.neurotraumaout>
+<connection.organdamageout>장기 손상</connection.organdamageout>
+<connection.insurgeryout>수술 중</connection.insurgeryout>
+<connection.causeofdeathout>사망 원인</connection.causeofdeathout>
+<connection.bloodphout>혈액 pH</connection.bloodphout>
+
+<!-- Multipurpose scalpel -->
+<entityname.multiscalpel>다목적 메스</entityname.multiscalpel>
+<entitydescription.multiscalpel>독특한 기능을 갖춘 메스입니다. 처음에는 비활성 상태입니다. 손에 들고 버튼 패드로 활성화하면 절개, 장기 적출, 붕대 제거, 의료 과실 모드를 전환할 수 있습니다.</entitydescription.multiscalpel>
+<multiscalpel.incision>활성 모드 — 절개</multiscalpel.incision>
+<multiscalpel.kidneys>활성 모드 — 신장 적출</multiscalpel.kidneys>
+<multiscalpel.liver>활성 모드 — 간 적출</multiscalpel.liver>
+<multiscalpel.lungs>활성 모드 — 폐 적출</multiscalpel.lungs>
+<multiscalpel.heart>활성 모드 — 심장 적출</multiscalpel.heart>
+<multiscalpel.brain>활성 모드 — 뇌 적출</multiscalpel.brain>
+<multiscalpel.bandage>활성 모드 — 붕대 및 석고 붕대 제거 / 의료 과실</multiscalpel.bandage>
+<multiscalpel.speedflex>적응형 장기 적출 모드. ‖color:gui.orange‖피부를 견인‖end‖한 뒤 아래 신체 부위에 사용하면 해당 ‖color:gui.blue‖장기‖end‖를 적출할 수 있습니다. 새 장기를 이식하지 않고 ‖color:gui.blue‖장기‖end‖만 꺼내려면 같은 부위에 두 번 사용하세요. 손에 들면 모드를 바꿀 수 있습니다.
+- 머리 — ‖color:gui.blue‖뇌‖end‖
+- 왼팔 — ‖color:gui.blue‖신장‖end‖
+- 몸통 — ‖color:gui.blue‖간‖end‖
+- 오른팔 — ‖color:gui.blue‖심장‖end‖
+- 왼 다리 — ‖color:gui.blue‖폐‖end‖</multiscalpel.speedflex>
+
+<multiscalpel.btn.incision>절개</multiscalpel.btn.incision>
+<multiscalpel.btn.kidneys>신장</multiscalpel.btn.kidneys>
+<multiscalpel.btn.liver>간</multiscalpel.btn.liver>
+<multiscalpel.btn.lungs>폐</multiscalpel.btn.lungs>
+<multiscalpel.btn.heart>심장</multiscalpel.btn.heart>
+<multiscalpel.btn.brain>뇌</multiscalpel.btn.brain>
+<multiscalpel.btn.bandage>붕대·석고 붕대 제거 및 의료 과실</multiscalpel.btn.bandage>
+<multiscalpel.btn.speedflex>적응형 장기 적출</multiscalpel.btn.speedflex>
+
+<!-- Surgery Kit -->
+<entityname.surgerykit>수술 키트</entityname.surgerykit>
+<entitydescription.surgerykit>의료진에게 필요한 기본 수술 도구가 모두 들어 있습니다. 다른 물품을 넣을 공간도 조금 남아 있습니다.\n\n‖color:gui.blue‖건강 상태 창에서 Neurotrauma의 기본 수술 도구를 모두 사용할 수 있습니다.‖end‖</entitydescription.surgerykit>
+
+	<!-- ================================================= Toggleable ================================================= -->
+
+<!-- Sodium nitroprusside -->
+<entityname.pressuremeds>니트로프루시드 나트륨</entityname.pressuremeds>
+<entitydescription.pressuremeds>‖color:gui.green‖혈압‖end‖을 낮추는 약물입니다. 투여에 실패하면 효과가 줄어듭니다.</entitydescription.pressuremeds>
+
+<!-- Endovascular balloon -->
+<entityname.endovascballoon>혈관 내 풍선 카테터</entityname.endovascballoon>
+<entitydescription.endovascballoon>파열된 대동맥에 삽입하는 풍선입니다. 파열로 인한 ‖color:gui.green‖실혈‖end‖을 막지만 혈류를 오래 차단하면 ‖color:gui.red‖괴저‖end‖가 생길 수 있습니다. ‖color:gui.orange‖메스로 절개‖end‖한 뒤 삽입합니다.</entitydescription.endovascballoon>
+
+<!-- Medical stent -->
+<entityname.medstent>의료용 스텐트</entityname.medstent>
+<entitydescription.medstent>대동맥의 파열 부위를 복구하는 스텐트입니다. ‖color:gui.blue‖혈관 내 풍선 카테터‖end‖를 먼저 사용해야 합니다.</entitydescription.medstent>
+
+<!-- Antiseptic -->
+<entityname.antiseptic>소독제</entityname.antiseptic>
+<entitydescription.antiseptic>‖color:gui.blue‖소독 스프레이‖end‖에 넣어 사용합니다. ‖color:gui.green‖감염된 상처‖end‖를 치료하는 데 효과적입니다.</entitydescription.antiseptic>
+
+<!-- Antiseptic sprayer -->
+<entityname.antisepticspray>소독 스프레이</entityname.antisepticspray>
+<entitydescription.antisepticspray>‖color:gui.green‖감염된 상처‖end‖에 ‖color:gui.blue‖소독제‖end‖를 뿌립니다.</entitydescription.antisepticspray>
+<NTDecontaminantRequired>소독제 또는 식염수가 필요합니다.</NTDecontaminantRequired>
+
+<!-- Organ procurement scalpel: Liver -->
+<entityname.organscalpel_liver>장기 적출용 메스: 간</entityname.organscalpel_liver>
+<entitydescription.organscalpel_liver>간 적출을 위한 특수 메스입니다.</entitydescription.organscalpel_liver>
+
+<!-- Organ procurement scalpel: Kidneys -->
+<entityname.organscalpel_kidneys>장기 적출용 메스: 신장</entityname.organscalpel_kidneys>
+<entitydescription.organscalpel_kidneys>신장 적출을 위한 특수 메스입니다.</entitydescription.organscalpel_kidneys>
+
+<!-- Organ procurement scalpel: Lungs -->
+<entityname.organscalpel_lungs>장기 적출용 메스: 폐</entityname.organscalpel_lungs>
+<entitydescription.organscalpel_lungs>폐 적출을 위한 특수 메스입니다.</entitydescription.organscalpel_lungs>
+
+<!-- Organ procurement scalpel: Heart -->
+<entityname.organscalpel_heart>장기 적출용 메스: 심장</entityname.organscalpel_heart>
+<entitydescription.organscalpel_heart>심장 적출을 위한 특수 메스입니다.</entitydescription.organscalpel_heart>
+
+<!-- Organ procurement scalpel: Brain -->
+<entityname.organscalpel_brain>장기 적출용 메스: 뇌</entityname.organscalpel_brain>
+<entitydescription.organscalpel_brain>뇌 적출을 위한 특수 메스입니다.</entitydescription.organscalpel_brain>
+
+<!-- ================================================= Vanilla Overrides ================================================= -->
+<!-- 99% of this is by the goat ThousandFields. -->
+<override>
+<!-- Alien Blood -->
+<entitydescription.alienblood>유로파 생물에게서 채취한 피입니다. 사람에게 ‖color:gui.red‖수혈할 수 없습니다‖end‖.</entitydescription.alienblood>
+
+<!-- Saline -->
+<entitydescription.antibloodloss1>‖color:gui.green‖혈압‖end‖을 높이는 염화나트륨 수액입니다. ‖color:gui.green‖산증‖end‖도 유발합니다. 투여에 실패하면 효과가 더 빨리 사라집니다.</entitydescription.antibloodloss1>
+
+<!-- Bandages -->
+<entitydescription.antibleeding1>‖color:gui.green‖출혈‖end‖을 막고 ‖color:gui.green‖가벼운 화상‖end‖과 ‖color:gui.green‖상처‖end‖가 더 빨리 아물게 하는 기본 붕대입니다. ‖color:gui.green‖골절‖end‖과 ‖color:gui.green‖탈구‖end‖ 부위도 고정합니다. 부상이 저절로 나을 수 있는 한계를 넘으면 회복 속도가 빨라지지 않습니다. 사용에 실패하면 효과가 줄어듭니다. 부위를 고정하면 다음과 같은 효과가 있습니다.\n- 팔 골절 수치가 100%에 이르지 않습니다.\n- 경추 골절로 인한 척수 손상과 내부 손상을 막습니다.\n- 늑골 골절로 인한 기흉을 막습니다.\n- 탈구로 인한 내부 손상을 막습니다.\n- 팔이 탈구돼도 움직일 수 있습니다.\n- 탈구된 다리를 다시 쓸 수 있습니다.</entitydescription.antibleeding1>
+
+<!-- Plastiseal -->
+<entitydescription.antibleeding2>‖color:gui.green‖출혈‖end‖을 빠르게 멈추는 합성 피부입니다. ‖color:gui.green‖가벼운 화상‖end‖에 효과적이며 ‖color:gui.green‖상처‖end‖가 더 빨리 아물도록 돕습니다. ‖color:gui.green‖골절‖end‖과 ‖color:gui.green‖탈구‖end‖ 부위도 고정합니다. ‖color:gui.orange‖피부를 견인‖end‖한 뒤 사용하면 ‖color:gui.green‖3도 화상‖end‖을 치료할 수 있습니다. 사용에 실패하면 효과가 줄어듭니다.</entitydescription.antibleeding2>
+
+<!-- Opium -->
+<entitydescription.opium>바다 양귀비에서 추출한 비교적 약한 ‖color:gui.blue‖오피오이드‖end‖ 계열 ‖color:gui.green‖진통제‖end‖입니다. 주로 모르핀과 펜타닐을 만드는 데 쓰입니다. 투여에 실패하면 효과가 줄고 ‖color:gui.red‖중독‖end‖과 ‖color:gui.red‖과다 복용‖end‖ 위험이 커집니다.</entitydescription.opium>
+
+<!-- Morphine -->
+<entitydescription.antidama1>강력한 ‖color:gui.blue‖오피오이드‖end‖ 계열 ‖color:gui.green‖진통제‖end‖입니다. 너무 많이 쓰면 ‖color:gui.red‖중독‖end‖되거나 ‖color:gui.red‖과다 복용‖end‖ 증상이 나타날 수 있습니다. 투여에 실패하면 효과가 줄고 ‖color:gui.red‖중독‖end‖과 ‖color:gui.red‖과다 복용‖end‖ 위험이 커집니다.</entitydescription.antidama1>
+
+<!-- Fentanyl -->
+<entitydescription.antidama2>매우 강력한 ‖color:gui.blue‖오피오이드‖end‖ 계열 ‖color:gui.green‖진통제‖end‖입니다. 너무 많이 쓰면 ‖color:gui.red‖중독‖end‖되거나 ‖color:gui.red‖과다 복용‖end‖ 증상이 나타날 수 있습니다. ‖color:gui.green‖통증‖end‖을 막고 ‖color:gui.green‖받는 피해‖end‖를 줄이며 ‖color:gui.green‖기절 내성‖end‖을 높입니다. 투여에 실패하면 효과가 줄고 ‖color:gui.red‖중독‖end‖과 ‖color:gui.red‖과다 복용‖end‖ 위험이 커집니다.</entitydescription.antidama2>
+
+<!-- Naloxone -->
+<entitydescription.antinarc>‖color:gui.green‖아편 금단 증후군‖end‖과 ‖color:gui.green‖아편 남용‖end‖을 완화하는 오피오이드 길항제입니다. ‖color:gui.green‖진통 효과‖end‖도 약해집니다. 투여에 실패하면 효과가 줄고 잠시 ‖color:gui.red‖혼수상태‖end‖에 빠질 수 있습니다.</entitydescription.antinarc>
+
+<!-- Broad-Spectrum Antibiotics -->
+<entitydescription.antibiotics>다양한 세균에 작용하는 항생제입니다. ‖color:gui.green‖패혈증‖end‖에 효과적이며 ‖color:gui.green‖허스크 감염‖end‖에도 어느 정도 효과가 있습니다. 다만 작용 범위가 넓어 ‖color:gui.red‖장기 손상‖end‖을 일으킵니다. 여러 약품의 원료로도 쓰입니다. 투여에 실패하면 효과가 줄어듭니다.</entitydescription.antibiotics>
+
+<!-- Adrenaline -->
+<entitydescription.adrenaline>체내에서 자연적으로 생성되는 호르몬입니다. 잠시 동안 ‖color:gui.green‖혈압‖end‖과 ‖color:gui.green‖근거리 공격력‖end‖을 높이고 ‖color:gui.green‖심실세동 진행 속도‖end‖를 절반으로 줄이며 ‖color:gui.green‖통증‖end‖을 막습니다. ‖color:gui.green‖골절‖end‖이나 ‖color:gui.green‖탈구‖end‖가 있어도 팔다리가 굳거나 이동 속도가 떨어지지 않습니다. 투여 즉시 ‖color:gui.green‖심정지‖end‖와 ‖color:gui.green‖기절‖end‖을 해소하고 잠시 동안 새로 받는 ‖color:gui.green‖기절 효과‖end‖를 줄입니다.</entitydescription.adrenaline>
+
+<!-- Captain's Pipe -->
+<entitydescription.captainspipe>거친 바다에서 신경을 가라앉히는 데 제격입니다. 폐에는 좋지 않지만요.</entitydescription.captainspipe>
+
+<!-- Cigar -->
+<entitydescription.cigar>잠수함 승조원으로 사는 건 신경이 곤두서는 일입니다. 이 잘 말아 놓은 시가 한 개비면 마음이 좀 가라앉겠죠. 폐에는 좋지 않겠지만요.</entitydescription.cigar>
+
+<!-- Liquid Oxygenite -->
+<entitydescription.liquidoxygenite>‖color:gui.red‖휘발성‖end‖이 강한 액화 산소석이 든 주사기입니다. 주입하면 잠시 ‖color:gui.green‖혈액에 산소를 공급‖end‖합니다. 독성으로 인해 가벼운 ‖color:gui.red‖장기 손상‖end‖이 발생합니다. 주입에 실패하면 산소 공급이 ‖color:gui.red‖한순간‖end‖에 그치고 ‖color:gui.red‖장기가 더 크게 손상됩니다‖end‖. 저산소혈증은 뇌와 장기를 손상시키며 전투 중 부상으로 인한 사망의 주된 원인입니다.</entitydescription.liquidoxygenite>
+
+<!-- Deusizine -->
+<entitydescription.deusizine>‖color:gui.green‖근지구력‖end‖을 높이고 ‖color:gui.green‖내부 손상‖end‖, ‖color:gui.green‖산소 결핍‖end‖, ‖color:gui.green‖실혈‖end‖을 완화하는 자극제입니다. 투여에 실패하면 효과가 줄어듭니다.</entitydescription.deusizine>
+
+<!-- Antibiotic Glue -->
+<entitydescription.antibleeding3>지혈 작용을 하는 항생 접착제입니다. ‖color:gui.green‖피가 나는‖end‖ 상처를 거의 즉시 봉합하고 ‖color:gui.green‖감염‖end‖을 예방합니다. ‖color:gui.green‖화상‖end‖에도 효과적입니다. 사용에 실패하면 혈류를 따라 이동하는 ‖color:gui.red‖혈전‖end‖이 생길 수 있습니다.</entitydescription.antibleeding3>
+
+<!-- Methamphetamine -->
+<entitydescription.meth>일시적으로 ‖color:gui.green‖근육의 움직임‖end‖을 빠르게 하는 강력한 신경 자극제입니다. ‖color:gui.red‖중독성‖end‖이 있고 ‖color:gui.red‖장기‖end‖에 가벼운 손상을 주며 ‖color:gui.red‖신경외상‖end‖을 조금 일으킵니다. 투여에 실패하면 효과가 줄고 ‖color:gui.red‖중독성‖end‖과 ‖color:gui.red‖손상‖end‖이 커집니다.</entitydescription.meth>
+
+<!-- Anabolic Steroids -->
+<entitydescription.steroids>일시적으로 ‖color:gui.green‖근력‖end‖과 ‖color:gui.green‖지구력‖end‖을 높입니다. 중독성이 있으며, 투여에 실패하면 효과가 줄고 ‖color:gui.red‖중독성‖end‖이 더 강해집니다.</entitydescription.steroids>
+
+<!-- Hyperzine -->
+<entitydescription.hyperzine>급히 움직여야 할 때 쓰는 강력한 근육 자극제입니다. ‖color:gui.green‖근력‖end‖과 ‖color:gui.green‖지구력‖end‖, ‖color:gui.green‖속도‖end‖가 올라가고 ‖color:gui.green‖기절할 가능성‖end‖이 낮아집니다. ‖color:gui.red‖중독성‖end‖이 있고 가벼운 ‖color:gui.red‖신경외상‖end‖을 유발합니다. 투여에 실패하면 ‖color:gui.red‖중독성‖end‖이 강해지고 ‖color:gui.red‖뇌 손상‖end‖이 커집니다.</entitydescription.hyperzine>
+
+<!-- Haloperidol -->
+<entitydescription.antipsychosis>‖color:gui.green‖알코올 금단 증상‖end‖을 완화하는 강력한 ‖color:gui.green‖항정신병 약물‖end‖입니다. 투여에 실패하면 효과가 줄어듭니다.</entitydescription.antipsychosis>
+
+<!-- Anaparalyzant -->
+<entitydescription.antiparalysis>‖color:gui.green‖마비‖end‖를 치료하고 ‖color:gui.green‖마취‖end‖를 일찍 풀어 줍니다. 지나치게 사용하면 ‖color:gui.red‖정신병‖end‖이 발생할 수 있습니다. 투여에 실패하면 효과가 줄고 ‖color:gui.red‖정신병‖end‖ 수치가 더 오릅니다.</entitydescription.antiparalysis>
+
+<!-- Tonic Liquid -->
+<entitydescription.tonicliquid>‖color:gui.green‖내부 손상‖end‖을 약간 완화하지만, 주로 혈액에 작용하는 약물과 신체 능력 강화제의 ‖color:gui.green‖효과를 더 오래 유지‖end‖하는 데 쓰입니다.</entitydescription.tonicliquid>
+
+<!-- Nitroglycerin -->
+<entitydescription.nitroglycerin>열이나 충격을 받으면 폭발할 수 있는 매우 불안정한 액체입니다. 환자에게 투여하면 혈관이 확장되어 ‖color:gui.green‖혈압‖end‖이 낮아집니다.</entitydescription.nitroglycerin>
+
+<!-- Pomegrenade Extract -->
+<entitydescription.pomegrenadeextract>농축 석류탄 즙입니다. ‖color:gui.green‖봉합한 상처‖end‖를 포함해 ‖color:gui.green‖상처가 조금 더 빨리 아물도록‖end‖ 돕습니다. 사용에 실패하면 효과가 줄어듭니다.</entitydescription.pomegrenadeextract>
+
+<!-- Combat Stimulant -->
+<entitydescription.combatstimulantsyringe>‖color:gui.green‖손상‖end‖, ‖color:gui.green‖화상‖end‖, ‖color:gui.green‖실혈‖end‖로부터 빠르게 회복하도록 돕는 최첨단 자극제입니다. ‖color:gui.green‖외부 출혈‖end‖과 ‖color:gui.green‖내출혈‖end‖을 빠르게 멎게 합니다. ‖color:gui.red‖중독성‖end‖이 있으며 투여에 실패하면 ‖color:gui.red‖중독성‖end‖이 더 강해집니다.</entitydescription.combatstimulantsyringe>
+
+<!-- Ethanol -->
+<entitydescription.ethanol>다양한 약품 제조의 원료로 사용되는 의료용 알코올입니다. 근무 중 음주는 권장하지 않으며, 과음은 간에 무리를 줍니다.</entitydescription.ethanol>
+
+<!-- Rum -->
+<entitydescription.rum>랩터 베인이나 석류탄 즙으로 빚은 고급 술입니다. 진짜 럼은 사탕수수로 만들어야 한다고요? 유로파에서 사탕수수를 어디서 구하겠어요? 도수가 높아 초기 ‖color:gui.green‖허스크 감염‖end‖을 억제할 수 있지만 과음하면 간에 무리가 갑니다.</entitydescription.rum>
+
+<!-- Diving Knife -->
+<entitydescription.divingknife>찌르고, 쑤시고, 베고, 가르는 데 씁니다. 낡은 ‖color:gui.green‖붕대‖end‖를 잘라 낼 수도 있습니다. 사용에 실패하면 ‖color:gui.red‖열상‖end‖과 ‖color:gui.red‖출혈‖end‖이 발생합니다.</entitydescription.divingknife>
+
+<!-- Raptor Bane Extract -->
+<entitydescription.raptorbaneextract>농축한 랩터 베인 즙입니다. 사람에게는 약한 독이지만 머드랩터에게는 치명적입니다. 사람에게 구토를 유발하므로 ‖color:gui.green‖산증‖end‖을 완화하는 데 쓸 수 있습니다. 사용에 실패하면 구토를 유발하지 않습니다.</entitydescription.raptorbaneextract>
+
+<!-- Protein Bar -->
+<entitydescription.proteinbar>미량의 방연석이 들어 있을 수 있습니다. 외부 ‖color:gui.green‖손상‖end‖과 ‖color:gui.green‖화상‖end‖을 조금 완화합니다.</entitydescription.proteinbar>
+
+<!-- Stabilozine -->
+<entitydescription.stabilozine>여러 약품의 원료로 쓰입니다. 단독으로 사용하면 ‖color:gui.green‖독‖end‖과 ‖color:gui.green‖방사능증‖end‖의 진행을 늦춥니다. 사용에 실패하면 효과가 줄어듭니다.</entitydescription.stabilozine>
+
+<!-- Hallucinogenic Bufotoxin -->
+<entitydescription.hallucinogenicbufotoxin>유로파의 일부 생물이 분비하는 환각 독소입니다. 급할 때는 ‖color:gui.green‖마비 치료제‖end‖ 대신 쓸 수 있습니다.</entitydescription.hallucinogenicbufotoxin>
+
+<!-- Cyanide -->
+<entitydescription.cyanide>일정량 이상 투여하면 빠르게 사망에 이르는 맹독성 화학 물질입니다. 위험을 감수하면 ‖color:gui.green‖허스크 감염‖end‖을 제거하는 데도 쓸 수 있습니다.</entitydescription.cyanide>
+
+<!-- Europabrew -->
+<entitydescription.europabrew>이득과 위험이 공존하는 혼합 약물입니다. 면역계를 활성화해 ‖color:gui.green‖독‖end‖을 어느 정도 제거하지만 몸이 크게 약해져 모든 ‖color:gui.red‖손상‖end‖과 ‖color:gui.red‖화상‖end‖, ‖color:gui.red‖허스크 감염‖end‖에 더 취약해집니다.</entitydescription.europabrew>
+
+<!-- Sufforin -->
+<entitydescription.sufforin>초기에는 검출되지 않는 신경독입니다. 시력을 잃게 하고 결국 사망에 이르게 합니다. 위험을 감수하면 ‖color:gui.green‖허스크 감염‖end‖을 제거하는 데도 쓸 수 있습니다.</entitydescription.sufforin>
+
+<!-- Antirad -->
+<entitydescription.antirad>방사선으로 인한 세포 퇴화를 늦춰줍니다. 실패 시 효과가 감소합니다.</entitydescription.antirad>
+
+<!-- Calyxanide -->
+<entitydescription.calyxanide>‖color:gui.green‖허스크 감염‖end‖을 치료하는 구충제입니다. 투여에 실패하면 효과가 줄어듭니다.</entitydescription.calyxanide>
+
+<!-- Extinguisher -->
+<entitydescription.extinguisher>휴대용 이산화탄소 소화기입니다. 사람의 몸에 붙은 불을 끄는 데도 쓸 수 있습니다.</entitydescription.extinguisher>
+
+<!-- Diving Suit -->
+<entitydescription.divingsuit>유로파의 얼음층 아래에서 엄청난 수압을 견디는 대기압 잠수복입니다. 수심 4,000m를 넘으면 심해 잠수복이나 전투 잠수복이 필요합니다. 밀폐 구조라 불길도 쉽게 잡을 수 있습니다.</entitydescription.divingsuit>
+
+<!-- Repair Pack -->
+<entitydescription.repairpack>기계와 전기 장치의 고장을 빠르게 수리하는 임시 도구입니다. ‖color:gui.blue‖렌치‖end‖처럼 ‖color:gui.green‖탈구‖end‖를 교정할 수 있지만 실패하면 ‖color:gui.red‖골절‖end‖이 발생합니다.</entitydescription.repairpack>
+
+<!-- Wrench -->
+<entitydescription.wrench>기계 장치를 수리하는 데 씁니다. ‖color:gui.green‖탈구‖end‖를 교정할 수도 있습니다. 환자가 통증을 느끼지 않을 때는 필요한 의료 스킬이 절반으로 줄어듭니다. 탈구 교정에 실패하면 ‖color:gui.red‖골절‖end‖이 발생합니다.</entitydescription.wrench>
+
+<!-- Syringe Gun -->
+<entitydescription.syringegun>약물이나 독약이 든 주사기를 발사합니다. ‖color:gui.blue‖오피오이드‖end‖와는 호환되지 않는 것 같습니다.</entitydescription.syringegun>
+
+<!-- Advanced Syringe Gun -->
+<entitydescription.advancedsyringegun>약물이나 독약이 든 주사기를 발사합니다. 용량이 더 크고 건강 진단기가 내장되어 있습니다. ‖color:gui.blue‖오피오이드‖end‖와는 호환되지 않는 것 같습니다.</entitydescription.advancedsyringegun>
+</override>
+<!-- ================================================= Unused ================================================= -->
+
+<!-- Emergency Suit -->
+<!--<entityname.emergencysuit>Emergency suit</entityname.emergencysuit>
+<entitydescription.emergencysuit>Makes it relatively safe for using a defibrillator and performing all kinds of surgeries. Stops movement, but has a battery slot to power artificial ventilation.</entitydescription.emergencysuit>-->
+
+<!-- Regenerative ointment -->
+<entityname.skinaid>재생 연고</entityname.skinaid>
+<entitydescription.skinaid>피부에 생긴 대부분의 외상이 스스로 아물도록 돕는 강력한 재생 젤입니다.</entitydescription.skinaid>
+
+<!-- ================================================= Miscellaneous Translations ================================================= -->
+
+<!-- Emergency Suit Equip Warning -->
+<!--<emergencysuitequipconfirmation>Equipping this will cause you to go immobile. Are you sure?</emergencysuitequipconfirmation>-->
+
+<!-- Prosthetics HUI Override -->
+<Neurotrauma.Prosthetics.LimbNotSawed>팔다리가 없지만 아직 새 팔다리를 ‖color:gui.orange‖접합할 준비‖end‖가 되지 않았습니다. ‖color:gui.blue‖뼈 절단‖end‖ 단계를 마쳤는지 확인하세요.</Neurotrauma.Prosthetics.LimbNotSawed>
+
+<!-- ================================================= AI Voicelines ================================================= -->
+
+<!-- Fractured Neck -->
+<npcdialogsym.fracturedneck_1>목뼈가 부러진 것 같아!</npcdialogsym.fracturedneck_1>
+<npcdialogsym.fracturedneck_2>방금 목에서 으드득 소리가 났어!</npcdialogsym.fracturedneck_2>
+
+<!-- Carotid Arterial Bleeding -->
+<npcdialogsym.carotidarterialcut_1>목에서 피가 솟구쳐!</npcdialogsym.carotidarterialcut_1>
+<npcdialogsym.carotidarterialcut_2>목에서 피가 너무 많이 나!</npcdialogsym.carotidarterialcut_2>
+
+<!-- Arterial Bleeding -->
+<npcdialogsym.arterialcut_1>팔다리에서 피가 솟구쳐!</npcdialogsym.arterialcut_1>
+<npcdialogsym.arterialcut_2>팔다리에서 피가 너무 많이 나!</npcdialogsym.arterialcut_2>
+
+<!-- Vomiting Blood -->
+<npcdialogsym.vomitingblood_1>자꾸 피를 토해!</npcdialogsym.vomitingblood_1>
+<npcdialogsym.vomitingblood_2>방금 피를 토했어!</npcdialogsym.vomitingblood_2>
+<npcdialogsym.vomitingblood_3>토했는데 피가 섞여 있어!</npcdialogsym.vomitingblood_3>
+
+<!-- Pale Skin -->
+<npcdialogsym.paleskin_1>피부가 점점 창백해져!</npcdialogsym.paleskin_1>
+<npcdialogsym.paleskin_2>몸이 으슬으슬 춥고 피부색이 변하고 있어!</npcdialogsym.paleskin_2>
+
+<!-- Confusion -->
+<npcdialogsym.confusion_1>정신이 혼미해…</npcdialogsym.confusion_1>
+<npcdialogsym.confusion_2>뭐가 뭔지 모르겠어… 대체 무슨 일이야?</npcdialogsym.confusion_2>
+<npcdialogsym.confusion_3>자꾸 정신이 멍해져…</npcdialogsym.confusion_3>
+
+<!-- Lightheadedness -->
+<npcdialogsym.lightheadedness_1>머리가 핑 돌아…</npcdialogsym.lightheadedness_1>
+<npcdialogsym.lightheadedness_2>온 세상이 빙글빙글 돌아…</npcdialogsym.lightheadedness_2>
+<npcdialogsym.lightheadedness_3>어지러워…</npcdialogsym.lightheadedness_3>
+
+<!-- Abdominal Pain -->
+<npcdialogsym.abdominalpain_1>배가 너무 아파!</npcdialogsym.abdominalpain_1>
+<npcdialogsym.abdominalpain_2>배 속이 찢어질 듯이 아파!</npcdialogsym.abdominalpain_2>
+<npcdialogsym.abdominalpain_3>배가 아파!</npcdialogsym.abdominalpain_3>
+
+<!-- Inflammation -->
+<npcdialogsym.inflammation_1>상처가 뜨끈뜨끈해!</npcdialogsym.inflammation_1>
+<npcdialogsym.inflammation_2>상처가 점점 부어올라!</npcdialogsym.inflammation_2>
+<npcdialogsym.inflammation_3>상처가 새빨개졌어!</npcdialogsym.inflammation_3>
+
+<!-- Gangrene -->
+<npcdialogsym.gangrene_1>팔다리 한쪽이 까맣게 변하고 있어!</npcdialogsym.gangrene_1>
+<npcdialogsym.gangrene_2>팔다리 한쪽에 점점 감각이 없어져!</npcdialogsym.gangrene_2>
+<npcdialogsym.gangrene_3>팔다리 한쪽이 썩어 가는 것 같아!</npcdialogsym.gangrene_3>
+
+<!-- Fever -->
+<npcdialogsym.fever_1>몸이 타는 것 같아!</npcdialogsym.fever_1>
+<npcdialogsym.fever_2>열이 나나 봐!</npcdialogsym.fever_2>
+<npcdialogsym.fever_3>몸은 뜨거운데 자꾸 떨려!</npcdialogsym.fever_3>
+
+<!-- Headache -->
+<npcdialogsym.headache_1>머리가 지끈거려!</npcdialogsym.headache_1>
+<npcdialogsym.headache_2>머리가 깨질 것 같아!</npcdialogsym.headache_2>
+<npcdialogsym.headache_3>누구 이부프로펜 없어? 머리가 아파.</npcdialogsym.headache_3>
+<npcdialogsym.headache_4>머리가 욱신거려!</npcdialogsym.headache_4>
+
+<!-- Blurred Vision -->
+<npcdialogsym.blurredvision_1>눈앞이 온통 흐릿해!</npcdialogsym.blurredvision_1>
+<npcdialogsym.blurredvision_2>초점이 안 맞아!</npcdialogsym.blurredvision_2>
+<npcdialogsym.blurredvision_3>이젠 앞이 잘 안 보여!</npcdialogsym.blurredvision_3>
+
+<!-- Fractured Ribs -->
+<npcdialogsym.fracturedribs_1>갈비뼈가 몇 대 부러진 것 같아!</npcdialogsym.fracturedribs_1>
+<npcdialogsym.fracturedribs_2>방금 가슴에서 뚝 소리가 났어!</npcdialogsym.fracturedribs_2>
+<npcdialogsym.fracturedribs_3>숨 쉴 때마다 갈비뼈가 아파!</npcdialogsym.fracturedribs_3>
+
+<!-- Fractured Skull -->
+<npcdialogsym.fracturedskull_1>머리에서 쩍 소리가 났어!</npcdialogsym.fracturedskull_1>
+<npcdialogsym.fracturedskull_2>머리가 좀 이상해!</npcdialogsym.fracturedskull_2>
+<npcdialogsym.fracturedskull_3>방금 머리뼈가 부러진 것 같아!</npcdialogsym.fracturedskull_3>
+
+<!-- Fractured Extremity -->
+<npcdialogsym.fracturedextremity_1>팔다리 한쪽이 부러진 것 같아!</npcdialogsym.fracturedextremity_1>
+<npcdialogsym.fracturedextremity_2>방금 팔다리 한쪽에서 뚝 소리가 났어!</npcdialogsym.fracturedextremity_2>
+<npcdialogsym.fracturedextremity_3>팔다리 한쪽이 잘 안 움직여!</npcdialogsym.fracturedextremity_3>
+
+<!-- Dislocation -->
+<npcdialogsym.dislocation_1>관절이 빠진 것 같아!</npcdialogsym.dislocation_1>
+<npcdialogsym.dislocation_2>방금 관절이 툭 빠졌어!</npcdialogsym.dislocation_2>
+<npcdialogsym.dislocation_3>팔다리 한쪽이 잘 안 움직여!</npcdialogsym.dislocation_3>
+
+<!-- Chest Pain -->
+<npcdialogsym.chestpain_1>가슴이 아파!</npcdialogsym.chestpain_1>
+<npcdialogsym.chestpain_2>가슴을 꽉 조이는 것처럼 아파!</npcdialogsym.chestpain_2>
+<npcdialogsym.chestpain_3>가슴 쪽이 아파!</npcdialogsym.chestpain_3>
+
+<!-- Weakness -->
+<npcdialogsym.weakness_1>힘이 하나도 없어…</npcdialogsym.weakness_1>
+<npcdialogsym.weakness_2>근육에 힘이 안 들어가…</npcdialogsym.weakness_2>
+
+<!-- Sweating -->
+<npcdialogsym.sweating_1>땀이 비 오듯 쏟아져!</npcdialogsym.sweating_1>
+<npcdialogsym.sweating_2>땀에 흠뻑 젖었어!</npcdialogsym.sweating_2>
+<npcdialogsym.sweating_3>땀이 줄줄 흘러!</npcdialogsym.sweating_3>
+
+<!-- Shortness of Breath -->
+<npcdialogsym.shortnessofbreath_1>숨을 제대로 못 쉬겠어!</npcdialogsym.shortnessofbreath_1>
+<npcdialogsym.shortnessofbreath_2>숨이 안 쉬어져!</npcdialogsym.shortnessofbreath_2>
+<npcdialogsym.shortnessofbreath_3>숨 쉬는 게 좀 이상해!</npcdialogsym.shortnessofbreath_3>
+
+<!-- Bloating -->
+<npcdialogsym.bloating_1>배가 더부룩해!</npcdialogsym.bloating_1>
+<npcdialogsym.bloating_2>배가 자꾸 부풀어 올라!</npcdialogsym.bloating_2>
+
+<!-- Leg Swelling -->
+<npcdialogsym.legswelling_1>다리가 부어올라!</npcdialogsym.legswelling_1>
+<npcdialogsym.legswelling_2>다리가 평소보다 훨씬 부었어!</npcdialogsym.legswelling_2>
+
+<!-- Craving -->
+<npcdialogsym.craving_1>약이 필요해… 당장.</npcdialogsym.craving_1>
+<npcdialogsym.craving_2>기운 좀 나게 뭐라도 먹었으면…</npcdialogsym.craving_2>
+
+<!-- Palpitations -->
+<npcdialogsym.palpitations_1>심장이 미친 듯이 뛰어!</npcdialogsym.palpitations_1>
+<npcdialogsym.palpitations_2>심장이 평소보다 빨리 뛰어!</npcdialogsym.palpitations_2>
+<npcdialogsym.palpitations_3>심장이 쿵쾅거려!</npcdialogsym.palpitations_3>
+
+<!-- ================================================= HUI Button Translations ================================================= -->
+<!-- Surgery Tools Button -->
+<nt_huibutton_surgerytools>수술 도구</nt_huibutton_surgerytools>
+
+<!-- Scalpel Button -->
+<nt_huibutton_enabled_scalpel>선택한 부위에 메스를 사용합니다.\n필요 의학 스킬  ‖color:gui.green‖30‖end‖</nt_huibutton_enabled_scalpel>
+
+<!-- Hemostat Button -->
+<nt_huibutton_enabled_hemostat>선택한 부위에 지혈 겸자를 사용합니다.\n필요 의학 스킬  ‖color:gui.green‖없음‖end‖</nt_huibutton_enabled_hemostat>
+
+<!-- Skin Retractors Button -->
+<nt_huibutton_enabled_skinretractors>선택한 부위에 피부 견인기를 사용합니다.\n필요 의학 스킬  ‖color:gui.green‖30‖end‖</nt_huibutton_enabled_skinretractors>
+
+<!-- Surgical Drill Button -->
+<nt_huibutton_enabled_surgicaldrill>선택한 부위에 수술용 드릴을 사용합니다.\n필요 의학 스킬  ‖color:gui.green‖45‖end‖</nt_huibutton_enabled_surgicaldrill>
+
+<!-- Surgery Saw Button -->
+<nt_huibutton_enabled_surgerysaw>선택한 부위에 수술용 톱을 사용합니다.\n필요 의학 스킬  ‖color:gui.green‖50‖end‖</nt_huibutton_enabled_surgerysaw>
+
+<!-- Tweezers Button -->
+<nt_huibutton_enabled_tweezers>선택한 부위에 핀셋을 사용합니다.\n필요 의학 스킬  ‖color:gui.green‖30‖end‖</nt_huibutton_enabled_tweezers>
+
+<!-- Trauma Shears Button -->
+<nt_huibutton_enabled_traumashears>선택한 부위에 외상용 가위를 사용합니다.\n필요 의학 스킬  ‖color:gui.green‖10‖end‖</nt_huibutton_enabled_traumashears>
+
+<!-- Organ Scalpel Button -->
+<nt_huibutton_enabled_organscalpel>선택한 부위에 따라 머리나 몸통의 특정 장기를 교체하거나 적출합니다.</nt_huibutton_enabled_organscalpel>
+
+<!-- Disabled Tooltip for Surgery Kit Dependencies -->
+<nt_huibutton_disabled_surgerykit>인벤토리에 수술 키트가 필요합니다!</nt_huibutton_disabled_surgerykit>
+
+<!-- ================================================= Config Options ================================================= -->
+<!-- Pause Menu Button -->
+<ntconfig.header.pausemenu>Neurotrauma 설정</ntconfig.header.pausemenu>
+
+<!-- Save Preset -->
+<ntconfig.tooltip.savepresetbutton>현재 설정으로 새 프리셋을 만듭니다.</ntconfig.tooltip.savepresetbutton>
+<ntconfig.header.savepreset>새 프리셋 생성</ntconfig.header.savepreset>
+
+<!-- Load Preset -->
+<ntconfig.tooltip.loadpresetbutton>기존 프리셋을 불러와 설정을 변경합니다.</ntconfig.tooltip.loadpresetbutton>
+<ntconfig.header.loadpreset>기존 프리셋 불러오기</ntconfig.header.loadpreset>
+
+<!-- Button Row-->
+<ntconfig.button.saveexit>프리셋에 저장 후 닫기</ntconfig.button.saveexit>
+<ntconfig.button.discardexit>저장하지 않고 닫기</ntconfig.button.discardexit>
+<ntconfig.button.resetexit>기본값으로 복원 후 닫기</ntconfig.button.resetexit>
+
+<ntconfig.resetconfirm.header>Neurotrauma 설정 초기화</ntconfig.resetconfirm.header>
+<ntconfig.resetconfirm.body>Neurotrauma 설정을 기본값으로 초기화하시겠습니까?</ntconfig.resetconfirm.body>
+<ntconfig.resetconfirm.yes>예</ntconfig.resetconfirm.yes>
+<ntconfig.resetconfirm.no>아니요</ntconfig.resetconfirm.no>
+
+<!-- Default Pages -->
+<ntconfig.defaultpage.prices>아이템 가격 설정</ntconfig.defaultpage.prices>
+<ntconfig.defaultpage.itemchanges>아이템 설정</ntconfig.defaultpage.itemchanges>
+<ntconfig.defaultpage.afflictionchanges>상태 이상 설정</ntconfig.defaultpage.afflictionchanges>
+<ntconfig.defaultpage.experimental>실험적 설정</ntconfig.defaultpage.experimental>
+
+<!-- Default Warning -->
+<ntconfig.body.defaultwarning>서버 설정은 호스트 또는 권한이 있는 클라이언트만 변경할 수 있습니다.</ntconfig.body.defaultwarning>
+
+<!-- Reset Button-->
+<ntconfig.tooltip.resetbutton>기본값으로 초기화</ntconfig.tooltip.resetbutton>
+
+<!-- Credits -->
+<ntconfig.header.credits>만든 이들</ntconfig.header.credits>
+
+<!-- =================== Default Config Content =================== -->
+<!-- Dislocation chance multiplier -->
+<ntconfig.entryname.dislocationchance>탈구 발생 확률 배율</ntconfig.entryname.dislocationchance>
+<ntconfig.entrydescription.dislocationchance>‖color:gui.green‖0으로 설정하면 탈구 발생을 막습니다.‖end‖\n\n탈구 발생 확률을 조절합니다. 배율이 0.5이면 확률이 50% 낮아지고, 1.5이면 50% 높아집니다.</ntconfig.entrydescription.dislocationchance>
+
+<!-- Fracture chance multiplier -->
+<ntconfig.entryname.fracturechance>골절 발생 확률 배율</ntconfig.entryname.fracturechance>
+<ntconfig.entrydescription.fracturechance>‖color:gui.green‖0으로 설정하면 골절 발생을 막습니다.‖end‖\n\n골절 발생 확률을 조절합니다. 배율이 0.5이면 확률이 50% 낮아지고, 1.5이면 50% 높아집니다.</ntconfig.entrydescription.fracturechance>
+
+<!-- Pneumothorax chance multiplier -->
+<ntconfig.entryname.pneumothoraxchance>기흉 발생 확률 배율</ntconfig.entryname.pneumothoraxchance>
+<ntconfig.entrydescription.pneumothoraxchance>‖color:gui.green‖0으로 설정하면 기흉 발생을 막습니다.‖end‖\n\n기흉 발생 확률을 조절합니다. 배율이 0.5이면 확률이 50% 낮아지고, 1.5이면 50% 높아집니다.</ntconfig.entrydescription.pneumothoraxchance>
+
+<!-- Tamponade chance multiplier -->
+<ntconfig.entryname.tamponadechance>심장압전 발생 확률 배율</ntconfig.entryname.tamponadechance>
+<ntconfig.entrydescription.tamponadechance>‖color:gui.green‖0으로 설정하면 심장압전 발생을 막습니다.‖end‖\n\n심장압전 발생 확률을 조절합니다. 배율이 0.5이면 확률이 50% 낮아지고, 1.5이면 50% 높아집니다.</ntconfig.entrydescription.tamponadechance>
+
+<!-- Heart attack chance multiplier -->
+<ntconfig.entryname.heartattackchance>심근경색 발생 확률 배율</ntconfig.entryname.heartattackchance>
+<ntconfig.entrydescription.heartattackchance>‖color:gui.green‖0으로 설정하면 심근경색 발생을 막습니다.‖end‖\n\n심근경색 발생 확률을 조절합니다. 배율이 0.5이면 확률이 50% 낮아지고, 1.5이면 50% 높아집니다.</ntconfig.entrydescription.heartattackchance>
+
+<!-- Stroke chance multiplier -->
+<ntconfig.entryname.strokechance>뇌졸중 발생 확률 배율</ntconfig.entryname.strokechance>
+<ntconfig.entrydescription.strokechance>‖color:gui.green‖0으로 설정하면 뇌졸중 발생을 막습니다.‖end‖\n\n뇌졸중 발생 확률을 조절합니다. 배율이 0.5이면 확률이 50% 낮아지고, 1.5이면 50% 높아집니다.</ntconfig.entrydescription.strokechance>
+
+<!-- Infection rate multiplier -->
+<ntconfig.entryname.infectionrate>상처 감염 확률 배율</ntconfig.entryname.infectionrate>
+<ntconfig.entrydescription.infectionrate>‖color:gui.green‖0으로 설정하면 상처 감염 발생을 막습니다.‖end‖\n\n상처 감염 발생 확률을 조절합니다. 배율이 0.5이면 확률이 50% 낮아지고, 1.5이면 50% 높아집니다.</ntconfig.entrydescription.infectionrate>
+
+<!-- Sepsis rate multiplier -->
+<ntconfig.entryname.sepsisrate>패혈증 발생 확률 배율</ntconfig.entryname.sepsisrate>
+<ntconfig.entrydescription.sepsisrate>‖color:gui.green‖0으로 설정하면 패혈증 발생을 막습니다.‖end‖\n\n패혈증 발생 확률을 조절합니다. 배율이 0.5이면 확률이 50% 낮아지고, 1.5이면 50% 높아집니다.</ntconfig.entrydescription.sepsisrate>
+
+<!-- CPR fracture chance multiplier -->
+<ntconfig.entryname.cprfracturechance>심폐소생술 중 골절 확률 배율</ntconfig.entryname.cprfracturechance>
+<ntconfig.entrydescription.cprfracturechance>‖color:gui.green‖0으로 설정하면 심폐소생술로 인한 골절 발생을 막습니다.‖end‖\n\n심폐소생술로 인한 골절 발생 확률을 조절합니다. 배율이 0.5이면 확률이 50% 낮아지고, 1.5이면 50% 높아집니다.</ntconfig.entrydescription.cprfracturechance>
+
+<!-- Traumatic amputation chance multiplier -->
+<ntconfig.entryname.traumaticamputationchance>외상성 절단 발생 확률 배율</ntconfig.entryname.traumaticamputationchance>
+<ntconfig.entrydescription.traumaticamputationchance>‖color:gui.green‖0으로 설정하면 외상성 절단 발생을 막습니다.‖end‖\n\n외상성 절단 발생 확률을 조절합니다. 배율이 0.5이면 확률이 50% 낮아지고, 1.5이면 50% 높아집니다.</ntconfig.entrydescription.traumaticamputationchance>
+
+<!-- Neurotrauma gain rate -->
+<ntconfig.entryname.neurotraumagain>신경외상 수치 변화 속도</ntconfig.entryname.neurotraumagain>
+<ntconfig.entrydescription.neurotraumagain>신경외상 수치 변화 속도를 조절합니다. 배율이 0.5이면 속도가 50% 느려지고, 1.5이면 50% 빨라집니다.</ntconfig.entrydescription.neurotraumagain>
+
+<!-- Organ damage gain rate -->
+<ntconfig.entryname.organdamagegain>장기 손상 수치 변화 속도</ntconfig.entryname.organdamagegain>
+<ntconfig.entrydescription.organdamagegain>각 장기의 손상 수치 변화 속도를 조절합니다. 배율이 0.5이면 속도가 50% 느려지고, 1.5이면 50% 빨라집니다.</ntconfig.entrydescription.organdamagegain>
+
+<!-- Fibrillation gain rate -->
+<ntconfig.entryname.fibrillationspeed>심실세동 진행 속도</ntconfig.entryname.fibrillationspeed>
+<ntconfig.entrydescription.fibrillationspeed>심실세동 진행 속도를 조절합니다. 배율이 0.5이면 속도가 50% 느려지고, 1.5이면 50% 빨라집니다.</ntconfig.entrydescription.fibrillationspeed>
+
+<!-- Gangrene gain rate -->
+<ntconfig.entryname.gangrenespeed>괴저 진행 속도</ntconfig.entryname.gangrenespeed>
+<ntconfig.entrydescription.gangrenespeed>괴저 진행 속도를 조절합니다. 배율이 0.5이면 속도가 50% 느려지고, 1.5이면 50% 빨라집니다.</ntconfig.entrydescription.gangrenespeed>
+
+<!-- Maximum fall damage multiplier -->
+<ntconfig.entryname.falldamageceiling>최대 추락 피해 배율</ntconfig.entryname.falldamageceiling>
+<ntconfig.entrydescription.falldamageceiling>‖color:gui.green‖0으로 설정하면 추락 피해를 받지 않습니다.‖end‖\n\n추락 시 받는 피해의 상한을 조절합니다. 배율이 0.5이면 최대 피해량이 50% 감소하고, 1.5이면 50% 증가합니다.</ntconfig.entrydescription.falldamageceiling>
+
+<!-- Falldamage multiplier -->
+<ntconfig.entryname.falldamage>추락 피해 배율</ntconfig.entryname.falldamage>
+<ntconfig.entrydescription.falldamage>‖color:gui.green‖0으로 설정하면 추락 피해를 받지 않습니다.‖end‖\n\n추락 시 받는 피해량을 조절합니다. 배율이 0.5이면 피해량이 50% 감소하고, 1.5이면 50% 증가합니다.</ntconfig.entrydescription.falldamage>
+
+<!-- Falldamage serious injury chance multiplier -->
+<ntconfig.entryname.falldamageseriousinjurychance>추락 시 중상 확률 배율</ntconfig.entryname.falldamageseriousinjurychance>
+<ntconfig.entrydescription.falldamageseriousinjurychance>‖color:gui.green‖0으로 설정하면 추락해도 가벼운 부상만 입습니다.‖end‖\n\n추락 시 중상을 입을 확률을 조절합니다. 배율이 0.5이면 확률이 50% 감소하고, 1.5이면 50% 증가합니다.</ntconfig.entrydescription.falldamageseriousinjurychance>
+
+<!-- Health Scanner Radiation Multiplier -->
+<ntconfig.entryname.healthscannerradiationmultiplier>건강 진단기 방사능증 배율</ntconfig.entryname.healthscannerradiationmultiplier>
+<ntconfig.entrydescription.healthscannerradiationmultiplier>‖color:gui.green‖0으로 설정하면 건강 상태 창에서 건강 진단기를 사용해도 방사능증이 생기지 않습니다.‖end‖\n\n건강 상태 창에서 건강 진단기를 사용할 때 쌓이는 방사능증 수치를 조절합니다. 배율이 0.5이면 누적량이 50% 감소하고, 1.5이면 50% 증가합니다.</ntconfig.entrydescription.healthscannerradiationmultiplier>
+
+<!-- Clientside: Show HUI Buttons -->
+<ntconfig.entryname.DoHUIButtons>Neurotrauma 도구 버튼 표시</ntconfig.entryname.DoHUIButtons>
+<ntconfig.entrydescription.DoHUIButtons>‖color:gui.green‖내 화면에만 적용됩니다.‖end‖\n\n건강 상태 창에 도구 버튼을 표시합니다. 버튼을 누르면 해당 도구를 바로 사용할 수 있습니다. 버튼을 쓰지 않거나 화면을 가리면 이 설정을 끄세요.</ntconfig.entrydescription.DoHUIButtons>
+
+<!-- Deterministic Blood Types -->
+<ntconfig.entryname.DoDeterministicBloodTypes>캐릭터 이름으로 혈액형 고정</ntconfig.entryname.DoDeterministicBloodTypes>
+<ntconfig.entrydescription.DoDeterministicBloodTypes>캐릭터 이름에 따라 혈액형이 정해집니다. 같은 이름으로 부활하면 혈액형이 그대로 유지되며 다시 뽑을 수 없습니다.</ntconfig.entrydescription.DoDeterministicBloodTypes>
+
+<!-- Character calculations -->
+<ntconfig.entryname.calculations>Neurotrauma 작동 여부</ntconfig.entryname.calculations>
+<ntconfig.entrydescription.calculations>‖color:gui.red‖이 설정을 끄면 Neurotrauma의 상태 갱신이 중단되어 모드가 제대로 작동하지 않습니다.‖end‖\n\n동기화 오류나 지연이 심해 플레이가 어려울 때만 끄세요. 모드의 계산을 중지하면 게임이 다시 원활하게 작동할 수 있습니다.</ntconfig.entrydescription.calculations>
+
+<!-- Vanilla skill check formula -->
+<ntconfig.entryname.vanillaskillcheck>본편 스킬 판정 공식 사용</ntconfig.entryname.vanillaskillcheck>
+<ntconfig.entrydescription.vanillaskillcheck>Neurotrauma의 수정된 공식 대신 본편 스킬 판정 공식을 사용합니다.\nNeurotrauma  Skill / RequiredSkill\n본편  100 - (RequiredSkill - Skill) / 100</ntconfig.entrydescription.vanillaskillcheck>
+
+<!-- Disable bot treatment algorithms -->
+<ntconfig.entryname.disablebotalgorithms>봇의 자동 치료 끄기</ntconfig.entryname.disablebotalgorithms>
+<ntconfig.entrydescription.disablebotalgorithms>이 설정을 켜면 봇이 치료를 시도하지 않습니다.\n현재 봇은 치료에 서툴기 때문에 이 설정을 켜는 것이 좋습니다.</ntconfig.entrydescription.disablebotalgorithms>
+
+<!-- Screams -->
+<ntconfig.entryname.screams>비명</ntconfig.entryname.screams>
+<ntconfig.entrydescription.screams>이 설정을 켜면 캐릭터가 심한 통증을 느낄 때 비명을 지를 수 있습니다.</ntconfig.entrydescription.screams>
+
+<!-- Organ rejection -->
+<ntconfig.entryname.organrejection>장기 거부 반응</ntconfig.entryname.organrejection>
+<ntconfig.entrydescription.organrejection>이 설정을 켜면 장기 이식 후 거부 반응이 일어날 수 있습니다.\n\n이식 당시 환자의 면역력이 높을수록 거부 반응이 일어날 확률이 높아집니다.</ntconfig.entrydescription.organrejection>
+
+<!-- Fractures remove casts -->
+<ntconfig.entryname.fracturesremovecasts>재골절 시 석고 붕대 제거</ntconfig.entryname.fracturesremovecasts>
+<ntconfig.entrydescription.fracturesremovecasts>이 설정을 켜면 석고 붕대를 감은 부위가 다시 골절될 때 석고 붕대가 벗겨집니다.</ntconfig.entrydescription.fracturesremovecasts>
+
+<!-- Fancy Gibbing -->
+<ntconfig.entryname.fancygibbing>신체 훼손 시 화면에 핏자국 표시</ntconfig.entryname.fancygibbing>
+<ntconfig.entrydescription.fancygibbing>폭발이나 머리 절단 등으로 캐릭터의 신체가 크게 훼손된 채 사망하면 화면에 피가 튑니다. 저사양 PC에서는 프레임 속도가 떨어질 수 있습니다.</ntconfig.entrydescription.fancygibbing>
+
+<!-- Dynamic Optimizer -->
+<ntconfig.entryname.smartoptimizer>우선순위가 낮은 NPC 최적화</ntconfig.entryname.smartoptimizer>
+<ntconfig.entrydescription.smartoptimizer>이 설정을 켜면 Neurotrauma가 우선순위가 낮은 NPC의 상태를 덜 자주 갱신합니다. 성능이 조금 개선될 수 있습니다.</ntconfig.entrydescription.smartoptimizer>
+
+<!-- Visual Symptoms -->
+<ntconfig.entryname.visualsymptoms>증상 시각 효과 표시</ntconfig.entryname.visualsymptoms>
+<ntconfig.entrydescription.visualsymptoms>기침, 구토, 출혈, 발한 등이 발생하면 화면에 시각 효과를 표시합니다.</ntconfig.entrydescription.visualsymptoms>
+
+<!-- NPC Consent Required -->
+<ntconfig.entryname.consentrequiredextra>NPC 치료 시 동의 필요</ntconfig.entryname.consentrequiredextra>
+<ntconfig.entrydescription.consentrequiredextra>치료 시 동의를 요구하는 모드의 기능입니다.\n이 설정을 켜면 같은 팀이나 잠수함에 속하지 않은 NPC를 치료하려 할 때 상대가 불쾌해할 수 있습니다.</ntconfig.entrydescription.consentrequiredextra>
+
+<!-- Neurotrauma items override if 32x stacks is present-->
+<ntconfig.entryname.enableneurotrauma32xstackscompatibility>아이템 32개 묶음 허용</ntconfig.entryname.enableneurotrauma32xstackscompatibility>
+<ntconfig.entrydescription.enableneurotrauma32xstackscompatibility>소지품 한 칸에 같은 Neurotrauma 아이템을 최대 32개까지 보관할 수 있습니다. 서버를 다시 시작해야 적용됩니다.</ntconfig.entrydescription.enableneurotrauma32xstackscompatibility>
+
+<!-- Skip vitality calculations during human update? -->
+<ntconfig.entryname.skipvitalitycalculations>인간 캐릭터의 상태 갱신 시 활력 계산 생략</ntconfig.entryname.skipvitalitycalculations>
+	<ntconfig.entrydescription.skipvitalitycalculations>이 설정을 켜면 인간 캐릭터의 상태를 갱신할 때 활력 계산을 건너뛰어 성능이 크게 향상됩니다.</ntconfig.entrydescription.skipvitalitycalculations>
+
+<!-- Cache afflictions? -->
+<ntconfig.entryname.cacheafflictionsduringhumanupdate>인간 캐릭터의 상태 이상 정보 캐싱</ntconfig.entryname.cacheafflictionsduringhumanupdate>
+<ntconfig.entrydescription.cacheafflictionsduringhumanupdate>이 설정을 켜면 인간 캐릭터의 상태를 갱신할 때 이전에 계산한 상태 이상 정보를 재사용해 성능이 크게 향상됩니다. 드물게 잘못된 정보가 저장될 수 있습니다.</ntconfig.entrydescription.cacheafflictionsduringhumanupdate>
+
+	<!-- Excluded creatures that abuse the fall damage mechanic -->
+<ntconfig.entryname.creaturenofalldamage>추락 피해 보정 대상 생물</ntconfig.entryname.creaturenofalldamage>
+<ntconfig.style.creaturenofalldamage>SpeciesName,SpeciesName</ntconfig.style.creaturenofalldamage>
+<ntconfig.entrydescription.creaturenofalldamage>일부 생물은 추락 피해가 지나치게 크게 계산됩니다. 이를 보정하기 위해 목록에 있는 생물이 주는 피해를 줄입니다.\n\n원하는 생물을 목록에 추가하거나 삭제할 수 있습니다. 게임에서 디버그 명령어 nt_listcreatures를 사용하면 대상 생물의 SpeciesName을 확인할 수 있습니다.\n\n추락 피해가 과도하게 계산되는 다른 생물을 발견하면 기본 목록을 개선할 수 있도록 디스코드 서버에 알려 주세요.</ntconfig.entrydescription.creaturenofalldamage>
+
+<!-- =================== Scanner Settings =================== -->
+<ntconfig.entryname.header2>건강 진단기 설정</ntconfig.entryname.header2>
+
+<!-- Colored Scanner -->
+<ntconfig.entryname.enablecoloredscanner>진단 결과에 색상 표시</ntconfig.entryname.enablecoloredscanner>
+<ntconfig.entrydescription.enablecoloredscanner>건강 진단기의 진단 결과를 상태에 따라 다른 색으로 표시합니다.</ntconfig.entrydescription.enablecoloredscanner>
+
+<!-- Low-Medium Text Threshold -->
+<ntconfig.entryname.lowmedthreshold>낮음에서 중간으로 바뀌는 기준값</ntconfig.entryname.lowmedthreshold>
+<ntconfig.entrydescription.lowmedthreshold>진단 결과의 글자색이 낮은 단계에서 중간 단계로 바뀌는 기준값입니다.</ntconfig.entrydescription.lowmedthreshold>
+
+<!-- Medium-High Text Threshold -->
+<ntconfig.entryname.medhighthreshold>중간에서 높음으로 바뀌는 기준값</ntconfig.entryname.medhighthreshold>
+<ntconfig.entrydescription.medhighthreshold>진단 결과의 글자색이 중간 단계에서 높은 단계로 바뀌는 기준값입니다.</ntconfig.entrydescription.medhighthreshold>
+
+<!-- Base Text Color -->
+<ntconfig.entryname.basecolor>기본 텍스트 색상</ntconfig.entryname.basecolor>
+<ntconfig.style.basecolor>R,G,B</ntconfig.style.basecolor>
+<ntconfig.entrydescription.basecolor>건강 진단기에 표시되는 글자의 기본 색상입니다.</ntconfig.entrydescription.basecolor>
+
+<!-- Name Text Color -->
+<ntconfig.entryname.namecolor>이름 텍스트 색상</ntconfig.entryname.namecolor>
+<ntconfig.style.namecolor>R,G,B</ntconfig.style.namecolor>
+<ntconfig.entrydescription.namecolor>건강 진단기에 표시되는 플레이어 이름의 색상입니다.</ntconfig.entrydescription.namecolor>
+
+<!-- Low Priority Color -->
+<ntconfig.entryname.lowcolor>낮은 우선순위 색상</ntconfig.entryname.lowcolor>
+<ntconfig.style.lowcolor>R,G,B</ntconfig.style.lowcolor>
+<ntconfig.entrydescription.lowcolor>진단 결과에서 진행도가 낮은 단계인 상태 이상에 쓰는 색상입니다.</ntconfig.entrydescription.lowcolor>
+
+<!-- Medium Priority Color -->
+<ntconfig.entryname.medcolor>중간 우선순위 색상</ntconfig.entryname.medcolor>
+<ntconfig.style.medcolor>R,G,B</ntconfig.style.medcolor>
+<ntconfig.entrydescription.medcolor>진단 결과에서 진행도가 중간 단계인 상태 이상에 쓰는 색상입니다.</ntconfig.entrydescription.medcolor>
+
+<!-- High Priority Color -->
+<ntconfig.entryname.highcolor>높은 우선순위 색상</ntconfig.entryname.highcolor>
+<ntconfig.style.highcolor>R,G,B</ntconfig.style.highcolor>
+<ntconfig.entrydescription.highcolor>진단 결과에서 진행도가 높은 단계인 상태 이상에 쓰는 색상입니다.</ntconfig.entrydescription.highcolor>
+
+<!-- Vital Priority Color -->
+<ntconfig.entryname.vitalcolor>최우선 상태 이상 색상</ntconfig.entryname.vitalcolor>
+<ntconfig.style.vitalcolor>R,G,B</ntconfig.style.vitalcolor>
+<ntconfig.entrydescription.vitalcolor>동맥 출혈이나 외상성 절단처럼 생명을 위협하는 상태 이상을 표시할 색상입니다.</ntconfig.entrydescription.vitalcolor>
+
+<!-- Removed Organ Color -->
+<ntconfig.entryname.removalcolor>장기 적출 및 사지 절단 표시 색상</ntconfig.entryname.removalcolor>
+<ntconfig.style.removalcolor>R,G,B</ntconfig.style.removalcolor>
+<ntconfig.entrydescription.removalcolor>심장 적출, 다리 절단 등 장기나 신체 일부가 없을 때 진단 결과에 표시할 색상입니다.</ntconfig.entrydescription.removalcolor>
+
+<!-- Custom Category Color -->
+<ntconfig.entryname.customcolor>사용자 지정 카테고리 색상</ntconfig.entryname.customcolor>
+<ntconfig.style.customcolor>R,G,B</ntconfig.style.customcolor>
+<ntconfig.entrydescription.customcolor>사용자 지정 분류에 속하는 상태 이상을 표시할 색상입니다.</ntconfig.entrydescription.customcolor>
+
+<!-- Included Vital Afflictions -->
+<ntconfig.entryname.vitalcategory>치명적 상태 이상 목록</ntconfig.entryname.vitalcategory>
+<ntconfig.style.vitalcategory>identifier,identifier</ntconfig.style.vitalcategory>
+<ntconfig.entrydescription.vitalcategory>원하는 상태 이상을 목록에 추가하거나 삭제할 수 있습니다.</ntconfig.entrydescription.vitalcategory>
+
+<!-- Included Removal Affictions -->
+<ntconfig.entryname.removalcategory>장기 적출 및 사지 절단 목록</ntconfig.entryname.removalcategory>
+<ntconfig.style.removalcategory>identifier,identifier</ntconfig.style.removalcategory>
+<ntconfig.entrydescription.removalcategory>원하는 상태 이상을 목록에 추가하거나 삭제할 수 있습니다.</ntconfig.entrydescription.removalcategory>
+
+<!-- Custom Affliction Category -->
+<ntconfig.entryname.customcategory>사용자 지정 상태 이상 분류</ntconfig.entryname.customcategory>
+<ntconfig.style.customcategory>identifier,identifier</ntconfig.style.customcategory>
+<ntconfig.entrydescription.customcategory>원하는 상태 이상을 목록에 추가하거나 삭제할 수 있습니다.</ntconfig.entrydescription.customcategory>
+
+<!-- Ignored Afflictions -->
+<ntconfig.entryname.ignoredcategory>진단 결과에서 숨길 상태 이상</ntconfig.entryname.ignoredcategory>
+<ntconfig.style.ignoredcategory>identifier,identifier</ntconfig.style.ignoredcategory>
+<ntconfig.entrydescription.ignoredcategory>이 목록에 추가한 상태 이상은 건강 진단기에 표시되지 않습니다.</ntconfig.entrydescription.ignoredcategory>
+
+<ntconfigname_debugmode>디버그 모드</ntconfigname_debugmode>
+<ntconfigdescription_debugmode>디버그 로그를 더 자세히 기록합니다. 오류를 찾거나 애드온을 개발할 때 유용합니다.</ntconfigdescription_debugmode>
+
+<!-- =================== Common Item Price Multipliers =================== -->
+<ntconfig.entryname.header3>일반 아이템 가격 배율</ntconfig.entryname.header3>
+<!-- Morphine -->
+<ntconfig.entryname.itemprice_antidama1>모르핀</ntconfig.entryname.itemprice_antidama1>
+
+<!-- Gypsum -->
+<ntconfig.entryname.itemprice_gypsum>석고 가루</ntconfig.entryname.itemprice_gypsum>
+
+<!-- Suture -->
+<ntconfig.entryname.itemprice_suture>봉합사</ntconfig.entryname.itemprice_suture>
+
+<!-- Tourniquet -->
+<ntconfig.entryname.itemprice_tourniquet>지혈대</ntconfig.entryname.itemprice_tourniquet>
+
+<!-- Needle -->
+<ntconfig.entryname.itemprice_needle>바늘</ntconfig.entryname.itemprice_needle>
+
+<!-- Drainage -->
+<ntconfig.entryname.itemprice_drainage>배액관</ntconfig.entryname.itemprice_drainage>
+
+<!-- Gel Coolant Pack -->
+<ntconfig.entryname.itemprice_gelipack>젤 냉각 팩</ntconfig.entryname.itemprice_gelipack>
+
+<!-- Antibiotic Ointment -->
+<ntconfig.entryname.itemprice_ointment>항생제 연고</ntconfig.entryname.itemprice_ointment>
+
+<!-- Bandage -->
+<ntconfig.entryname.itemprice_antibleeding1>붕대</ntconfig.entryname.itemprice_antibleeding1>
+
+<!-- Plastiseal -->
+<ntconfig.entryname.itemprice_antibleeding2>플라스틱 피복제</ntconfig.entryname.itemprice_antibleeding2>
+
+<!-- Blood Packs -->
+<ntconfig.entryname.itemprice_bloodpacks>혈액 팩</ntconfig.entryname.itemprice_bloodpacks>
+
+<!-- Empty Blood Pack -->
+<ntconfig.entryname.itemprice_emptybloodpack>빈 혈액 팩</ntconfig.entryname.itemprice_emptybloodpack>
+
+<!-- Osteosynthesis Implants -->
+<ntconfig.entryname.itemprice_osteosynthesisimplants>골접합용 임플란트</ntconfig.entryname.itemprice_osteosynthesisimplants>
+
+<!-- Spinal Cord Implants -->
+<ntconfig.entryname.itemprice_spinalimplant>척수 임플란트</ntconfig.entryname.itemprice_spinalimplant>
+
+<!-- =================== Bodypart Price Multipliers =================== -->
+<ntconfig.entryname.header4>신체 부위 가격 배율</ntconfig.entryname.header4>
+
+<!-- Arms -->
+<ntconfig.entryname.itemprice_arms>팔</ntconfig.entryname.itemprice_arms>
+
+<!-- Legs -->
+<ntconfig.entryname.itemprice_legs>다리</ntconfig.entryname.itemprice_legs>
+
+<!-- Bionic Arms -->
+<ntconfig.entryname.itemprice_bionicarms>생체공학 의수</ntconfig.entryname.itemprice_bionicarms>
+
+<!-- Bionic Legs -->
+<ntconfig.entryname.itemprice_bioniclegs>생체공학 의족</ntconfig.entryname.itemprice_bioniclegs>
+
+<!-- Liver Transplant -->
+<ntconfig.entryname.itemprice_livertransplant>이식용 간</ntconfig.entryname.itemprice_livertransplant>
+
+<!-- Lung Transplant -->
+<ntconfig.entryname.itemprice_lungtransplant>이식용 폐</ntconfig.entryname.itemprice_lungtransplant>
+
+<!-- Kidney Transplant -->
+<ntconfig.entryname.itemprice_kidneytransplant>이식용 신장</ntconfig.entryname.itemprice_kidneytransplant>
+
+<!-- Heart Transplant -->
+<ntconfig.entryname.itemprice_hearttransplant>이식용 심장</ntconfig.entryname.itemprice_hearttransplant>
+
+<!-- =================== Gear Price Multipliers =================== -->
+<ntconfig.entryname.header5>장비 가격 배율</ntconfig.entryname.header5>
+
+<!-- Health Scanner -->
+<ntconfig.entryname.itemprice_healthscanner>건강 진단기</ntconfig.entryname.itemprice_healthscanner>
+
+<!-- Hematology Analyzer -->
+<ntconfig.entryname.itemprice_bloodanalyzer>혈액 분석기</ntconfig.entryname.itemprice_bloodanalyzer>
+
+<!-- Manual Defibrillator -->
+<ntconfig.entryname.itemprice_defibrillator>수동 제세동기</ntconfig.entryname.itemprice_defibrillator>
+
+<!-- Automated External Defibrillator -->
+<ntconfig.entryname.itemprice_aed>자동 제세동기(AED)</ntconfig.entryname.itemprice_aed>
+
+<!-- BVM -->
+<ntconfig.entryname.itemprice_bvm>앰부백(BVM)</ntconfig.entryname.itemprice_bvm>
+
+<!-- AutoPulse -->
+<ntconfig.entryname.itemprice_autocpr>오토펄스</ntconfig.entryname.itemprice_autocpr>
+
+<!-- Refrigerated Crate -->
+<ntconfig.entryname.itemprice_organcrate>냉장 상자</ntconfig.entryname.itemprice_organcrate>
+
+<!-- Refrigerated Container -->
+<ntconfig.entryname.itemprice_organtoolbox>냉장 컨테이너</ntconfig.entryname.itemprice_organtoolbox>
+
+<!-- Medical Container -->
+<ntconfig.entryname.itemprice_medtoolbox>의료 보관함</ntconfig.entryname.itemprice_medtoolbox>
+
+<!-- Surgery Toolbox -->
+<ntconfig.entryname.itemprice_surgerytoolbox>수술 도구 상자</ntconfig.entryname.itemprice_surgerytoolbox>
+
+<!-- Surgery Toolbox (Kit) -->
+<ntconfig.entryname.itemprice_surgerytoolboxset>수술 도구 상자 (세트)</ntconfig.entryname.itemprice_surgerytoolboxset>
+
+<!-- Medical Starter Crate -->
+<ntconfig.entryname.itemprice_medstartercrate>기본 의료 보급 상자</ntconfig.entryname.itemprice_medstartercrate>
+
+<!-- Bodybag -->
+<ntconfig.entryname.itemprice_bodybag>시신 운반 가방</ntconfig.entryname.itemprice_bodybag>
+
+<!-- Stasis Bag -->
+<ntconfig.entryname.itemprice_stasisbag>생체 정지 가방</ntconfig.entryname.itemprice_stasisbag>
+
+<!-- Wheelchair -->
+<ntconfig.entryname.itemprice_wheelchair>휠체어</ntconfig.entryname.itemprice_wheelchair>
+
+<!-- Analgesic Tank -->
+<ntconfig.entryname.itemprice_analgesictank>진통제 탱크</ntconfig.entryname.itemprice_analgesictank>
+
+<!-- Toxin Filter -->
+<ntconfig.entryname.itemprice_toxfilter>독소 필터</ntconfig.entryname.itemprice_toxfilter>
+
+<!-- Dialyzer -->
+<ntconfig.entryname.itemprice_dialyzer>투석 필터</ntconfig.entryname.itemprice_dialyzer>
+
+<!-- =================== Other Medicine Items Price Multipliers =================== -->
+<ntconfig.entryname.header6>기타 의료 아이템 가격 배율</ntconfig.entryname.header6>
+
+<!-- Saline -->
+<ntconfig.entryname.itemprice_antibloodloss1>식염수</ntconfig.entryname.itemprice_antibloodloss1>
+
+<!-- Opium -->
+<ntconfig.entryname.itemprice_opium>아편</ntconfig.entryname.itemprice_opium>
+
+<!-- Fentanyl -->
+<ntconfig.entryname.itemprice_antidama2>펜타닐</ntconfig.entryname.itemprice_antidama2>
+
+<!-- Ringer's Solution -->
+<ntconfig.entryname.itemprice_ringerssolution>링거액</ntconfig.entryname.itemprice_ringerssolution>
+
+<!-- Mannitol -->
+<ntconfig.entryname.itemprice_mannitol>만니톨</ntconfig.entryname.itemprice_mannitol>
+
+<!-- Azathioprine -->
+<ntconfig.entryname.itemprice_immunosuppressant>아자티오프린</ntconfig.entryname.itemprice_immunosuppressant>
+
+<!-- Thiamine -->
+<ntconfig.entryname.itemprice_thiamine>티아민</ntconfig.entryname.itemprice_thiamine>
+
+<!-- Streptokinase -->
+<ntconfig.entryname.itemprice_streptokinase>스트렙토키나아제</ntconfig.entryname.itemprice_streptokinase>
+
+<!-- Naloxone -->
+<ntconfig.entryname.itemprice_antinarc>날록손</ntconfig.entryname.itemprice_antinarc>
+
+<!-- Broad-Spectrum Antibiotics -->
+<ntconfig.entryname.itemprice_antibiotics>광역 항생제</ntconfig.entryname.itemprice_antibiotics>
+
+<!-- Adrenaline -->
+<ntconfig.entryname.itemprice_adrenaline>아드레날린</ntconfig.entryname.itemprice_adrenaline>
+
+<!-- Liquid Oxygenite -->
+<ntconfig.entryname.itemprice_liquidoxygenite>액화 산소석</ntconfig.entryname.itemprice_liquidoxygenite>
+
+<!-- Deusizine -->
+<ntconfig.entryname.itemprice_deusizine>데우시진</ntconfig.entryname.itemprice_deusizine>
+
+<!-- Antibiotic Glue -->
+<ntconfig.entryname.itemprice_antibleeding3>항생 접착제</ntconfig.entryname.itemprice_antibleeding3>
+
+<!-- Methamphetamine -->
+<ntconfig.entryname.itemprice_meth>메스암페타민</ntconfig.entryname.itemprice_meth>
+
+<!-- Hyperzine -->
+<ntconfig.entryname.itemprice_hyperzine>가속제</ntconfig.entryname.itemprice_hyperzine>
+
+<!-- Haloperidol -->
+<ntconfig.entryname.itemprice_antipsychosis>할로페리돌</ntconfig.entryname.itemprice_antipsychosis>
+
+<!-- Anaparalyzant -->
+<ntconfig.entryname.itemprice_antiparalysis>마비 치료제</ntconfig.entryname.itemprice_antiparalysis>
+
+<!-- Nitroglycerin -->
+<ntconfig.entryname.itemprice_nitroglycerin>니트로글리세린</ntconfig.entryname.itemprice_nitroglycerin>
+
+<!-- =================== Surgical Tools Price Multipliers =================== -->
+<ntconfig.entryname.header7>수술 도구 가격 배율</ntconfig.entryname.header7>
+
+<!-- Hemostat -->
+<ntconfig.entryname.itemprice_advhemostat>지혈 겸자</ntconfig.entryname.itemprice_advhemostat>
+
+<!-- Retractors -->
+<ntconfig.entryname.itemprice_advretractors>피부 견인기</ntconfig.entryname.itemprice_advretractors>
+
+<!-- Surgical Drill -->
+<ntconfig.entryname.itemprice_surgicaldrill>수술용 드릴</ntconfig.entryname.itemprice_surgicaldrill>
+
+<!-- Surgical Saw -->
+<ntconfig.entryname.itemprice_surgerysaw>수술용 톱</ntconfig.entryname.itemprice_surgerysaw>
+
+<!-- Tweezers -->
+<ntconfig.entryname.itemprice_tweezers>핀셋</ntconfig.entryname.itemprice_tweezers>
+
+<!-- Trauma Shears -->
+<ntconfig.entryname.itemprice_traumashears>외상용 가위</ntconfig.entryname.itemprice_traumashears>
+
+<!-- Multipurpose Scalpel -->
+<ntconfig.entryname.itemprice_advscalpel>다목적 메스</ntconfig.entryname.itemprice_advscalpel>
+
+<!-- =================== Item Changes ===================-->
+<ntconfig.entryname.header8>아이템 기능 조정</ntconfig.entryname.header8>
+
+<!-- Osteosynthesis Implant Uses -->
+<ntconfig.entryname.osteoimplants_uses>골접합용 임플란트 사용 횟수</ntconfig.entryname.osteoimplants_uses>
+
+<!-- Spinal Cord Implant Uses -->
+<ntconfig.entryname.spinalimplants_uses>척수 임플란트 사용 횟수</ntconfig.entryname.spinalimplants_uses>
+
+<!-- Enable Sodium Nitroprusside -->
+<ntconfig.entryname.donitroprusside>니트로프루시드 나트륨 활성화</ntconfig.entryname.donitroprusside>
+<ntconfig.entrydescription.donitroprusside>이 설정은 언제든지 변경할 수 있습니다.\n\n‖color:gui.green‖활성화‖end‖ — 니트로프루시드 나트륨을 발견하거나 구매하거나 제작할 수 있습니다.\n\n‖color:gui.red‖비활성화‖end‖ — 니트로프루시드 나트륨을 발견하거나 구매하거나 제작할 수 없습니다.</ntconfig.entrydescription.donitroprusside>
+
+<!-- Enable Organ Scalpels -->
+<ntconfig.entryname.doorganscalpels>장기 적출용 메스 활성화</ntconfig.entryname.doorganscalpels>
+<ntconfig.entrydescription.doorganscalpels>이 설정은 언제든지 변경할 수 있습니다.\n\n‖color:gui.green‖활성화‖end‖ — 장기 적출용 메스를 발견하거나 구매하거나 제작할 수 있습니다.\n\n‖color:gui.red‖비활성화‖end‖ — 장기 적출용 메스를 발견하거나 구매하거나 제작할 수 없습니다.\n\n다목적 메스에는 이 설정이 적용되지 않습니다.</ntconfig.entrydescription.doorganscalpels>
+
+<!-- Enable Additional Surgery Table Healing -->
+<ntconfig.entryname.surgerytablehealsmore>수술대에서 장기 손상 추가 회복</ntconfig.entryname.surgerytablehealsmore>
+<ntconfig.entrydescription.surgerytablehealsmore>이 설정은 언제든지 변경할 수 있습니다.\n\n수술대에 누워 있는 동안 Neurotrauma의 장기 손상 수치가 추가로 감소합니다.</ntconfig.entrydescription.surgerytablehealsmore>
+
+
+<!-- =================== Affliction Changes =================== -->
+<ntconfig.entryname.afflictionchanges>상태 이상 효과 설정</ntconfig.entryname.afflictionchanges>
+
+<!-- Hardmode Aortic Rupture -->
+<ntconfig.entryname.hardmodeaorticrupture>대동맥 파열 치료 난이도 높이기</ntconfig.entryname.hardmodeaorticrupture>
+<ntconfig.entrydescription.hardmodeaorticrupture>이 설정은 언제든지 변경할 수 있습니다.\n\n‖color:gui.green‖활성화‖end‖ — 대동맥 파열을 치료하려면 의료용 스텐트와 혈관 내 풍선 카테터가 모두 필요합니다. 두 아이템을 발견하거나 구매하거나 제작할 수 있습니다.\n\n‖color:gui.red‖비활성화‖end‖ — 절개 후 봉합만으로 대동맥 파열을 치료할 수 있습니다. 의료용 스텐트와 혈관 내 풍선 카테터를 발견하거나 구매하거나 제작할 수 없습니다.</ntconfig.entrydescription.hardmodeaorticrupture>
+
+<!-- Open Close Tamponade -->
+<ntconfig.entryname.openclosetamponade>절개 후 봉합만으로 심장압전 치료</ntconfig.entryname.openclosetamponade>
+<ntconfig.entrydescription.openclosetamponade>이 설정은 언제든지 변경할 수 있습니다.\n\n‖color:gui.green‖활성화‖end‖ — 배액 없이 절개 후 봉합만으로 심장압전을 치료할 수 있습니다.\n\n‖color:gui.red‖비활성화‖end‖ — 심장압전을 치료하려면 절개 후 봉합하기 전에 배액관을 사용해야 합니다.</ntconfig.entrydescription.openclosetamponade>
+
+<!-- Additional Matriarch Genes Healing -->
+<ntconfig.entryname.extramatriarchhealing>해머헤드 여왕 유전자 추가 회복 효과</ntconfig.entryname.extramatriarchhealing>
+<ntconfig.entrydescription.extramatriarchhealing>이 설정은 언제든지 변경할 수 있습니다.\n\n해머헤드 여왕 유전자가 유전자 강도에 비례해 Neurotrauma의 장기 손상을 회복시킵니다.</ntconfig.entrydescription.extramatriarchhealing>
+
+<!-- =================== EXPERIMENTAL =================== -->
+
+<ntconfigname_header9>실험적 설정</ntconfigname_header9>
+
+<ntconfigname_description1>상태를 갱신하는 간격을 틱 단위로 설정합니다. 60틱은 1초입니다. 상태 이상은 중요도에 따라 여러 우선순위로 나뉩니다. 값을 바꾸면 예상치 못한 문제가 발생할 수 있으므로 설정의 영향을 잘 아는 경우에만 변경하세요.</ntconfigname_description1>
+<ntconfigname_description2></ntconfigname_description2>
+
+<ntconfigname_updateinterval_high>상태 이상 갱신 간격(우선순위 높음)</ntconfigname_updateinterval_high>
+<ntconfigname_updateinterval_medium>상태 이상 갱신 간격(우선순위 중간)</ntconfigname_updateinterval_medium>
+<ntconfigname_updateinterval_low>상태 이상 갱신 간격(우선순위 낮음)</ntconfigname_updateinterval_low>
+<ntconfigname_updateinterval_monster>괴물 상태 갱신 간격</ntconfigname_updateinterval_monster>
+
+<ntconfigdescription_updateinterval_high></ntconfigdescription_updateinterval_high>
+<ntconfigdescription_updateinterval_medium></ntconfigdescription_updateinterval_medium>
+<ntconfigdescription_updateinterval_low></ntconfigdescription_updateinterval_low>
+<ntconfigdescription_updateinterval_monster></ntconfigdescription_updateinterval_monster>
+
+<ntconfig.entryname.reviveexcluded>부활 후에도 유지되는 상태 이상</ntconfig.entryname.reviveexcluded>
+<ntconfig.style.reviveexcluded>identifier,identifier</ntconfig.style.reviveexcluded>
+<ntconfig.entrydescription.reviveexcluded>Revive 명령어를 사용해도 이 목록에 있는 상태 이상은 ‖color:gui.red‖사라지지 않습니다‖end‖.</ntconfig.entrydescription.reviveexcluded>
+
+<!-- ================== HEALTH SCANNER TEXTS =================-->
+<!-- message to translators: keep the [name] and [limb] placeholders untranslated; you may reorder them freely-->
+<ntscan.header>[name]의 [limb] 진단 결과</ntscan.header>
+<ntscan.nothing>이상 없음! 잘하셨습니다!</ntscan.nothing>
+
+
+
+</Override>
+</infotexts>
